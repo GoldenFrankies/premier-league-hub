@@ -1,0 +1,17 @@
+# Premier League Hub — Unified Big Six Discord Notifier (Cloudflare Worker Free Tier — 0 THB)
+# ใช้ 1 Worker + 1 Cron Trigger ดูแลทั้ง 6 สโมสร (ไม่เกินลิมิต 5 Cron Triggers ต่อบัญชีฟรี)
+# Secrets ที่ต้องตั้งค่าผ่าน `npx wrangler secret put <KEY>`:
+#   WEBHOOK_MANCITY, WEBHOOK_CHELSEA, WEBHOOK_LIVERPOOL,
+#   WEBHOOK_ARSENAL, WEBHOOK_MANUTD, WEBHOOK_SPURS
+
+name = "premier-league-hub-discord-notifier"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["* * * * *"]
+
+[[kv_namespaces]]
+binding = "STATE_KV"
+id = "d0acd09872f74846af4d613ce13087b7"

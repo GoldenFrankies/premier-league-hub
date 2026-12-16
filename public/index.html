@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PREMIER LEAGUE HUB — Big Six Fan Hub | Phantom Glass Edition</title>
+  <link rel="icon" type="image/png" href="images/crests/premier_league.png" />
+  <link rel="apple-touch-icon" href="images/crests/premier_league.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/club-switcher.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- แถบสลับทีมกลาง (Global Club Switcher) -->
+  <nav class="pl-global-bar" aria-label="สลับสโมสรพรีเมียร์ลีก">
+    <div class="pl-global-inner">
+      <a href="index.html" class="pl-global-chip pl-hub-home is-active" data-club="home">
+        <img src="images/crests/premier_league.png" alt="Premier League" />
+        <span>Premier League</span>
+      </a>
+      <span class="pl-global-divider" aria-hidden="true"></span>
+      <a href="mancity/index.html" class="pl-global-chip" data-club="mancity">
+        <img src="images/crests/mancity.png" alt="Man City" />
+        <span>Man City</span>
+      </a>
+      <a href="chelsea/index.html" class="pl-global-chip" data-club="chelsea">
+        <img src="images/crests/chelsea.png" alt="Chelsea" />
+        <span>Chelsea</span>
+      </a>
+      <a href="liverpool/index.html" class="pl-global-chip" data-club="liverpool">
+        <img src="images/crests/liverpool.png" alt="Liverpool" />
+        <span>Liverpool</span>
+      </a>
+      <a href="arsenal/index.html" class="pl-global-chip" data-club="arsenal">
+        <img src="images/crests/arsenal.png" alt="Arsenal" />
+        <span>Arsenal</span>
+      </a>
+      <a href="manutd/index.html" class="pl-global-chip" data-club="manutd">
+        <img src="images/crests/manutd.png" alt="Man Utd" />
+        <span>Man Utd</span>
+      </a>
+      <a href="spurs/index.html" class="pl-global-chip" data-club="spurs">
+        <img src="images/crests/spurs.png" alt="Spurs" />
+        <span>Spurs</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- แถบนำทางหลัก -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-crest-wrap">
+          <img src="images/crests/premier_league.png" alt="Premier League Crest" class="brand-crest-img" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">PREMIER LEAGUE HUB</span>
+          <span class="brand-sub">BIG SIX FAN CENTER • PHANTOM GLASS</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="เมนูหลัก">
+        <a href="#clubs" class="nav-link active">เลือกสโมสร</a>
+        <a href="#matchweek" class="nav-link">ผลบอล &amp; โปรแกรม</a>
+        <a href="#standings" class="nav-link">ตารางคะแนน</a>
+      </nav>
+
+      <div class="nav-status" id="nav-live-status">
+        <span class="live-dot" id="nav-live-dot"></span>
+        <span><span class="nav-status-prefix">AUTO DATA </span>LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- โซน Hero Banner -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="phantom-banner" id="hub-hero-banner">
+          <div class="phantom-beam" aria-hidden="true"></div>
+          <div class="phantom-content">
+            <div class="hero-top-meta">
+              <div class="comp-badge">
+                <img src="images/crests/premier_league.png" alt="Premier League" class="comp-logo" />
+                <span id="hub-season-label">Premier League • อังกฤษ</span>
+              </div>
+              <div class="hero-status-pill" id="hub-sync-pill">
+                <span class="live-dot" id="hub-sync-dot"></span>
+                <span id="hub-sync-text">กำลังซิงค์ข้อมูล</span>
+              </div>
+            </div>
+
+            <!-- มุมมอง Loading (ตรา Premier League + ข้อความแค่ "กำลังซิงค์ข้อมูล") -->
+            <div id="view-hero-loading" class="hero-loading-panel" role="status" aria-live="polite">
+              <div class="hero-load-crest-wrap">
+                <span class="hero-load-ring" aria-hidden="true"></span>
+                <img src="images/crests/premier_league.png" alt="Premier League" class="hero-load-crest" />
+              </div>
+              <div class="hero-skel-pill">
+                <span>กำลังซิงค์ข้อมูล</span>
+              </div>
+            </div>
+
+            <!-- มุมมองพร้อมใช้งาน -->
+            <div id="view-hero-ready" class="hero-ready-grid hidden">
+              <div>
+                <h1 class="hero-headline">PREMIER LEAGUE <span class="accent-mint">BIG SIX HUB</span></h1>
+                <p class="hero-desc">
+                  ศูนย์รวมแฟนคลับพรีเมียร์ลีกทั้ง 6 สโมสรยักษ์ใหญ่ พร้อมผลบอลสด โปรแกรมการแข่งขันรอบสัปดาห์ และตารางคะแนนอัปเดตเรียลไทม์จาก ESPN
+                </p>
+                <div class="hero-actions">
+                  <a href="#clubs" class="btn-primary">เลือกสโมสร Big Six</a>
+                  <a href="#matchweek" class="btn-ghost">ผลบอลสดรอบสัปดาห์</a>
+                  <a href="#standings" class="btn-ghost">ตารางคะแนน 20 ทีม</a>
+                </div>
+              </div>
+
+              <div class="hero-kpi-grid">
+                <div class="hero-kpi-card">
+                  <div class="kpi-label">จ่าฝูงปัจจุบัน</div>
+                  <div class="kpi-value" id="kpi-leader">-</div>
+                  <div class="kpi-sub" id="kpi-leader-pts">-</div>
+                </div>
+                <div class="hero-kpi-card">
+                  <div class="kpi-label">กำลังแข่งสดตอนนี้</div>
+                  <div class="kpi-value" id="kpi-live-count">0 คู่</div>
+                  <div class="kpi-sub" id="kpi-matchweek-count">-</div>
+                </div>
+                <div class="hero-kpi-card">
+                  <div class="kpi-label">สโมสรในระบบ</div>
+                  <div class="kpi-value">6 ทีม</div>
+                  <div class="kpi-sub">Big Six Fan Hubs</div>
+                </div>
+                <div class="hero-kpi-card">
+                  <div class="kpi-label">อัปเดตล่าสุด (เวลาไทย)</div>
+                  <div class="kpi-value" id="kpi-updated-time">--:--</div>
+                  <div class="kpi-sub">ซิงค์อัตโนมัติทุก 60 วิ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- โซน 1: Big Six Club Hub -->
+    <section id="clubs" class="hub-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">BIG SIX CLUB HUB</div>
+            <h2 class="section-title">เลือกเข้าสู่ฮับสโมสร</h2>
+          </div>
+          <p class="section-sub">อันดับ คะแนน และฟอร์ม 5 นัดหลังสุดดึงสดจาก ESPN Premier League</p>
+        </div>
+
+        <div id="bigsix-grid" class="bigsix-grid">
+          <!-- Render by hub.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- โซน 2: Matchweek Hub (ผลบอลสด & โปรแกรมแข่งรอบสัปดาห์) -->
+    <section id="matchweek" class="hub-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">MATCHWEEK HUB</div>
+            <h2 class="section-title">ผลบอลสด &amp; โปรแกรมรอบสัปดาห์</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="ตัวกรองแมตช์">
+            <button type="button" class="filter-tab active" data-filter="all">ทั้งหมด</button>
+            <button type="button" class="filter-tab" data-filter="live">กำลังแข่ง</button>
+            <button type="button" class="filter-tab" data-filter="upcoming">โปรแกรมถัดไป</button>
+            <button type="button" class="filter-tab" data-filter="final">แข่งจบแล้ว</button>
+          </div>
+        </div>
+
+        <div id="matches-grid" class="matches-grid">
+          <div class="empty-state">กำลังซิงค์ข้อมูล</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- โซน 3: ตารางคะแนนพรีเมียร์ลีกครบ 20 ทีม -->
+    <section id="standings" class="hub-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">PREMIER LEAGUE TABLE</div>
+            <h2 class="section-title">ตารางคะแนนพรีเมียร์ลีก (20 ทีม)</h2>
+          </div>
+          <p class="section-sub">คลิกที่ชื่อทีม Big Six เพื่อเข้าหน้าแฟนคลับของสโมสรนั้นได้ทันที</p>
+        </div>
+
+        <div class="standings-card">
+          <div class="standings-scroll">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th class="col-team">สโมสร</th>
+                  <th>แข่ง</th>
+                  <th>ชนะ</th>
+                  <th>เสมอ</th>
+                  <th>แพ้</th>
+                  <th>ได้</th>
+                  <th>เสีย</th>
+                  <th>ต่าง</th>
+                  <th>คะแนน</th>
+                </tr>
+              </thead>
+              <tbody id="standings-tbody">
+                <tr>
+                  <td colspan="10" style="padding: 28px; color: var(--text-secondary);">กำลังซิงค์ข้อมูล</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="standings-legend">
+            <span class="legend-item"><span class="legend-dot ucl"></span> ยูฟ่า แชมเปียนส์ลีก (อันดับ 1-4)</span>
+            <span class="legend-item"><span class="legend-dot uel"></span> ยูโรป้าลีก (อันดับ 5)</span>
+            <span class="legend-item"><span class="legend-dot rel"></span> โซนตกชั้น (อันดับ 18-20)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="images/crests/premier_league.png" alt="Premier League" />
+        <span>PREMIER LEAGUE HUB</span>
+      </div>
+      <div class="footer-clubs">
+        <a href="/mancity/">Man City</a>
+        <a href="/chelsea/">Chelsea</a>
+        <a href="/liverpool/">Liverpool</a>
+        <a href="/arsenal/">Arsenal</a>
+        <a href="/manutd/">Manchester United</a>
+        <a href="/spurs/">Tottenham Hotspur</a>
+      </div>
+      <p class="footer-copy">Premier League Hub • Phantom Glass Edition • 0 THB Free Stack</p>
+    </div>
+  </footer>
+
+  <script src="js/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Dependencies & build artifacts
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
+
+# Temporary / staging folders
+.deploy-staging/
+Bigsix/

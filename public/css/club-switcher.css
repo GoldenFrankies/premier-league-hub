@@ -1,0 +1,137 @@
+/* =========================================================
+   PREMIER LEAGUE HUB — Global Club Switcher Bar
+   Shared across / and all 6 club pages (/mancity/, /chelsea/, etc.)
+   ========================================================= */
+
+.pl-global-bar {
+  position: relative;
+  z-index: 65;
+  width: 100%;
+  background: linear-gradient(90deg, #16041c 0%, #260530 48%, #10081c 100%);
+  border-bottom: 1px solid rgba(0, 255, 133, 0.22);
+  font-family: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+}
+
+.pl-global-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pl-global-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.pl-global-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: rgba(244, 248, 253, 0.82);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.pl-global-chip:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(4, 245, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.pl-global-chip img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.pl-global-chip.pl-hub-home img {
+  filter: drop-shadow(0 0 4px rgba(0, 255, 133, 0.45));
+}
+
+.pl-global-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.16);
+  flex: 0 0 auto;
+  margin: 0 2px;
+}
+
+/* Active highlights per route */
+.pl-global-chip.is-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(0, 255, 133, 0.2), rgba(4, 245, 255, 0.18));
+  border-color: rgba(0, 255, 133, 0.7);
+  box-shadow: 0 0 12px rgba(0, 255, 133, 0.22);
+}
+
+.pl-global-chip.is-active[data-club="mancity"] {
+  background: rgba(108, 171, 221, 0.24);
+  border-color: #6cabdd;
+  box-shadow: 0 0 12px rgba(108, 171, 221, 0.35);
+}
+
+.pl-global-chip.is-active[data-club="chelsea"] {
+  background: rgba(3, 70, 148, 0.48);
+  border-color: #4ea1ff;
+  box-shadow: 0 0 12px rgba(78, 161, 255, 0.35);
+}
+
+.pl-global-chip.is-active[data-club="liverpool"] {
+  background: rgba(200, 16, 46, 0.36);
+  border-color: #ff4d6d;
+  box-shadow: 0 0 12px rgba(255, 77, 109, 0.32);
+}
+
+.pl-global-chip.is-active[data-club="arsenal"] {
+  background: rgba(239, 1, 7, 0.34);
+  border-color: #ff4b55;
+  box-shadow: 0 0 12px rgba(239, 1, 7, 0.34);
+}
+
+.pl-global-chip.is-active[data-club="manutd"] {
+  background: rgba(218, 41, 28, 0.34);
+  border-color: #ff5b50;
+  box-shadow: 0 0 12px rgba(218, 41, 28, 0.34);
+}
+
+.pl-global-chip.is-active[data-club="spurs"] {
+  background: rgba(190, 214, 255, 0.22);
+  border-color: #c8dcff;
+  box-shadow: 0 0 12px rgba(200, 220, 255, 0.32);
+}
+
+@media (max-width: 640px) {
+  .pl-global-inner {
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .pl-global-chip {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .pl-global-chip img {
+    width: 16px;
+    height: 16px;
+  }
+}
