@@ -113,10 +113,14 @@
   box-shadow: 0 0 12px rgba(218, 41, 28, 0.34);
 }
 
+.pl-global-chip[data-club="spurs"] img {
+  filter: brightness(0) invert(1);
+}
+
 .pl-global-chip.is-active[data-club="spurs"] {
-  background: rgba(190, 214, 255, 0.22);
-  border-color: #c8dcff;
-  box-shadow: 0 0 12px rgba(200, 220, 255, 0.32);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
 }
 
 @media (max-width: 640px) {

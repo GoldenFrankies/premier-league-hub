@@ -1,20 +1,20 @@
 /* =========================================================
-   SPURS — Tottenham Hotspur Phantom Glass Theme (Lilywhite Navy, White & Ice Silver)
+   SPURS — Tottenham Hotspur Phantom Glass Theme (Pure Lilywhite & Deep Obsidian)
    Fonts: IBM Plex Sans Thai + Rajdhani
    ========================================================= */
 
 :root {
-  --bg-deep: #050915;
-  --bg-card: rgba(13, 23, 52, 0.78);
-  --bg-card-solid: #0d1734;
-  --bg-card-hover: rgba(19, 34, 87, 0.92);
+  --bg-deep: #07080d;
+  --bg-card: rgba(16, 19, 28, 0.82);
+  --bg-card-solid: #10131c;
+  --bg-card-hover: rgba(25, 29, 42, 0.94);
 
-  --spurs-navy: #132257;
-  --spurs-accent: #93c5fd;
+  --spurs-navy: #111827;
+  --spurs-accent: #f8fafc;
   --spurs-accent-bright: #ffffff;
-  --spurs-accent-electric: #60a5fa;
-  --spurs-accent-soft: rgba(147, 197, 253, 0.14);
-  --spurs-accent-glow: rgba(147, 197, 253, 0.34);
+  --spurs-accent-electric: #cbd5e1;
+  --spurs-accent-soft: rgba(255, 255, 255, 0.10);
+  --spurs-accent-glow: rgba(255, 255, 255, 0.28);
 
   --gold: #e5b84b;
   --gold-soft: rgba(229, 184, 75, 0.14);
@@ -25,11 +25,11 @@
   --loss-red: #ef4444;
 
   --text-primary: #ffffff;
-  --text-secondary: #b6c6de;
-  --text-muted: #7b90b2;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b95a7;
 
-  --border-glass: rgba(147, 197, 253, 0.24);
-  --border-strong: rgba(147, 197, 253, 0.52);
+  --border-glass: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.46);
 
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -55,8 +55,8 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-deep);
   background-image:
-    radial-gradient(680px circle at 10% 0%, rgba(147, 197, 253, 0.14), transparent 60%),
-    radial-gradient(640px circle at 92% 18%, rgba(147, 197, 253, 0.12), transparent 60%);
+    radial-gradient(680px circle at 10% 0%, rgba(255, 255, 255, 0.09), transparent 60%),
+    radial-gradient(640px circle at 92% 18%, rgba(226, 232, 240, 0.08), transparent 60%);
   background-attachment: scroll;
   color: var(--text-primary);
   line-height: 1.65;
@@ -106,7 +106,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(5, 9, 18, 0.92);
+  background: rgba(7, 8, 13, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-glass);
 }
@@ -129,7 +129,7 @@ img {
   width: 42px;
   height: 42px;
   object-fit: contain;
-  filter: drop-shadow(0 0 10px rgba(147, 197, 253, 0.45));
+  filter: drop-shadow(0 0 10px rgba(241, 245, 249, 0.45));
 }
 
 .brand-text {
@@ -171,14 +171,14 @@ img {
 
 .nav-link:hover {
   color: var(--text-primary);
-  background: rgba(147, 197, 253, 0.1);
+  background: rgba(241, 245, 249, 0.1);
 }
 
 .nav-link.active {
   color: var(--text-primary);
-  background: linear-gradient(135deg, rgba(147, 197, 253, 0.35), rgba(147, 197, 253, 0.16));
+  background: linear-gradient(135deg, rgba(241, 245, 249, 0.35), rgba(241, 245, 249, 0.16));
   border: 1px solid var(--border-strong);
-  box-shadow: 0 0 18px rgba(147, 197, 253, 0.28);
+  box-shadow: 0 0 18px rgba(241, 245, 249, 0.28);
 }
 
 .nav-status {
@@ -187,7 +187,7 @@ img {
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(14, 22, 38, 0.85);
+  background: rgba(18, 21, 32, 0.85);
   border: 1px solid var(--border-glass);
   font-family: var(--font-display);
   font-size: 0.82rem;
@@ -220,13 +220,13 @@ img {
 .phantom-banner {
   position: relative;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(191, 219, 254, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow:
     0 28px 70px rgba(0, 0, 0, 0.65),
-    0 0 42px rgba(147, 197, 253, 0.16),
+    0 0 42px rgba(241, 245, 249, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
   overflow: hidden;
-  background: #07101f;
+  background: #090b12;
 }
 
 /* พื้นหลังภาพสนาม Tottenham Hotspur Stadium จริง + ตราสโมสรวางกลางพอดีไม่โดนตัดขอบ */
@@ -234,7 +234,7 @@ img {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(105deg, rgba(5, 11, 24, 0.88) 0%, rgba(9, 24, 46, 0.72) 50%, rgba(5, 11, 24, 0.9) 100%),
+    linear-gradient(105deg, rgba(9, 11, 18, 0.88) 0%, rgba(12, 14, 22, 0.72) 50%, rgba(9, 11, 18, 0.9) 100%),
     url("../images/stadium/tottenham_stadium.jpg");
   background-size: cover;
   background-position: center 42%;
@@ -248,7 +248,8 @@ img {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  opacity: 0.08;
+  filter: brightness(0) invert(1);
+  opacity: 0.13;
   pointer-events: none;
 }
 
@@ -257,8 +258,8 @@ img {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(147, 197, 253, 0.42), transparent 58%),
-    linear-gradient(125deg, transparent 35%, rgba(147, 197, 253, 0.14) 50%, transparent 65%);
+    radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.24), transparent 58%),
+    linear-gradient(125deg, transparent 35%, rgba(255, 255, 255, 0.09) 50%, transparent 65%);
   pointer-events: none;
 }
 
@@ -286,7 +287,7 @@ img {
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--text-primary);
-  background: rgba(5, 11, 24, 0.65);
+  background: rgba(9, 11, 18, 0.65);
   border: 1px solid var(--border-glass);
   padding: 6px 14px;
   border-radius: 999px;
@@ -304,7 +305,7 @@ img {
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(5, 11, 24, 0.72);
+  background: rgba(9, 11, 18, 0.72);
   border: 1px solid var(--border-glass);
   font-family: var(--font-display);
   font-size: 0.85rem;
@@ -362,8 +363,8 @@ img {
   width: 86px;
   height: 86px;
   border-radius: 50%;
-  background: rgba(9, 18, 34, 0.72);
-  border: 1px solid rgba(191, 219, 254, 0.28);
+  background: rgba(14, 17, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   padding: 10px;
   display: flex;
   align-items: center;
@@ -372,7 +373,7 @@ img {
 }
 
 .home-crest {
-  box-shadow: 0 0 24px rgba(147, 197, 253, 0.3);
+  box-shadow: 0 0 24px rgba(241, 245, 249, 0.3);
 }
 
 .crest-wrap img {
@@ -435,7 +436,7 @@ img {
 .match-venue {
   margin-top: 10px;
   font-size: 0.84rem;
-  color: #c2d4ea;
+  color: #cbd5e1;
 }
 
 /* ปุ่มเล็กๆ ใต้สกอร์สดสำหรับเปิดดูแผนการยืน 11 ตัวจริง */
@@ -447,8 +448,8 @@ img {
   margin-top: 10px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(14, 28, 52, 0.72);
-  border: 1px solid rgba(191, 219, 254, 0.36);
+  background: rgba(20, 24, 36, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.36);
   color: var(--spurs-accent-bright);
   font-size: 0.75rem;
   font-weight: 600;
@@ -465,10 +466,10 @@ img {
 
 .lineup-trigger-btn:hover {
   transform: translateY(-1px);
-  background: rgba(147, 197, 253, 0.22);
+  background: rgba(241, 245, 249, 0.22);
   border-color: var(--spurs-accent-bright);
   color: var(--text-primary);
-  box-shadow: 0 0 16px rgba(147, 197, 253, 0.32);
+  box-shadow: 0 0 16px rgba(241, 245, 249, 0.32);
 }
 
 /* =========================================================
@@ -538,7 +539,7 @@ img {
 .lineup-tab-btn.active {
   background: linear-gradient(135deg, var(--spurs-accent), var(--spurs-accent-electric));
   color: #04101f;
-  box-shadow: 0 0 16px rgba(147, 197, 253, 0.35);
+  box-shadow: 0 0 16px rgba(241, 245, 249, 0.35);
 }
 
 .tactical-pitch {
@@ -555,7 +556,7 @@ img {
       transparent 36px,
       transparent 72px
     );
-  border: 1px solid rgba(191, 219, 254, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.45);
   overflow: hidden;
   display: flex;
@@ -656,10 +657,10 @@ img {
 }
 
 .pitch-node.is-spurs {
-  background: linear-gradient(145deg, #7cc1f5, #3ea6ff);
+  background: linear-gradient(145deg, #ffffff, #e2e8f0);
   border: 2px solid rgba(255, 255, 255, 0.78);
   color: #04101f;
-  box-shadow: 0 0 16px rgba(147, 197, 253, 0.55);
+  box-shadow: 0 0 16px rgba(241, 245, 249, 0.55);
 }
 
 .pitch-node.is-opp {
@@ -723,7 +724,7 @@ img {
   font-size: 0.74rem;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(5, 11, 24, 0.72);
+  background: rgba(9, 11, 18, 0.72);
   border: 1px solid var(--border-glass);
   color: var(--text-secondary);
 }
@@ -794,7 +795,7 @@ img {
 }
 
 .countdown-meta {
-  color: #c2d4ea;
+  color: #cbd5e1;
   font-size: 0.9rem;
   margin-bottom: 18px;
 }
@@ -810,7 +811,7 @@ img {
   min-width: 90px;
   padding: 14px 16px;
   border-radius: var(--radius-md);
-  background: rgba(5, 11, 24, 0.78);
+  background: rgba(9, 11, 18, 0.78);
   border: 1px solid var(--border-glass);
 }
 
@@ -836,8 +837,8 @@ img {
   flex-wrap: wrap;
   padding: 12px 18px;
   border-radius: 14px;
-  background: rgba(5, 11, 24, 0.78);
-  border: 1px solid rgba(191, 219, 254, 0.22);
+  background: rgba(9, 11, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .events-bar-label {
@@ -860,13 +861,13 @@ img {
   gap: 6px;
   padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(16, 27, 48, 0.85);
-  border: 1px solid rgba(191, 219, 254, 0.16);
+  background: rgba(20, 24, 36, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   font-size: 0.8rem;
 }
 
 .event-chip.is-spurs {
-  border-color: rgba(147, 197, 253, 0.4);
+  border-color: rgba(241, 245, 249, 0.4);
 }
 
 .event-min {
@@ -928,13 +929,13 @@ img {
   color: #04101f;
   font-weight: 700;
   font-size: 0.9rem;
-  box-shadow: 0 8px 24px rgba(147, 197, 253, 0.3);
+  box-shadow: 0 8px 24px rgba(241, 245, 249, 0.3);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cta-squad-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(147, 197, 253, 0.45);
+  box-shadow: 0 12px 30px rgba(241, 245, 249, 0.45);
 }
 
 /* =========================================================
@@ -978,7 +979,7 @@ img {
 .stadium-photo-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 35%, rgba(5, 9, 18, 0.95) 100%);
+  background: linear-gradient(180deg, transparent 35%, rgba(7, 8, 13, 0.95) 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -993,7 +994,7 @@ img {
   letter-spacing: 0.14em;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(147, 197, 253, 0.25);
+  background: rgba(241, 245, 249, 0.25);
   border: 1px solid var(--border-strong);
   color: var(--spurs-accent-bright);
   margin-bottom: 6px;
@@ -1026,7 +1027,7 @@ img {
 }
 
 .spec-box {
-  background: rgba(5, 9, 18, 0.65);
+  background: rgba(7, 8, 13, 0.65);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
@@ -1067,7 +1068,7 @@ img {
   height: 64px;
   object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(0 0 14px rgba(147, 197, 253, 0.35));
+  filter: drop-shadow(0 0 14px rgba(241, 245, 249, 0.35));
 }
 
 .heritage-name {
@@ -1089,7 +1090,7 @@ img {
 }
 
 .fact-box {
-  background: rgba(5, 9, 18, 0.62);
+  background: rgba(7, 8, 13, 0.62);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
@@ -1130,9 +1131,9 @@ img {
   padding: 18px 20px;
   border-radius: 20px;
   background:
-    radial-gradient(ellipse at 25% 100%, rgba(147, 197, 253, 0.22), transparent 62%),
-    linear-gradient(155deg, rgba(16, 27, 48, 0.92) 0%, rgba(5, 10, 20, 0.97) 100%);
-  border: 1px solid rgba(191, 219, 254, 0.26);
+    radial-gradient(ellipse at 25% 100%, rgba(241, 245, 249, 0.22), transparent 62%),
+    linear-gradient(155deg, rgba(20, 24, 36, 0.92) 0%, rgba(5, 10, 20, 0.97) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   box-shadow:
     0 14px 30px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -1153,10 +1154,10 @@ img {
 
 .trophy-glass-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(191, 219, 254, 0.58);
+  border-color: rgba(255, 255, 255, 0.58);
   box-shadow:
     0 22px 44px rgba(0, 0, 0, 0.6),
-    0 0 28px rgba(147, 197, 253, 0.24),
+    0 0 28px rgba(241, 245, 249, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
@@ -1178,7 +1179,7 @@ img {
   width: 72px;
   height: 16px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(147, 197, 253, 0.85) 0%, transparent 72%);
+  background: radial-gradient(ellipse, rgba(241, 245, 249, 0.85) 0%, transparent 72%);
   filter: blur(6px);
   pointer-events: none;
 }
@@ -1247,8 +1248,8 @@ img {
   letter-spacing: 0.1em;
   padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(147, 197, 253, 0.14);
-  border: 1px solid rgba(191, 219, 254, 0.28);
+  background: rgba(241, 245, 249, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   color: var(--spurs-accent-bright);
 }
 
@@ -1382,7 +1383,7 @@ img {
 }
 
 .motm-stat-box {
-  background: rgba(5, 9, 18, 0.65);
+  background: rgba(7, 8, 13, 0.65);
   border: 1px solid rgba(229, 184, 75, 0.22);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
@@ -1447,13 +1448,13 @@ img {
   gap: 12px;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  background: rgba(5, 9, 18, 0.58);
+  background: rgba(7, 8, 13, 0.58);
   border: 1px solid transparent;
   transition: all 0.18s ease;
 }
 
 .rating-row:hover {
-  background: rgba(147, 197, 253, 0.1);
+  background: rgba(241, 245, 249, 0.1);
   border-color: var(--border-glass);
 }
 
@@ -1478,7 +1479,7 @@ img {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 25%, rgba(147, 197, 253, 0.28), #070d1a);
+  background: radial-gradient(circle at 50% 25%, rgba(241, 245, 249, 0.28), #070d1a);
   border: 1px solid var(--border-glass);
   overflow: hidden;
 }
@@ -1712,7 +1713,7 @@ img {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: rgba(147, 197, 253, 0.12);
+  background: rgba(241, 245, 249, 0.12);
   border: 1px solid var(--border-glass);
   display: flex;
   align-items: center;
@@ -1785,7 +1786,7 @@ img {
   padding: 28px 32px;
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(ellipse at 90% 20%, rgba(147, 197, 253, 0.24), transparent 55%),
+    radial-gradient(ellipse at 90% 20%, rgba(241, 245, 249, 0.24), transparent 55%),
     linear-gradient(155deg, rgba(16, 26, 46, 0.92), rgba(7, 12, 24, 0.96));
   border: 1px solid var(--border-glass);
   margin-bottom: 24px;
@@ -1797,7 +1798,7 @@ img {
   gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(147, 197, 253, 0.14);
+  background: rgba(241, 245, 249, 0.14);
   border: 1px solid var(--border-glass);
   color: var(--spurs-accent-bright);
   font-size: 0.84rem;
@@ -1805,7 +1806,7 @@ img {
 }
 
 .back-home-btn:hover {
-  background: rgba(147, 197, 253, 0.25);
+  background: rgba(241, 245, 249, 0.25);
 }
 
 .squad-page-title {
@@ -1823,7 +1824,7 @@ img {
   width: 88px;
   height: 88px;
   object-fit: contain;
-  filter: drop-shadow(0 0 22px rgba(147, 197, 253, 0.4));
+  filter: drop-shadow(0 0 22px rgba(241, 245, 249, 0.4));
   flex-shrink: 0;
 }
 
@@ -1920,13 +1921,13 @@ img {
   position: relative;
   height: 210px;
   background:
-    radial-gradient(circle at 50% 32%, rgba(147, 197, 253, 0.32), transparent 64%),
+    radial-gradient(circle at 50% 32%, rgba(241, 245, 249, 0.32), transparent 64%),
     linear-gradient(180deg, #0d182b 0%, #070c18 100%);
   display: flex;
   align-items: flex-end;
   justify-content: center;
   overflow: hidden;
-  border-bottom: 1px solid rgba(147, 197, 253, 0.16);
+  border-bottom: 1px solid rgba(241, 245, 249, 0.16);
 }
 
 .player-photo-stage::after {
@@ -1960,7 +1961,7 @@ img {
   font-size: 4.4rem;
   font-weight: 700;
   line-height: 1;
-  color: rgba(191, 219, 254, 0.14);
+  color: rgba(255, 255, 255, 0.14);
   pointer-events: none;
 }
 
@@ -1975,7 +1976,7 @@ img {
   letter-spacing: 0.1em;
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(5, 11, 24, 0.76);
+  background: rgba(9, 11, 18, 0.76);
   color: var(--spurs-accent-bright);
   border: 1px solid var(--border-glass);
 }
@@ -1989,7 +1990,7 @@ img {
   font-weight: 600;
   padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(5, 11, 24, 0.82);
+  background: rgba(9, 11, 18, 0.82);
   color: var(--gold);
   border: 1px solid rgba(229, 184, 75, 0.35);
 }
@@ -2078,7 +2079,7 @@ img {
   height: 68px;
   object-fit: contain;
   opacity: 0.88;
-  filter: drop-shadow(0 0 14px rgba(147, 197, 253, 0.4));
+  filter: drop-shadow(0 0 14px rgba(241, 245, 249, 0.4));
 }
 
 .fallback-num {
@@ -2196,7 +2197,7 @@ img {
   width: 118px;
   height: 118px;
   border-radius: 20px;
-  background: radial-gradient(circle at 50% 25%, rgba(147, 197, 253, 0.35), #070d1b);
+  background: radial-gradient(circle at 50% 25%, rgba(241, 245, 249, 0.35), #070d1b);
   border: 1px solid var(--border-strong);
   overflow: hidden;
   display: flex;
@@ -2210,7 +2211,7 @@ img {
   height: 100%;
   object-fit: contain;
   object-position: bottom center;
-  filter: contrast(1.06) drop-shadow(0 0 12px rgba(147, 197, 253, 0.38));
+  filter: contrast(1.06) drop-shadow(0 0 12px rgba(241, 245, 249, 0.38));
 }
 
 .modal-num-pill {
@@ -2251,7 +2252,7 @@ img {
 }
 
 .modal-info-box {
-  background: rgba(5, 9, 18, 0.68);
+  background: rgba(7, 8, 13, 0.68);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
@@ -2297,7 +2298,7 @@ img {
   gap: 8px;
   padding: 9px 18px;
   border-radius: 999px;
-  background: rgba(147, 197, 253, 0.16);
+  background: rgba(241, 245, 249, 0.16);
   border: 1px solid var(--border-strong);
   font-size: 0.86rem;
   font-weight: 600;
@@ -2402,7 +2403,7 @@ img {
 .st-tab.active {
   background: linear-gradient(135deg, var(--spurs-accent), var(--spurs-accent-electric));
   color: #04101f;
-  box-shadow: 0 0 18px rgba(147, 197, 253, 0.35);
+  box-shadow: 0 0 18px rgba(241, 245, 249, 0.35);
 }
 
 .standings-panel {
@@ -2432,7 +2433,7 @@ img {
   text-align: center;
   padding: 14px 12px;
   border-bottom: 1px solid var(--border-glass);
-  background: rgba(5, 9, 18, 0.65);
+  background: rgba(7, 8, 13, 0.65);
 }
 
 .standings-table th.col-team,
@@ -2449,12 +2450,12 @@ img {
 }
 
 .standings-table tbody tr:hover {
-  background: rgba(147, 197, 253, 0.07);
+  background: rgba(241, 245, 249, 0.07);
 }
 
 /* แถวของแมนเชสเตอร์ ซิตี้ ไฮไลต์สีฟ้า Sky Blue ชัดเจน */
 .standings-table tbody tr.is-spurs-row {
-  background: linear-gradient(90deg, rgba(147, 197, 253, 0.22) 0%, rgba(147, 197, 253, 0.08) 100%);
+  background: linear-gradient(90deg, rgba(241, 245, 249, 0.22) 0%, rgba(241, 245, 249, 0.08) 100%);
   box-shadow: inset 4px 0 0 var(--spurs-accent-bright);
 }
 
@@ -2486,7 +2487,7 @@ img {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(147, 197, 253, 0.16);
+  background: rgba(241, 245, 249, 0.16);
   border: 1px solid var(--border-glass);
   display: inline-flex;
   align-items: center;
@@ -2541,7 +2542,7 @@ img {
   padding: 14px 20px;
   font-size: 0.8rem;
   color: var(--text-secondary);
-  background: rgba(5, 9, 18, 0.55);
+  background: rgba(7, 8, 13, 0.55);
   display: flex;
   gap: 18px;
   flex-wrap: wrap;
@@ -2555,7 +2556,7 @@ img {
 }
 
 .cup-card {
-  background: rgba(5, 9, 18, 0.7);
+  background: rgba(7, 8, 13, 0.7);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-md);
   padding: 22px;
@@ -2659,7 +2660,7 @@ img {
 .footer {
   margin-top: 28px;
   border-top: 1px solid var(--border-glass);
-  background: rgba(5, 9, 18, 0.9);
+  background: rgba(7, 8, 13, 0.9);
   padding: 28px 0;
 }
 
@@ -2718,7 +2719,7 @@ img {
     background: rgba(6, 12, 24, 0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid rgba(191, 219, 254, 0.24);
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
     padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
   }
@@ -2746,7 +2747,7 @@ img {
 
   .mobile-nav-item.active {
     color: var(--spurs-accent-bright);
-    background: rgba(147, 197, 253, 0.16);
+    background: rgba(241, 245, 249, 0.16);
     font-weight: 700;
   }
 
@@ -3442,9 +3443,9 @@ img {
   position: absolute;
   inset: -5px;
   border-radius: 50%;
-  border: 2px solid rgba(147, 197, 253, 0.22);
+  border: 2px solid rgba(241, 245, 249, 0.22);
   border-top-color: var(--spurs-accent-bright);
-  box-shadow: 0 0 28px rgba(147, 197, 253, 0.28);
+  box-shadow: 0 0 28px rgba(241, 245, 249, 0.28);
   animation: heroCrestSpin 1.3s linear infinite;
 }
 
@@ -3452,7 +3453,7 @@ img {
   width: 72px;
   height: 72px;
   object-fit: contain;
-  filter: drop-shadow(0 0 18px rgba(147, 197, 253, 0.45));
+  filter: drop-shadow(0 0 18px rgba(241, 245, 249, 0.45));
   animation: heroCrestPulse 2s ease-in-out infinite;
 }
 
@@ -3487,8 +3488,8 @@ img {
   padding: 6px 16px;
   border-radius: 999px;
   background: rgba(14, 34, 62, 0.78);
-  border: 1px solid rgba(147, 197, 253, 0.45);
-  box-shadow: 0 0 20px rgba(147, 197, 253, 0.2);
+  border: 1px solid rgba(241, 245, 249, 0.45);
+  box-shadow: 0 0 20px rgba(241, 245, 249, 0.2);
   color: var(--spurs-accent-bright);
   font-size: 0.84rem;
   font-weight: 600;
@@ -3507,7 +3508,7 @@ img {
 .skel-shimmer {
   position: relative;
   overflow: hidden;
-  background: rgba(147, 197, 253, 0.12);
+  background: rgba(241, 245, 249, 0.12);
 }
 
 .skel-shimmer::after {
@@ -3518,7 +3519,7 @@ img {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(191, 219, 254, 0.24) 50%,
+    rgba(255, 255, 255, 0.24) 50%,
     transparent 100%
   );
   animation: phantomShimmer 1.35s infinite ease-in-out;
@@ -3563,7 +3564,7 @@ img {
   padding: 12px 16px;
   border-radius: 14px;
   background: rgba(4, 10, 22, 0.58);
-  border: 1px solid rgba(147, 197, 253, 0.16);
+  border: 1px solid rgba(241, 245, 249, 0.16);
 }
 
 .skel-ticker-chip {
@@ -3613,7 +3614,7 @@ img {
 
 
 /* =========================================================
-   SPURS — High-Contrast Lilywhite Crest & Layout Polish
+   SPURS — Pure Lilywhite White Crest & High-Contrast Polish
    ========================================================= */
 .brand-crest-img,
 .hero-load-crest,
@@ -3621,7 +3622,7 @@ img {
 .heritage-crest,
 .spurs-crest-glow,
 img[src*="spurs.png"] {
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 8px rgba(147, 197, 253, 0.55));
+  filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.32));
 }
 
 .standings-overview-grid {
@@ -3629,14 +3630,22 @@ img[src*="spurs.png"] {
 }
 
 .pitch-node.is-spurs {
-  background: linear-gradient(145deg, #ffffff, #dbeafe);
-  color: #132257;
-  border: 2px solid #93c5fd;
-  box-shadow: 0 4px 14px rgba(19, 34, 87, 0.55), 0 0 12px rgba(147, 197, 253, 0.45);
+  background: linear-gradient(145deg, #ffffff, #e2e8f0);
+  color: #0b1120;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 255, 255, 0.42);
 }
 
 .phantom-banner {
-  background: linear-gradient(135deg, #070d20 0%, #132257 100%);
+  background: linear-gradient(135deg, #090b12 0%, #151926 100%);
+}
+
+.btn-primary,
+.filter-btn.active,
+.lineup-tab-btn.active {
+  background: linear-gradient(135deg, #ffffff, #e2e8f0);
+  color: #0b1120;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.24);
 }
 
 
