@@ -522,17 +522,69 @@
     });
   }
 
+  function getCardTier(ovr) {
+    const score = Number(ovr) || 75;
+    if (score >= 90) return "gold";
+    if (score >= 84) return "platinum";
+    if (score >= 78) return "silver";
+    return "bronze";
+  }
+
+  function renderFlagSvg(natCode, width = 20, height = 14) {
+    const code = String(natCode || "").toUpperCase();
+    const map = {
+      ENG: `<rect width="22" height="16" fill="#FFF"/><rect x="9.5" width="3" height="16" fill="#CE1124"/><rect y="6.5" width="22" height="3" fill="#CE1124"/>`,
+      BRA: `<rect width="22" height="16" fill="#009C3B"/><polygon points="11,2 19.5,8 11,14 2.5,8" fill="#FFDF00"/><circle cx="11" cy="8" r="3" fill="#002776"/>`,
+      GEO: `<rect width="22" height="16" fill="#FFF"/><rect x="9.5" width="3" height="16" fill="#FF0000"/><rect y="6.5" width="22" height="3" fill="#FF0000"/><rect x="4" y="2.5" width="1.6" height="3" fill="#FF0000"/><rect x="3.3" y="3.2" width="3" height="1.6" fill="#FF0000"/><rect x="16.4" y="2.5" width="1.6" height="3" fill="#FF0000"/><rect x="15.7" y="3.2" width="3" height="1.6" fill="#FF0000"/><rect x="4" y="10.5" width="1.6" height="3" fill="#FF0000"/><rect x="3.3" y="11.2" width="3" height="1.6" fill="#FF0000"/><rect x="16.4" y="10.5" width="1.6" height="3" fill="#FF0000"/><rect x="15.7" y="11.2" width="3" height="1.6" fill="#FF0000"/>`,
+      CZE: `<rect width="22" height="8" fill="#FFF"/><rect y="8" width="22" height="8" fill="#D7141A"/><polygon points="0,0 11,8 0,16" fill="#11457E"/>`,
+      NED: `<rect width="22" height="5.33" fill="#AE1C28"/><rect y="5.33" width="22" height="5.34" fill="#FFF"/><rect y="10.67" width="22" height="5.33" fill="#21468B"/>`,
+      URU: `<rect width="22" height="16" fill="#FFF"/><rect y="2" width="22" height="1.8" fill="#0038A8"/><rect y="5.6" width="22" height="1.8" fill="#0038A8"/><rect y="9.2" width="22" height="1.8" fill="#0038A8"/><rect y="12.8" width="22" height="1.8" fill="#0038A8"/><rect width="8.5" height="8.5" fill="#FFF"/><circle cx="4.2" cy="4.2" r="2.2" fill="#FCD116"/>`,
+      FRA: `<rect width="7.33" height="16" fill="#002395"/><rect x="7.33" width="7.34" height="16" fill="#FFF"/><rect x="14.67" width="7.33" height="16" fill="#ED2939"/>`,
+      ITA: `<rect width="7.33" height="16" fill="#009246"/><rect x="7.33" width="7.34" height="16" fill="#FFF"/><rect x="14.67" width="7.33" height="16" fill="#CE2B37"/>`,
+      NIR: `<rect width="22" height="16" fill="#FFF"/><rect x="9.5" width="3" height="16" fill="#CE1124"/><rect y="6.5" width="22" height="3" fill="#CE1124"/><circle cx="11" cy="8" r="2.2" fill="#FFF" stroke="#CE1124" stroke-width="0.6"/>`,
+      HUN: `<rect width="22" height="5.33" fill="#CD2A3E"/><rect y="5.33" width="22" height="5.34" fill="#FFF"/><rect y="10.67" width="22" height="5.33" fill="#436F4D"/>`,
+      GRE: `<rect width="22" height="16" fill="#0D5EAF"/><rect y="1.8" width="22" height="1.8" fill="#FFF"/><rect y="5.4" width="22" height="1.8" fill="#FFF"/><rect y="9" width="22" height="1.8" fill="#FFF"/><rect y="12.6" width="22" height="1.8" fill="#FFF"/><rect width="9" height="9" fill="#0D5EAF"/><rect x="3.6" width="1.8" height="9" fill="#FFF"/><rect y="3.6" width="9" height="1.8" fill="#FFF"/>`,
+      SEN: `<rect width="7.33" height="16" fill="#00853F"/><rect x="7.33" width="7.34" height="16" fill="#FDEF42"/><rect x="14.67" width="7.33" height="16" fill="#E31B23"/><circle cx="11" cy="8" r="1.5" fill="#00853F"/>`,
+      ESP: `<rect width="22" height="4" fill="#AA151B"/><rect y="4" width="22" height="8" fill="#F1BF00"/><rect y="12" width="22" height="4" fill="#AA151B"/>`,
+      GER: `<rect width="22" height="5.33" fill="#000"/><rect y="5.33" width="22" height="5.34" fill="#DD0000"/><rect y="10.67" width="22" height="5.33" fill="#FFCE00"/>`,
+      ARG: `<rect width="22" height="5.33" fill="#74ACDF"/><rect y="5.33" width="22" height="5.34" fill="#FFF"/><rect y="10.67" width="22" height="5.33" fill="#74ACDF"/><circle cx="11" cy="8" r="1.7" fill="#F6B40E"/>`,
+      JPN: `<rect width="22" height="16" fill="#FFF"/><circle cx="11" cy="8" r="4.2" fill="#BC002D"/>`,
+      WAL: `<rect width="22" height="8" fill="#FFF"/><rect y="8" width="22" height="8" fill="#00AB39"/><circle cx="11" cy="8" r="3.4" fill="#D30731"/>`,
+      SWE: `<rect width="22" height="16" fill="#006AA7"/><rect x="6" width="3" height="16" fill="#FECC00"/><rect y="6.5" width="22" height="3" fill="#FECC00"/>`,
+      SCO: `<rect width="22" height="16" fill="#005EB8"/><line x1="0" y1="0" x2="22" y2="16" stroke="#FFF" stroke-width="2.6"/><line x1="22" y1="0" x2="0" y2="16" stroke="#FFF" stroke-width="2.6"/>`
+    };
+    const inner = map[code];
+    if (!inner) return "";
+    return `<svg width="${width}" height="${height}" viewBox="0 0 22 16" class="pc-flag-svg" aria-hidden="true">${inner}</svg>`;
+  }
+
   function openPlayerModal(playerId) {
     const allPlayers = [...state.data.squad, ...(state.data.loanedOut || [])];
     const p = allPlayers.find((item) => item.id === playerId);
     if (!p) return;
 
     const modal = document.getElementById("player-modal");
+    const modalCard = modal.querySelector(".modal-card");
     const body = document.getElementById("modal-body");
+
+    const ovr = Number(p.ovr) || Math.min(92, Math.max(68, Math.round((p.stats?.rating || 7.2) * 10 + 4)));
+    const tier = getCardTier(ovr);
+    const cardPos = p.cardPos || p.position || "PLY";
+    const natCode = p.natCode || "";
+    const heightNum = String(p.height || "").replace(/[^0-9]/g, "") || p.height || "—";
+    const footLabel = String(p.foot || "").startsWith("เท้า") ? p.foot : `เท้า${p.foot || "ขวา"}`;
+    const flagSmall = renderFlagSvg(natCode, 18, 12) || `<span>${p.flag || ""}</span>`;
+    const flagCard = renderFlagSvg(natCode, 20, 14) || `<span>${p.flag || ""}</span>`;
+
+    if (modalCard) {
+      modalCard.classList.add("pc-modal-card");
+      modalCard.classList.remove("tier-gold", "tier-platinum", "tier-silver", "tier-bronze");
+      modalCard.classList.add(`tier-${tier}`);
+    }
 
     const loanBannerHtml = p.loanClub
       ? `
-        <div class="modal-loan-banner">
+        <div class="modal-loan-banner pc-loan-banner">
           <div>
             <span>สโมสรที่ยืมตัวไป</span>
             <strong>${p.loanClub}</strong>
@@ -545,79 +597,188 @@
       `
       : "";
 
+    const signatureHtml = p.signature
+      ? `<div class="pc-sig-wrap"><img src="${p.signature}" alt="${p.name} signature" class="pc-sig-img" /></div>`
+      : "";
+
+    const careerList = Array.isArray(p.career) && p.career.length
+      ? p.career
+      : [{ year: "ปัจจุบัน", code: "LIV", text: "ลิเวอร์พูล", current: true }];
+
+    const careerRowsHtml = careerList
+      .map(
+        (c) => `
+          <div class="pc-career-row ${c.current ? "is-current" : ""}">
+            <span class="pc-career-dot"></span>
+            <span class="pc-career-year">${c.year}</span>
+            <span class="pc-club-code">${c.code}</span>
+            <span class="pc-career-text">${c.text}</span>
+            ${c.current ? `<span class="pc-current-badge">ปัจจุบัน</span>` : ""}
+          </div>
+        `
+      )
+      .join("");
+
+    const socialsHtml =
+      p.socials && (p.socials.instagram || p.socials.x)
+        ? `
+          <div class="pc-socials-group">
+            ${
+              p.socials.instagram
+                ? `<a class="pc-action-btn" href="${p.socials.instagram}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>`
+                : ""
+            }
+            ${
+              p.socials.x
+                ? `<a class="pc-action-btn" href="${p.socials.x}" target="_blank" rel="noopener noreferrer">X ↗</a>`
+                : ""
+            }
+          </div>
+        `
+        : `<div></div>`;
+
     body.innerHTML = `
-      <div class="modal-header">
-        <div class="modal-photo-box">
-          ${renderPlayerPhotoHtml(p, "")}
+      <div class="pc-modal-wrap tier-${tier}">
+        <!-- แถบแท็บด้านบน -->
+        <div class="pc-tabs-bar">
+          <div class="pc-tabs-group">
+            <button type="button" class="pc-pill-tab active" data-pc-tab="card">การ์ดพรีเมียม</button>
+            <button type="button" class="pc-pill-tab" data-pc-tab="career">เส้นทางอาชีพ</button>
+          </div>
+          <span class="pc-tier-label">LIVERPOOL FC • ${tier.toUpperCase()}</span>
         </div>
-        <div>
-          <span class="modal-num-pill">#${p.number} • ${p.positionLabel}</span>
-          <h3 class="modal-name" id="modal-player-name">${p.name}</h3>
-          <p class="modal-sub">${p.thaiName} • ${p.flag} ${p.nationality}</p>
+
+        <!-- กล่องการ์ดหลัก -->
+        <div class="pc-stage">
+          <!-- VIEW 1: การ์ดพรีเมียม -->
+          <div class="pc-view pc-view-card" data-pc-view="card">
+            <div class="pc-shield-wrap">
+              <div class="pc-shield-ambient"></div>
+              <div class="pc-shield-outer">
+                <div class="pc-shield-border">
+                  <div class="pc-shield-inner">
+                    <div class="pc-shield-inner-rim"></div>
+                    <div class="pc-shield-sheen"></div>
+                    <div class="pc-shield-bg-num">${p.number}</div>
+
+                    <div class="pc-ovr-block">
+                      <div class="pc-ovr-num pc-tier-text">${ovr}</div>
+                      <div class="pc-ovr-pos pc-tier-accent">${cardPos}</div>
+                    </div>
+
+                    ${renderPlayerPhotoHtml(p, "pc-shield-photo")}
+
+                    ${signatureHtml}
+
+                    <div class="pc-shield-footer">
+                      <div class="pc-shield-divider"></div>
+                      <div class="pc-shield-name pc-tier-text">${p.name}</div>
+                      <div class="pc-shield-nat">
+                        ${flagCard}
+                        ${natCode ? `<span class="pc-nat-code pc-tier-accent">${natCode}</span>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pc-info-col">
+              <div>
+                <div class="pc-name-row">
+                  <h3 class="pc-player-name pc-tier-text" id="modal-player-name">${p.name}</h3>
+                  ${p.roleBadge ? `<span class="pc-role-badge">${p.roleBadge}</span>` : ""}
+                </div>
+
+                <div class="pc-sub-row">
+                  <span class="pc-pos-strong">#${p.number} ${p.positionLabel}</span>
+                  ${flagSmall}
+                  <span class="pc-thai-sub">• ${p.thaiName}</span>
+                </div>
+
+                ${loanBannerHtml}
+
+                <div class="pc-stats-grid">
+                  <div class="pc-stat-box">
+                    <strong>${p.age}</strong>
+                    <span>อายุ</span>
+                  </div>
+                  <div class="pc-stat-box">
+                    <strong>${heightNum}</strong>
+                    <span>ซม.</span>
+                  </div>
+                  <div class="pc-stat-box">
+                    <strong>${footLabel}</strong>
+                    <span>เท้าถนัด</span>
+                  </div>
+                  <div class="pc-stat-box">
+                    <strong>${p.stats.apps}</strong>
+                    <span>ลงสนาม</span>
+                  </div>
+                  <div class="pc-stat-box">
+                    <strong class="pc-stat-sky">${p.stats.goals} / ${p.stats.assists}</strong>
+                    <span>ประตู / แอสซิสต์</span>
+                  </div>
+                  <div class="pc-stat-box is-rating">
+                    <strong class="pc-stat-gold">${p.stats.rating.toFixed(1)}</strong>
+                    <span>เรตติ้งเฉลี่ย</span>
+                  </div>
+                </div>
+
+                <div class="pc-traits">
+                  ${(p.traits || []).map((t) => `<span class="pc-trait-pill">${t}</span>`).join("")}
+                </div>
+              </div>
+
+              <div class="pc-footer-bar">
+                ${socialsHtml}
+                <button type="button" class="pc-action-primary" data-pc-jump="career">ดูเส้นทางอาชีพ →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIEW 2: เส้นทางอาชีพ -->
+          <div class="pc-view pc-view-career hidden" data-pc-view="career">
+            <div class="pc-career-photo-wrap">
+              <div class="pc-career-bgnum">${p.number}</div>
+              ${renderPlayerPhotoHtml(p, "pc-career-photo")}
+            </div>
+
+            <div class="pc-info-col">
+              <div>
+                <h3 class="pc-player-name pc-tier-text">${p.name}</h3>
+                <div class="pc-career-subtitle">เส้นทางอาชีพ • Career Timeline</div>
+
+                <div class="pc-career-line">
+                  ${careerRowsHtml}
+                </div>
+              </div>
+
+              <div class="pc-footer-bar pc-footer-end">
+                <button type="button" class="pc-action-primary" data-pc-jump="card">← กลับไปที่การ์ด</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      ${loanBannerHtml}
-
-      <p class="modal-bio">${p.bio}</p>
-
-      <div class="modal-info-row">
-        <div class="modal-info-box">
-          <strong>${p.age} ปี</strong>
-          <span>อายุ</span>
-        </div>
-        <div class="modal-info-box">
-          <strong>${p.height}</strong>
-          <span>ส่วนสูง</span>
-        </div>
-        <div class="modal-info-box">
-          <strong>เท้า${p.foot}</strong>
-          <span>เท้าถนัด</span>
-        </div>
-      </div>
-
-      <div class="modal-info-row">
-        <div class="modal-info-box">
-          <strong>${p.stats.apps}</strong>
-          <span>ลงสนามฤดูกาลนี้</span>
-        </div>
-        <div class="modal-info-box">
-          <strong>${p.stats.goals} / ${p.stats.assists}</strong>
-          <span>ประตู / แอสซิสต์</span>
-        </div>
-        <div class="modal-info-box">
-          <strong style="color: var(--gold)">${p.stats.rating.toFixed(1)}</strong>
-          <span>เรตติ้งเฉลี่ย</span>
-        </div>
-      </div>
-
-      <div class="modal-traits">
-        ${p.traits.map((t) => `<span class="trait-pill">${t}</span>`).join("")}
-      </div>
-
-      ${
-        p.socials && (p.socials.instagram || p.socials.x)
-          ? `
-      <div class="modal-socials">
-        ${
-          p.socials.instagram
-            ? `<a class="modal-social-btn" href="${p.socials.instagram}" target="_blank" rel="noopener noreferrer">
-          Instagram ↗
-        </a>`
-            : ""
-        }
-        ${
-          p.socials.x
-            ? `<a class="modal-social-btn" href="${p.socials.x}" target="_blank" rel="noopener noreferrer">
-          X (Twitter) ↗
-        </a>`
-            : ""
-        }
-      </div>
-      `
-          : ""
-      }
     `;
+
+    // สลับแท็บ การ์ดพรีเมียม <-> เส้นทางอาชีพ
+    const switchPcTab = (target) => {
+      body.querySelectorAll("[data-pc-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.pcTab === target);
+      });
+      body.querySelectorAll("[data-pc-view]").forEach((view) => {
+        view.classList.toggle("hidden", view.dataset.pcView !== target);
+      });
+    };
+
+    body.querySelectorAll("[data-pc-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchPcTab(btn.dataset.pcTab));
+    });
+    body.querySelectorAll("[data-pc-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => switchPcTab(btn.dataset.pcJump));
+    });
 
     modal.classList.remove("hidden");
   }

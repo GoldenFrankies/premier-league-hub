@@ -143,7 +143,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["ดวลเดี่ยว 1-1 ระดับโลก", "เปิดบอลแม่นยำ", "นิ่งและเยือกเย็น"],
       bio: "ผู้รักษาประตูมือหนึ่งระดับโลกชาวบราซิล หัวใจสำคัญในแนวรับหงส์แดงที่มีความนิ่ง ปฏิกิริยาไว และการดวลตัวต่อตัวที่หาตัวจับยาก",
-      socials: { instagram: "https://www.instagram.com/virgilvandijk/", x: "https://x.com/VirgilvDijk" }
+      socials: { instagram: "https://www.instagram.com/alissonbecker/", x: "https://x.com/Alissonbecker" },
+      ovr: 89,
+      cardPos: "GK",
+      natCode: "BRA",
+      signature: "images/signatures/alisson.png",
+      career: [{"year":"2013","code":"INT","text":"เริ่มต้นกับ อินเตอร์นาซิอองนาล"},{"year":"2016","code":"ROM","text":"ย้ายสู่ อาแอส โรม่า"},{"year":"2018","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "mamardashvili",
@@ -162,7 +167,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["ปฏิกิริยาไวมาก", "รูปร่างสูงใหญ่ 199 ซม.", "เซฟลูกยิงระยะเผาขน"],
       bio: "นายทวารร่างยักษ์ทีมชาติจอร์เจียที่ย้ายมาร่วมทัพหงส์แดง โดดเด่นด้านการเซฟลูกยิงยากๆ และการตัดบอลกลางอากาศ",
-      socials: { instagram: "https://www.instagram.com/gmamardashvili25/", x: "" }
+      socials: { instagram: "https://www.instagram.com/gmamardashvili25/", x: "" },
+      ovr: 84,
+      cardPos: "GK",
+      natCode: "GEO",
+      signature: "images/signatures/mamardashvili.png",
+      career: [{"year":"2019","code":"DIN","text":"เริ่มต้นกับ ดินาโม ทบิลิซี"},{"year":"2021","code":"VAL","text":"ย้ายสู่ บาเลนเซีย"},{"year":"2025","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "woodman",
@@ -181,7 +191,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["ประสบการณ์ลีกอังกฤษสูง", "เซฟจุดโทษเก่ง", "โควต้าโฮมโกรว์น"],
       bio: "ผู้รักษาประตูมือ 3 ชาวอังกฤษมากประสบการณ์ ช่วยเสริมความแข็งแกร่งและความอุ่นใจให้ขุมกำลังผู้รักษาประตูของลิเวอร์พูล",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 73,
+      cardPos: "GK",
+      natCode: "ENG",
+      career: [{"year":"2014","code":"NEW","text":"เริ่มต้นกับ นิวคาสเซิล ยูไนเต็ด"},{"year":"2022","code":"PNE","text":"ย้ายสู่ เปรสตัน นอร์ธ เอนด์"},{"year":"2025","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "jaros",
@@ -200,7 +214,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["ออกบอลด้วยเท้าดี", "ปฏิกิริยาไว", "เด็กปั้นอะคาเดมี"],
       bio: "ผู้รักษาประตูทีมชาติสาธารณรัฐเช็กจากระบบเยาวชนลิเวอร์พูล ผ่านประสบการณ์ลงเฝ้าเสาทั้งในพรีเมียร์ลีกและฟุตบอลยุโรป",
-      socials: { instagram: "https://www.instagram.com/vitek_jaros/", x: "" }
+      socials: { instagram: "https://www.instagram.com/vitek_jaros/", x: "" },
+      ovr: 73,
+      cardPos: "GK",
+      natCode: "CZE",
+      signature: "images/signatures/jaros.png",
+      career: [{"year":"2017","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2024","code":"STU","text":"ยืมตัวไป สตวร์ม กราซ"},{"year":"2024","code":"LIV","text":"ขึ้นชุดใหญ่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "davies",
@@ -219,7 +238,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.8 },
       traits: ["เด็กปั้นท้องถิ่นลิเวอร์พูล", "คุมพื้นที่เขตโทษดี", "ปฏิกิริยาดี"],
       bio: "ผู้รักษาประตูดาวรุ่งลูกหม้อจากอะคาเดมีเคิร์กบี้ ที่เติบโตมากับสโมสรและเป็นกำลังเสริมในชุดใหญ่",
-      socials: { instagram: "https://www.instagram.com/harveydavies.1/", x: "" }
+      socials: { instagram: "https://www.instagram.com/harveydavies.1/", x: "" },
+      ovr: 69,
+      cardPos: "GK",
+      natCode: "ENG",
+      career: [{"year":"2012","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2025","code":"LIV","text":"ขึ้นชุดใหญ่ ลิเวอร์พูล","current":true}]
     },
 
     // ==================== DEFENDERS (DEF) ====================
@@ -240,7 +263,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.7 },
       traits: ["ผู้นำแนวรับระดับตำนาน", "ลูกกลางอากาศไร้เทียมทาน", "วางบอลยาวแม่นยำ"],
       bio: "กัปตันทีมจอมแกร่งชาวดัตช์ ผู้นำทั้งในและนอกสนามของลิเวอร์พูล โดดเด่นเรื่องการอ่านเกม ดวลกลางอากาศ และลูกตั้งเตะ",
-      socials: { instagram: "https://www.instagram.com/virgilvandijk/", x: "https://x.com/VirgilvDijk" }
+      socials: { instagram: "https://www.instagram.com/virgilvandijk/", x: "https://x.com/VirgilvDijk" },
+      ovr: 90,
+      cardPos: "CB",
+      natCode: "NED",
+      signature: "images/signatures/vandijk.png",
+      career: [{"year":"2011","code":"GRO","text":"เริ่มต้นกับ โกรนิงเก้น"},{"year":"2013","code":"CEL","text":"ย้ายสู่ กลาสโกว์ เซลติก"},{"year":"2015","code":"SOU","text":"ย้ายสู่ เซาแธมป์ตัน"},{"year":"2018","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล (กัปตันทีม)","current":true}]
     },
     {
       id: "araujo",
@@ -259,7 +287,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["เข้าปะทะดุดัน", "สปีดต้นเร็วมาก", "แกร่งลูกกลางอากาศ"],
       bio: "ปราการหลังทีมชาติอุรุกวัยที่เข้ามาเพิ่มความดุดัน ความเร็วในการซ้อนแนวรับ และความแข็งแกร่งในลูกกลางอากาศให้แผงหลังหงส์แดง",
-      socials: { instagram: "https://www.instagram.com/ronaldaraujo_4/", x: "https://x.com/ronaldaraujo_4" }
+      socials: { instagram: "https://www.instagram.com/ronaldaraujo_4/", x: "https://x.com/ronaldaraujo_4" },
+      ovr: 85,
+      cardPos: "CB",
+      natCode: "URU",
+      signature: "images/signatures/araujo.png",
+      career: [{"year":"2017","code":"BOS","text":"เริ่มต้นกับ บอสตัน ริเวอร์"},{"year":"2018","code":"BAR","text":"ย้ายสู่ บาร์เซโลน่า"},{"year":"2026","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "jacquet",
@@ -278,7 +311,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["ออกบอลจากแดนหลังนิ่ง", "อ่านเกมเฉียบขาด", "เซ็นเตอร์ยุคใหม่"],
       bio: "เซ็นเตอร์แบ็กดาวรุ่งพรสวรรค์สูงชาวฝรั่งเศส โดดเด่นเรื่องการครองบอลใต้แรงกดดันและการเข้าสกัดที่แม่นยำ",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 79,
+      cardPos: "CB",
+      natCode: "FRA",
+      career: [{"year":"2023","code":"REN","text":"เริ่มต้นกับ แรนส์ (Stade Rennais)"},{"year":"2026","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "leoni",
@@ -297,7 +334,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["สูงใหญ่ 196 ซม.", "เกมรับสไตล์อิตาเลียน", "อนาคตแนวรับ"],
       bio: "กองหลังดาวรุ่งร่างโย่งชาวอิตาลีที่มีทักษะการยืนตำแหน่งและการป้องกันลูกกลางอากาศโดดเด่นเกินวัย",
-      socials: { instagram: "https://www.instagram.com/giovannileonii/", x: "" }
+      socials: { instagram: "https://www.instagram.com/giovannileonii/", x: "" },
+      ovr: 76,
+      cardPos: "CB",
+      natCode: "ITA",
+      signature: "images/signatures/leoni.png",
+      career: [{"year":"2023","code":"PAD","text":"เริ่มต้นกับ ปาโดว่า"},{"year":"2024","code":"PAR","text":"ย้ายสู่ ปาร์ม่า"},{"year":"2025","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "gomez",
@@ -316,7 +358,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["เล่นได้ทุกตำแหน่งแนวรับ", "ความเร็วสูง", "ลูกหม้อประสบการณ์สูง"],
       bio: "กองหลังสารพัดประโยชน์ที่อยู่กับสโมสรมายาวนาน สามารถลงเล่นได้ทั้งเซ็นเตอร์แบ็ก แบ็กขวา และแบ็กซ้ายอย่างไว้ใจได้",
-      socials: { instagram: "https://www.instagram.com/joegomez5/", x: "https://x.com/J_Gomez97" }
+      socials: { instagram: "https://www.instagram.com/joegomez5/", x: "https://x.com/J_Gomez97" },
+      ovr: 80,
+      cardPos: "CB",
+      natCode: "ENG",
+      signature: "images/signatures/gomez.png",
+      career: [{"year":"2014","code":"CHA","text":"เริ่มต้นกับ ชาร์ลตัน แอธเลติก"},{"year":"2015","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "frimpong",
@@ -335,7 +382,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["สปีดจัดจ้านระดับท็อป", "เติมเกมรุกดุดัน", "เปิดบอลและทำประตูได้"],
       bio: "วิงแบ็กขวาความเร็วจัดทีมชาติเนเธอร์แลนด์ อาวุธเด็ดทางกราบขวาที่พร้อมฉีกแนวรับคู่แข่งด้วยสปีดและการเติมเกมรุกตลอด 90 นาที",
-      socials: { instagram: "https://www.instagram.com/jeremiefrimpong/", x: "https://x.com/JeremieFrimpong" }
+      socials: { instagram: "https://www.instagram.com/jeremiefrimpong/", x: "https://x.com/JeremieFrimpong" },
+      ovr: 85,
+      cardPos: "RB",
+      natCode: "NED",
+      signature: "images/signatures/frimpong.png",
+      career: [{"year":"2019","code":"CEL","text":"เริ่มต้นกับ กลาสโกว์ เซลติก"},{"year":"2021","code":"B04","text":"ย้ายสู่ ไบเออร์ เลเวอร์คูเซ่น"},{"year":"2025","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "bradley",
@@ -354,7 +406,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["วิ่งไม่มีหมด", "เข้าสกัดแม่นยำ", "เติมเกมรุกใจเกินร้อย"],
       bio: "แบ็กขวาดาวรุ่งทีมชาติไอร์แลนด์เหนือผลผลิตจากอะคาเดมีลิเวอร์พูล ขยันทุ่มเททั้งเกมรับและเกมรุก",
-      socials: { instagram: "https://www.instagram.com/conorbradley.03/", x: "" }
+      socials: { instagram: "https://www.instagram.com/conorbradley.03/", x: "" },
+      ovr: 80,
+      cardPos: "RB",
+      natCode: "NIR",
+      signature: "images/signatures/bradley.png",
+      career: [{"year":"2019","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2022","code":"BOL","text":"ยืมตัวไป โบลตัน วันเดอเรอร์ส"},{"year":"2023","code":"LIV","text":"ขึ้นชุดใหญ่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "kerkez",
@@ -373,7 +430,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.3 },
       traits: ["พลังเหลือล้น", "ครอสบอลซ้ายแม่นยำ", "เข้าปะทะถึงลูกถึงคน"],
       bio: "แบ็กซ้ายจอมบุกทีมชาติฮังการีที่คุ้นเคยกับสไตล์เพรสซิ่งเข้มข้น เติมเกมริมเส้นดุดันและเล่นรับได้เหนียวแน่น",
-      socials: { instagram: "https://www.instagram.com/miloskerkezofficial/", x: "" }
+      socials: { instagram: "https://www.instagram.com/miloskerkezofficial/", x: "" },
+      ovr: 82,
+      cardPos: "LB",
+      natCode: "HUN",
+      signature: "images/signatures/kerkez.png",
+      career: [{"year":"2022","code":"AZ","text":"เริ่มต้นกับ อาแซด อัลค์มาร์"},{"year":"2023","code":"BOU","text":"ย้ายสู่ บอร์นมัธ"},{"year":"2025","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "tsimikas",
@@ -392,7 +454,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ลูกเตะมุม/เปิดบอลคม", "ขยันวิ่งขึ้นลง", "ขวัญใจห้องแต่งตัว"],
       bio: "แบ็กซ้ายทีมชาติกรีซเจ้าของฉายา 'Greek Scouser' มีจุดเด่นที่ลูกเปิดด้านข้างและการเล่นลูกตั้งเตะที่แม่นยำ",
-      socials: { instagram: "https://www.instagram.com/tsimikas21/", x: "" }
+      socials: { instagram: "https://www.instagram.com/tsimikas21/", x: "" },
+      ovr: 79,
+      cardPos: "LB",
+      natCode: "GRE",
+      career: [{"year":"2015","code":"OLY","text":"เริ่มต้นกับ โอลิมเปียกอส"},{"year":"2020","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "chambers",
@@ -411,7 +477,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["เท้าซ้ายธรรมชาติ", "เปิดบอลแม่น", "เด็กปั้นอะคาเดมี"],
       bio: "กองหลังดาวรุ่งเท้าซ้ายจากอะคาเดมีลิเวอร์พูล เล่นได้ทั้งแบ็กซ้ายและเซ็นเตอร์ฝั่งซ้าย",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 71,
+      cardPos: "LB",
+      natCode: "ENG",
+      career: [{"year":"2010","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2024","code":"WIG","text":"ยืมตัวไป วีแกน แอธเลติก"},{"year":"2026","code":"LIV","text":"ชุดใหญ่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "ndiaye",
@@ -430,7 +500,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.8 },
       traits: ["ร่างกายแข็งแกร่ง", "ความเร็วดี", "ดาวรุ่งอนาคตไกล"],
       bio: "กองหลังดาวรุ่งวัย 18 ปีชาวเซเนกัลที่ถูกดันขึ้นมาฝึกซ้อมและมีชื่อร่วมกับทีมชุดใหญ่",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 69,
+      cardPos: "CB",
+      natCode: "SEN",
+      career: [{"year":"2025","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2026","code":"LIV","text":"ติดชุดใหญ่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "lucky",
@@ -449,7 +523,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.8 },
       traits: ["ออกบอลเรียบเนียน", "คล่องตัว", "เด็กปั้นเคิร์กบี้"],
       bio: "เซ็นเตอร์แบ็กดาวรุ่งเชื้อสายสเปนจากอะคาเดมีลิเวอร์พูล มีทักษะการจ่ายบอลและความคล่องตัวสูง",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 69,
+      cardPos: "CB",
+      natCode: "ESP",
+      career: [{"year":"2018","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2026","code":"LIV","text":"ติดชุดใหญ่ ลิเวอร์พูล","current":true}]
     },
 
     // ==================== MIDFIELDERS (MID) ====================
@@ -470,7 +548,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.8 },
       traits: ["เพลย์เมกเกอร์ระดับโลก", "เลี้ยงทะลุช่องอัจฉริยะ", "จ่ายคิลเลอร์พาสคมกริบ"],
       bio: "จอมทัพหมายเลข 7 ทีมชาติเยอรมนี หัวใจเกมรุกยุคใหม่ของลิเวอร์พูลที่เปี่ยมด้วยวิสัยทัศน์ เทคนิค และการสร้างสรรค์โอกาส",
-      socials: { instagram: "https://www.instagram.com/flowirtz/", x: "" }
+      socials: { instagram: "https://www.instagram.com/flowirtz/", x: "" },
+      ovr: 90,
+      cardPos: "CAM",
+      natCode: "GER",
+      signature: "images/signatures/wirtz.png",
+      career: [{"year":"2020","code":"B04","text":"เริ่มต้นกับ ไบเออร์ เลเวอร์คูเซ่น"},{"year":"2025","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "macallister",
@@ -489,7 +572,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.5 },
       traits: ["คุมจังหวะเกมเหนือชั้น", "ยิงไกลทรงพลัง", "แชมป์โลกอาร์เจนตินา"],
       bio: "มิดฟิลด์แชมป์โลกทีมชาติอาร์เจนตินา ผู้คุมจังหวะแดนกลางด้วยความฉลาด การจ่ายบอลที่แม่นยำ และการเข้าแย่งบอลที่ไม่รู้จักเหน็ดเหนื่อย",
-      socials: { instagram: "https://www.instagram.com/alemacallister/", x: "https://x.com/alemacallister" }
+      socials: { instagram: "https://www.instagram.com/alemacallister/", x: "https://x.com/alemacallister" },
+      ovr: 87,
+      cardPos: "CM",
+      natCode: "ARG",
+      signature: "images/signatures/macallister.png",
+      career: [{"year":"2016","code":"ARG","text":"เริ่มต้นกับ อาร์เจนติโนส จูเนียร์ส"},{"year":"2019","code":"BHA","text":"ย้ายสู่ ไบรท์ตัน"},{"year":"2023","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "szoboszlai",
@@ -508,7 +596,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["ลูกยิงไกลและฟรีคิกระดับท็อป", "พลังวิ่งเพรสซิ่งมหาศาล", "กัปตันทีมชาติฮังการี"],
       bio: "มิดฟิลด์หมายเลข 8 กัปตันทีมชาติฮังการี จุดเด่นคือความฟิตระดับสูงสุด การเพรสซิ่งดุดัน และลูกยิงไกลสุดอันตราย",
-      socials: { instagram: "https://www.instagram.com/szoboszlaidominik/", x: "" }
+      socials: { instagram: "https://www.instagram.com/szoboszlaidominik/", x: "" },
+      ovr: 85,
+      cardPos: "CM",
+      natCode: "HUN",
+      signature: "images/signatures/szoboszlai.png",
+      career: [{"year":"2018","code":"SAL","text":"เริ่มต้นกับ เร้ดบูลล์ ซัลซ์บวร์ก"},{"year":"2021","code":"RBL","text":"ย้ายสู่ แอร์เบ ไลป์ซิก"},{"year":"2023","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "gravenberch",
@@ -527,7 +620,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.5 },
       traits: ["พลิกบอลหนีเพรสซิ่งพริ้วมาก", "ขายาวตัดบอลเก่ง", "พาบอลทะลุแดนกลาง"],
       bio: "มิดฟิลด์ร่างสูงชาวดัตช์ที่ยกระดับตัวเองเป็นตัวคุมแดนกลางเบอร์ 6 ระดับแถวหน้าของพรีเมียร์ลีก โดดเด่นเรื่องการหมุนตัวหนีคู่แข่งและการพาบอลขึ้นหน้า",
-      socials: { instagram: "https://www.instagram.com/ryanjiro_/", x: "https://x.com/RGravenberch" }
+      socials: { instagram: "https://www.instagram.com/ryanjiro_/", x: "https://x.com/RGravenberch" },
+      ovr: 86,
+      cardPos: "CDM",
+      natCode: "NED",
+      signature: "images/signatures/gravenberch.png",
+      career: [{"year":"2018","code":"AJA","text":"เริ่มต้นกับ อาแจ็กซ์ อัมสเตอร์ดัม"},{"year":"2022","code":"BAY","text":"ย้ายสู่ บาเยิร์น มิวนิค"},{"year":"2023","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "endo",
@@ -546,7 +644,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["นักสู้แดนกลาง", "ตัดเกมและปิดสกอร์ช่วงท้าย", "กัปตันทีมชาติญี่ปุ่น"],
       bio: "กัปตันทีมชาติญี่ปุ่นจอมขยัน ผู้เชี่ยวชาญการตัดเกม ปิดพื้นที่ และเป็นตัวปิดเกมที่ไว้ใจได้เสมอเมื่อทีมต้องการรักษาสกอร์",
-      socials: { instagram: "https://www.instagram.com/endowataru/", x: "https://x.com/wataru0209" }
+      socials: { instagram: "https://www.instagram.com/endowataru/", x: "https://x.com/wataru0209" },
+      ovr: 80,
+      cardPos: "CDM",
+      natCode: "JPN",
+      signature: "images/signatures/endo.png",
+      career: [{"year":"2016","code":"URA","text":"เริ่มต้นกับ อูราวะ เร้ดส์"},{"year":"2019","code":"STU","text":"ย้ายสู่ เฟาเอฟเบ สตุ๊ตการ์ต"},{"year":"2023","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "nyoni",
@@ -565,7 +668,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["เทคนิคเนียนตา", "นิ่งเกินวัย", "ดาวรุ่งความหวังใหม่"],
       bio: "มิดฟิลด์ดาวรุ่งพรสวรรค์สูงชาวอังกฤษที่มีความเยือกเย็นในการครองบอลและจ่ายบอลทะลุช่องได้อย่างชาญฉลาด",
-      socials: { instagram: "https://www.instagram.com/treynyoni.10/", x: "" }
+      socials: { instagram: "https://www.instagram.com/treynyoni.10/", x: "" },
+      ovr: 74,
+      cardPos: "CM",
+      natCode: "ENG",
+      signature: "images/signatures/nyoni.png",
+      career: [{"year":"2023","code":"LIV","text":"ย้ายสู่อะคาเดมี ลิเวอร์พูล"},{"year":"2024","code":"LIV","text":"ประเดิมชุดใหญ่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "mcconnell",
@@ -584,7 +692,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["ขยันไล่บอล", "จ่ายบอลเรียบง่ายแม่นยำ", "มีวินัยเกมรับสูง"],
       bio: "กองกลางลูกหม้ออะคาเดมีที่มีวินัยในเกมรับสูง เข้าปะทะแม่นยำ และพร้อมลงสนามช่วยทีมในทุกสถานการณ์",
-      socials: { instagram: "https://www.instagram.com/jamesmcconnelll/", x: "" }
+      socials: { instagram: "https://www.instagram.com/jamesmcconnelll/", x: "" },
+      ovr: 72,
+      cardPos: "CDM",
+      natCode: "ENG",
+      signature: "images/signatures/mcconnell.png",
+      career: [{"year":"2019","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2023","code":"LIV","text":"ขึ้นชุดใหญ่ ลิเวอร์พูล","current":true}]
     },
 
     // ==================== WINGERS (WNG) ====================
@@ -605,7 +718,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["ตัดเข้าในยิงปั่นโค้ง", "รูปร่างสูงใหญ่แข็งแกร่ง", "จบสกอร์เฉียบคม"],
       bio: "ปีกซ้ายทีมชาติเนเธอร์แลนด์ที่มีลูกตัดเข้าในแล้วยิงปั่นเสาไกลเป็นเครื่องหมายการค้า พร้อมทักษะการพาบอลและความอันตรายในกรอบเขตโทษ",
-      socials: { instagram: "https://www.instagram.com/codymathesgakpo/", x: "" }
+      socials: { instagram: "https://www.instagram.com/codymathesgakpo/", x: "" },
+      ovr: 84,
+      cardPos: "LW",
+      natCode: "NED",
+      signature: "images/signatures/gakpo.png",
+      career: [{"year":"2018","code":"PSV","text":"เริ่มต้นกับ พีเอสวี ไอนด์โฮเฟ่น"},{"year":"2023","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "barcola",
@@ -624,7 +742,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.5 },
       traits: ["สปีดกระชากฉีกแนวรับ", "ดวล 1-1 สุดจี๊ด", "เล่นได้ทั้งสองฝั่ง"],
       bio: "ปีกจอมพลิ้วทีมชาติฝรั่งเศสที่เปี่ยมด้วยสปีดต้นจัดจ้าน ทักษะการเลี้ยงกินตัว และการสร้างสรรค์เกมรุกริมเส้นสุดอันตราย",
-      socials: { instagram: "https://www.instagram.com/bradley_dls/", x: "" }
+      socials: { instagram: "https://www.instagram.com/bradley_dls/", x: "" },
+      ovr: 85,
+      cardPos: "LW",
+      natCode: "FRA",
+      signature: "images/signatures/barcola.png",
+      career: [{"year":"2021","code":"OL","text":"เริ่มต้นกับ โอลิมปิก ลียง"},{"year":"2023","code":"PSG","text":"ย้ายสู่ ปารีส แซงต์-แชร์กแมง"},{"year":"2026","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "chiesa",
@@ -643,7 +766,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["ยิงได้ทั้งสองเท้า", "กระชากเปลี่ยนจังหวะไว", "นักเตะเกมใหญ่"],
       bio: "ปีกทีมชาติอิตาลีดีกรีแชมป์ยูโร โดดเด่นเรื่องความมุ่งมั่น การกระชากบอลตัดเข้ากลาง และลูกยิงที่ทรงพลังทั้งเท้าซ้ายและขวา",
-      socials: { instagram: "https://www.instagram.com/fedexchiesa/", x: "https://x.com/federicochiesa" }
+      socials: { instagram: "https://www.instagram.com/fedexchiesa/", x: "https://x.com/federicochiesa" },
+      ovr: 81,
+      cardPos: "RW",
+      natCode: "ITA",
+      signature: "images/signatures/chiesa.png",
+      career: [{"year":"2016","code":"FIO","text":"เริ่มต้นกับ ฟิออเรนติน่า"},{"year":"2020","code":"JUV","text":"ย้ายสู่ ยูเวนตุส"},{"year":"2024","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "munoz",
@@ -662,7 +790,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["คล่องตัวสูง", "เลี้ยงจี้แนวรับเก่ง", "เทคนิคสไตล์สเปน"],
       bio: "ตัวรุกริมเส้นชาวสเปนที่มีความเร็ว ความคล่องตัว และทักษะการพาบอลเจาะพื้นที่แคบได้อย่างยอดเยี่ยม",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 78,
+      cardPos: "RW",
+      natCode: "ESP",
+      career: [{"year":"2023","code":"RMA","text":"เริ่มต้นกับ เรอัล มาดริด กาสตีย่า"},{"year":"2026","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "ngumoha",
@@ -681,7 +813,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["เลี้ยงบอลติดเท้าสุดจี๊ด", "กล้าดวล 1-1", "วันเดอร์คิดอังกฤษ"],
       bio: "ปีกวันเดอร์คิดวัย 18 ปีที่ถูกจับตามองมากที่สุดคนหนึ่งของอังกฤษ โดดเด่นเรื่องสปีดและการเลี้ยงกินตัวที่สร้างความปั่นป่วนให้แนวรับคู่แข่ง",
-      socials: { instagram: "https://www.instagram.com/rio_ngumoha/", x: "" }
+      socials: { instagram: "https://www.instagram.com/rio_ngumoha/", x: "" },
+      ovr: 75,
+      cardPos: "LW",
+      natCode: "ENG",
+      signature: "images/signatures/ngumoha.png",
+      career: [{"year":"2024","code":"LIV","text":"ย้ายสู่อะคาเดมี ลิเวอร์พูล"},{"year":"2025","code":"LIV","text":"ประเดิมชุดใหญ่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "koumas",
@@ -700,7 +837,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["หาช่องยิงเก่ง", "ขยันเพรสซิ่ง", "ทีมชาติเวลส์"],
       bio: "แนวรุกดาวรุ่งทีมชาติเวลส์จากอะคาเดมีลิเวอร์พูล สามารถเล่นได้ทั้งริมเส้นและขยับเข้ากลางไปจบสกอร์",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 72,
+      cardPos: "LW",
+      natCode: "WAL",
+      signature: "images/signatures/koumas.png",
+      career: [{"year":"2016","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2024","code":"STK","text":"ยืมตัวไป สโต๊ค ซิตี้"},{"year":"2026","code":"LIV","text":"ชุดใหญ่ ลิเวอร์พูล","current":true}]
     },
 
     // ==================== FORWARDS (FWD) ====================
@@ -721,7 +863,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.8 },
       traits: ["เพชฌฆาตเบอร์ 9 ครบเครื่อง", "เลี้ยงบอลพริ้วเกินส่วนสูง", "จบสกอร์เยือกเย็น"],
       bio: "ดาวยิงหมายเลข 9 ทีมชาติสวีเดนที่ผสมผสานส่วนสูง ความเร็ว เทคนิคการเลี้ยงบอล และการจบสกอร์อันเฉียบคมระดับโลกเข้าด้วยกันอย่างลงตัว",
-      socials: { instagram: "https://www.instagram.com/alex_isak/", x: "" }
+      socials: { instagram: "https://www.instagram.com/alex_isak/", x: "" },
+      ovr: 90,
+      cardPos: "ST",
+      natCode: "SWE",
+      signature: "images/signatures/isak.png",
+      career: [{"year":"2016","code":"AIK","text":"เริ่มต้นกับ เอไอเค โซลน่า"},{"year":"2019","code":"RSO","text":"ย้ายสู่ เรอัล โซเซียดาด"},{"year":"2022","code":"NEW","text":"ย้ายสู่ นิวคาสเซิล ยูไนเต็ด"},{"year":"2025","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "ekitike",
@@ -740,7 +887,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["เชื่อมเกมรุกดีเยี่ยม", "สปีดและการหาพื้นที่ไว", "จบสกอร์หลากหลาย"],
       bio: "กองหน้ายุคใหม่ชาวฝรั่งเศสที่มีความคล่องตัวสูง เชื่อมเกมกับแนวรุกได้ดี และพร้อมฉีกตัวออกไปสร้างอันตรายทั้งในและนอกกรอบเขตโทษ",
-      socials: { instagram: "https://www.instagram.com/hekitike/", x: "https://x.com/hekitike9" }
+      socials: { instagram: "https://www.instagram.com/hekitike/", x: "https://x.com/hekitike9" },
+      ovr: 82,
+      cardPos: "ST",
+      natCode: "FRA",
+      signature: "images/signatures/ekitike.png",
+      career: [{"year":"2020","code":"REI","text":"เริ่มต้นกับ แร็งส์"},{"year":"2022","code":"PSG","text":"ย้ายสู่ ปารีส แซงต์-แชร์กแมง"},{"year":"2024","code":"SGE","text":"ย้ายสู่ ไอน์ทรัค แฟรงค์เฟิร์ต"},{"year":"2025","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล","current":true}]
     },
     {
       id: "danns",
@@ -759,7 +911,12 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["สัญชาตญาณกองหน้าแท้", "จบสกอร์นิ่งมาก", "เด็กปั้นลิเวอร์พูล"],
       bio: "กองหน้าดาวรุ่งลูกหม้อจากอะคาเดมีเคิร์กบี้ที่มีสัญชาตญาณการทำประตูยอดเยี่ยมและความเยือกเย็นในกรอบเขตโทษ",
-      socials: { instagram: "https://www.instagram.com/jayden.danns/", x: "" }
+      socials: { instagram: "https://www.instagram.com/jayden.danns/", x: "" },
+      ovr: 74,
+      cardPos: "ST",
+      natCode: "ENG",
+      signature: "images/signatures/danns.png",
+      career: [{"year":"2014","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2024","code":"LIV","text":"ขึ้นชุดใหญ่ ลิเวอร์พูล","current":true}]
     }
   ],
 
@@ -785,7 +942,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["เท้าซ้ายสร้างสรรค์เกม", "ยิงไกลแม่นยำ", "พลังงานสูง"],
       bio: "กองกลางตัวรุกเท้าซ้ายพรสวรรค์สูงที่ถูกปล่อยยืมตัวไปเก็บประสบการณ์ในศึกลาลีกา สเปน กับบาเลนเซีย ตลอดฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/harvelliott/", x: "" }
+      socials: { instagram: "https://www.instagram.com/harvelliott/", x: "" },
+      ovr: 79,
+      cardPos: "CAM",
+      natCode: "ENG",
+      career: [{"year":"2019","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล"},{"year":"2026","code":"VAL","text":"ปล่อยยืมตัวไป บาเลนเซีย","current":true}]
     },
     {
       id: "ramsay",
@@ -807,7 +968,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["เปิดบอลริมเส้นแม่น", "เติมเกมรุกไว", "ทีมชาติสกอตแลนด์"],
       bio: "แบ็กขวาชาวสกอตแลนด์ที่ถูกปล่อยยืมตัวกลับไปเรียกความฟิตและโอกาสลงสนามอย่างต่อเนื่องกับเซนต์ เมียร์เรน",
-      socials: { instagram: "https://www.instagram.com/calvin_ramsay/", x: "https://x.com/calvinramsay03" }
+      socials: { instagram: "https://www.instagram.com/calvin_ramsay/", x: "https://x.com/calvinramsay03" },
+      ovr: 72,
+      cardPos: "RB",
+      natCode: "SCO",
+      career: [{"year":"2021","code":"ABE","text":"เริ่มต้นกับ อเบอร์ดีน"},{"year":"2022","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล"},{"year":"2026","code":"STM","text":"ปล่อยยืมตัวไป เซนต์ เมียร์เรน","current":true}]
     },
     {
       id: "pecsi",
@@ -829,7 +994,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ปฏิกิริยาไว", "ดาวรุ่งทีมชาติฮังการี", "ออกบอลจากแนวรับดี"],
       bio: "ผู้รักษาประตูดาวรุ่งชาวฮังการีที่ถูกปล่อยยืมตัวไปเก็บชั่วโมงบินในลีกสูงสุดออสเตรียกับฮาร์ตเบิร์ก",
-      socials: { instagram: "https://www.instagram.com/armin.pecsi/", x: "" }
+      socials: { instagram: "https://www.instagram.com/armin.pecsi/", x: "" },
+      ovr: 71,
+      cardPos: "GK",
+      natCode: "HUN",
+      career: [{"year":"2023","code":"PUS","text":"เริ่มต้นกับ ปุสกัส อคาเดเมีย"},{"year":"2025","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล"},{"year":"2026","code":"HAR","text":"ปล่อยยืมตัวไป ฮาร์ตเบิร์ก","current":true}]
     },
     {
       id: "scanlon",
@@ -851,7 +1020,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["เติมเกมซ้ายดุดัน", "ครอสบอลดี", "เด็กปั้นลิเวอร์พูล"],
       bio: "แบ็กซ้ายดาวรุ่งความเร็วสูงที่ถูกปล่อยยืมตัวไปพัฒนาฝีเท้าในลีกอาชีพอังกฤษกับคาร์ดิฟฟ์ ซิตี้",
-      socials: { instagram: "https://www.instagram.com/calumscanlon/", x: "" }
+      socials: { instagram: "https://www.instagram.com/calumscanlon/", x: "" },
+      ovr: 70,
+      cardPos: "LB",
+      natCode: "ENG",
+      career: [{"year":"2020","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2026","code":"CAR","text":"ปล่อยยืมตัวไป คาร์ดิฟฟ์ ซิตี้","current":true}]
     },
     {
       id: "morrison",
@@ -873,7 +1046,11 @@ const LIVERPOOL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["เท้าซ้ายคม", "เลี้ยงกินตัวดี", "สร้างสรรค์เกมรุก"],
       bio: "ปีกดาวรุ่งเท้าซ้ายจากอะคาเดมีหงส์แดงที่ถูกส่งไปเก็บประสบการณ์ทีมชุดใหญ่กับเชฟฟิลด์ เว้นส์เดย์",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 70,
+      cardPos: "RW",
+      natCode: "NIR",
+      career: [{"year":"2020","code":"LIV","text":"อะคาเดมี ลิเวอร์พูล"},{"year":"2026","code":"SHW","text":"ปล่อยยืมตัวไป เชฟฟิลด์ เว้นส์เดย์","current":true}]
     }
   ],
 
