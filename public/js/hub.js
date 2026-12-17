@@ -141,11 +141,13 @@
     return `${y}${m}${d}`;
   }
 
-  function getScoreboardRangeUrl() {
+  const SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard";
+
+  function getScoreboardRangeUrl(daysBack = 7, daysForward = 30) {
     const now = new Date();
-    const start = new Date(now.getTime() - 3 * 86400000);
-    const end = new Date(now.getTime() + 10 * 86400000);
-    return `https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=${formatDateParam(start)}-${formatDateParam(end)}`;
+    const start = new Date(now.getTime() - daysBack * 86400000);
+    const end = new Date(now.getTime() + daysForward * 86400000);
+    return `${SCOREBOARD_URL}?dates=${formatDateParam(start)}-${formatDateParam(end)}`;
   }
 
   function parseStandings(json) {
@@ -184,6 +186,17 @@
     return { rows, seasonName };
   }
 
+  function extractScoreValue(competitor) {
+    if (competitor?.score && typeof competitor.score === "object") {
+      return competitor.score.displayValue ?? competitor.score.value ?? "0";
+    }
+    return competitor?.score ?? "0";
+  }
+
+  function extractTeamLogo(team) {
+    return team?.logo || team?.logos?.[0]?.href || "";
+  }
+
   function parseMatches(json) {
     const events = json?.events || [];
     return events
@@ -219,15 +232,15 @@
           home: {
             id: homeId,
             name: homeBig ? homeBig.nameEn : (home.team?.shortDisplayName || home.team?.displayName || "Home"),
-            crest: homeBig ? homeBig.crest : (home.team?.logo || ""),
-            score: home.score ?? "0",
+            crest: homeBig ? homeBig.crest : extractTeamLogo(home.team),
+            score: extractScoreValue(home),
             href: homeBig ? homeBig.href : null
           },
           away: {
             id: awayId,
             name: awayBig ? awayBig.nameEn : (away.team?.shortDisplayName || away.team?.displayName || "Away"),
-            crest: awayBig ? awayBig.crest : (away.team?.logo || ""),
-            score: away.score ?? "0",
+            crest: awayBig ? awayBig.crest : extractTeamLogo(away.team),
+            score: extractScoreValue(away),
             href: awayBig ? awayBig.href : null
           }
         };
@@ -241,6 +254,25 @@
         if (a.state === "final") return b.timestamp - a.timestamp;
         return a.timestamp - b.timestamp;
       });
+  }
+
+  function extractMatchesFromSchedules(scheduleEntries) {
+    const byId = new Map();
+    for (const { sched } of scheduleEntries) {
+      const events = sched?.events || [];
+      for (const ev of events) {
+        const id = String(ev?.id || "");
+        if (id && !byId.has(id)) {
+          byId.set(id, ev);
+        }
+      }
+    }
+    const allParsed = parseMatches({ events: Array.from(byId.values()) });
+    const liveOrUpcoming = allParsed.filter((m) => m.state === "live" || m.state === "upcoming");
+    if (liveOrUpcoming.length > 0) {
+      return liveOrUpcoming.slice(0, 10);
+    }
+    return allParsed.filter((m) => m.state === "final").slice(0, 10);
   }
 
   function parseClubForm(scheduleJson, teamId) {
@@ -548,9 +580,10 @@
   }
 
   async function syncData() {
+    // 1) ดึง scoreboard โดยไม่ใส่ ?dates= เพื่อให้ ESPN คืนรอบปัจจุบัน/ถัดไปตามเวลาเซิร์ฟเวอร์
     const [standingsJson, scoreboardJson] = await Promise.all([
       fetchJsonSafe("https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings"),
-      fetchJsonSafe(getScoreboardRangeUrl())
+      fetchJsonSafe(SCOREBOARD_URL)
     ]);
 
     if (standingsJson) {
@@ -561,28 +594,53 @@
       }
     }
 
-    if (scoreboardJson) {
-      lastState.matches = parseMatches(scoreboardJson);
+    let matches = scoreboardJson ? parseMatches(scoreboardJson) : [];
+
+    // 2) Fallback แรก: ถ้าได้ 0 คู่ ให้ลองดึงช่วงกว้างขึ้น (-7 ถึง +30 วัน)
+    if (matches.length === 0) {
+      const wideJson = await fetchJsonSafe(getScoreboardRangeUrl(7, 30));
+      if (wideJson) {
+        matches = parseMatches(wideJson);
+      }
+    }
+
+    if (matches.length > 0) {
+      lastState.matches = matches;
     }
 
     lastState.updatedAt = new Date().toISOString();
     renderAll();
 
-    // ดึงฟอร์ม 5 นัดหลังสุดของ Big Six แบบขนานเบื้องหลัง
-    const formEntries = await Promise.all(
+    // 3) ดึง schedule ของ Big Six แบบขนานเบื้องหลัง (ใช้ทำฟอร์ม 5 นัดหลังสุด และเป็น fallback โปรแกรมแข่ง)
+    const scheduleEntries = await Promise.all(
       BIG_SIX.map(async (club) => {
         const sched = await fetchJsonSafe(
           `https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/${club.espnId}/schedule`
         );
-        return [club.espnId, sched ? parseClubForm(sched, club.espnId) : (lastState.forms?.[club.espnId] || [])];
+        return { club, sched };
       })
     );
 
     const formsObj = {};
-    for (const [id, arr] of formEntries) {
-      formsObj[id] = arr;
+    for (const { club, sched } of scheduleEntries) {
+      formsObj[club.espnId] = sched
+        ? parseClubForm(sched, club.espnId)
+        : (lastState.forms?.[club.espnId] || []);
     }
     lastState.forms = formsObj;
+
+    // 4) Fallback สุดท้าย: ถ้า scoreboard ทั้งสองรอบยังได้ 0 คู่ ให้ดึงแมตช์ถัดไป/ล่าสุดจาก Big Six schedule
+    if (matches.length === 0) {
+      const fallbackMatches = extractMatchesFromSchedules(scheduleEntries);
+      if (fallbackMatches.length > 0) {
+        lastState.matches = fallbackMatches;
+      } else if (scoreboardJson) {
+        lastState.matches = [];
+      }
+      renderHeroKpis();
+      renderMatches();
+    }
+
     saveCache(lastState);
     renderBigSixCards();
   }
