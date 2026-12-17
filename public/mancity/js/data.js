@@ -314,7 +314,12 @@ const MANCITY_DATA = {
       stats: { apps: 15, goals: 0, assists: 0, cleanSheets: 4, rating: 7.8 },
       traits: ["ปฏิกิริยาระดับโลก", "ช่วงแขนยาว", "ดวลจุดโทษเหนียว"],
       bio: "ผู้รักษาประตูมือ 1 ทีมชาติอิตาลีร่างยักษ์ที่มีความนิ่งและปฏิกิริยาการเซฟลูกยิงระยะเผาขนที่ยอดเยี่ยม",
-      socials: { instagram: "https://www.instagram.com/donnarumma/", x: "https://x.com/gigiodonna1" }
+      socials: { instagram: "https://www.instagram.com/donnarumma/", x: "https://x.com/gigiodonna1" },
+      ovr: 89,
+      cardPos: "GK",
+      natCode: "ITA",
+      signature: "images/signatures/donnarumma.png",
+      career: [{"year":"2015","code":"MIL","text":"เริ่มต้นกับ เอซี มิลาน"},{"year":"2021","code":"PSG","text":"ย้ายสู่ ปารีส แซงต์-แชร์กแมง"},{"year":"2025","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "rulli",
@@ -333,7 +338,11 @@ const MANCITY_DATA = {
       stats: { apps: 4, goals: 0, assists: 0, cleanSheets: 2, rating: 7.3 },
       traits: ["ประสบการณ์สูง", "ใช้เท้าเซตบอลดี", "พร้อมลงบอลถ้วย"],
       bio: "ผู้รักษาประตูมือ 2 ชาวอาร์เจนตินาดีกรีแชมป์โลก คอยสแตนด์บายและลงเฝ้าเสาในรายการบอลถ้วยอย่างมั่นใจ",
-      socials: { instagram: "https://www.instagram.com/gerorulli/", x: "https://x.com/gerorulli" }
+      socials: { instagram: "https://www.instagram.com/gerorulli/", x: "https://x.com/gerorulli" },
+      ovr: 79,
+      cardPos: "GK",
+      natCode: "ARG",
+      career: [{"year":"2013","code":"EST","text":"เริ่มต้นกับ เอสตูเดียนเตส"},{"year":"2014","code":"RSO","text":"ย้ายสู่ เรอัล โซเซียดาด"},{"year":"2020","code":"VIL","text":"ย้ายสู่ บียาร์เรอัล"},{"year":"2023","code":"AJA","text":"ย้ายสู่ อาแจ็กซ์ อัมสเตอร์ดัม"},{"year":"2024","code":"OM","text":"ย้ายสู่ โอลิมปิก มาร์กเซย"},{"year":"2026","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "bettinelli",
@@ -352,7 +361,12 @@ const MANCITY_DATA = {
       stats: { apps: 1, goals: 0, assists: 0, cleanSheets: 1, rating: 7.0 },
       traits: ["โควต้าโฮมโกรว์น", "ตัดลูกกลางอากาศดี", "พี่ใหญ่ห้องแต่งตัว"],
       bio: "ผู้รักษาประตูมือ 3 ชาวอังกฤษผู้มีประสบการณ์ในพรีเมียร์ลีก ช่วยซ้อมและซัพพอร์ตทีมผู้รักษาประตูของสโมสร",
-      socials: { instagram: "https://www.instagram.com/marcusbettinelli/", x: "" }
+      socials: { instagram: "https://www.instagram.com/marcusbettinelli/", x: "" },
+      ovr: 73,
+      cardPos: "GK",
+      natCode: "ENG",
+      signature: "images/signatures/bettinelli.png",
+      career: [{"year":"2010","code":"FUL","text":"เริ่มต้นกับ ฟูแล่ม"},{"year":"2021","code":"CHE","text":"ย้ายสู่ เชลซี"},{"year":"2025","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
 
     // ================= กองหลัง (DEF - 11 คน) =================
@@ -373,7 +387,12 @@ const MANCITY_DATA = {
       stats: { apps: 14, goals: 0, assists: 0, cleanSheets: 3, rating: 7.8 },
       traits: ["ผู้นำแนวรับ", "อ่านเกมขาด", "บล็อกลูกยิงดุดัน"],
       bio: "ปราการหลังจอมแกร่งและผู้นำในแนวรับ คอยสั่งการแผงหลังและเข้าสกัดได้อย่างแม่นยำ",
-      socials: { instagram: "https://www.instagram.com/rubendias/", x: "https://x.com/rubendias" }
+      socials: { instagram: "https://www.instagram.com/rubendias/", x: "https://x.com/rubendias" },
+      ovr: 88,
+      cardPos: "CB",
+      natCode: "POR",
+      signature: "images/signatures/dias.png",
+      career: [{"year":"2015","code":"SLB","text":"เริ่มต้นกับ เบนฟิก้า"},{"year":"2020","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "guhi",
@@ -392,7 +411,12 @@ const MANCITY_DATA = {
       stats: { apps: 14, goals: 1, assists: 1, cleanSheets: 4, rating: 7.7 },
       traits: ["ออกบอลนิ่ง", "เข้าสกัดแม่นยำ", "อ่านจังหวะดี"],
       bio: "เซ็นเตอร์แบ็กทีมชาติอังกฤษที่โดดเด่นเรื่องความนิ่งในการครองบอลและการเข้าสกัดที่สะอาดแม่นยำ",
-      socials: { instagram: "https://www.instagram.com/marcguehi/", x: "" }
+      socials: { instagram: "https://www.instagram.com/marcguehi/", x: "" },
+      ovr: 84,
+      cardPos: "CB",
+      natCode: "ENG",
+      signature: "images/signatures/guhi.png",
+      career: [{"year":"2019","code":"CHE","text":"เริ่มต้นกับ เชลซี"},{"year":"2020","code":"SWA","text":"ยืมตัวไป สวอนซี ซิตี้"},{"year":"2021","code":"CRY","text":"ย้ายสู่ คริสตัล พาเลซ"},{"year":"2026","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "gvardiol",
@@ -411,7 +435,12 @@ const MANCITY_DATA = {
       stats: { apps: 13, goals: 1, assists: 6, cleanSheets: 3, rating: 8.0 },
       traits: ["เติมเกมรุกดุ", "แข็งแกร่ง", "เล่นได้ทั้งแบ็กและเซ็นเตอร์"],
       bio: "กองหลังยุคใหม่ที่ทั้งแข็งแกร่งในเกมรับและสร้างสรรค์แอสซิสต์ให้แนวรุกได้อย่างต่อเนื่อง",
-      socials: { instagram: "https://www.instagram.com/josko_gvardiol/", x: "" }
+      socials: { instagram: "https://www.instagram.com/josko_gvardiol/", x: "" },
+      ovr: 86,
+      cardPos: "LB",
+      natCode: "CRO",
+      signature: "images/signatures/gvardiol.png",
+      career: [{"year":"2019","code":"DIN","text":"เริ่มต้นกับ ดินาโม ซาเกร็บ"},{"year":"2021","code":"RBL","text":"ย้ายสู่ แอร์เบ ไลป์ซิก"},{"year":"2023","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "khusanov",
@@ -430,7 +459,12 @@ const MANCITY_DATA = {
       stats: { apps: 12, goals: 0, assists: 0, cleanSheets: 2, rating: 7.4 },
       traits: ["สปีดจัด", "เข้าปะทะดุดัน", "ดาวรุ่งอนาคตไกล"],
       bio: "เซ็นเตอร์แบ็กดาวรุ่งพลังล้นที่มีความเร็วในการวิ่งไล่ซ้อนแนวรับและเข้าปะทะอย่างแข็งแกร่ง",
-      socials: { instagram: "https://www.instagram.com/abdukodir_khusanov_/", x: "" }
+      socials: { instagram: "https://www.instagram.com/abdukodir_khusanov_/", x: "" },
+      ovr: 79,
+      cardPos: "CB",
+      natCode: "UZB",
+      signature: "images/signatures/khusanov.png",
+      career: [{"year":"2022","code":"ENE","text":"เริ่มต้นกับ เอเนอร์เกติก-บีจียู"},{"year":"2023","code":"LEN","text":"ย้ายสู่ ล็องส์ (RC Lens)"},{"year":"2025","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "matheusn",
@@ -449,7 +483,12 @@ const MANCITY_DATA = {
       stats: { apps: 11, goals: 0, assists: 0, cleanSheets: 3, rating: 7.3 },
       traits: ["พาบอลตะลุยดี", "สารพัดประโยชน์", "สปีดสูง"],
       bio: "แข้งสารพัดประโยชน์ที่ปรับบทบาทมาช่วยเติมเกมริมเส้นและพาบอลขึ้นหน้าได้อย่างทรงพลัง",
-      socials: { instagram: "https://www.instagram.com/matheusnunes73/", x: "" }
+      socials: { instagram: "https://www.instagram.com/matheusnunes73/", x: "" },
+      ovr: 80,
+      cardPos: "RB",
+      natCode: "POR",
+      signature: "images/signatures/matheusn.png",
+      career: [{"year":"2018","code":"EST","text":"เริ่มต้นกับ เอสโตริล"},{"year":"2019","code":"SCP","text":"ย้ายสู่ สปอร์ติ้ง ลิสบอน"},{"year":"2022","code":"WOL","text":"ย้ายสู่ วูล์ฟแฮมป์ตัน"},{"year":"2023","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "oreilly",
@@ -468,7 +507,12 @@ const MANCITY_DATA = {
       stats: { apps: 9, goals: 0, assists: 1, cleanSheets: 2, rating: 7.2 },
       traits: ["ผลผลิตอะคาเดมี", "รูปร่างสูงใหญ่", "ครองบอลนิ่ง"],
       bio: "ดาวรุ่งจากอะคาเดมีแมนซิตี้ที่ก้าวขึ้นมาช่วยทีมชุดใหญ่ด้วยรูปร่างและความมั่นใจเกินวัย",
-      socials: { instagram: "https://www.instagram.com/nico33/", x: "" }
+      socials: { instagram: "https://www.instagram.com/nico33/", x: "" },
+      ovr: 76,
+      cardPos: "LB",
+      natCode: "ENG",
+      signature: "images/signatures/oreilly.png",
+      career: [{"year":"2013","code":"MCI","text":"อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2024","code":"MCI","text":"ขึ้นชุดใหญ่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "lewis",
@@ -487,7 +531,12 @@ const MANCITY_DATA = {
       stats: { apps: 5, goals: 0, assists: 0, cleanSheets: 1, rating: 7.1 },
       traits: ["Inverted Full-back", "ไหวพริบดี", "ลูกหม้อซิตี้"],
       bio: "ฟูลแบ็กดาวรุ่งอัจฉริยะจากอะคาเดมีที่หุบเข้ากลางช่วยเชื่อมเกมแดนกลางได้อย่างเนียนตา",
-      socials: { instagram: "https://www.instagram.com/rico.lewis/", x: "" }
+      socials: { instagram: "https://www.instagram.com/rico.lewis/", x: "" },
+      ovr: 77,
+      cardPos: "RB",
+      natCode: "ENG",
+      signature: "images/signatures/lewis.png",
+      career: [{"year":"2013","code":"MCI","text":"อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2022","code":"MCI","text":"ขึ้นชุดใหญ่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "atnouri",
@@ -506,7 +555,12 @@ const MANCITY_DATA = {
       stats: { apps: 4, goals: 0, assists: 1, cleanSheets: 1, rating: 7.2 },
       traits: ["แบ็กซ้ายสายลุย", "เลี้ยงกินตัวดี", "เติมเกมรุกไว"],
       bio: "แบ็กซ้ายทักษะจัดจ้านที่พาบอลขึ้นหน้าและเติมเกมรุกทางฝั่งซ้ายได้อย่างวูบวาบ",
-      socials: { instagram: "https://www.instagram.com/r.aitnouri/", x: "" }
+      socials: { instagram: "https://www.instagram.com/r.aitnouri/", x: "" },
+      ovr: 80,
+      cardPos: "LB",
+      natCode: "ALG",
+      signature: "images/signatures/atnouri.png",
+      career: [{"year":"2018","code":"ANG","text":"เริ่มต้นกับ อองเช่ร์"},{"year":"2020","code":"WOL","text":"ย้ายสู่ วูล์ฟแฮมป์ตัน"},{"year":"2025","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "vitorreis",
@@ -525,7 +579,12 @@ const MANCITY_DATA = {
       stats: { apps: 2, goals: 0, assists: 0, cleanSheets: 1, rating: 7.0 },
       traits: ["เซ็นเตอร์ดาวรุ่งบราซิล", "ลูกกลางอากาศดี", "ออกบอลนิ่ง"],
       bio: "ปราการหลังดาวรุ่งทีมชาติบราซิลชุดเยาวชนที่มีแววเป็นแกนหลักแนวรับในอนาคต",
-      socials: { instagram: "https://www.instagram.com/vitorreiss_06/", x: "" }
+      socials: { instagram: "https://www.instagram.com/vitorreiss_06/", x: "" },
+      ovr: 75,
+      cardPos: "CB",
+      natCode: "BRA",
+      signature: "images/signatures/vitorreis.png",
+      career: [{"year":"2024","code":"PAL","text":"เริ่มต้นกับ พัลไมรัส"},{"year":"2025","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "braithwaite",
@@ -544,7 +603,11 @@ const MANCITY_DATA = {
       stats: { apps: 1, goals: 0, assists: 0, cleanSheets: 0, rating: 6.8 },
       traits: ["ดาวรุ่งเท้าซ้าย", "เล่นได้ทั้งเซ็นเตอร์และแบ็ก", "อะคาเดมีซิตี้"],
       bio: "กองหลังดาวรุ่งอายุน้อยจากอะคาเดมีแมนเชสเตอร์ ซิตี้ ที่ประเดิมสนามกับทีมชุดใหญ่แล้ว",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 70,
+      cardPos: "CB",
+      natCode: "ENG",
+      career: [{"year":"2017","code":"MCI","text":"อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2024","code":"MCI","text":"ประเดิมชุดใหญ่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
 
     // ================= กองกลาง (MID - 8 คน) =================
@@ -565,7 +628,12 @@ const MANCITY_DATA = {
       stats: { apps: 10, goals: 1, assists: 2, cleanSheets: 0, rating: 8.1 },
       traits: ["ลูกหม้อซิตี้", "พลิกบอลพื้นที่แคบ", "ยิงไกลคม"],
       bio: "ดาวเตะพรสวรรค์จากอะคาเดมีของสโมสร โดดเด่นเรื่องการจับบอลแรก การพลิกหนีตัวประกบ และจบสกอร์สุดคม",
-      socials: { instagram: "https://www.instagram.com/philfoden/", x: "https://x.com/PhilFoden" }
+      socials: { instagram: "https://www.instagram.com/philfoden/", x: "https://x.com/PhilFoden" },
+      ovr: 88,
+      cardPos: "CAM",
+      natCode: "ENG",
+      signature: "images/signatures/foden.png",
+      career: [{"year":"2009","code":"MCI","text":"อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2017","code":"MCI","text":"ขึ้นชุดใหญ่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "cherki",
@@ -584,7 +652,12 @@ const MANCITY_DATA = {
       stats: { apps: 11, goals: 5, assists: 2, cleanSheets: 0, rating: 8.2 },
       traits: ["เพลย์เมกเกอร์สองเท้า", "เทคนิคแพรวพราว", "ยิงคม"],
       bio: "จอมทัพเทคนิคจัดจ้านที่เล่นได้ทั้งสองเท้า สร้างสรรค์เกมและจบสกอร์ได้อย่างเฉียบคม",
-      socials: { instagram: "https://www.instagram.com/rayan_cherki/", x: "https://x.com/rayan_cherki" }
+      socials: { instagram: "https://www.instagram.com/rayan_cherki/", x: "https://x.com/rayan_cherki" },
+      ovr: 85,
+      cardPos: "CAM",
+      natCode: "FRA",
+      signature: "images/signatures/cherki.png",
+      career: [{"year":"2019","code":"OL","text":"เริ่มต้นกับ โอลิมปิก ลียง"},{"year":"2025","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "enzo",
@@ -603,7 +676,12 @@ const MANCITY_DATA = {
       stats: { apps: 12, goals: 3, assists: 0, cleanSheets: 0, rating: 7.7 },
       traits: ["วางบอลยาวแม่น", "คุมแดนกลาง", "สอดมายิงดี"],
       bio: "มิดฟิลด์แชมป์โลกชาวอาร์เจนตินาที่คอยเชื่อมเกมแดนกลางและสอดขึ้นไปทำประตูสำคัญ",
-      socials: { instagram: "https://www.instagram.com/enzojfernandez/", x: "" }
+      socials: { instagram: "https://www.instagram.com/enzojfernandez/", x: "" },
+      ovr: 86,
+      cardPos: "CM",
+      natCode: "ARG",
+      signature: "images/signatures/enzo.png",
+      career: [{"year":"2019","code":"RIV","text":"เริ่มต้นกับ ริเวอร์เพลต"},{"year":"2022","code":"SLB","text":"ย้ายสู่ เบนฟิก้า"},{"year":"2023","code":"CHE","text":"ย้ายสู่ เชลซี"},{"year":"2026","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "anderson",
@@ -622,7 +700,12 @@ const MANCITY_DATA = {
       stats: { apps: 14, goals: 1, assists: 2, cleanSheets: 0, rating: 7.8 },
       traits: ["Box-to-Box", "พลังงานล้นเหลือ", "เชื่อมเกมเนียน"],
       bio: "กองกลางจอมขยันที่วิ่งไล่เพรสซิ่งและช่วยคุมจังหวะแดนกลางได้ตลอดทั้งเกม",
-      socials: { instagram: "https://www.instagram.com/elliotandersonn/", x: "" }
+      socials: { instagram: "https://www.instagram.com/elliotandersonn/", x: "" },
+      ovr: 81,
+      cardPos: "CM",
+      natCode: "ENG",
+      signature: "images/signatures/anderson.png",
+      career: [{"year":"2021","code":"NEW","text":"เริ่มต้นกับ นิวคาสเซิล ยูไนเต็ด"},{"year":"2024","code":"NFO","text":"ย้ายสู่ น็อตติ้งแฮม ฟอเรสต์"},{"year":"2026","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "bouaddi",
@@ -641,7 +724,11 @@ const MANCITY_DATA = {
       stats: { apps: 9, goals: 0, assists: 1, cleanSheets: 0, rating: 7.3 },
       traits: ["วันเดอร์คิด", "คุมจังหวะนิ่งเกินวัย", "แย่งบอลเก่ง"],
       bio: "มิดฟิลด์ดาวรุ่งพรสวรรค์สูงชาวฝรั่งเศสที่เล่นได้อย่างสุขุมและรับมือเกมใหญ่ได้ดีเกินอายุ",
-      socials: { instagram: "https://www.instagram.com/ayb.bouaddi/", x: "" }
+      socials: { instagram: "https://www.instagram.com/ayb.bouaddi/", x: "" },
+      ovr: 78,
+      cardPos: "CM",
+      natCode: "FRA",
+      career: [{"year":"2023","code":"LIL","text":"เริ่มต้นกับ ลีลล์ (LOSC Lille)"},{"year":"2026","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "kovai",
@@ -660,7 +747,12 @@ const MANCITY_DATA = {
       stats: { apps: 5, goals: 0, assists: 1, cleanSheets: 0, rating: 7.3 },
       traits: ["เอาตัวรอดพื้นที่แคบ", "ประสบการณ์ UCL", "พาบอลแหวกกลาง"],
       bio: "กองกลางประสบการณ์สูงผู้เชี่ยวชาญการเลี้ยงแหวกแดนกลางและเก็บบอลใต้แรงกดดัน",
-      socials: { instagram: "https://www.instagram.com/mateokovacic8/", x: "https://x.com/Mateo_Kova23" }
+      socials: { instagram: "https://www.instagram.com/mateokovacic8/", x: "https://x.com/Mateo_Kova23" },
+      ovr: 83,
+      cardPos: "CM",
+      natCode: "CRO",
+      signature: "images/signatures/kovai.png",
+      career: [{"year":"2010","code":"DIN","text":"เริ่มต้นกับ ดินาโม ซาเกร็บ"},{"year":"2013","code":"INT","text":"ย้ายสู่ อินเตอร์ มิลาน"},{"year":"2015","code":"RMA","text":"ย้ายสู่ เรอัล มาดริด"},{"year":"2018","code":"CHE","text":"ย้ายสู่ เชลซี"},{"year":"2023","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "allan",
@@ -679,7 +771,11 @@ const MANCITY_DATA = {
       stats: { apps: 2, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ทักษะบราซิล", "ครองบอลคล่อง", "ขยันไล่บอล"],
       bio: "มิดฟิลด์ดาวรุ่งชาวบราซิลที่พร้อมลงมาเปลี่ยนจังหวะเกมจากม้านั่งสำรอง",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 73,
+      cardPos: "CM",
+      natCode: "BRA",
+      career: [{"year":"2023","code":"PAL","text":"เริ่มต้นกับ พัลไมรัส"},{"year":"2026","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "samba",
@@ -698,7 +794,11 @@ const MANCITY_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.8 },
       traits: ["มิดฟิลด์อะคาเดมี", "จ่ายบอลแม่น", "พลังหนุ่ม"],
       bio: "กองกลางดาวรุ่งจากชุดเยาวชนแมนเชสเตอร์ ซิตี้ ที่มีชื่อติดทัพชุดใหญ่",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 69,
+      cardPos: "CM",
+      natCode: "ENG",
+      career: [{"year":"2018","code":"MCI","text":"อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2026","code":"MCI","text":"ติดทัพชุดใหญ่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
 
     // ================= ปีก (WNG - 4 คน) =================
@@ -719,7 +819,12 @@ const MANCITY_DATA = {
       stats: { apps: 12, goals: 1, assists: 4, cleanSheets: 0, rating: 7.5 },
       traits: ["เลี้ยงกินตัว 1v1", "สปีดจัดจ้าน", "กระชากริมเส้น"],
       bio: "ปีกความเร็วสูงสายเลี้ยงจี้ที่พร้อมสร้างความปั่นป่วนให้แบ็กคู่แข่งทุกครั้งที่ได้บอลริมเส้น",
-      socials: { instagram: "https://www.instagram.com/jeremydoku/", x: "https://x.com/JeremyDoku" }
+      socials: { instagram: "https://www.instagram.com/jeremydoku/", x: "https://x.com/JeremyDoku" },
+      ovr: 82,
+      cardPos: "LW",
+      natCode: "BEL",
+      signature: "images/signatures/doku.png",
+      career: [{"year":"2018","code":"AND","text":"เริ่มต้นกับ อันเดอร์เลชท์"},{"year":"2020","code":"REN","text":"ย้ายสู่ แรนส์ (Stade Rennais)"},{"year":"2023","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "ndiaye",
@@ -738,7 +843,12 @@ const MANCITY_DATA = {
       stats: { apps: 14, goals: 1, assists: 5, cleanSheets: 0, rating: 7.7 },
       traits: ["เลี้ยงบอลคล่อง", "แอสซิสต์เฉียบ", "ป่วนแนวรับ"],
       bio: "ตัวรุกริมเส้นทักษะสูงที่มีความคล่องตัวและคอยจ่ายบอลสร้างโอกาสให้เพื่อนร่วมทีมอย่างต่อเนื่อง",
-      socials: { instagram: "https://www.instagram.com/ilimanndiaye10/", x: "" }
+      socials: { instagram: "https://www.instagram.com/ilimanndiaye10/", x: "" },
+      ovr: 81,
+      cardPos: "LW",
+      natCode: "SEN",
+      signature: "images/signatures/ndiaye.png",
+      career: [{"year":"2019","code":"SHU","text":"เริ่มต้นกับ เชฟฟิลด์ ยูไนเต็ด"},{"year":"2023","code":"OM","text":"ย้ายสู่ โอลิมปิก มาร์กเซย"},{"year":"2024","code":"EVE","text":"ย้ายสู่ เอฟเวอร์ตัน"},{"year":"2026","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "semenyo",
@@ -757,7 +867,12 @@ const MANCITY_DATA = {
       stats: { apps: 11, goals: 2, assists: 3, cleanSheets: 0, rating: 7.5 },
       traits: ["แข็งแกร่ง", "ยิงแรงสองเท้า", "สปีดจัด"],
       bio: "ปีกพลังช้างที่มีความแข็งแกร่งในการปะทะและอันตรายทั้งการยิงและการจ่ายบอลริมเส้น",
-      socials: { instagram: "https://www.instagram.com/antoinesemenyo/", x: "" }
+      socials: { instagram: "https://www.instagram.com/antoinesemenyo/", x: "" },
+      ovr: 80,
+      cardPos: "RW",
+      natCode: "GHA",
+      signature: "images/signatures/semenyo.png",
+      career: [{"year":"2018","code":"BRI","text":"เริ่มต้นกับ บริสตอล ซิตี้"},{"year":"2023","code":"BOU","text":"ย้ายสู่ บอร์นมัธ"},{"year":"2026","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
     {
       id: "mcaidoo",
@@ -776,7 +891,11 @@ const MANCITY_DATA = {
       stats: { apps: 2, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ปีกดาวรุ่งสปีดจัด", "กล้าเลี้ยงลุย", "อะคาเดมีซิตี้"],
       bio: "ปีกดาวรุ่งความเร็วสูงจากศูนย์ฝึกซิตี้ฟุตบอลอะคาเดมีที่ถูกดันขึ้นชุดใหญ่",
-      socials: { instagram: "https://www.instagram.com/ryan.mcaidoo/", x: "" }
+      socials: { instagram: "https://www.instagram.com/ryan.mcaidoo/", x: "" },
+      ovr: 71,
+      cardPos: "RW",
+      natCode: "ENG",
+      career: [{"year":"2024","code":"MCI","text":"ย้ายสู่อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2026","code":"MCI","text":"ขึ้นชุดใหญ่ แมนเชสเตอร์ ซิตี้","current":true}]
     },
 
     // ================= กองหน้า (FWD - 1 คน) =================
@@ -797,7 +916,12 @@ const MANCITY_DATA = {
       stats: { apps: 15, goals: 13, assists: 0, cleanSheets: 0, rating: 8.7 },
       traits: ["เครื่องจักรถล่มประตู", "สปีดต้นจัด", "จบสกอร์เฉียบขาด"],
       bio: "ศูนย์หน้าหมายเลข 9 ที่อันตรายที่สุดในกรอบเขตโทษ ทั้งความเร็ว พละกำลัง และการหาพื้นที่จบสกอร์",
-      socials: { instagram: "https://www.instagram.com/erling/", x: "https://x.com/ErlingHaaland" }
+      socials: { instagram: "https://www.instagram.com/erling/", x: "https://x.com/ErlingHaaland" },
+      ovr: 91,
+      cardPos: "ST",
+      natCode: "NOR",
+      signature: "images/signatures/haaland.png",
+      career: [{"year":"2016","code":"BRY","text":"เริ่มต้นกับ บรีเน่ (Bryne FK)"},{"year":"2017","code":"MOL","text":"ย้ายสู่ โมลด์ (Molde FK)"},{"year":"2019","code":"SAL","text":"ย้ายสู่ เร้ดบูลล์ ซัลซ์บวร์ก"},{"year":"2020","code":"BVB","text":"ย้ายสู่ โบรุสเซีย ดอร์ทมุนด์"},{"year":"2022","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้","current":true}]
     }
   ],
 
@@ -823,7 +947,11 @@ const MANCITY_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["เซ็นเตอร์อะคาเดมี", "จ่ายบอลสองเท้าดี", "เยือกเย็น"],
       bio: "กองหลังดาวรุ่งจากชุดเยาวชนแมนซิตี้ที่ถูกปล่อยยืมตัวไปเก็บประสบการณ์กับเบิร์นลีย์ตลอดฤดูกาลนี้",
-      socials: { instagram: "https://www.instagram.com/maxalleyne/", x: "" }
+      socials: { instagram: "https://www.instagram.com/maxalleyne/", x: "" },
+      ovr: 71,
+      cardPos: "CB",
+      natCode: "ENG",
+      career: [{"year":"2021","code":"MCI","text":"อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2026","code":"BUR","text":"ปล่อยยืมตัวไป เบิร์นลีย์","current":true}]
     },
     {
       id: "phillips",
@@ -845,7 +973,11 @@ const MANCITY_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["มิดฟิลด์ตัวรับ", "วางบอลยาวดี", "เข้าปะทะหนัก"],
       bio: "กองกลางตัวรับชาวอังกฤษที่ถูกปล่อยยืมตัวไปลงเล่นให้เชฟฟิลด์ ยูไนเต็ด จนจบฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/kalvinphillips/", x: "https://x.com/Kalvinphillips" }
+      socials: { instagram: "https://www.instagram.com/kalvinphillips/", x: "https://x.com/Kalvinphillips" },
+      ovr: 76,
+      cardPos: "CDM",
+      natCode: "ENG",
+      career: [{"year":"2014","code":"LEE","text":"เริ่มต้นกับ ลีดส์ ยูไนเต็ด"},{"year":"2022","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้"},{"year":"2024","code":"IPS","text":"ยืมตัวไป อิปสวิช ทาวน์"},{"year":"2026","code":"SHU","text":"ปล่อยยืมตัวไป เชฟฟิลด์ ยูไนเต็ด","current":true}]
     },
     {
       id: "echeverri",
@@ -867,7 +999,11 @@ const MANCITY_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["El Diablito", "เลี้ยงคล่อง", "สร้างสรรค์เกม"],
       bio: "เพชรเม็ดงามชาวอาร์เจนตินาที่ถูกส่งไปเก็บชั่วโมงบินในลีกโปรตุเกสกับเบนฟิก้า",
-      socials: { instagram: "https://www.instagram.com/claudioecheverri_/", x: "" }
+      socials: { instagram: "https://www.instagram.com/claudioecheverri_/", x: "" },
+      ovr: 75,
+      cardPos: "CAM",
+      natCode: "ARG",
+      career: [{"year":"2023","code":"RIV","text":"เริ่มต้นกับ ริเวอร์เพลต"},{"year":"2025","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้"},{"year":"2026","code":"SLB","text":"ปล่อยยืมตัวไป เบนฟิก้า","current":true}]
     },
     {
       id: "monga",
@@ -889,7 +1025,11 @@ const MANCITY_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ปีกดาวรุ่งพุ่งแรง", "เลี้ยงกินตัวดี", "เทคนิคจัด"],
       bio: "ปีกดาวรุ่งพรสวรรค์สูงที่ถูกปล่อยยืมตัวไปพัฒนาฝีเท้ากับสวอนซี ซิตี้ ตลอดฤดูกาล 2026/27",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 69,
+      cardPos: "LW",
+      natCode: "ENG",
+      career: [{"year":"2024","code":"LEI","text":"เริ่มต้นกับ เลสเตอร์ ซิตี้"},{"year":"2026","code":"MCI","text":"ย้ายสู่ แมนเชสเตอร์ ซิตี้"},{"year":"2026","code":"SWA","text":"ปล่อยยืมตัวไป สวอนซี ซิตี้","current":true}]
     },
     {
       id: "mukasa",
@@ -911,7 +1051,11 @@ const MANCITY_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["จอมแอสซิสต์ชุดเยาวชน", "เท้าซ้ายคม", "สร้างสรรค์เกม"],
       bio: "เพลย์เมกเกอร์ดาวรุ่งจากอะคาเดมีที่ถูกปล่อยยืมตัวไปเก็บประสบการณ์ในพรีเมียร์ลีกกับเวสต์แฮม ยูไนเต็ด",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 70,
+      cardPos: "CAM",
+      natCode: "ENG",
+      career: [{"year":"2023","code":"MCI","text":"อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2026","code":"WHU","text":"ปล่อยยืมตัวไป เวสต์แฮม ยูไนเต็ด","current":true}]
     }
   ],
 
