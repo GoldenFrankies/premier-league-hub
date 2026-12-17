@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATCHDAY CENTER — Premier League Hub | Phantom Glass Edition</title>
+  <link rel="icon" type="image/png" href="images/crests/premier_league.png" />
+  <link rel="apple-touch-icon" href="images/crests/premier_league.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/club-switcher.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/match.css" />
+</head>
+<body>
+  <!-- แถบสลับทีมกลาง (Global Club Switcher) -->
+  <nav class="pl-global-bar" aria-label="สลับสโมสรพรีเมียร์ลีก">
+    <div class="pl-global-inner">
+      <a href="index.html" class="pl-global-chip pl-hub-home is-active" data-club="home">
+        <img src="images/crests/premier_league.png" alt="Premier League" />
+        <span>Premier League</span>
+      </a>
+      <span class="pl-global-divider" aria-hidden="true"></span>
+      <a href="mancity/index.html" class="pl-global-chip" data-club="mancity">
+        <img src="images/crests/mancity.png" alt="Man City" />
+        <span>Man City</span>
+      </a>
+      <a href="chelsea/index.html" class="pl-global-chip" data-club="chelsea">
+        <img src="images/crests/chelsea.png" alt="Chelsea" />
+        <span>Chelsea</span>
+      </a>
+      <a href="liverpool/index.html" class="pl-global-chip" data-club="liverpool">
+        <img src="images/crests/liverpool.png" alt="Liverpool" />
+        <span>Liverpool</span>
+      </a>
+      <a href="arsenal/index.html" class="pl-global-chip" data-club="arsenal">
+        <img src="images/crests/arsenal.png" alt="Arsenal" />
+        <span>Arsenal</span>
+      </a>
+      <a href="manutd/index.html" class="pl-global-chip" data-club="manutd">
+        <img src="images/crests/manutd.png" alt="Man Utd" />
+        <span>Man Utd</span>
+      </a>
+      <a href="spurs/index.html" class="pl-global-chip" data-club="spurs">
+        <img src="images/crests/spurs.png" alt="Spurs" />
+        <span>Spurs</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- แถบนำทางหลัก -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-crest-wrap">
+          <img src="images/crests/premier_league.png" alt="Premier League Crest" class="brand-crest-img" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">MATCHDAY CENTER</span>
+          <span class="brand-sub" id="nav-match-sub">ENGLISH PREMIER LEAGUE • PHANTOM GLASS</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="เมนูหน้าแมตช์">
+        <a href="index.html" class="nav-link">← หน้าหลัก Hub</a>
+        <a href="#overview" class="nav-link active">ภาพรวมสองทีม</a>
+        <a href="#stats-events" class="nav-link">สถิติ &amp; เหตุการณ์</a>
+        <a href="#lineups" class="nav-link">11 ตัวจริง</a>
+      </nav>
+
+      <div class="nav-status" id="nav-live-status">
+        <span class="live-dot" id="nav-live-dot"></span>
+        <span><span class="nav-status-prefix">AUTO DATA </span>LIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- โซน Hero Banner (Matchday Countdown / Live Scoreboard) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="match-back-row">
+          <a href="index.html#matchweek" class="back-hub-btn">← กลับไปหน้าโปรแกรมพรีเมียร์ลีก</a>
+          <span class="section-sub" id="match-updated-label">ซิงค์ข้อมูลสดจาก ESPN</span>
+        </div>
+
+        <div class="phantom-banner match-hero-banner" id="match-hero-banner">
+          <div class="phantom-beam" aria-hidden="true"></div>
+          <div class="phantom-content">
+            <div class="hero-top-meta">
+              <div class="comp-badge">
+                <img src="images/crests/premier_league.png" alt="Premier League" class="comp-logo" />
+                <span id="match-comp-label">ENGLISH PREMIER LEAGUE</span>
+              </div>
+              <div class="hero-status-pill" id="match-status-pill">
+                <span class="live-dot" id="match-status-dot"></span>
+                <span id="match-status-text">กำลังซิงค์ข้อมูล</span>
+              </div>
+            </div>
+
+            <!-- Loading View -->
+            <div id="view-loading" class="hero-loading-panel" role="status" aria-live="polite">
+              <div class="hero-load-crest-wrap">
+                <span class="hero-load-ring" aria-hidden="true"></span>
+                <img src="images/crests/premier_league.png" alt="Premier League" class="hero-load-crest" />
+              </div>
+              <div class="hero-skel-pill">
+                <span>กำลังโหลดรายละเอียดแมตช์</span>
+              </div>
+            </div>
+
+            <!-- Upcoming Countdown View (สไตล์เดียวกับหน้า Matchday) -->
+            <div id="view-countdown" class="countdown-panel hidden">
+              <p class="countdown-kicker">NEXT MATCHDAY COUNTDOWN</p>
+              <div class="countdown-matchup">
+                <img id="cd-home-crest" src="images/crests/premier_league.png" alt="Home" class="cd-crest" />
+                <h1 class="countdown-fixture" id="cd-fixture-title">HOME <span class="vs-sep">vs</span> AWAY</h1>
+                <img id="cd-away-crest" src="images/crests/premier_league.png" alt="Away" class="cd-crest" />
+              </div>
+              <p class="countdown-meta" id="cd-fixture-meta">English Premier League</p>
+              <div class="countdown-grid">
+                <div class="cd-box">
+                  <span class="cd-num" id="cd-days">00</span>
+                  <span class="cd-label">วัน</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="cd-hours">00</span>
+                  <span class="cd-label">ชั่วโมง</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="cd-mins">00</span>
+                  <span class="cd-label">นาที</span>
+                </div>
+                <div class="cd-box">
+                  <span class="cd-num" id="cd-secs">00</span>
+                  <span class="cd-label">วินาที</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live / Final Scoreboard View -->
+            <div id="view-scoreboard" class="match-scoreboard hidden">
+              <div class="sb-team-side home">
+                <div class="sb-team-info">
+                  <h1 class="sb-team-name" id="sb-home-name">HOME</h1>
+                  <div class="sb-team-sub" id="sb-home-sub">เจ้าบ้าน</div>
+                </div>
+                <div class="sb-crest-wrap">
+                  <img id="sb-home-crest" src="images/crests/premier_league.png" alt="Home" />
+                </div>
+              </div>
+
+              <div class="sb-score-center">
+                <div class="sb-clock-pill" id="sb-clock-pill">
+                  <span class="live-dot" id="sb-clock-dot"></span>
+                  <span id="sb-clock-text">FT</span>
+                </div>
+                <div class="sb-score-numbers">
+                  <span id="sb-home-score">0</span>
+                  <span class="sb-score-sep">-</span>
+                  <span id="sb-away-score">0</span>
+                </div>
+                <div class="sb-venue-line" id="sb-venue-line">Premier League Stadium</div>
+              </div>
+
+              <div class="sb-team-side away">
+                <div class="sb-crest-wrap">
+                  <img id="sb-away-crest" src="images/crests/premier_league.png" alt="Away" />
+                </div>
+                <div class="sb-team-info">
+                  <h2 class="sb-team-name" id="sb-away-name">AWAY</h2>
+                  <div class="sb-team-sub" id="sb-away-sub">ทีมเยือน</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Error View -->
+            <div id="view-error" class="hero-loading-panel hidden">
+              <p style="font-size: 16px; font-weight: 600;">ไม่พบข้อมูลแมตช์ที่ต้องการ</p>
+              <a href="index.html#matchweek" class="btn-primary">กลับไปเลือกคู่แข่งขัน</a>
+            </div>
+
+            <!-- Key Events Ticker Bar -->
+            <div class="events-bar hidden" id="events-bar">
+              <span class="events-bar-label">★ เหตุการณ์สำคัญ</span>
+              <div class="events-list" id="banner-events-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- โซน 1: ข้อมูลแมตช์ & เปรียบเทียบทั้งสองทีม -->
+    <section id="overview" class="hub-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">MATCH OVERVIEW &amp; FORM</div>
+            <h2 class="section-title">ข้อมูลแมตช์ &amp; เปรียบเทียบสองทีม</h2>
+          </div>
+          <p class="section-sub">อันดับตารางคะแนน ฟอร์ม 5 นัดล่าสุด และข้อมูลสนาม</p>
+        </div>
+
+        <div class="match-overview-grid" id="match-overview-grid">
+          <div class="glass-panel"><div class="panel-empty">กำลังโหลดข้อมูลเจ้าบ้าน...</div></div>
+          <div class="glass-panel"><div class="panel-empty">กำลังโหลดข้อมูลสนาม...</div></div>
+          <div class="glass-panel"><div class="panel-empty">กำลังโหลดข้อมูลทีมเยือน...</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- โซน 2: สถิติแมตช์ & ไทม์ไลน์ / H2H -->
+    <section id="stats-events" class="hub-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">MATCH STATS &amp; TIMELINE</div>
+            <h2 class="section-title">สถิติการแข่งขัน &amp; เหตุการณ์สำคัญ</h2>
+          </div>
+          <p class="section-sub">อัปเดตสดระหว่างแข่ง พร้อมสถิติเจอกันล่าสุด (H2H)</p>
+        </div>
+
+        <div class="match-detail-grid">
+          <div class="glass-panel">
+            <div class="panel-heading">
+              <span>สถิติแมตช์ (Match Stats)</span>
+            </div>
+            <div id="match-stats-container">
+              <div class="panel-empty">กำลังโหลดสถิติ...</div>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="panel-heading">
+              <span id="timeline-panel-title">ไทม์ไลน์เหตุการณ์ / สถิติเจอกัน (H2H)</span>
+            </div>
+            <div id="match-timeline-container">
+              <div class="panel-empty">กำลังโหลดข้อมูล...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- โซน 3: รายชื่อ 11 ตัวจริง & ตัวสำรอง -->
+    <section id="lineups" class="hub-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">STARTING XI &amp; SUBSTITUTES</div>
+            <h2 class="section-title">รายชื่อ 11 ตัวจริง &amp; ตัวสำรอง</h2>
+          </div>
+          <p class="section-sub">ประกาศอัตโนมัติประมาณ 1 ชั่วโมงก่อนเริ่มแข่งขัน</p>
+        </div>
+
+        <div class="lineups-grid" id="lineups-container">
+          <div class="glass-panel" style="grid-column: 1 / -1;">
+            <div class="panel-empty">กำลังโหลดรายชื่อผู้เล่น...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="images/crests/premier_league.png" alt="Premier League" />
+        <span>PREMIER LEAGUE HUB</span>
+      </div>
+      <div class="footer-clubs">
+        <a href="index.html">หน้าหลัก Hub</a>
+        <a href="mancity/index.html">Man City</a>
+        <a href="chelsea/index.html">Chelsea</a>
+        <a href="liverpool/index.html">Liverpool</a>
+        <a href="arsenal/index.html">Arsenal</a>
+        <a href="manutd/index.html">Man Utd</a>
+        <a href="spurs/index.html">Spurs</a>
+      </div>
+      <p class="footer-copy">ข้อมูลแมตช์ดึงสดจาก ESPN Public API • Phantom Glass Edition</p>
+    </div>
+  </footer>
+
+  <script src="js/match.js"></script>
+</body>
+</html>

@@ -737,7 +737,38 @@ img {
   border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border-glass);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.match-card.is-clickable {
+  cursor: pointer;
+}
+
+.match-card.is-clickable:hover,
+.match-card.is-clickable:focus-visible {
+  transform: translateY(-3px);
+  background: var(--bg-card-hover);
+  border-color: var(--pl-cyan);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 0 20px rgba(4, 245, 255, 0.16);
+  outline: none;
+}
+
+.match-venue-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.match-detail-cta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pl-cyan);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.match-card.is-clickable:hover .match-detail-cta {
+  color: var(--pl-mint);
 }
 
 .match-card.is-bigsix {

@@ -484,8 +484,10 @@
           ? `<a href="${m.away.href}" class="match-team-name bigsix-link">${escapeHtml(m.away.name)}</a>`
           : `<span class="match-team-name">${escapeHtml(m.away.name)}</span>`;
 
+        const matchHref = m.id ? `match.html?id=${encodeURIComponent(m.id)}` : "";
+
         return `
-          <article class="match-card ${m.isBigSix ? "is-bigsix" : ""} ${m.state === "live" ? "is-live" : ""}">
+          <article class="match-card ${m.isBigSix ? "is-bigsix" : ""} ${m.state === "live" ? "is-live" : ""} ${matchHref ? "is-clickable" : ""}" ${matchHref ? `data-match-href="${matchHref}" role="link" tabindex="0" aria-label="ดูรายละเอียดแมตช์ ${escapeHtml(m.home.name)} พบ ${escapeHtml(m.away.name)}"` : ""}>
             <div class="match-card-meta">
               <span class="match-time-text">${escapeHtml(m.thai.full)} (เวลาไทย)</span>
               ${badgeHtml}
@@ -507,7 +509,10 @@
 
             <div class="match-venue">
               <span class="match-venue-name">🏟️ ${escapeHtml(m.venue)}</span>
-              ${m.isBigSix ? `<span class="bigsix-tag">BIG SIX</span>` : ""}
+              <span class="match-venue-right">
+                ${m.isBigSix ? `<span class="bigsix-tag">BIG SIX</span>` : ""}
+                ${matchHref ? `<span class="match-detail-cta">ดูแมตช์ →</span>` : ""}
+              </span>
             </div>
           </article>
         `;
@@ -656,8 +661,30 @@
     });
   }
 
+  function bindMatchCardClicks() {
+    const grid = document.getElementById("matches-grid");
+    if (!grid) return;
+
+    grid.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const card = e.target.closest(".match-card[data-match-href]");
+      if (!card) return;
+      window.location.href = card.dataset.matchHref;
+    });
+
+    grid.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest("a")) return;
+      const card = e.target.closest(".match-card[data-match-href]");
+      if (!card) return;
+      e.preventDefault();
+      window.location.href = card.dataset.matchHref;
+    });
+  }
+
   function init() {
     bindFilterTabs();
+    bindMatchCardClicks();
 
     // Zero-flash: แสดงข้อมูลจาก localStorage cache ทันทีหากมี
     const cached = loadCache();
