@@ -203,7 +203,12 @@ const CHELSEA_DATA = {
       stats: { apps: 11, goals: 0, assists: 0, cleanSheets: 2, rating: 7.6 },
       traits: ["จอมเซฟจุดโทษ", "สั่งการแนวรับ", "แชมป์โลก"],
       bio: "ผู้รักษาประตูมือหนึ่งดีกรีแชมป์โลกชาวอาร์เจนตินา โดดเด่นเรื่องปฏิกิริยาการเซฟ ลูกกลางอากาศ และความเป็นผู้นำในกรอบเขตโทษ",
-      socials: { instagram: "https://www.instagram.com/emi_martinez26/", x: "https://x.com/emimartinezz1" }
+      socials: { instagram: "https://www.instagram.com/emi_martinez26/", x: "https://x.com/emimartinezz1" },
+      ovr: 87,
+      cardPos: "GK",
+      natCode: "ARG",
+      signature: "images/signatures/martinez.png",
+      career: [{"year":"2012","code":"ARS","text":"เริ่มต้นกับ อาร์เซนอล"},{"year":"2020","code":"AVL","text":"ย้ายสู่ แอสตัน วิลล่า"},{"year":"2026","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "penders",
@@ -222,7 +227,11 @@ const CHELSEA_DATA = {
       stats: { apps: 3, goals: 0, assists: 0, cleanSheets: 1, rating: 7.3 },
       traits: ["รูปร่างสูงใหญ่ 2 เมตร", "ตัดลูกกลางอากาศ", "ดาวรุ่งเบลเยียม"],
       bio: "ผู้รักษาประตูดาวรุ่งร่างยักษ์ชาวเบลเยียมที่มีช่วงแขนยาวและทักษะการออกบอลด้วยเท้าที่นิ่งเกินวัย",
-      socials: { instagram: "https://www.instagram.com/mike.penders/", x: "" }
+      socials: { instagram: "https://www.instagram.com/mike.penders/", x: "" },
+      ovr: 75,
+      cardPos: "GK",
+      natCode: "BEL",
+      career: [{"year":"2024","code":"GNK","text":"เริ่มต้นกับ เคอาร์ซี เกงค์"},{"year":"2025","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "sharman-lowe",
@@ -241,7 +250,11 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ปฏิกิริยาไว", "เล่นบอลกับเท้าดี", "อะคาเดมีเชลซี"],
       bio: "ผู้รักษาประตูมือสามชาวอังกฤษที่พร้อมสแตนด์บายลงเฝ้าเสาให้ทัพสิงห์บลูส์ในทุกรายการ",
-      socials: { instagram: "https://www.instagram.com/tsharmanlowe/", x: "https://x.com/T_SharmanLowe" }
+      socials: { instagram: "https://www.instagram.com/tsharmanlowe/", x: "https://x.com/T_SharmanLowe" },
+      ovr: 71,
+      cardPos: "GK",
+      natCode: "ENG",
+      career: [{"year":"2020","code":"CHE","text":"อะคาเดมี เชลซี"},{"year":"2024","code":"DON","text":"ยืมตัวไป ดอนคาสเตอร์ โรเวอร์ส"},{"year":"2026","code":"CHE","text":"ชุดใหญ่ เชลซี","current":true}]
     },
     {
       id: "slonina",
@@ -260,7 +273,12 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["คล่องตัวสูง", "เซฟระยะเผาขน", "ทีมชาติสหรัฐฯ"],
       bio: "นายทวารดาวรุ่งทีมชาติสหรัฐอเมริกาที่มีศักยภาพสูงและเก็บประสบการณ์ต่อเนื่องในชุดใหญ่",
-      socials: { instagram: "https://www.instagram.com/gabrielslonina/", x: "https://x.com/GabrielSlonina" }
+      socials: { instagram: "https://www.instagram.com/gabrielslonina/", x: "https://x.com/GabrielSlonina" },
+      ovr: 73,
+      cardPos: "GK",
+      natCode: "USA",
+      signature: "images/signatures/slonina.png",
+      career: [{"year":"2021","code":"CHI","text":"เริ่มต้นกับ ชิคาโก้ ไฟร์"},{"year":"2022","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
 
     // ==================== กองหลัง (DEF) ====================
@@ -281,7 +299,12 @@ const CHELSEA_DATA = {
       stats: { apps: 5, goals: 0, assists: 0, cleanSheets: 0, rating: 7.5 },
       traits: ["กัปตันทีม", "เปิดบอลแม่นยำ", "แข็งแกร่งดุดัน"],
       bio: "กัปตันทีมลูกหม้อจากอะคาเดมีค็อบแฮม แบ็กขวาระดับท็อปที่ครบเครื่องทั้งเกมรับและการครอสบอลอันตราย",
-      socials: { instagram: "https://www.instagram.com/reece/", x: "https://x.com/ReeceJames" }
+      socials: { instagram: "https://www.instagram.com/reece/", x: "https://x.com/ReeceJames" },
+      ovr: 85,
+      cardPos: "RB",
+      natCode: "ENG",
+      signature: "images/signatures/james.png",
+      career: [{"year":"2006","code":"CHE","text":"อะคาเดมี เชลซี (ค็อบแฮม)"},{"year":"2018","code":"WIG","text":"ยืมตัวไป วีแกน แอธเลติก"},{"year":"2019","code":"CHE","text":"ขึ้นชุดใหญ่และกัปตัน เชลซี","current":true}]
     },
     {
       id: "colwill",
@@ -300,7 +323,12 @@ const CHELSEA_DATA = {
       stats: { apps: 13, goals: 2, assists: 0, cleanSheets: 3, rating: 7.7 },
       traits: ["เซ็นเตอร์เท้าซ้าย", "ออกบอลจากแดนหลัง", "อ่านเกมเฉียบ"],
       bio: "หัวใจแนวรับผลผลิตจากอะคาเดมีเชลซี โดดเด่นในการเซตเกมจากแดนหลังด้วยเท้าซ้ายและการดวลลูกกลางอากาศ",
-      socials: { instagram: "https://www.instagram.com/levicolwill/", x: "https://x.com/levi_colwill" }
+      socials: { instagram: "https://www.instagram.com/levicolwill/", x: "https://x.com/levi_colwill" },
+      ovr: 83,
+      cardPos: "CB",
+      natCode: "ENG",
+      signature: "images/signatures/colwill.png",
+      career: [{"year":"2011","code":"CHE","text":"อะคาเดมี เชลซี (ค็อบแฮม)"},{"year":"2022","code":"BHA","text":"ยืมตัวไป ไบรท์ตัน"},{"year":"2023","code":"CHE","text":"ขึ้นชุดใหญ่ เชลซี","current":true}]
     },
     {
       id: "fofana",
@@ -319,7 +347,12 @@ const CHELSEA_DATA = {
       stats: { apps: 8, goals: 0, assists: 1, cleanSheets: 1, rating: 7.5 },
       traits: ["สปีดต้นเร็ว", "เข้าปะทะดุดัน", "พาบอลขึ้นหน้า"],
       bio: "เซ็นเตอร์แบ็กชาวฝรั่งเศสที่มีความเร็วในการซ้อนพื้นที่และกล้าดวลหนึ่งต่อหนึ่งกับกองหน้าระดับท็อป",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 82,
+      cardPos: "CB",
+      natCode: "FRA",
+      signature: "images/signatures/fofana.png",
+      career: [{"year":"2019","code":"STE","text":"เริ่มต้นกับ แซงต์-เอเตียน"},{"year":"2020","code":"LEI","text":"ย้ายสู่ เลสเตอร์ ซิตี้"},{"year":"2022","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "lacroix",
@@ -338,7 +371,12 @@ const CHELSEA_DATA = {
       stats: { apps: 7, goals: 0, assists: 1, cleanSheets: 1, rating: 7.4 },
       traits: ["สกัดบอลแม่น", "ลูกกลางอากาศแกร่ง", "ความเร็วสูง"],
       bio: "ปราการหลังร่างสูงชาวฝรั่งเศสที่แข็งแกร่งทั้งเกมรับกลางอากาศและการดักตัดบอลจังหวะสวนกลับ",
-      socials: { instagram: "https://www.instagram.com/lacroix_maxence/", x: "https://x.com/LacroixMaxence" }
+      socials: { instagram: "https://www.instagram.com/lacroix_maxence/", x: "https://x.com/LacroixMaxence" },
+      ovr: 81,
+      cardPos: "CB",
+      natCode: "FRA",
+      signature: "images/signatures/lacroix.png",
+      career: [{"year":"2018","code":"SOC","text":"เริ่มต้นกับ โซโชซ์"},{"year":"2020","code":"WOB","text":"ย้ายสู่ โวล์ฟสบวร์ก"},{"year":"2024","code":"CRY","text":"ย้ายสู่ คริสตัล พาเลซ"},{"year":"2026","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "acheampong",
@@ -357,7 +395,11 @@ const CHELSEA_DATA = {
       stats: { apps: 10, goals: 0, assists: 1, cleanSheets: 3, rating: 7.5 },
       traits: ["สารพัดประโยชน์แนวรับ", "เลี้ยงพาบอลขึ้นหน้า", "ลูกหม้อค็อบแฮม"],
       bio: "กองหลังดาวรุ่งพรสวรรค์สูงจากอะคาเดมีเชลซีที่ก้าวขึ้นมาเป็นกำลังหลักได้อย่างเต็มตัวในฤดูกาลนี้",
-      socials: { instagram: "https://www.instagram.com/joshkofi2/", x: "" }
+      socials: { instagram: "https://www.instagram.com/joshkofi2/", x: "" },
+      ovr: 77,
+      cardPos: "RB",
+      natCode: "ENG",
+      career: [{"year":"2014","code":"CHE","text":"อะคาเดมี เชลซี (ค็อบแฮม)"},{"year":"2024","code":"CHE","text":"ขึ้นชุดใหญ่ เชลซี","current":true}]
     },
     {
       id: "chavarria",
@@ -376,7 +418,11 @@ const CHELSEA_DATA = {
       stats: { apps: 8, goals: 0, assists: 1, cleanSheets: 1, rating: 7.3 },
       traits: ["เติมเกมรุกดุดัน", "ขยันวิ่งขึ้นลง", "ครอสบอลเร็ว"],
       bio: "แบ็กซ้ายพลังม้าชาวสเปนที่เติมเกมริมเส้นได้อย่างต่อเนื่องและมีความเหนียวแน่นในการดวลตัวต่อตัว",
-      socials: { instagram: "https://www.instagram.com/pepchavarria_/", x: "" }
+      socials: { instagram: "https://www.instagram.com/pepchavarria_/", x: "" },
+      ovr: 78,
+      cardPos: "LB",
+      natCode: "ESP",
+      career: [{"year":"2020","code":"ZAR","text":"เริ่มต้นกับ เรอัล ซาราโกซ่า"},{"year":"2022","code":"RAY","text":"ย้ายสู่ ราโย บาเยกาโน่"},{"year":"2026","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "hato",
@@ -395,7 +441,11 @@ const CHELSEA_DATA = {
       stats: { apps: 6, goals: 0, assists: 3, cleanSheets: 2, rating: 7.6 },
       traits: ["เล่นได้ทั้ง LB/CB", "จ่ายบอลทะลุช่อง", "เกินวัย"],
       bio: "กองหลังดาวรุ่งทีมชาติเนเธอร์แลนด์ที่เล่นได้อย่างสุขุมทั้งตำแหน่งแบ็กซ้ายและเซ็นเตอร์แบ็ก พร้อมสถิติแอสซิสต์ยอดเยี่ยม",
-      socials: { instagram: "https://www.instagram.com/jorrelhato/", x: "" }
+      socials: { instagram: "https://www.instagram.com/jorrelhato/", x: "" },
+      ovr: 80,
+      cardPos: "LB",
+      natCode: "NED",
+      career: [{"year":"2023","code":"AJA","text":"เริ่มต้นกับ อาแจ็กซ์ อัมสเตอร์ดัม"},{"year":"2025","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "gusto",
@@ -413,7 +463,12 @@ const CHELSEA_DATA = {
       stats: { apps: 5, goals: 0, assists: 0, cleanSheets: 0, rating: 7.3 },
       traits: ["สปีดจัดจ้าน", "เติมเกมริมเส้น", "เข้าแท็กเกิลไว"],
       bio: "แบ็กขวาทีมชาติฝรั่งเศสที่เปี่ยมด้วยความเร็วและพลังงานในการเติมเกมรุกทางกราบขวา",
-      socials: { instagram: "https://www.instagram.com/malogusto/", x: "https://x.com/gusto_malo" }
+      socials: { instagram: "https://www.instagram.com/malogusto/", x: "https://x.com/gusto_malo" },
+      ovr: 81,
+      cardPos: "RB",
+      natCode: "FRA",
+      signature: "images/signatures/gusto.png",
+      career: [{"year":"2021","code":"OL","text":"เริ่มต้นกับ โอลิมปิก ลียง"},{"year":"2023","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "palestra",
@@ -431,7 +486,11 @@ const CHELSEA_DATA = {
       stats: { apps: 4, goals: 0, assists: 0, cleanSheets: 2, rating: 7.2 },
       traits: ["วิงแบ็กสมัยใหม่", "สูงใหญ่คล่องตัว", "เกมรับอิตาเลียน"],
       bio: "วิงแบ็กดาวรุ่งชาวอิตาลีที่โดดเด่นทั้งพละกำลัง ความแข็งแกร่ง และการสอดขึ้นไปสนับสนุนเกมรุก",
-      socials: { instagram: "https://www.instagram.com/marcopalestraa/", x: "" }
+      socials: { instagram: "https://www.instagram.com/marcopalestraa/", x: "" },
+      ovr: 76,
+      cardPos: "RB",
+      natCode: "ITA",
+      career: [{"year":"2023","code":"ATA","text":"เริ่มต้นกับ อตาลันต้า"},{"year":"2026","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "anselmino",
@@ -449,7 +508,11 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["เข้าบอลดุดัน", "ลูกกลางอากาศดี", "ดาวรุ่งอาร์เจนตินา"],
       bio: "ปราการหลังดาวรุ่งชาวอาร์เจนตินาที่มีความกล้าหาญในการเข้าสกัดและวางบอลยาวแม่นยำ",
-      socials: { instagram: "https://www.instagram.com/aaron.anselmino/", x: "" }
+      socials: { instagram: "https://www.instagram.com/aaron.anselmino/", x: "" },
+      ovr: 74,
+      cardPos: "CB",
+      natCode: "ARG",
+      career: [{"year":"2023","code":"BOC","text":"เริ่มต้นกับ โบคา จูเนียร์ส"},{"year":"2025","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "subuloye",
@@ -467,7 +530,11 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["อะคาเดมีค็อบแฮม", "แข็งแกร่ง", "อนาคตไกล"],
       bio: "แนวรับดาวรุ่งวัย 18 ปีจากอะคาเดมีค็อบแฮมที่ถูกดันขึ้นมามีชื่อในชุดใหญ่ฤดูกาลนี้",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 69,
+      cardPos: "CB",
+      natCode: "ENG",
+      career: [{"year":"2018","code":"CHE","text":"อะคาเดมี เชลซี (ค็อบแฮม)"},{"year":"2026","code":"CHE","text":"ติดชุดใหญ่ เชลซี","current":true}]
     },
 
     // ==================== กองกลาง (MID) ====================
@@ -488,7 +555,12 @@ const CHELSEA_DATA = {
       stats: { apps: 15, goals: 4, assists: 5, cleanSheets: 3, rating: 8.3 },
       traits: ["Cold Palmer", "เท้าซ้ายมหัศจรรย์", "คีย์พาส & ยิงจุดโทษคม"],
       bio: "เพลย์เมกเกอร์หมายเลข 10 หัวใจเกมรุกของเชลซี โดดเด่นด้วยความเยือกเย็น วิสัยทัศน์การจ่ายบอล และการจบสกอร์สุดคม",
-      socials: { instagram: "https://www.instagram.com/colepalmer10/", x: "" }
+      socials: { instagram: "https://www.instagram.com/colepalmer10/", x: "" },
+      ovr: 90,
+      cardPos: "CAM",
+      natCode: "ENG",
+      signature: "images/signatures/palmer.png",
+      career: [{"year":"2010","code":"MCI","text":"อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2020","code":"MCI","text":"ขึ้นชุดใหญ่ แมนเชสเตอร์ ซิตี้"},{"year":"2023","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "rogers",
@@ -507,7 +579,12 @@ const CHELSEA_DATA = {
       stats: { apps: 15, goals: 6, assists: 2, cleanSheets: 3, rating: 8.1 },
       traits: ["พาบอลแหวกแนวรับ", "จบสกอร์เฉียบคม", "พลังขับเคลื่อนสูง"],
       bio: "มิดฟิลด์ตัวรุกทีมชาติอังกฤษที่โชว์ฟอร์มร้อนแรง ซัดไปแล้ว 6 ประตูในลีก โดดเด่นเรื่องการกระชากลากเลื้อยจากแดนกลาง",
-      socials: { instagram: "https://www.instagram.com/mrogers/", x: "" }
+      socials: { instagram: "https://www.instagram.com/mrogers/", x: "" },
+      ovr: 84,
+      cardPos: "CAM",
+      natCode: "ENG",
+      signature: "images/signatures/rogers.png",
+      career: [{"year":"2019","code":"MCI","text":"อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2023","code":"MID","text":"ย้ายสู่ มิดเดิลสโบรช์"},{"year":"2024","code":"AVL","text":"ย้ายสู่ แอสตัน วิลล่า"},{"year":"2026","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "caicedo",
@@ -526,7 +603,12 @@ const CHELSEA_DATA = {
       stats: { apps: 10, goals: 1, assists: 1, cleanSheets: 3, rating: 7.9 },
       traits: ["เครื่องจักรตัดเกม", "แย่งบอลสุดเหนียว", "เชื่อมเกมเนียน"],
       bio: "มิดฟิลด์ตัวรับจอมขยันชาวเอกวาดอร์ที่เป็นเสาหลักในการกวาดล้างเกมรุกคู่แข่งและเปลี่ยนรับเป็นรุกให้ทีม",
-      socials: { instagram: "https://www.instagram.com/moi/", x: "" }
+      socials: { instagram: "https://www.instagram.com/moi/", x: "" },
+      ovr: 86,
+      cardPos: "CDM",
+      natCode: "ECU",
+      signature: "images/signatures/caicedo.png",
+      career: [{"year":"2019","code":"IDV","text":"เริ่มต้นกับ อินเดเปนเดียนเต้ เดล บาเย่"},{"year":"2021","code":"BHA","text":"ย้ายสู่ ไบรท์ตัน"},{"year":"2023","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "lavia",
@@ -545,7 +627,12 @@ const CHELSEA_DATA = {
       stats: { apps: 11, goals: 1, assists: 1, cleanSheets: 2, rating: 7.7 },
       traits: ["เอาตัวรอดจากเพรสซิ่งเก่ง", "คุมจังหวะเกม", "จ่ายบอลทะลุไลน์"],
       bio: "ห้องเครื่องชาวเบลเยียมที่แก้เพรสซิ่งในพื้นที่แคบได้อย่างเหนือชั้นและคุมจังหวะแดนกลางได้อย่างสง่างาม",
-      socials: { instagram: "https://www.instagram.com/romeolavia/", x: "" }
+      socials: { instagram: "https://www.instagram.com/romeolavia/", x: "" },
+      ovr: 81,
+      cardPos: "CDM",
+      natCode: "BEL",
+      signature: "images/signatures/lavia.png",
+      career: [{"year":"2020","code":"MCI","text":"อะคาเดมี แมนเชสเตอร์ ซิตี้"},{"year":"2022","code":"SOU","text":"ย้ายสู่ เซาแธมป์ตัน"},{"year":"2023","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "henderson",
@@ -563,7 +650,12 @@ const CHELSEA_DATA = {
       stats: { apps: 8, goals: 2, assists: 1, cleanSheets: 1, rating: 7.4 },
       traits: ["ประสบการณ์สูง", "ผู้นำในห้องแต่งตัว", "วางบอลยาวแม่น"],
       bio: "กองกลางจอมเก๋าชาวอังกฤษที่เข้ามาช่วยประคองแข้งดาวรุ่งด้วยประสบการณ์และความเป็นผู้นำในสนาม",
-      socials: { instagram: "https://www.instagram.com/jordanhenderson/", x: "https://x.com/JHenderson" }
+      socials: { instagram: "https://www.instagram.com/jordanhenderson/", x: "https://x.com/JHenderson" },
+      ovr: 78,
+      cardPos: "CM",
+      natCode: "ENG",
+      signature: "images/signatures/henderson.png",
+      career: [{"year":"2008","code":"SUN","text":"เริ่มต้นกับ ซันเดอร์แลนด์"},{"year":"2011","code":"LIV","text":"ย้ายสู่ ลิเวอร์พูล (กัปตันแชมป์ UCL/PL)"},{"year":"2024","code":"AJA","text":"ย้ายสู่ อาแจ็กซ์ อัมสเตอร์ดัม"},{"year":"2026","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "barco",
@@ -581,7 +673,11 @@ const CHELSEA_DATA = {
       stats: { apps: 2, goals: 0, assists: 1, cleanSheets: 0, rating: 7.2 },
       traits: ["เท้าซ้ายเทคนิคจัด", "เล่นได้หลายตำแหน่ง", "จ่ายบอลสร้างสรรค์"],
       bio: "แข้งอเนกประสงค์เท้าซ้ายชาวอาร์เจนตินาที่ลงเล่นได้ทั้งมิดฟิลด์และวิงแบ็กฝั่งซ้ายด้วยเทคนิคแพรวพราว",
-      socials: { instagram: "https://www.instagram.com/colo.barco/", x: "" }
+      socials: { instagram: "https://www.instagram.com/colo.barco/", x: "" },
+      ovr: 76,
+      cardPos: "CM",
+      natCode: "ARG",
+      career: [{"year":"2021","code":"BOC","text":"เริ่มต้นกับ โบคา จูเนียร์ส"},{"year":"2024","code":"BHA","text":"ย้ายสู่ ไบรท์ตัน"},{"year":"2025","code":"STR","text":"ย้ายสู่ สตราสบูร์ก"},{"year":"2026","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "nicoll-jazuli",
@@ -599,7 +695,11 @@ const CHELSEA_DATA = {
       stats: { apps: 1, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["วันเดอร์คิดวัย 16", "อะคาเดมีเชลซี", "ทักษะเฉพาะตัวสูง"],
       bio: "มิดฟิลด์วันเดอร์คิดวัยเพียง 16 ปีจากอะคาเดมีค็อบแฮมที่ได้รับโอกาสประเดิมสนามในพรีเมียร์ลีกแล้ว",
-      socials: { instagram: "https://www.instagram.com/mahdi.nicoll.jazuli/", x: "" }
+      socials: { instagram: "https://www.instagram.com/mahdi.nicoll.jazuli/", x: "" },
+      ovr: 69,
+      cardPos: "CM",
+      natCode: "ENG",
+      career: [{"year":"2019","code":"CHE","text":"อะคาเดมี เชลซี (ค็อบแฮม)"},{"year":"2026","code":"CHE","text":"ประเดิมชุดใหญ่ เชลซี","current":true}]
     },
 
     // ==================== ปีก (WNG — แยกจากกองกลางตามจริง) ====================
@@ -620,7 +720,12 @@ const CHELSEA_DATA = {
       stats: { apps: 13, goals: 3, assists: 6, cleanSheets: 3, rating: 8.0 },
       traits: ["จอมแอสซิสต์", "สปีดจี๊ดจ๊าด", "ครอสบอลอันตราย"],
       bio: "ปีกความเร็วสูงทีมชาติโปรตุเกส ตัวทำเกมริมเส้นคนสำคัญที่ทำแอสซิสต์ให้เพื่อนร่วมทีมอย่างต่อเนื่อง",
-      socials: { instagram: "https://www.instagram.com/pedroneto_30/", x: "" }
+      socials: { instagram: "https://www.instagram.com/pedroneto_30/", x: "" },
+      ovr: 84,
+      cardPos: "RW",
+      natCode: "POR",
+      signature: "images/signatures/neto.png",
+      career: [{"year":"2017","code":"BRA","text":"เริ่มต้นกับ บราก้า"},{"year":"2019","code":"WOL","text":"ย้ายสู่ วูล์ฟแฮมป์ตัน"},{"year":"2024","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "estevao",
@@ -639,7 +744,12 @@ const CHELSEA_DATA = {
       stats: { apps: 6, goals: 2, assists: 0, cleanSheets: 1, rating: 7.6 },
       traits: ["แซมบ้าเทคนิคจัด", "ตัดเข้าในยิงซ้าย", "เลี้ยงกินตัว 1v1"],
       bio: "ปีกขวาพรสวรรค์ระดับโลกชาวบราซิล เจ้าของฉายา Messinho ที่สร้างความปั่นป่วนให้แนวรับคู่แข่งทุกครั้งที่ลงสนาม",
-      socials: { instagram: "https://www.instagram.com/estevaowilian_/", x: "" }
+      socials: { instagram: "https://www.instagram.com/estevaowilian_/", x: "" },
+      ovr: 81,
+      cardPos: "RW",
+      natCode: "BRA",
+      signature: "images/signatures/estevao.png",
+      career: [{"year":"2023","code":"PAL","text":"เริ่มต้นกับ พัลไมรัส"},{"year":"2025","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "gittens",
@@ -657,7 +767,12 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.3 },
       traits: ["เลี้ยงจี้สุดเส้น", "สปีดต้นจัด", "ตัดเข้าในยิงขวา"],
       bio: "ปีกซ้ายความเร็วสูงชาวอังกฤษที่ถนัดการดวลหนึ่งต่อหนึ่งและฉีกแนวรับคู่แข่งทางริมเส้น",
-      socials: { instagram: "https://www.instagram.com/jbgittens/", x: "https://x.com/jbgittens" }
+      socials: { instagram: "https://www.instagram.com/jbgittens/", x: "https://x.com/jbgittens" },
+      ovr: 80,
+      cardPos: "LW",
+      natCode: "ENG",
+      signature: "images/signatures/gittens.png",
+      career: [{"year":"2020","code":"BVB","text":"เริ่มต้นกับ โบรุสเซีย ดอร์ทมุนด์"},{"year":"2025","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "quenda",
@@ -675,7 +790,12 @@ const CHELSEA_DATA = {
       stats: { apps: 3, goals: 0, assists: 0, cleanSheets: 1, rating: 7.2 },
       traits: ["คล่องตัวสูง", "เล่นริมเส้นครบเครื่อง", "ดาวรุ่งโปรตุเกส"],
       bio: "ปีกดาวรุ่งทีมชาติโปรตุเกสที่เปี่ยมด้วยสปีด ทักษะการเลี้ยงบอล และความขยันในการช่วยเกมรับ",
-      socials: { instagram: "https://www.instagram.com/gquenda07/", x: "" }
+      socials: { instagram: "https://www.instagram.com/gquenda07/", x: "" },
+      ovr: 77,
+      cardPos: "RW",
+      natCode: "POR",
+      signature: "images/signatures/quenda.png",
+      career: [{"year":"2024","code":"SCP","text":"เริ่มต้นกับ สปอร์ติ้ง ลิสบอน"},{"year":"2026","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
 
     // ==================== กองหน้า (FWD) ====================
@@ -696,7 +816,12 @@ const CHELSEA_DATA = {
       stats: { apps: 7, goals: 5, assists: 3, cleanSheets: 1, rating: 8.1 },
       traits: ["เชื่อมเกมยอดเยี่ยม", "จบสกอร์คม", "เคลื่อนที่ฉลาด"],
       bio: "ศูนย์หน้าหมายเลข 9 ชาวบราซิลที่ครบเครื่องทั้งการพักบอล เชื่อมเกมกับแนวรุก และทำประตูได้อย่างสม่ำเสมอ",
-      socials: { instagram: "https://www.instagram.com/joaopedro.oficial/", x: "https://x.com/dejesusofiicial" }
+      socials: { instagram: "https://www.instagram.com/joaopedro.oficial/", x: "https://x.com/dejesusofiicial" },
+      ovr: 84,
+      cardPos: "ST",
+      natCode: "BRA",
+      signature: "images/signatures/joao-pedro.png",
+      career: [{"year":"2019","code":"FLU","text":"เริ่มต้นกับ ฟลูมิเนนเซ่"},{"year":"2020","code":"WAT","text":"ย้ายสู่ วัตฟอร์ด"},{"year":"2023","code":"BHA","text":"ย้ายสู่ ไบรท์ตัน"},{"year":"2025","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "emegha",
@@ -714,7 +839,11 @@ const CHELSEA_DATA = {
       stats: { apps: 5, goals: 4, assists: 0, cleanSheets: 0, rating: 7.8 },
       traits: ["สูงใหญ่ 195 ซม.", "สปีดทะลุช่องเร็ว", "จบสกอร์เฉียบ"],
       bio: "กองหน้าร่างยักษ์ชาวดัตช์ที่ผสมผสานความสูงใหญ่เข้ากับความเร็วในการวิ่งทะลุไลน์แนวรับ ทำไปแล้ว 4 ประตูอย่างรวดเร็ว",
-      socials: { instagram: "https://www.instagram.com/emmanuelemegha/", x: "" }
+      socials: { instagram: "https://www.instagram.com/emmanuelemegha/", x: "" },
+      ovr: 79,
+      cardPos: "ST",
+      natCode: "NED",
+      career: [{"year":"2020","code":"SPA","text":"เริ่มต้นกับ สปาร์ต้า ร็อตเตอร์ดัม"},{"year":"2022","code":"STU","text":"ย้ายสู่ สตวร์ม กราซ"},{"year":"2023","code":"STR","text":"ย้ายสู่ สตราสบูร์ก"},{"year":"2026","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "welbeck",
@@ -732,7 +861,12 @@ const CHELSEA_DATA = {
       stats: { apps: 6, goals: 0, assists: 0, cleanSheets: 1, rating: 7.1 },
       traits: ["ประสบการณ์พรีเมียร์ลีก", "พักบอลเก่ง", "ขยันเพรสซิ่ง"],
       bio: "ศูนย์หน้ามากประสบการณ์ที่ช่วยเติมมิติเกมรุก การเก็บบอลแดนหน้า และการเพรสซิ่งช่วยทีม",
-      socials: { instagram: "https://www.instagram.com/dannywelbeck/", x: "https://x.com/DannyWelbeck" }
+      socials: { instagram: "https://www.instagram.com/dannywelbeck/", x: "https://x.com/DannyWelbeck" },
+      ovr: 77,
+      cardPos: "ST",
+      natCode: "ENG",
+      signature: "images/signatures/welbeck.png",
+      career: [{"year":"2008","code":"MUN","text":"เริ่มต้นกับ แมนเชสเตอร์ ยูไนเต็ด"},{"year":"2014","code":"ARS","text":"ย้ายสู่ อาร์เซนอล"},{"year":"2020","code":"BHA","text":"ย้ายสู่ ไบรท์ตัน"},{"year":"2026","code":"CHE","text":"ย้ายสู่ เชลซี","current":true}]
     },
     {
       id: "mheuka",
@@ -750,7 +884,11 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ดาวยิงอะคาเดมี", "จบสกอร์ได้สองเท้า", "หาพื้นที่เก่ง"],
       bio: "กองหน้าดาวรุ่งอนาคตไกลจากอะคาเดมีเชลซีที่มีสัญชาตญาณการพังประตูยอดเยี่ยม",
-      socials: { instagram: "https://www.instagram.com/shim.mheuka/", x: "" }
+      socials: { instagram: "https://www.instagram.com/shim.mheuka/", x: "" },
+      ovr: 71,
+      cardPos: "ST",
+      natCode: "ENG",
+      career: [{"year":"2022","code":"CHE","text":"อะคาเดมี เชลซี (ค็อบแฮม)"},{"year":"2025","code":"CHE","text":"ขึ้นชุดใหญ่ เชลซี","current":true}]
     }
   ],
 
@@ -776,7 +914,11 @@ const CHELSEA_DATA = {
       stats: { apps: 1, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["ตัดลูกกลางอากาศ", "เซฟจังหวะสำคัญ", "ทีมชาติสเปน"],
       bio: "ผู้รักษาประตูชาวสเปนที่ถูกปล่อยยืมตัวไปเฝ้าเสาในศึกกัลโช่ เซเรีย อา กับโคโม่ ตลอดฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/robertsanchez_1/", x: "" }
+      socials: { instagram: "https://www.instagram.com/robertsanchez_1/", x: "" },
+      ovr: 79,
+      cardPos: "GK",
+      natCode: "ESP",
+      career: [{"year":"2018","code":"BHA","text":"เริ่มต้นกับ ไบรท์ตัน"},{"year":"2023","code":"CHE","text":"ย้ายสู่ เชลซี"},{"year":"2026","code":"COM","text":"ปล่อยยืมตัวไป โคโม่","current":true}]
     },
     {
       id: "jorgensen",
@@ -798,7 +940,11 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["ออกบอลด้วยเท้าแม่น", "ปฏิกิริยาไว", "ทีมชาติเดนมาร์ก"],
       bio: "ผู้รักษาประตูชาวเดนมาร์กที่ถูกส่งไปเก็บชั่วโมงบินต่อเนื่องในลีกเอิง ฝรั่งเศส กับสตราสบูร์ก",
-      socials: { instagram: "https://www.instagram.com/filipjorgensen1/", x: "" }
+      socials: { instagram: "https://www.instagram.com/filipjorgensen1/", x: "" },
+      ovr: 76,
+      cardPos: "GK",
+      natCode: "DEN",
+      career: [{"year":"2021","code":"VIL","text":"เริ่มต้นกับ บียาร์เรอัล"},{"year":"2024","code":"CHE","text":"ย้ายสู่ เชลซี"},{"year":"2026","code":"STR","text":"ปล่อยยืมตัวไป สตราสบูร์ก","current":true}]
     },
     {
       id: "badiashile",
@@ -820,7 +966,11 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.3 },
       traits: ["เซ็นเตอร์เท้าซ้ายร่างยักษ์", "ลูกกลางอากาศแกร่ง", "จ่ายบอลยาวดี"],
       bio: "เซ็นเตอร์แบ็กเท้าซ้ายชาวฝรั่งเศสที่ย้ายไปเล่นแบบยืมตัวกับนาโปลีในกัลโช่ เซเรีย อา ตลอดฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/benoit.badiashile/", x: "https://x.com/B_Badiashile" }
+      socials: { instagram: "https://www.instagram.com/benoit.badiashile/", x: "https://x.com/B_Badiashile" },
+      ovr: 78,
+      cardPos: "CB",
+      natCode: "FRA",
+      career: [{"year":"2018","code":"MON","text":"เริ่มต้นกับ อาแอส โมนาโก"},{"year":"2023","code":"CHE","text":"ย้ายสู่ เชลซี"},{"year":"2026","code":"NAP","text":"ปล่อยยืมตัวไป นาโปลี","current":true}]
     },
     {
       id: "sarr",
@@ -842,7 +992,11 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["ดาวรุ่งร่างสูง", "อ่านเกมนิ่ง", "ดวลลูกกลางอากาศ"],
       bio: "ปราการหลังดาวรุ่งชาวฝรั่งเศสที่ถูกปล่อยยืมตัวไปพัฒนาฝีเท้าในศึกลาลีกา สเปน กับเรอัล โซเซียดาด",
-      socials: { instagram: "https://www.instagram.com/sarr/", x: "" }
+      socials: { instagram: "https://www.instagram.com/sarr/", x: "" },
+      ovr: 74,
+      cardPos: "CB",
+      natCode: "FRA",
+      career: [{"year":"2023","code":"OL","text":"เริ่มต้นกับ โอลิมปิก ลียง"},{"year":"2024","code":"STR","text":"ย้ายสู่ สตราสบูร์ก"},{"year":"2025","code":"CHE","text":"ย้ายสู่ เชลซี"},{"year":"2026","code":"RSO","text":"ปล่อยยืมตัวไป เรอัล โซเซียดาด","current":true}]
     },
     {
       id: "essugo",
@@ -864,7 +1018,11 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["มิดฟิลด์ตัวตัดเกม", "พลังเหลือเฟือ", "ดาวรุ่งโปรตุเกส"],
       bio: "กองกลางตัวรับจอมขยันชาวโปรตุเกสที่ถูกส่งไปลงสนามอย่างสม่ำเสมอกับสตราสบูร์กในลีกเอิง ฝรั่งเศส",
-      socials: { instagram: "https://www.instagram.com/darioessugo6/", x: "" }
+      socials: { instagram: "https://www.instagram.com/darioessugo6/", x: "" },
+      ovr: 75,
+      cardPos: "CDM",
+      natCode: "POR",
+      career: [{"year":"2021","code":"SCP","text":"เริ่มต้นกับ สปอร์ติ้ง ลิสบอน"},{"year":"2025","code":"CHE","text":"ย้ายสู่ เชลซี"},{"year":"2026","code":"STR","text":"ปล่อยยืมตัวไป สตราสบูร์ก","current":true}]
     }
   ],
 
