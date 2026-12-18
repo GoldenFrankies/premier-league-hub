@@ -226,7 +226,11 @@ const SPURS_DATA = {
       stats: { apps: 15, goals: 0, assists: 0, cleanSheets: 6, rating: 7.5 },
       traits: ["ใช้เท้าบิลด์อัปเยี่ยม", "ปฏิกิริยาไว", "คุมกรอบเขตโทษนิ่ง"],
       bio: "ผู้รักษาประตูมือ 1 ชาวเช็กที่ตอบโจทย์ระบบบิลด์อัปจากแดนหลังของ โรแบร์โต้ เด แซร์บี้ ได้อย่างลงตัว",
-      socials: { instagram: "https://www.instagram.com/tondakinsky/", x: "" }
+      socials: { instagram: "https://www.instagram.com/tondakinsky/", x: "" },
+      ovr: 81,
+      cardPos: "GK",
+      natCode: "CZE",
+      career: [{"year":"2021","code":"SLA","text":"ย้ายร่วมทัพ สลาเวีย ปราก"},{"year":"2025","code":"TOT","text":"ย้ายสู่ ท็อตแน่ม ฮ็อทสเปอร์"},{"year":"2026","code":"TOT","text":"มือหนึ่งรุ่นใหม่ สเปอร์ส","current":true}]
     },
     {
       id: "dubravka",
@@ -245,7 +249,11 @@ const SPURS_DATA = {
       stats: { apps: 3, goals: 0, assists: 0, cleanSheets: 1, rating: 7.2 },
       traits: ["ประสบการณ์พรีเมียร์ลีกสูง", "เซฟลูกยิงระยะใกล้ดี", "สั่งการแนวรับ"],
       bio: "นายด่านจอมเก๋าทีมชาติสโลวาเกียที่ย้ายมาร่วมทัพซัมเมอร์ 2026 เพื่อเพิ่มความมั่นใจและประสบการณ์ให้กลุ่มผู้รักษาประตู",
-      socials: { instagram: "https://www.instagram.com/martindubravka/", x: "https://x.com/HecoDubravka" }
+      socials: { instagram: "https://www.instagram.com/martindubravka/", x: "https://x.com/HecoDubravka" },
+      ovr: 78,
+      cardPos: "GK",
+      natCode: "SVK",
+      career: [{"year":"2018","code":"NEW","text":"นายด่านจอมเซฟ นิวคาสเซิล"},{"year":"2022","code":"MUN","text":"ยืมตัว แมนฯ ยูไนเต็ด"},{"year":"2026","code":"TOT","text":"ย้ายเสริมเก๋า สเปอร์ส","current":true}]
     },
     {
       id: "austin",
@@ -264,7 +272,11 @@ const SPURS_DATA = {
       stats: { apps: 1, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ลูกหม้ออะคาเดมี", "คล่องแคล่ว", "โควต้าโฮมโกรว์น"],
       bio: "ผู้รักษาประตูผลผลิตจากอะคาเดมีของสโมสรที่พร้อมสแตนด์บายและช่วยยกระดับมาตรฐานการฝึกซ้อม",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 73,
+      cardPos: "GK",
+      natCode: "ENG",
+      career: [{"year":"2015","code":"TOT","text":"อะคาเดมี สเปอร์ส"},{"year":"2021","code":"ORL","text":"ยืมตัว ออร์แลนโด้ ซิตี้"},{"year":"2026","code":"TOT","text":"นายด่านสำรอง สเปอร์ส","current":true}]
     },
     {
       id: "gunter",
@@ -283,7 +295,11 @@ const SPURS_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ผู้รักษาประตูดาวรุ่ง", "ปฏิกิริยารวดเร็ว", "กล้าออกตัดบอล"],
       bio: "นายด่านดาวรุ่งชาวอังกฤษจากชุดเยาวชนสเปอร์สที่ถูกดันขึ้นมาซ้อมร่วมกับทีมชุดใหญ่",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 68,
+      cardPos: "GK",
+      natCode: "ENG",
+      career: [{"year":"2016","code":"TOT","text":"อะคาเดมี สเปอร์ส"},{"year":"2023","code":"TOT","text":"มือหนึ่งชุด U21 สเปอร์ส"},{"year":"2026","code":"TOT","text":"นายด่านดาวรุ่ง สเปอร์ส","current":true}]
     },
 
     // ================= กองหลัง (DEF - 8 คน) =================
@@ -304,7 +320,11 @@ const SPURS_DATA = {
       stats: { apps: 13, goals: 0, assists: 4, cleanSheets: 4, rating: 7.6 },
       traits: ["เปิดบอลแม่นยำ", "ความฟิตสูง", "ความเป็นผู้นำ"],
       bio: "แบ็กซ้ายกัปตันทีมชาติสกอตแลนด์ที่ย้ายมาร่วมทีมแบบไร้ค่าตัวช่วงซัมเมอร์ 2026 และสร้างผลงานแอสซิสต์ได้อย่างต่อเนื่อง",
-      socials: { instagram: "https://www.instagram.com/andyrobertson94/", x: "https://x.com/andrewrobertso5" }
+      socials: { instagram: "https://www.instagram.com/andyrobertson94/", x: "https://x.com/andrewrobertso5" },
+      ovr: 83,
+      cardPos: "LB",
+      natCode: "SCO",
+      career: [{"year":"2014","code":"HUL","text":"แจ้งเกิด ฮัลล์ ซิตี้"},{"year":"2017","code":"LIV","text":"กวาดแชมป์พรีเมียร์-UCL ลิเวอร์พูล"},{"year":"2026","code":"TOT","text":"ย้ายเสริมเก๋า สเปอร์ส","current":true}]
     },
     {
       id: "adarabioyo",
@@ -323,7 +343,11 @@ const SPURS_DATA = {
       stats: { apps: 4, goals: 0, assists: 0, cleanSheets: 1, rating: 7.1 },
       traits: ["ลูกกลางอากาศแกร่ง", "จ่ายบอลทะลุช่องดี", "รูปร่างสูงใหญ่"],
       bio: "ปราการหลังร่างยักษ์ชาวอังกฤษที่ย้ายมาเสริมความแข็งแกร่งในลูกกลางอากาศและการออกบอลจากแนวรับ",
-      socials: { instagram: "https://www.instagram.com/tosin/", x: "" }
+      socials: { instagram: "https://www.instagram.com/tosin/", x: "" },
+      ovr: 81,
+      cardPos: "CB",
+      natCode: "ENG",
+      career: [{"year":"2020","code":"FUL","text":"แกนหลักแนวรับ ฟูแล่ม"},{"year":"2024","code":"CHE","text":"ย้ายร่วมทัพ เชลซี"},{"year":"2026","code":"TOT","text":"ย้ายเสริมแนวรับ สเปอร์ส","current":true}]
     },
     {
       id: "senesi",
@@ -342,7 +366,11 @@ const SPURS_DATA = {
       stats: { apps: 8, goals: 0, assists: 0, cleanSheets: 2, rating: 7.3 },
       traits: ["เข้าสกัดดุดัน", "เท้าซ้ายวางบอลยาวดี", "อ่านเกมเก่ง"],
       bio: "เซ็นเตอร์แบ็กเท้าซ้ายชาวอาร์เจนตินาที่ย้ายมาเสริมสมดุลแผงหลังและช่วยขึ้นเกมจากฝั่งซ้าย",
-      socials: { instagram: "https://www.instagram.com/marcosenesi/", x: "https://x.com/senesimarcos" }
+      socials: { instagram: "https://www.instagram.com/marcosenesi/", x: "https://x.com/senesimarcos" },
+      ovr: 82,
+      cardPos: "CB",
+      natCode: "ARG",
+      career: [{"year":"2019","code":"FEY","text":"แนวรับตัวหลัก เฟเยนูร์ด"},{"year":"2022","code":"BOU","text":"เซ็นเตอร์จอมแกร่ง บอร์นมัธ"},{"year":"2026","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส","current":true}]
     },
     {
       id: "vanhecke",
@@ -361,7 +389,11 @@ const SPURS_DATA = {
       stats: { apps: 15, goals: 2, assists: 0, cleanSheets: 6, rating: 7.7 },
       traits: ["ศิษย์เอก เด แซร์บี้", "บิลด์อัปแม่นยำ", "ดวลตัวต่อตัวแกร่ง"],
       bio: "ปราการหลังทีมชาติเนเธอร์แลนด์ที่กลับมาร่วมงานกับ โรแบร์โต้ เด แซร์บี้ อีกครั้ง เป็นหัวใจสำคัญในการขึ้นเกมจากแดนหลัง",
-      socials: { instagram: "https://www.instagram.com/jpvanhecke/", x: "" }
+      socials: { instagram: "https://www.instagram.com/jpvanhecke/", x: "" },
+      ovr: 84,
+      cardPos: "CB",
+      natCode: "NED",
+      career: [{"year":"2021","code":"BLB","text":"แข้งยอดเยี่ยม แบล็คเบิร์น"},{"year":"2023","code":"BHA","text":"หัวใจแนวรับ ไบรท์ตัน"},{"year":"2026","code":"TOT","text":"ย้ายเสริมเซ็นเตอร์ สเปอร์ส","current":true}]
     },
     {
       id: "udogie",
@@ -380,7 +412,11 @@ const SPURS_DATA = {
       stats: { apps: 7, goals: 0, assists: 0, cleanSheets: 2, rating: 7.2 },
       traits: ["พาบอลตะลุยดี", "แข็งแกร่ง", "อินเวิร์ตเข้ากลางได้"],
       bio: "แบ็กซ้ายพลังม้าทีมชาติอิตาลีที่มีทั้งความเร็วและความแข็งแกร่ง เติมเกมรุกริมเส้นได้อย่างอันตราย",
-      socials: { instagram: "https://www.instagram.com/destinyudogie/", x: "" }
+      socials: { instagram: "https://www.instagram.com/destinyudogie/", x: "" },
+      ovr: 84,
+      cardPos: "LB",
+      natCode: "ITA",
+      career: [{"year":"2021","code":"UDI","text":"แจ้งเกิด อูดิเนเซ่"},{"year":"2023","code":"TOT","text":"ยึดแบ็กซ้ายตัวจริง สเปอร์ส"},{"year":"2026","code":"TOT","text":"แบ็กซ้ายจอมบุก สเปอร์ส","current":true}]
     },
     {
       id: "porro",
@@ -399,7 +435,11 @@ const SPURS_DATA = {
       stats: { apps: 10, goals: 0, assists: 1, cleanSheets: 3, rating: 7.4 },
       traits: ["ครอสบอลโค้งคม", "ยิงไกลอันตราย", "ลูกตั้งเตะดี"],
       bio: "แบ็กขวาเกมรุกทีมชาติสเปนที่โดดเด่นเรื่องการเปิดบอลและการสอดขึ้นมายิงไกลหน้ากรอบเขตโทษ",
-      socials: { instagram: "https://www.instagram.com/pedroporro29_/", x: "" }
+      socials: { instagram: "https://www.instagram.com/pedroporro29_/", x: "" },
+      ovr: 86,
+      cardPos: "RB",
+      natCode: "ESP",
+      career: [{"year":"2020","code":"SCP","text":"แชมป์ลีกกับ สปอร์ติ้ง ลิสบอน"},{"year":"2023","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"แบ็กขวาจอมแอสซิสต์ สเปอร์ส","current":true}]
     },
     {
       id: "davies",
@@ -418,7 +458,11 @@ const SPURS_DATA = {
       stats: { apps: 4, goals: 1, assists: 0, cleanSheets: 1, rating: 7.1 },
       traits: ["เล่นได้ทั้ง CB/LB", "ยืนตำแหน่งฉลาด", "พี่ใหญ่ในทีม"],
       bio: "กองหลังจอมเก๋าทีมชาติเวลส์ที่อยู่รับใช้สโมสรมายาวนาน เล่นได้ทั้งเซ็นเตอร์ฝั่งซ้ายและแบ็กซ้ายอย่างไว้ใจได้",
-      socials: { instagram: "https://www.instagram.com/bendavies33/", x: "https://x.com/Ben_Davies33" }
+      socials: { instagram: "https://www.instagram.com/bendavies33/", x: "https://x.com/Ben_Davies33" },
+      ovr: 78,
+      cardPos: "CB",
+      natCode: "WAL",
+      career: [{"year":"2012","code":"SWA","text":"แชมป์ลีกคัพ สวอนซี"},{"year":"2014","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"แนวรับลูกหม้อจอมเก๋า สเปอร์ส","current":true}]
     },
     {
       id: "vandeven",
@@ -437,7 +481,11 @@ const SPURS_DATA = {
       stats: { apps: 13, goals: 0, assists: 0, cleanSheets: 5, rating: 7.6 },
       traits: ["สปีดเร็วที่สุดในลีก", "ตามเก็บงานพื้นที่หลังไลน์", "เข้าสกัดแม่น"],
       bio: "เซ็นเตอร์แบ็กเจ้าของสถิติความเร็วระดับท็อปของพรีเมียร์ลีก ช่วยให้สเปอร์สสามารถดันไลน์เกมรับสูงได้อย่างมั่นใจ",
-      socials: { instagram: "https://www.instagram.com/mickyvdven/", x: "" }
+      socials: { instagram: "https://www.instagram.com/mickyvdven/", x: "" },
+      ovr: 90,
+      cardPos: "CB",
+      natCode: "NED",
+      career: [{"year":"2021","code":"WOB","text":"แจ้งเกิด โวล์ฟสบวร์ก"},{"year":"2023","code":"TOT","text":"แข้งยอดเยี่ยมแห่งปี สเปอร์ส"},{"year":"2026","code":"TOT","text":"เซ็นเตอร์ความเร็วแสง สเปอร์ส","current":true}]
     },
 
     // ================= กองกลาง (MID - 10 คน) =================
@@ -458,7 +506,11 @@ const SPURS_DATA = {
       stats: { apps: 5, goals: 1, assists: 1, cleanSheets: 0, rating: 7.4 },
       traits: ["เทคนิคแพรวพราว", "พลิกบอลในพื้นที่แคบ", "วิสัยทัศน์สร้างสรรค์"],
       bio: "เพลย์เมกเกอร์หมายเลข 7 ทีมชาติเนเธอร์แลนด์ที่เต็มไปด้วยทักษะการเลี้ยงบอลและความคิดสร้างสรรค์ในพื้นที่สุดท้าย",
-      socials: { instagram: "https://www.instagram.com/xavisimons/", x: "https://x.com/xavisimons" }
+      socials: { instagram: "https://www.instagram.com/xavisimons/", x: "https://x.com/xavisimons" },
+      ovr: 88,
+      cardPos: "CAM",
+      natCode: "NED",
+      career: [{"year":"2022","code":"PSV","text":"ดาวซัลโวเอเรดิวิซี่ พีเอสวี"},{"year":"2023","code":"RBL","text":"จอมทัพตัวเก่ง แอร์เบ ไลป์ซิก"},{"year":"2025","code":"TOT","text":"เพลย์เมกเกอร์ สเปอร์ส","current":true}]
     },
     {
       id: "gallagher",
@@ -477,7 +529,11 @@ const SPURS_DATA = {
       stats: { apps: 11, goals: 1, assists: 0, cleanSheets: 2, rating: 7.3 },
       traits: ["เพรสซิ่งไม่มีหมด", "สอดเข้ากรอบเขตโทษ", "ขยันไล่บอล"],
       bio: "มิดฟิลด์พลังงานสูงทีมชาติอังกฤษที่ช่วยเติมความดุดันในการไล่เพรสซิ่งและขับเคลื่อนเกมแดนกลาง",
-      socials: { instagram: "https://www.instagram.com/conorgallagher92/", x: "" }
+      socials: { instagram: "https://www.instagram.com/conorgallagher92/", x: "" },
+      ovr: 84,
+      cardPos: "CM",
+      natCode: "ENG",
+      career: [{"year":"2021","code":"CRY","text":"แข้งยอดเยี่ยม คริสตัล พาเลซ"},{"year":"2024","code":"ATM","text":"ลุยลาลีกากับ แอตฯ มาดริด"},{"year":"2026","code":"TOT","text":"มิดฟิลด์จอมขยัน สเปอร์ส","current":true}]
     },
     {
       id: "maddison",
@@ -496,7 +552,11 @@ const SPURS_DATA = {
       stats: { apps: 10, goals: 3, assists: 1, cleanSheets: 3, rating: 7.7 },
       traits: ["จ่ายคีย์พาสคม", "ฟรีคิกอันตราย", "คุมจังหวะเกมรุก"],
       bio: "จอมทัพหมายเลข 10 ผู้เป็นมันสมองในเกมรุกของไก่เดือยทอง ทั้งการจ่ายบอลทะลุช่องและการสอดขึ้นมายิงประตู",
-      socials: { instagram: "https://www.instagram.com/madders/", x: "https://x.com/Madders10" }
+      socials: { instagram: "https://www.instagram.com/madders/", x: "https://x.com/Madders10" },
+      ovr: 87,
+      cardPos: "CAM",
+      natCode: "ENG",
+      career: [{"year":"2018","code":"LEI","text":"จอมทัพแชมป์ FA Cup เลสเตอร์"},{"year":"2023","code":"TOT","text":"สวมเบอร์ 10 รองกัปตัน สเปอร์ส"},{"year":"2026","code":"TOT","text":"จอมปั้นเกม สเปอร์ส","current":true}]
     },
     {
       id: "gray",
@@ -515,7 +575,11 @@ const SPURS_DATA = {
       stats: { apps: 14, goals: 1, assists: 0, cleanSheets: 3, rating: 7.4 },
       traits: ["สารพัดประโยชน์", "นิ่งเกินวัย", "แก้เพรสซิ่งดี"],
       bio: "ดาวรุ่งพรสวรรค์สูงชาวอังกฤษที่เล่นได้ทั้งกองกลางและแนวรับ ก้าวขึ้นมาเป็นแกนหลักคนสำคัญของทีมในวัยเพียง 20 ปี",
-      socials: { instagram: "https://www.instagram.com/archie.gray06/", x: "" }
+      socials: { instagram: "https://www.instagram.com/archie.gray06/", x: "" },
+      ovr: 81,
+      cardPos: "CDM",
+      natCode: "ENG",
+      career: [{"year":"2023","code":"LEE","text":"ดาวรุ่งยอดเยี่ยมแชมเปียนชิพ ลีดส์"},{"year":"2024","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"มิดฟิลด์สารพัดประโยชน์ สเปอร์ส","current":true}]
     },
     {
       id: "bergvall",
@@ -534,7 +598,11 @@ const SPURS_DATA = {
       stats: { apps: 8, goals: 1, assists: 0, cleanSheets: 1, rating: 7.2 },
       traits: ["พาบอลขึ้นหน้าเนียน", "คล่องตัว", "พลังหนุ่มเต็มเปี่ยม"],
       bio: "มิดฟิลด์ดาวรุ่งทีมชาติสวีเดนที่มีทักษะการครองบอลสง่างามและความกล้าเล่นในเกมใหญ่",
-      socials: { instagram: "https://www.instagram.com/lucasbergvall/", x: "" }
+      socials: { instagram: "https://www.instagram.com/lucasbergvall/", x: "" },
+      ovr: 82,
+      cardPos: "CM",
+      natCode: "SWE",
+      career: [{"year":"2023","code":"DJU","text":"แจ้งเกิด เยอร์การ์เด้น"},{"year":"2024","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"ห้องเครื่องอนาคตไกล สเปอร์ส","current":true}]
     },
     {
       id: "tonali",
@@ -553,7 +621,11 @@ const SPURS_DATA = {
       stats: { apps: 14, goals: 0, assists: 1, cleanSheets: 5, rating: 7.6 },
       traits: ["คุมจังหวะแดนกลาง", "ตัดเกมเด็ดขาด", "วางบอลยาวแม่น"],
       bio: "มิดฟิลด์ระดับท็อปทีมชาติอิตาลีที่เป็นการเสริมทัพครั้งใหญ่ในซัมเมอร์ 2026 คอยคุมจังหวะและตัดเกมหน้าแผงหลัง",
-      socials: { instagram: "https://www.instagram.com/sandrotonali/", x: "" }
+      socials: { instagram: "https://www.instagram.com/sandrotonali/", x: "" },
+      ovr: 88,
+      cardPos: "CDM",
+      natCode: "ITA",
+      career: [{"year":"2020","code":"ACM","text":"แชมป์เซเรีย อา เอซี มิลาน"},{"year":"2023","code":"NEW","text":"ห้องเครื่องตัวหลัก นิวคาสเซิล"},{"year":"2026","code":"TOT","text":"ย้ายบิ๊กดีลคุมแดนกลาง สเปอร์ส","current":true}]
     },
     {
       id: "fernandes",
@@ -572,7 +644,11 @@ const SPURS_DATA = {
       stats: { apps: 11, goals: 0, assists: 1, cleanSheets: 5, rating: 7.4 },
       traits: ["เชื่อมเกมลื่นไหล", "พลังงานเหลือล้น", "แท็กเกิลแม่น"],
       bio: "กองกลางดาวรุ่งทีมชาติโปรตุเกสเจ้าของค่าตัวก้อนโตในซัมเมอร์ 2026 ที่เข้ามายกระดับการเคลื่อนที่และการครองบอลแดนกลาง",
-      socials: { instagram: "https://www.instagram.com/mateus.fernandes82/", x: "" }
+      socials: { instagram: "https://www.instagram.com/mateus.fernandes82/", x: "" },
+      ovr: 80,
+      cardPos: "CM",
+      natCode: "POR",
+      career: [{"year":"2022","code":"SCP","text":"ขึ้นชุดใหญ่ สปอร์ติ้ง ลิสบอน"},{"year":"2024","code":"SOU","text":"แจ้งเกิดพรีเมียร์ลีก เซาแธมป์ตัน"},{"year":"2026","code":"TOT","text":"ย้ายเสริมแดนกลาง สเปอร์ส","current":true}]
     },
     {
       id: "bentancur",
@@ -591,7 +667,11 @@ const SPURS_DATA = {
       stats: { apps: 11, goals: 0, assists: 0, cleanSheets: 3, rating: 7.3 },
       traits: ["คุมพื้นที่ฉลาด", "จ่ายบอลนิ่ง", "ดวลกลางสนามแกร่ง"],
       bio: "มิดฟิลด์จอมเก๋าทีมชาติอุรุกวัยที่มีความนิ่งในการออกบอลและช่วยเชื่อมเกมรับสู่เกมรุกได้อย่างลงตัว",
-      socials: { instagram: "https://www.instagram.com/rodrigo_bentancur/", x: "" }
+      socials: { instagram: "https://www.instagram.com/rodrigo_bentancur/", x: "" },
+      ovr: 82,
+      cardPos: "CM",
+      natCode: "URU",
+      career: [{"year":"2017","code":"JUV","text":"คว้าแชมป์เซเรีย อา ยูเวนตุส"},{"year":"2022","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"มิดฟิลด์จอมเก๋า สเปอร์ส","current":true}]
     },
     {
       id: "olusesi",
@@ -610,7 +690,11 @@ const SPURS_DATA = {
       stats: { apps: 1, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ผลผลิตอะคาเดมี", "คล่องแคล่ว", "จ่ายบอลไว"],
       bio: "มิดฟิลด์ดาวรุ่งจากอะคาเดมีสเปอร์สที่มีความคล่องตัวและได้รับโอกาสเก็บเกี่ยวประสบการณ์กับทีมชุดใหญ่",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 71,
+      cardPos: "CM",
+      natCode: "ENG",
+      career: [{"year":"2016","code":"TOT","text":"อะคาเดมี สเปอร์ส"},{"year":"2025","code":"TOT","text":"ประเดิมชุดใหญ่ สเปอร์ส"},{"year":"2026","code":"TOT","text":"มิดฟิลด์ดาวรุ่ง สเปอร์ส","current":true}]
     },
     {
       id: "williamsbarnett",
@@ -629,7 +713,11 @@ const SPURS_DATA = {
       stats: { apps: 7, goals: 1, assists: 1, cleanSheets: 1, rating: 7.3 },
       traits: ["เพชรเม็ดงามอะคาเดมี", "กล้าเลี้ยงกินตัว", "ยิงไกลเฉียบ"],
       bio: "ดาวรุ่งพุ่งแรงวัย 18 ปีที่ก้าวขึ้นมาจากอะคาเดมีในฤดูกาล 2026/27 และสร้างความตื่นตาตื่นใจด้วยผลงานทั้งยิงและแอสซิสต์",
-      socials: { instagram: "https://www.instagram.com/luca_lb10/", x: "" }
+      socials: { instagram: "https://www.instagram.com/luca_lb10/", x: "" },
+      ovr: 70,
+      cardPos: "CAM",
+      natCode: "ENG",
+      career: [{"year":"2017","code":"TOT","text":"อะคาเดมี สเปอร์ส"},{"year":"2025","code":"TOT","text":"ดาวรุ่งเด่นชุดเยาวชน สเปอร์ส"},{"year":"2026","code":"TOT","text":"ตัวรุกดาวรุ่ง สเปอร์ส","current":true}]
     },
 
     // ================= ปีก (WNG - 5 คน) =================
@@ -650,7 +738,11 @@ const SPURS_DATA = {
       stats: { apps: 7, goals: 0, assists: 1, cleanSheets: 2, rating: 7.2 },
       traits: ["สเต็ปแซมบ้าพริ้ว", "ดวล 1 ต่อ 1 เยี่ยม", "ครอสตัดหลังคม"],
       bio: "ปีกจอมเทคนิคทีมชาติบราซิลที่ย้ายมาเสริมมิติเกมริมเส้นให้ทัพไก่เดือยทองในฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/savinho/", x: "" }
+      socials: { instagram: "https://www.instagram.com/savinho/", x: "" },
+      ovr: 85,
+      cardPos: "RW",
+      natCode: "BRA",
+      career: [{"year":"2023","code":"GIR","text":"พา จีโรน่า ลุย UCL"},{"year":"2024","code":"MCI","text":"ย้ายร่วมทัพ แมนเชสเตอร์ ซิตี้"},{"year":"2026","code":"TOT","text":"ย้ายเสริมแนวรุก สเปอร์ส","current":true}]
     },
     {
       id: "kudus",
@@ -669,7 +761,11 @@ const SPURS_DATA = {
       stats: { apps: 13, goals: 1, assists: 3, cleanSheets: 5, rating: 7.6 },
       traits: ["เลี้ยงกินตัวระดับท็อป", "แข็งแกร่งเบียดไม่ล้ม", "ตัดเข้าในยิงคม"],
       bio: "แนวรุกทีมชาติกานาที่มีบาลานซ์ร่างกายสุดแกร่งและทักษะการเลี้ยงบอลทะลวงแนวรับคู่แข่งได้อย่างน่าเกรงขาม",
-      socials: { instagram: "https://www.instagram.com/kudus_mohammed/", x: "https://x.com/KudusMohammedGH" }
+      socials: { instagram: "https://www.instagram.com/kudus_mohammed/", x: "https://x.com/KudusMohammedGH" },
+      ovr: 86,
+      cardPos: "RW",
+      natCode: "GHA",
+      career: [{"year":"2020","code":"AJA","text":"แชมป์ลีกกับ อาแจ็กซ์"},{"year":"2023","code":"WHU","text":"จอมเลื้อยตัวเก่ง เวสต์แฮม"},{"year":"2025","code":"TOT","text":"ตัวรุกอันตราย สเปอร์ส","current":true}]
     },
     {
       id: "kulusevski",
@@ -688,7 +784,11 @@ const SPURS_DATA = {
       stats: { apps: 5, goals: 0, assists: 1, cleanSheets: 0, rating: 7.3 },
       traits: ["บังบอลเหนียวแน่น", "สร้างสรรค์โอกาส", "ขยันช่วยเกมรับ"],
       bio: "ตัวรุกเท้าซ้ายทีมชาติสวีเดนที่สามารถเล่นได้ทั้งปีกขวาและมิดฟิลด์ตัวรุก สร้างโอกาสให้เพื่อนร่วมทีมได้อย่างสม่ำเสมอ",
-      socials: { instagram: "https://www.instagram.com/dejan.k10/", x: "" }
+      socials: { instagram: "https://www.instagram.com/dejan.k10/", x: "" },
+      ovr: 87,
+      cardPos: "RW",
+      natCode: "SWE",
+      career: [{"year":"2020","code":"JUV","text":"ย้ายร่วมทัพ ยูเวนตุส"},{"year":"2022","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"แนวรุกจอมสร้างสรรค์ สเปอร์ส","current":true}]
     },
     {
       id: "mudryk",
@@ -707,7 +807,11 @@ const SPURS_DATA = {
       stats: { apps: 2, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["สปีดต้นจัดจ้าน", "สวนกลับเร็ว", "ยิงไกลหนัก"],
       bio: "ปีกความเร็วสูงทีมชาติยูเครนที่เข้ามาเพิ่มอาวุธในจังหวะสวนกลับเร็วและการโจมตีพื้นที่ด้านหลังแนวรับคู่แข่ง",
-      socials: { instagram: "https://www.instagram.com/mmudryk10/", x: "" }
+      socials: { instagram: "https://www.instagram.com/mmudryk10/", x: "" },
+      ovr: 80,
+      cardPos: "LW",
+      natCode: "UKR",
+      career: [{"year":"2021","code":"SHK","text":"แจ้งเกิด UCL ชัคตาร์ โดเน็ตส์ก"},{"year":"2023","code":"CHE","text":"ย้ายร่วมทัพ เชลซี"},{"year":"2026","code":"TOT","text":"ย้ายเสริมปีกซ้าย สเปอร์ส","current":true}]
     },
     {
       id: "odobert",
@@ -726,7 +830,11 @@ const SPURS_DATA = {
       stats: { apps: 3, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["คล่องตัวสูง", "เล่นได้ทั้งสองฝั่ง", "จี้แนวรับเก่ง"],
       bio: "ปีกดาวรุ่งชาวฝรั่งเศสที่มีความเร็วและความคล่องตัวสูง สามารถสลับเล่นได้ทั้งริมเส้นฝั่งซ้ายและฝั่งขวา",
-      socials: { instagram: "https://www.instagram.com/wilson.odobert/", x: "" }
+      socials: { instagram: "https://www.instagram.com/wilson.odobert/", x: "" },
+      ovr: 79,
+      cardPos: "LW",
+      natCode: "FRA",
+      career: [{"year":"2022","code":"TRO","text":"แจ้งเกิดลีกเอิง ทรัวส์"},{"year":"2023","code":"BUR","text":"ลุยพรีเมียร์ลีก เบิร์นลีย์"},{"year":"2024","code":"TOT","text":"ปีกซ้ายความเร็วสูง สเปอร์ส","current":true}]
     },
 
     // ================= กองหน้า (FWD - 4 คน) =================
@@ -747,7 +855,11 @@ const SPURS_DATA = {
       stats: { apps: 4, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ลูกโหม่งอันตราย", "ใจสู้ไม่ยอมแพ้", "เพรสซิ่งแดนหน้า"],
       bio: "กองหน้าหมายเลข 9 ชาวบราซิลที่มีความดุดันในการเข้าทำในกรอบเขตโทษและการไล่บีบแนวรับคู่แข่ง",
-      socials: { instagram: "https://www.instagram.com/richarlison/", x: "https://x.com/richarlison97" }
+      socials: { instagram: "https://www.instagram.com/richarlison/", x: "https://x.com/richarlison97" },
+      ovr: 81,
+      cardPos: "ST",
+      natCode: "BRA",
+      career: [{"year":"2018","code":"EVE","text":"ดาวยิงตัวหลัก เอฟเวอร์ตัน"},{"year":"2022","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"กองหน้าจอมทุ่มเท สเปอร์ส","current":true}]
     },
     {
       id: "tel",
@@ -766,7 +878,11 @@ const SPURS_DATA = {
       stats: { apps: 10, goals: 1, assists: 0, cleanSheets: 3, rating: 7.2 },
       traits: ["จบสกอร์เฉียบคม", "ความเร็วสูง", "เล่นได้ทุกตำแหน่งแดนหน้า"],
       bio: "ดาวยิงอนาคตไกลชาวฝรั่งเศสหมายเลข 11 ที่มีความเร็วและสัญชาตญาณการจบสกอร์ที่เฉียบขาด",
-      socials: { instagram: "https://www.instagram.com/m.tel14/", x: "" }
+      socials: { instagram: "https://www.instagram.com/m.tel14/", x: "" },
+      ovr: 82,
+      cardPos: "ST",
+      natCode: "FRA",
+      career: [{"year":"2022","code":"BAY","text":"ย้ายร่วมทัพ บาเยิร์น มิวนิค"},{"year":"2025","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"ดาวยิงอนาคตไกล สเปอร์ส","current":true}]
     },
     {
       id: "solanke",
@@ -785,7 +901,11 @@ const SPURS_DATA = {
       stats: { apps: 12, goals: 2, assists: 1, cleanSheets: 4, rating: 7.5 },
       traits: ["พักบอลเชื่อมเกมเยี่ยม", "เพรสซิ่งแดนหน้า", "จบสกอร์ในกรอบคม"],
       bio: "ศูนย์หน้าตัวเป้าชาวอังกฤษที่เป็นศูนย์กลางในการพักบอลเชื่อมเกมและช่วยไล่เพรสซิ่งตั้งแต่แดนบน",
-      socials: { instagram: "https://www.instagram.com/solanke/", x: "https://x.com/DomSolanke" }
+      socials: { instagram: "https://www.instagram.com/solanke/", x: "https://x.com/DomSolanke" },
+      ovr: 85,
+      cardPos: "ST",
+      natCode: "ENG",
+      career: [{"year":"2019","code":"BOU","text":"ดาวยิงตัวเก่ง บอร์นมัธ"},{"year":"2024","code":"TOT","text":"ย้ายสถิติสโมสร สเปอร์ส"},{"year":"2026","code":"TOT","text":"หัวหอกเบอร์ 9 สเปอร์ส","current":true}]
     },
     {
       id: "marmoush",
@@ -804,7 +924,11 @@ const SPURS_DATA = {
       stats: { apps: 13, goals: 1, assists: 1, cleanSheets: 6, rating: 7.4 },
       traits: ["สปีดจัดจ้าน", "ฟรีคิกและยิงไกลคม", "ขยับหาช่องฉลาด"],
       bio: "แนวรุกทีมชาติอียิปต์ที่ย้ายมาร่วมทัพในซัมเมอร์ 2026 เพิ่มความอันตรายทั้งการวิ่งทะลุช่องและลูกตั้งเตะ",
-      socials: { instagram: "https://www.instagram.com/marmoush/", x: "" }
+      socials: { instagram: "https://www.instagram.com/marmoush/", x: "" },
+      ovr: 90,
+      cardPos: "ST",
+      natCode: "EGY",
+      career: [{"year":"2023","code":"SGE","text":"ระเบิดฟอร์มบุนเดสลีกา แฟร้งค์เฟิร์ต"},{"year":"2025","code":"MCI","text":"ย้ายบิ๊กดีลสู่ แมนเชสเตอร์ ซิตี้"},{"year":"2026","code":"TOT","text":"ซูเปอร์สตาร์แนวรุก สเปอร์ส","current":true}]
     }
   ],
 
@@ -830,7 +954,11 @@ const SPURS_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["ปฏิกิริยาเซฟลูกยาก", "พุ่งปัดรวดเร็ว", "สวีปเปอร์คีปเปอร์"],
       bio: "ผู้รักษาประตูทีมชาติอิตาลีที่ถูกปล่อยยืมตัวไปเฝ้าเสาให้ยูเวนตุสในศึกกัลโช่ เซเรีย อา ฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/guglielmovicario/", x: "" }
+      socials: { instagram: "https://www.instagram.com/guglielmovicario/", x: "" },
+      ovr: 84,
+      cardPos: "GK",
+      natCode: "ITA",
+      career: [{"year":"2021","code":"EMP","text":"จอมเซฟเซเรีย อา เอ็มโปลี"},{"year":"2023","code":"TOT","text":"มือหนึ่ง สเปอร์ส"},{"year":"2026","code":"JUV","text":"ย้ายยืมตัว ยูเวนตุส","current":true}]
     },
     {
       id: "sarr",
@@ -852,7 +980,11 @@ const SPURS_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["วิ่งครอบคลุมพื้นที่", "ตัดบอลแดนกลาง", "ยิงไกลดี"],
       bio: "กองกลางบ็อกซ์ทูบ็อกซ์ทีมชาติเซเนกัลที่ออกไปเก็บประสบการณ์ในอิตาลีกับยูเวนตุสด้วยสัญญายืมตัว",
-      socials: { instagram: "https://www.instagram.com/pape/", x: "" }
+      socials: { instagram: "https://www.instagram.com/pape/", x: "" },
+      ovr: 82,
+      cardPos: "CM",
+      natCode: "SEN",
+      career: [{"year":"2020","code":"MET","text":"แจ้งเกิดลีกเอิง เม็ตซ์"},{"year":"2022","code":"TOT","text":"กองกลางพลังงานสูง สเปอร์ส"},{"year":"2026","code":"JUV","text":"ย้ายยืมตัว ยูเวนตุส","current":true}]
     },
     {
       id: "moore",
@@ -874,7 +1006,11 @@ const SPURS_DATA = {
       stats: { apps: 2, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["วันเดอร์คิดสเปอร์ส", "เลี้ยงกินตัวพริ้ว", "กล้าเล่นไม่กลัวรุ่นใหญ่"],
       bio: "ดาวรุ่งพรสวรรค์สูงผลผลิตจากอะคาเดมีที่ถูกปล่อยยืมตัวไปเก็บชั่วโมงบินในลีกเยอรมนีกับ เอฟเซ โคโลญจน์",
-      socials: { instagram: "https://www.instagram.com/mikeymoore_10/", x: "https://x.com/mikeymoore_10" }
+      socials: { instagram: "https://www.instagram.com/mikeymoore_10/", x: "https://x.com/mikeymoore_10" },
+      ovr: 77,
+      cardPos: "LW",
+      natCode: "ENG",
+      career: [{"year":"2015","code":"TOT","text":"อะคาเดมี สเปอร์ส"},{"year":"2024","code":"TOT","text":"แข้งอายุน้อยสุดพรีเมียร์ลีก สเปอร์ส"},{"year":"2026","code":"KOE","text":"ย้ายยืมตัว เอฟซี โคโลญจน์","current":true}]
     },
     {
       id: "souza",
@@ -896,7 +1032,11 @@ const SPURS_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["แบ็กซ้ายเกมรุก", "เติมเกมไว", "ครอสบอลแม่น"],
       bio: "แบ็กซ้ายดาวรุ่งชาวบราซิลที่ย้ายจากซานโตสเมื่อต้นปี 2026 และถูกส่งไปพัฒนาฝีเท้ากับ เอฟซี ปอร์โต้ ในโปรตุเกส",
-      socials: { instagram: "https://www.instagram.com/jjoaosouza6/", x: "" }
+      socials: { instagram: "https://www.instagram.com/jjoaosouza6/", x: "" },
+      ovr: 75,
+      cardPos: "LB",
+      natCode: "BRA",
+      career: [{"year":"2024","code":"SAN","text":"แจ้งเกิด ซานโตส"},{"year":"2025","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"POR","text":"ย้ายยืมตัว ปอร์โต้","current":true}]
     }
   ],
 

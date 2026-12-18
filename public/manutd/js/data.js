@@ -221,7 +221,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["ปฏิกิริยาไว", "ยืนตำแหน่งนิ่ง", "เปิดบอลแม่น"],
       bio: "ผู้รักษาประตูทีมชาติเบลเยียมที่ย้ายมารับหน้าที่มือ 1 ของทัพปีศาจแดง โดดเด่นด้านการเซฟลูกยิงระยะเผาขนและการคุมพื้นที่กรอบเขตโทษ",
-      socials: { instagram: "https://www.instagram.com/senne_lammens/", x: "" }
+      socials: { instagram: "https://www.instagram.com/senne_lammens/", x: "" },
+      ovr: 81,
+      cardPos: "GK",
+      natCode: "BEL",
+      career: [{"year":"2021","code":"BRU","text":"ขึ้นชุดใหญ่ คลับ บรูช"},{"year":"2023","code":"ANT","text":"มือหนึ่ง รอยัล อันท์เวิร์ป"},{"year":"2025","code":"MUN","text":"เฝ้าเสา แมนเชสเตอร์ ยูไนเต็ด","current":true}]
     },
     {
       id: "darlow",
@@ -240,7 +244,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["ประสบการณ์พรีเมียร์ลีก", "ดวลลูกกลางอากาศดี", "สื่อสารแนวรับเยี่ยม"],
       bio: "ผู้รักษาประตูจอมเก๋าทีมชาติเวลส์ที่เข้ามาช่วยเสริมความแข็งแกร่งและประสบการณ์ให้กับตำแหน่งนายทวารของแมนเชสเตอร์ ยูไนเต็ด",
-      socials: { instagram: "https://www.instagram.com/karldarlow/", x: "https://x.com/KarlDarlow" }
+      socials: { instagram: "https://www.instagram.com/karldarlow/", x: "https://x.com/KarlDarlow" },
+      ovr: 75,
+      cardPos: "GK",
+      natCode: "WAL",
+      career: [{"year":"2011","code":"NFO","text":"ขึ้นชุดใหญ่ น็อตติ้งแฮม ฟอเรสต์"},{"year":"2014","code":"NEW","text":"เฝ้าเสา นิวคาสเซิล"},{"year":"2023","code":"LEE","text":"ย้ายร่วมทัพ ลีดส์ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"นายด่านสำรอง แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "heaton",
@@ -259,7 +267,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.8 },
       traits: ["ลูกหม้อสโมสร", "ผู้นำในห้องแต่งตัว", "เก๋าเกม"],
       bio: "ผู้รักษาประตูมากประสบการณ์ผลผลิตจากอะคาเดมีของสโมสร เป็นกำลังสำคัญในการประคองรุ่นน้องและช่วยยกระดับการฝึกซ้อม",
-      socials: { instagram: "https://www.instagram.com/tomheatongk/", x: "https://x.com/TomHeatonGK" }
+      socials: { instagram: "https://www.instagram.com/tomheatongk/", x: "https://x.com/TomHeatonGK" },
+      ovr: 73,
+      cardPos: "GK",
+      natCode: "ENG",
+      career: [{"year":"2013","code":"BUR","text":"กัปตันจอมหนึบ เบิร์นลีย์"},{"year":"2019","code":"AVL","text":"ย้ายร่วมทัพ แอสตัน วิลล่า"},{"year":"2021","code":"MUN","text":"หวนคืน แมนเชสเตอร์ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"นายด่านจอมเก๋า แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "mee",
@@ -278,7 +290,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.8 },
       traits: ["คล่องตัว", "ปฏิกิริยาไว", "เด็กปั้นสโมสร"],
       bio: "ผู้รักษาประตูจากอะคาเดมีแมนเชสเตอร์ ยูไนเต็ด ที่ได้รับชื่อขึ้นทะเบียนในชุดใหญ่ฤดูกาล 2026/27",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 68,
+      cardPos: "GK",
+      natCode: "NIR",
+      career: [{"year":"2019","code":"MUN","text":"อะคาเดมี แมนฯ ยูไนเต็ด"},{"year":"2022","code":"ALT","text":"เก็บประสบการณ์ยืมตัว อัลทรินแชม"},{"year":"2026","code":"MUN","text":"ผู้รักษาประตูดาวรุ่ง แมนฯ ยูไนเต็ด","current":true}]
     },
 
     // ==================== กองหลัง (DEF) ====================
@@ -299,7 +315,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["เล่นได้ทั้งแบ็กซ้าย-ขวา", "เติมเกมรุกดุดัน", "ความฟิตสูง"],
       bio: "ฟูลแบ็กสารพัดประโยชน์ทีมชาติโปรตุเกสที่ลงเล่นได้อย่างสม่ำเสมอทั้งฝั่งขวาและซ้าย พร้อมความขยันในการวิ่งขึ้นลงตลอด 90 นาที",
-      socials: { instagram: "https://www.instagram.com/diogodalot/", x: "https://x.com/DalotDiogo" }
+      socials: { instagram: "https://www.instagram.com/diogodalot/", x: "https://x.com/DalotDiogo" },
+      ovr: 84,
+      cardPos: "RB",
+      natCode: "POR",
+      career: [{"year":"2018","code":"POR","text":"ขึ้นชุดใหญ่ ปอร์โต้"},{"year":"2018","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2020","code":"ACM","text":"เก็บประสบการณ์ยืมตัว มิลาน"},{"year":"2026","code":"MUN","text":"แบ็กขวาตัวหลัก แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "mazraoui",
@@ -318,7 +338,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.3 },
       traits: ["เทคนิคเนียนตา", "หุบเล่นอินเวิร์ตแบ็กดี", "อ่านเกมขาด"],
       bio: "แบ็กขวาทีมชาติโมร็อกโกที่มีความนิ่งและทักษะการครองบอลระดับสูง สามารถขยับเล่นได้ทั้งฟูลแบ็กและเซ็นเตอร์ฝั่งขวา",
-      socials: { instagram: "https://www.instagram.com/nousmaz97/", x: "" }
+      socials: { instagram: "https://www.instagram.com/nousmaz97/", x: "" },
+      ovr: 83,
+      cardPos: "RB",
+      natCode: "MAR",
+      career: [{"year":"2018","code":"AJA","text":"แชมป์ลีกกับ อาแจ็กซ์"},{"year":"2022","code":"BAY","text":"แชมป์บุนเดสลีกา บาเยิร์น"},{"year":"2024","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"ฟูลแบ็กสารพัดประโยชน์ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "deligt",
@@ -337,7 +361,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.3 },
       traits: ["ลูกกลางอากาศแกร่ง", "ภาวะผู้นำสูง", "เข้าสกัดดุดัน"],
       bio: "ปราการหลังทีมชาติเนเธอร์แลนด์ผู้แข็งแกร่งทั้งการปะทะและลูกกลางอากาศ เป็นหัวใจสำคัญในแผงหลังของปีศาจแดง",
-      socials: { instagram: "https://www.instagram.com/mdeligt_/", x: "https://x.com/mdeligt_04" }
+      socials: { instagram: "https://www.instagram.com/mdeligt_/", x: "https://x.com/mdeligt_04" },
+      ovr: 86,
+      cardPos: "CB",
+      natCode: "NED",
+      career: [{"year":"2016","code":"AJA","text":"กัปตันดาวรุ่ง อาแจ็กซ์"},{"year":"2019","code":"JUV","text":"แชมป์เซเรีย อา ยูเวนตุส"},{"year":"2022","code":"BAY","text":"แชมป์บุนเดสลีกา บาเยิร์น"},{"year":"2024","code":"MUN","text":"หัวใจแนวรับ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "maguire",
@@ -356,7 +384,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["เจ้าเวหาลูกโหม่ง", "ทีเด็ดลูกตั้งเตะ", "ใจสู้ไม่ยอมแพ้"],
       bio: "เซ็นเตอร์แบ็กจอมแกร่งทีมชาติอังกฤษที่โดดเด่นเรื่องการโหม่งสกัดและเป็นอันตรายเสมอเมื่อเติมขึ้นไปเล่นลูกเซตพีซ",
-      socials: { instagram: "https://www.instagram.com/harrymaguire93/", x: "https://x.com/HarryMaguire93" }
+      socials: { instagram: "https://www.instagram.com/harrymaguire93/", x: "https://x.com/HarryMaguire93" },
+      ovr: 81,
+      cardPos: "CB",
+      natCode: "ENG",
+      career: [{"year":"2017","code":"LEI","text":"แจ้งเกิด เลสเตอร์ ซิตี้"},{"year":"2019","code":"MUN","text":"ย้ายสถิติแนวรับ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"เซ็นเตอร์จอมเก๋า แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "martinez",
@@ -375,7 +407,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["เข้าบอลดุดัน", "จ่ายบอลทะลุไลน์คม", "จิตวิญญาณนักสู้"],
       bio: "ปราการหลังแชมป์โลกชาวอาร์เจนไตน์เจ้าของฉายา 'เดอะ บุชเชอร์' จุดเด่นคือความดุดันและการออกบอลเท้าซ้ายที่แม่นยำ",
-      socials: { instagram: "https://www.instagram.com/lisandromartinez/", x: "https://x.com/LisandrMartinez" }
+      socials: { instagram: "https://www.instagram.com/lisandromartinez/", x: "https://x.com/LisandrMartinez" },
+      ovr: 85,
+      cardPos: "CB",
+      natCode: "ARG",
+      career: [{"year":"2019","code":"AJA","text":"แข้งยอดเยี่ยมแห่งปี อาแจ็กซ์"},{"year":"2022","code":"ARG","text":"แชมป์ฟุตบอลโลก อาร์เจนตินา"},{"year":"2022","code":"MUN","text":"เซ็นเตอร์จอมดุ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "dorgu",
@@ -394,7 +430,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["สปีดต้นจัด", "เติมเกมริมเส้นดุ", "แข็งแกร่ง"],
       bio: "วิงแบ็กพลังหนุ่มทีมชาติเดนมาร์กที่มีทั้งความเร็วและความแข็งแกร่งทางร่างกาย เล่นได้โดดเด่นทั้งเกมรับและเกมรุกฝั่งซ้าย",
-      socials: { instagram: "https://www.instagram.com/patrick_dorgu/", x: "" }
+      socials: { instagram: "https://www.instagram.com/patrick_dorgu/", x: "" },
+      ovr: 80,
+      cardPos: "LWB",
+      natCode: "DEN",
+      career: [{"year":"2022","code":"LEC","text":"แจ้งเกิดเซเรีย อา เลชเช่"},{"year":"2025","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"วิงแบ็กซ้ายจอมบุก แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "yoro",
@@ -413,7 +453,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.3 },
       traits: ["นิ่งเกินวัย", "สปีดไล่บอลเร็ว", "อ่านทางบอลเฉียบ"],
       bio: "เซ็นเตอร์แบ็กดาวรุ่งพรสวรรค์สูงชาวฝรั่งเศสที่ได้รับการจับตามองว่าเป็นอนาคตแนวรับระดับโลกของแมนเชสเตอร์ ยูไนเต็ด",
-      socials: { instagram: "https://www.instagram.com/lenyyoro/", x: "" }
+      socials: { instagram: "https://www.instagram.com/lenyyoro/", x: "" },
+      ovr: 83,
+      cardPos: "CB",
+      natCode: "FRA",
+      career: [{"year":"2022","code":"LIL","text":"แจ้งเกิดดาวรุ่ง ลีลล์"},{"year":"2024","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"ปราการหลังอนาคตไกล แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "shaw",
@@ -432,7 +476,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["เปิดบอลเท้าซ้ายคม", "เล่นเซ็นเตอร์ฝั่งซ้ายได้", "ประสบการณ์สูง"],
       bio: "แบ็กซ้ายจอมเก๋าที่อยู่กับสโมสรมาอย่างยาวนาน มีจุดเด่นด้านการประสานงานริมเส้นและการครอสบอลที่แม่นยำ",
-      socials: { instagram: "https://www.instagram.com/lukeshaw/", x: "https://x.com/LukeShaw23" }
+      socials: { instagram: "https://www.instagram.com/lukeshaw/", x: "https://x.com/LukeShaw23" },
+      ovr: 80,
+      cardPos: "LB",
+      natCode: "ENG",
+      career: [{"year":"2012","code":"SOU","text":"แจ้งเกิด เซาแธมป์ตัน"},{"year":"2014","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"แบ็กซ้ายจอมเก๋า แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "heaven",
@@ -451,7 +499,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["เซ็นเตอร์เท้าซ้าย", "พาบอลขึ้นหน้าดี", "หน่วยก้านดี"],
       bio: "กองหลังดาวรุ่งเท้าซ้ายชาวอังกฤษที่มีความเยือกเย็นในการครองบอลและกำลังก้าวขึ้นมาเก็บเกี่ยวประสบการณ์ในชุดใหญ่",
-      socials: { instagram: "https://www.instagram.com/aydenheaven/", x: "" }
+      socials: { instagram: "https://www.instagram.com/aydenheaven/", x: "" },
+      ovr: 75,
+      cardPos: "CB",
+      natCode: "ENG",
+      career: [{"year":"2019","code":"ARS","text":"อะคาเดมี อาร์เซนอล"},{"year":"2025","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"เซ็นเตอร์ดาวรุ่ง แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "amass",
@@ -470,7 +522,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["แบ็กซ้ายสายบุก", "เทคนิคดี", "ดาวรุ่งพุ่งแรง"],
       bio: "แบ็กซ้ายดาวรุ่งจากรั้วแคร์ริงตันที่มีทักษะเกมรุกโดดเด่นและการจ่ายบอลริมเส้นที่เฉียบคม",
-      socials: { instagram: "https://www.instagram.com/harryamass70/", x: "" }
+      socials: { instagram: "https://www.instagram.com/harryamass70/", x: "" },
+      ovr: 74,
+      cardPos: "LB",
+      natCode: "ENG",
+      career: [{"year":"2016","code":"WAT","text":"อะคาเดมี วัตฟอร์ด"},{"year":"2023","code":"MUN","text":"ย้ายเข้าอะคาเดมี แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"แบ็กซ้ายดาวรุ่ง แมนฯ ยูไนเต็ด","current":true}]
     },
 
     // ==================== กองกลาง (MID) ====================
@@ -491,7 +547,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["เพรสซิ่งไม่หยุด", "เคลื่อนที่หาช่องดี", "ลูกตั้งเตะแม่น"],
       bio: "มิดฟิลด์หมายเลข 7 ชาวอังกฤษที่ขยันไล่เพรสซิ่งและเชื่อมเกมรุกได้อย่างไหลลื่นภายใต้ระบบของโปเช็ตติโน่",
-      socials: { instagram: "https://www.instagram.com/masonmount/", x: "https://x.com/masonmount_10" }
+      socials: { instagram: "https://www.instagram.com/masonmount/", x: "https://x.com/masonmount_10" },
+      ovr: 81,
+      cardPos: "CAM",
+      natCode: "ENG",
+      career: [{"year":"2019","code":"CHE","text":"แชมป์ UCL กับ เชลซี"},{"year":"2023","code":"MUN","text":"สวมเสื้อเบอร์ 7 แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"มิดฟิลด์ตัวรุก แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "bruno",
@@ -510,7 +570,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.8 },
       traits: ["จอมสร้างสรรค์โอกาส", "คีย์พาสระดับโลก", "สังหารจุดโทษเฉียบขาด"],
       bio: "กัปตันทีมและหัวใจในแดนกลางของแมนเชสเตอร์ ยูไนเต็ด ผู้เป็นศูนย์กลางในการสร้างสรรค์เกมรุก ยิงไกล และปลุกใจเพื่อนร่วมทีม",
-      socials: { instagram: "https://www.instagram.com/brunofernandes8/", x: "https://x.com/B_Fernandes8" }
+      socials: { instagram: "https://www.instagram.com/brunofernandes8/", x: "https://x.com/B_Fernandes8" },
+      ovr: 90,
+      cardPos: "CAM",
+      natCode: "POR",
+      career: [{"year":"2017","code":"SCP","text":"กัปตันจอมถล่มประตู สปอร์ติ้ง"},{"year":"2020","code":"MUN","text":"ย้ายพลิกโฉม แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"กัปตันจอมทัพ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "andreysantos",
@@ -529,7 +593,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["บ็อกซ์ทูบ็อกซ์ครบเครื่อง", "แย่งบอลเก่ง", "สอดยิงแถวสองดี"],
       bio: "มิดฟิลด์พลังหนุ่มทีมชาติบราซิลที่ย้ายมาเสริมความดุดันและพลังงานในแดนกลางให้ทัพปีศาจแดงในฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/andreysantos_5/", x: "https://x.com/04Andrey" }
+      socials: { instagram: "https://www.instagram.com/andreysantos_5/", x: "https://x.com/04Andrey" },
+      ovr: 82,
+      cardPos: "CM",
+      natCode: "BRA",
+      career: [{"year":"2022","code":"VAS","text":"แจ้งเกิด วาสโก ดา กามา"},{"year":"2024","code":"STR","text":"โชว์ฟอร์มเด่นลีกเอิง สตราส์บูร์ก"},{"year":"2026","code":"MUN","text":"ย้ายเสริมแดนกลาง แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "tielemans",
@@ -548,7 +616,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.3 },
       traits: ["วางบอลยาวแม่นยำ", "คุมจังหวะเกมเยี่ยม", "ยิงไกลทรงพลัง"],
       bio: "กองกลางมากประสบการณ์ทีมชาติเบลเยียมที่ย้ายมาช่วยยกระดับการครองบอลและการคุมจังหวะเกมแดนกลางในถิ่นโอลด์ แทรฟฟอร์ด",
-      socials: { instagram: "https://www.instagram.com/youritielemans/", x: "https://x.com/ytielemans" }
+      socials: { instagram: "https://www.instagram.com/youritielemans/", x: "https://x.com/ytielemans" },
+      ovr: 85,
+      cardPos: "CM",
+      natCode: "BEL",
+      career: [{"year":"2019","code":"LEI","text":"ยิงประตูชัย FA Cup เลสเตอร์"},{"year":"2023","code":"AVL","text":"จอมทัพแดนกลาง แอสตัน วิลล่า"},{"year":"2026","code":"MUN","text":"ย้ายคุมจังหวะ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "baleba",
@@ -567,7 +639,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.3 },
       traits: ["พลังปะทะมหาศาล", "พาบอลฝ่าเพรสซิ่งเก่ง", "ตัดเกมแดนกลาง"],
       bio: "มิดฟิลด์ตัวรับดาวรุ่งทีมชาติแคเมอรูนที่โดดเด่นเรื่องความแข็งแกร่ง การแย่งบอล และการพาบอลทะลุทะลวงจากแดนลึก",
-      socials: { instagram: "https://www.instagram.com/carlos_baleba/", x: "" }
+      socials: { instagram: "https://www.instagram.com/carlos_baleba/", x: "" },
+      ovr: 84,
+      cardPos: "CDM",
+      natCode: "CMR",
+      career: [{"year":"2022","code":"LIL","text":"ประเดิมลีกเอิงกับ ลีลล์"},{"year":"2023","code":"BHA","text":"แจ้งเกิดห้องเครื่อง ไบรท์ตัน"},{"year":"2026","code":"MUN","text":"ย้ายบิ๊กดีลสู่ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "ugarte",
@@ -586,7 +662,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["จอมตัดเกม", "เข้าปะทะดุดัน", "ไล่บี้ไม่ปล่อย"],
       bio: "มิดฟิลด์ตัวรับจอมบู๊ทีมชาติอุรุกวัยที่คอยเก็บกวาดหน้าแผงหลังและตัดจังหวะสวนกลับของคู่แข่งได้อย่างเหนียวแน่น",
-      socials: { instagram: "https://www.instagram.com/ugartemanu/", x: "https://x.com/manuugarte8" }
+      socials: { instagram: "https://www.instagram.com/ugartemanu/", x: "https://x.com/manuugarte8" },
+      ovr: 82,
+      cardPos: "CDM",
+      natCode: "URU",
+      career: [{"year":"2021","code":"SCP","text":"แจ้งเกิด สปอร์ติ้ง ลิสบอน"},{"year":"2023","code":"PSG","text":"แชมป์ลีกเอิง เปแอสเช"},{"year":"2024","code":"MUN","text":"กลางรับจอมตัดเกม แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "mainoo",
@@ -605,7 +685,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["เอาตัวรอดพื้นที่แคบเทพ", "นิ่งเกินอายุ", "เลือดปีศาจแดงแท้"],
       bio: "เพชรเม็ดงามจากอะคาเดมีแคร์ริงตันและมิดฟิลด์ทีมชาติอังกฤษ โดดเด่นเรื่องความเยือกเย็นและการพลิกบอลหนีคู่แข่งอย่างเหนือชั้น",
-      socials: { instagram: "https://www.instagram.com/kobbie/", x: "" }
+      socials: { instagram: "https://www.instagram.com/kobbie/", x: "" },
+      ovr: 85,
+      cardPos: "CM",
+      natCode: "ENG",
+      career: [{"year":"2014","code":"MUN","text":"อะคาเดมี คาร์ริงตัน"},{"year":"2024","code":"MUN","text":"ยิงนัดชิง FA Cup แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"ห้องเครื่องตัวหลัก แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "jackfletcher",
@@ -624,7 +708,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["เท้าซ้ายสร้างสรรค์", "วิสัยทัศน์กว้าง", "ดาวรุ่งแคร์ริงตัน"],
       bio: "กองกลางดาวรุ่งพรสวรรค์สูงทายาทของ ดาร์เรน เฟล็ทเชอร์ ที่มีจุดเด่นด้านการจ่ายบอลสร้างสรรค์และการจบสกอร์ด้วยเท้าซ้าย",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 72,
+      cardPos: "CM",
+      natCode: "ENG",
+      career: [{"year":"2014","code":"MCI","text":"เยาวชน แมนเชสเตอร์ ซิตี้"},{"year":"2023","code":"MUN","text":"ย้ายเข้าอะคาเดมี แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"มิดฟิลด์ดาวรุ่ง แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "tylerfletcher",
@@ -643,7 +731,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 6.9 },
       traits: ["คุมจังหวะแดนกลาง", "ขยันไล่บอล", "ดาวรุ่งแคร์ริงตัน"],
       bio: "มิดฟิลด์ดาวรุ่งทีมชาติสกอตแลนด์ชุดเยาวชนที่ก้าวขึ้นมามีชื่อร่วมซ้อมและติดทัพชุดใหญ่ในฤดูกาล 2026/27",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 71,
+      cardPos: "CDM",
+      natCode: "SCO",
+      career: [{"year":"2014","code":"MCI","text":"เยาวชน แมนเชสเตอร์ ซิตี้"},{"year":"2023","code":"MUN","text":"ย้ายเข้าอะคาเดมี แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"กลางรับดาวรุ่ง แมนฯ ยูไนเต็ด","current":true}]
     },
 
     // ==================== ปีก (WNG) ====================
@@ -664,7 +756,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.3 },
       traits: ["สปีดสวนกลับอันตราย", "ตัดเข้าในยิงคม", "ลูกหม้อโอลด์ แทรฟฟอร์ด"],
       bio: "แนวรุกลูกหม้อคนสำคัญของสโมสรที่พร้อมสร้างความแตกต่างด้วยความเร็ว การเลี้ยงจี้แนวรับ และการยิงประตูอันเฉียบขาด",
-      socials: { instagram: "https://www.instagram.com/marcusrashford/", x: "https://x.com/MarcusRashford" }
+      socials: { instagram: "https://www.instagram.com/marcusrashford/", x: "https://x.com/MarcusRashford" },
+      ovr: 84,
+      cardPos: "LW",
+      natCode: "ENG",
+      career: [{"year":"2016","code":"MUN","text":"แจ้งเกิดชุดใหญ่ แมนฯ ยูไนเต็ด"},{"year":"2025","code":"AVL","text":"ย้ายยืมตัว แอสตัน วิลล่า"},{"year":"2026","code":"MUN","text":"หวนคืนแนวรุก แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "amad",
@@ -683,7 +779,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.5 },
       traits: ["เลี้ยงกินตัวพริ้วไหว", "เท้าซ้ายปั่นโค้งคม", "ขยันเพรสซิ่ง"],
       bio: "ปีกขวาจอมพลิ้วทีมชาติไอวอรีโคสต์ขวัญใจแฟนผี โดดเด่นเรื่องความคล่องตัว การเล่นในพื้นที่แคบ และจังหวะตัดสินเกม",
-      socials: { instagram: "https://www.instagram.com/amaddiallo19/", x: "" }
+      socials: { instagram: "https://www.instagram.com/amaddiallo19/", x: "" },
+      ovr: 84,
+      cardPos: "RW",
+      natCode: "CIV",
+      career: [{"year":"2019","code":"ATA","text":"แจ้งเกิด อตาลันต้า"},{"year":"2022","code":"SUN","text":"ดาวรุ่งยอดเยี่ยม ซันเดอร์แลนด์"},{"year":"2024","code":"MUN","text":"ปีกขวาตัวจี๊ด แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "mbeumo",
@@ -702,7 +802,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.5 },
       traits: ["สปีดจัดจ้าน", "จบสกอร์เท้าซ้ายคม", "เล่นลูกนิ่งเยี่ยม"],
       bio: "แนวรุกตัวจี๊ดทีมชาติแคเมอรูนที่อันตรายทั้งการทำประตูและแอสซิสต์จากฝั่งขวา รวมถึงการวิ่งสอดแนวรับในจังหวะสวนกลับ",
-      socials: { instagram: "https://www.instagram.com/mbeumo/", x: "https://x.com/BMbeumo19" }
+      socials: { instagram: "https://www.instagram.com/mbeumo/", x: "https://x.com/BMbeumo19" },
+      ovr: 86,
+      cardPos: "RW",
+      natCode: "CMR",
+      career: [{"year":"2018","code":"TRO","text":"ขึ้นชุดใหญ่ ทรัวส์"},{"year":"2019","code":"BRE","text":"ดาวซัลโวตัวเก่ง เบรนท์ฟอร์ด"},{"year":"2025","code":"MUN","text":"ปีกขวาจอมถล่มประตู แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "lacey",
@@ -721,7 +825,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["เทคนิคจัดจ้าน", "เลี้ยงบอลติดเท้า", "วันเดอร์คิดอะคาเดมี"],
       bio: "ปีกดาวรุ่งพรสวรรค์สูงจากอะคาเดมีที่มีทักษะการเลี้ยงบอลและเท้าซ้ายอันน่าตื่นตาตื่นใจ พร้อมก้าวขึ้นมาสร้างสีสันในชุดใหญ่",
-      socials: { instagram: "https://www.instagram.com/shealacey/", x: "" }
+      socials: { instagram: "https://www.instagram.com/shealacey/", x: "" },
+      ovr: 72,
+      cardPos: "RW",
+      natCode: "ENG",
+      career: [{"year":"2016","code":"MUN","text":"อะคาเดมี คาร์ริงตัน"},{"year":"2024","code":"MUN","text":"ตัวรุกเด่นชุด U18 แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"ปีกดาวรุ่งชุดใหญ่ แมนฯ ยูไนเต็ด","current":true}]
     },
 
     // ==================== กองหน้า (FWD) ====================
@@ -742,7 +850,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.6 },
       traits: ["พาบอลลุยเองได้", "ยิงไกลและจบสกอร์คม", "เชื่อมเกมรุกหลากหลาย"],
       bio: "กองหน้าเจ้าของเสื้อหมายเลข 10 ทีมชาติบราซิลที่เต็มไปด้วยทักษะแซมบ้า ความดุดันในการลากเลื้อย และการจบสกอร์ที่หวังผลได้",
-      socials: { instagram: "https://www.instagram.com/cunha/", x: "https://x.com/mathcunha20" }
+      socials: { instagram: "https://www.instagram.com/cunha/", x: "https://x.com/mathcunha20" },
+      ovr: 86,
+      cardPos: "ST",
+      natCode: "BRA",
+      career: [{"year":"2021","code":"ATM","text":"ย้ายร่วมทัพ แอตเลติโก มาดริด"},{"year":"2023","code":"WOL","text":"เดอะแบกแนวรุก วูล์ฟแฮมป์ตัน"},{"year":"2025","code":"MUN","text":"ตัวรุกหมายเลขหนึ่ง แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "zirkzee",
@@ -761,7 +873,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["พักบอลเชื่อมเกมดี", "ทักษะเฉพาะตัวสูง", "เล่นหน้าต่ำได้"],
       bio: "กองหน้าร่างโย่งทีมชาติเนเธอร์แลนด์ที่โดดเด่นด้านการลงมาเชื่อมเกม พักบอล และจ่ายบอลสั้นประสานงานกับเพื่อนร่วมทีม",
-      socials: { instagram: "https://www.instagram.com/zirkzee/", x: "" }
+      socials: { instagram: "https://www.instagram.com/zirkzee/", x: "" },
+      ovr: 80,
+      cardPos: "ST",
+      natCode: "NED",
+      career: [{"year":"2019","code":"BAY","text":"ประเดิมชุดใหญ่ บาเยิร์น"},{"year":"2022","code":"BOL","text":"ดาวรุ่งยอดเยี่ยมเซเรีย อา โบโลญญ่า"},{"year":"2024","code":"MUN","text":"กองหน้าเทคนิคสูง แมนฯ ยูไนเต็ด","current":true}]
     },
     {
       id: "sesko",
@@ -780,7 +896,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["สูงใหญ่แต่สปีดเร็ว", "ลูกกลางอากาศทรงพลัง", "ยิงหนักสองเท้า"],
       bio: "ศูนย์หน้าตัวเป้าร่างยักษ์ทีมชาติสโลวีเนียที่ผสมผสานความสูง 195 ซม. เข้ากับความเร็วและพลังการยิงประตูอันดุดัน",
-      socials: { instagram: "https://www.instagram.com/benjaminsesko/", x: "" }
+      socials: { instagram: "https://www.instagram.com/benjaminsesko/", x: "" },
+      ovr: 85,
+      cardPos: "ST",
+      natCode: "SVN",
+      career: [{"year":"2021","code":"SAL","text":"แจ้งเกิด เรดบูลล์ ซัลซ์บวร์ก"},{"year":"2023","code":"RBL","text":"ดาวยิงตัวเก่ง แอร์เบ ไลป์ซิก"},{"year":"2025","code":"MUN","text":"หัวหอกเบอร์ 9 แมนฯ ยูไนเต็ด","current":true}]
     }
   ],
 
@@ -806,7 +926,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ออกบอลด้วยเท้าดี", "สวีปเปอร์คีปเปอร์", "เซฟจังหวะดวลเดี่ยว"],
       bio: "ผู้รักษาประตูทีมชาติแคเมอรูนที่ถูกปล่อยยืมตัวไปเฝ้าเสาให้แทร็บซอนสปอร์ในลีกตุรกีตลอดฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/andreonana.24/", x: "https://x.com/AndreyOnana" }
+      socials: { instagram: "https://www.instagram.com/andreonana.24/", x: "https://x.com/AndreyOnana" },
+      ovr: 82,
+      cardPos: "GK",
+      natCode: "CMR",
+      career: [{"year":"2016","code":"AJA","text":"มือหนึ่ง อาแจ็กซ์"},{"year":"2022","code":"INT","text":"รองแชมป์ UCL อินเตอร์ มิลาน"},{"year":"2023","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"TRA","text":"ย้ายยืมตัว แทร็บซอนสปอร์","current":true}]
     },
     {
       id: "bayindir",
@@ -828,7 +952,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["รูปร่างสูงใหญ่", "ปฏิกิริยาเซฟไว", "ตัดลูกครอสดี"],
       bio: "ผู้รักษาประตูทีมชาติตุรกีที่ย้ายไปลงเล่นด้วยสัญญายืมตัวกับเซลต้า บีโก้ ในศึกลาลีกา สเปน ฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/altaybayindir/", x: "" }
+      socials: { instagram: "https://www.instagram.com/altaybayindir/", x: "" },
+      ovr: 78,
+      cardPos: "GK",
+      natCode: "TUR",
+      career: [{"year":"2019","code":"FEN","text":"กัปตันมือหนึ่ง เฟเนร์บาห์เช่"},{"year":"2023","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"CEL","text":"ย้ายยืมตัว เซลต้า บีโก้","current":true}]
     },
     {
       id: "kone",
@@ -850,7 +978,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ตัดบอลเฉียบคม", "พลังวิ่งเหลือเฟือ", "ดาวรุ่งพรสวรรค์"],
       bio: "มิดฟิลด์ดาวรุ่งทีมชาติมาลีที่ถูกปล่อยยืมตัวไปเก็บเกี่ยวประสบการณ์ทีมชุดใหญ่กับโลซานน์-สปอร์ต ในลีกสวิตเซอร์แลนด์",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "", x: "" },
+      ovr: 74,
+      cardPos: "CDM",
+      natCode: "MLI",
+      career: [{"year":"2023","code":"GUI","text":"แจ้งเกิดบอลโลก U17 มาลี"},{"year":"2024","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"LAU","text":"ย้ายยืมตัว โลซานน์-สปอร์ต","current":true}]
     },
     {
       id: "chidoobi",
@@ -872,7 +1004,11 @@ const MANUTD_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["สัญชาตญาณเพชฌฆาต", "รูปร่างแข็งแกร่ง", "จบสกอร์เฉียบ"],
       bio: "กองหน้าดาวรุ่งพุ่งแรงชาวเดนมาร์กที่ถูกส่งไปเก็บชั่วโมงบินในลีกเนเธอร์แลนด์กับวิลเลม ทเว ตลอดฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/chidoobi.martin/", x: "" }
+      socials: { instagram: "https://www.instagram.com/chidoobi.martin/", x: "" },
+      ovr: 75,
+      cardPos: "ST",
+      natCode: "DEN",
+      career: [{"year":"2022","code":"ARS","text":"ดาวซัลโวเยาวชน อาร์เซนอล"},{"year":"2024","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"WIL","text":"ย้ายยืมตัว วิลเลม ทเว","current":true}]
     }
   ],
 

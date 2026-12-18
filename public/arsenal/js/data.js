@@ -229,7 +229,11 @@ const ARSENAL_DATA = {
       stats: { apps: 15, goals: 0, assists: 0, cleanSheets: 7, rating: 7.9 },
       traits: ["ออกบอลด้วยเท้าแม่น", "ตัดลูกครอสเด็ดขาด", "ปฏิกิริยาไว"],
       bio: "ผู้รักษาประตูมือ 1 ชาวสเปนดีกรีถุงมือทองคำพรีเมียร์ลีก โดดเด่นเรื่องการเปิดเกมรุกจากแดนหลังและการเซฟลูกยิงสำคัญ",
-      socials: { instagram: "https://www.instagram.com/davidraya/", x: "" }
+      socials: { instagram: "https://www.instagram.com/davidraya/", x: "" },
+      ovr: 87,
+      cardPos: "GK",
+      natCode: "ESP",
+      career: [{"year":"2014","code":"BLB","text":"ประเดิมชุดใหญ่ แบล็คเบิร์น"},{"year":"2019","code":"BRE","text":"ย้ายร่วมทัพ เบรนท์ฟอร์ด"},{"year":"2023","code":"ARS","text":"คว้าถุงมือทองคำ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"มือหนึ่ง อาร์เซนอล","current":true}]
     },
     {
       id: "kepa",
@@ -248,7 +252,11 @@ const ARSENAL_DATA = {
       stats: { apps: 4, goals: 0, assists: 0, cleanSheets: 2, rating: 7.3 },
       traits: ["ประสบการณ์พรีเมียร์ลีกสูง", "ดวลจุดโทษนิ่ง", "ใช้เท้าเซตบอลดี"],
       bio: "นายทวารมากประสบการณ์ชาวสเปนที่พร้อมลงเฝ้าเสาในเกมบอลถ้วยและคอยประคองแนวรับด้วยความนิ่ง",
-      socials: { instagram: "https://www.instagram.com/kepaarrizabalaga/", x: "https://x.com/kepa_46" }
+      socials: { instagram: "https://www.instagram.com/kepaarrizabalaga/", x: "https://x.com/kepa_46" },
+      ovr: 81,
+      cardPos: "GK",
+      natCode: "ESP",
+      career: [{"year":"2016","code":"ATH","text":"แจ้งเกิด แอธเลติก บิลเบา"},{"year":"2018","code":"CHE","text":"ย้ายสถิติโลกสู่ เชลซี"},{"year":"2024","code":"BOU","text":"เฝ้าเสายืมตัว บอร์นมัธ"},{"year":"2025","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
     {
       id: "meslier",
@@ -267,7 +275,11 @@ const ARSENAL_DATA = {
       stats: { apps: 1, goals: 0, assists: 0, cleanSheets: 1, rating: 7.1 },
       traits: ["รูปร่างสูงใหญ่ 197 ซม.", "ช่วงแขนยาว", "ปฏิกิริยาระยะประชิดดี"],
       bio: "ผู้รักษาประตูร่างยักษ์ชาวฝรั่งเศสที่ย้ายมาเสริมขุมกำลังเฝ้าเสาให้ทัพปืนใหญ่ในฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/illan.meslier/", x: "https://x.com/MeslierIllan" }
+      socials: { instagram: "https://www.instagram.com/illan.meslier/", x: "https://x.com/MeslierIllan" },
+      ovr: 79,
+      cardPos: "GK",
+      natCode: "FRA",
+      career: [{"year":"2018","code":"LOR","text":"ประเดิมชุดใหญ่ ลอริยองต์"},{"year":"2019","code":"LEE","text":"มือหนึ่ง ลีดส์ ยูไนเต็ด"},{"year":"2026","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
 
     // ================= กองหลัง (DEF - 9 คน) =================
@@ -288,7 +300,11 @@ const ARSENAL_DATA = {
       stats: { apps: 12, goals: 0, assists: 0, cleanSheets: 5, rating: 8.1 },
       traits: ["Rolls-Royce แนวรับ", "อ่านเกมขาด", "นิ่งเกินวัย"],
       bio: "ยอดปราการหลังทีมชาติฝรั่งเศสที่เป็นหัวใจสำคัญของแนวรับอาร์เซนอล ทั้งความเร็ว การยืนตำแหน่ง และความเยือกเย็น",
-      socials: { instagram: "https://www.instagram.com/w.saliba4/", x: "" }
+      socials: { instagram: "https://www.instagram.com/w.saliba4/", x: "" },
+      ovr: 90,
+      cardPos: "CB",
+      natCode: "FRA",
+      career: [{"year":"2018","code":"STE","text":"แจ้งเกิด แซงต์-เอเตียน"},{"year":"2021","code":"OM","text":"ดาวรุ่งยอดเยี่ยม ลีกเอิง"},{"year":"2022","code":"ARS","text":"หัวใจแนวรับ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"เซ็นเตอร์ระดับโลก อาร์เซนอล","current":true}]
     },
     {
       id: "gabriel",
@@ -307,7 +323,11 @@ const ARSENAL_DATA = {
       stats: { apps: 15, goals: 2, assists: 0, cleanSheets: 7, rating: 8.2 },
       traits: ["จอมโหม่งลูกเตะมุม", "เข้าปะทะดุดัน", "ผู้นำแนวรับ"],
       bio: "เซ็นเตอร์แบ็กเท้าซ้ายพันธุ์ดุทีมชาติบราซิลที่เป็นทั้งกำแพงเหล็กเกมรับและอาวุธเด็ดจากลูกตั้งเตะของทีม",
-      socials: { instagram: "https://www.instagram.com/_gabrielmagalhaes/", x: "" }
+      socials: { instagram: "https://www.instagram.com/_gabrielmagalhaes/", x: "" },
+      ovr: 89,
+      cardPos: "CB",
+      natCode: "BRA",
+      career: [{"year":"2017","code":"LIL","text":"ย้ายลุยยุโรปกับ ลีลล์"},{"year":"2020","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"ปราการเหล็ก อาร์เซนอล","current":true}]
     },
     {
       id: "calafiori",
@@ -326,7 +346,11 @@ const ARSENAL_DATA = {
       stats: { apps: 13, goals: 1, assists: 3, cleanSheets: 6, rating: 7.9 },
       traits: ["พาบอลลุยขึ้นหน้า", "เท้าซ้ายคม", "เล่นได้หลายตำแหน่ง"],
       bio: "กองหลังทีมชาติอิตาลีสไตล์โมเดิร์นที่เติมเกมรุกดุดัน ยิงไกลอันตราย และครองบอลได้อย่างสง่างาม",
-      socials: { instagram: "https://www.instagram.com/richycala/", x: "" }
+      socials: { instagram: "https://www.instagram.com/richycala/", x: "" },
+      ovr: 84,
+      cardPos: "LB",
+      natCode: "ITA",
+      career: [{"year":"2020","code":"ROM","text":"ประเดิมชุดใหญ่ โรม่า"},{"year":"2023","code":"BOL","text":"พา โบโลญญ่า ลุย UCL"},{"year":"2024","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"แนวรับสารพัดประโยชน์ อาร์เซนอล","current":true}]
     },
     {
       id: "konsa",
@@ -345,7 +369,11 @@ const ARSENAL_DATA = {
       stats: { apps: 12, goals: 1, assists: 0, cleanSheets: 5, rating: 7.7 },
       traits: ["เข้าสกัดสะอาด", "ยืนตำแหน่งนิ่ง", "เล่นได้ทั้ง CB และ RB"],
       bio: "ปราการหลังทีมชาติอังกฤษที่ย้ายมาร่วมทัพในฤดูกาล 2026/27 เพิ่มความแข็งแกร่งและประสบการณ์ระดับพรีเมียร์ลีกให้แนวรับ",
-      socials: { instagram: "https://www.instagram.com/ezrikonsa/", x: "" }
+      socials: { instagram: "https://www.instagram.com/ezrikonsa/", x: "" },
+      ovr: 85,
+      cardPos: "CB",
+      natCode: "ENG",
+      career: [{"year":"2016","code":"CHA","text":"ประเดิมชุดใหญ่ ชาร์ลตัน"},{"year":"2018","code":"BRE","text":"ย้ายร่วมทัพ เบรนท์ฟอร์ด"},{"year":"2019","code":"AVL","text":"แกนหลัก แอสตัน วิลล่า"},{"year":"2026","code":"ARS","text":"ย้ายเสริมแนวรับ อาร์เซนอล","current":true}]
     },
     {
       id: "timber",
@@ -364,7 +392,11 @@ const ARSENAL_DATA = {
       stats: { apps: 10, goals: 1, assists: 0, cleanSheets: 3, rating: 7.7 },
       traits: ["สารพัดประโยชน์", "เลี้ยงแหวกเพรสซิ่งเก่ง", "ดวล 1v1 แข็งแกร่ง"],
       bio: "แนวรับสารพัดประโยชน์ชาวดัตช์ที่เล่นได้ทั้งแบ็กขวา แบ็กซ้าย และเซ็นเตอร์ พร้อมทักษะการเอาตัวรอดในพื้นที่แคบ",
-      socials: { instagram: "https://www.instagram.com/jurrientimber/", x: "https://x.com/JurrienTimber" }
+      socials: { instagram: "https://www.instagram.com/jurrientimber/", x: "https://x.com/JurrienTimber" },
+      ovr: 85,
+      cardPos: "RB",
+      natCode: "NED",
+      career: [{"year":"2020","code":"AJA","text":"แชมป์เอเรดิวิซี่ อาแจ็กซ์"},{"year":"2023","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"ฟูลแบ็กตัวหลัก อาร์เซนอล","current":true}]
     },
     {
       id: "white",
@@ -383,7 +415,11 @@ const ARSENAL_DATA = {
       stats: { apps: 10, goals: 0, assists: 3, cleanSheets: 5, rating: 7.6 },
       traits: ["เติมเกมโอเวอร์แลปเนียน", "เปิดบอลแม่น", "ความฟิตสูง"],
       bio: "แบ็กขวาจอมขยันชาวอังกฤษที่ประสานงานเกมรุกฝั่งขวาได้อย่างลงตัวและไว้ใจได้ในทุกสถานการณ์",
-      socials: { instagram: "https://www.instagram.com/benwhite/", x: "" }
+      socials: { instagram: "https://www.instagram.com/benwhite/", x: "" },
+      ovr: 85,
+      cardPos: "RB",
+      natCode: "ENG",
+      career: [{"year":"2019","code":"LEE","text":"แชมป์แชมเปียนชิพ ลีดส์"},{"year":"2020","code":"BHA","text":"แจ้งเกิดพรีเมียร์ลีก ไบรท์ตัน"},{"year":"2021","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"แบ็กขวาจอมแกร่ง อาร์เซนอล","current":true}]
     },
     {
       id: "lewisskelly",
@@ -402,7 +438,11 @@ const ARSENAL_DATA = {
       stats: { apps: 9, goals: 0, assists: 0, cleanSheets: 3, rating: 7.5 },
       traits: ["Inverted Full-back", "ลูกหม้อ Hale End", "ครองบอลแข็งแกร่ง"],
       bio: "ดาวรุ่งผลผลิตจากอะคาเดมี Hale End ที่ก้าวขึ้นมายึดตำแหน่งในทีมชุดใหญ่ด้วยความนิ่งและทักษะการหุบเข้ากลางช่วยคุมเกม",
-      socials: { instagram: "https://www.instagram.com/myleslewisskelly/", x: "" }
+      socials: { instagram: "https://www.instagram.com/myleslewisskelly/", x: "" },
+      ovr: 81,
+      cardPos: "LB",
+      natCode: "ENG",
+      career: [{"year":"2015","code":"ARS","text":"อะคาเดมี Hale End"},{"year":"2024","code":"ARS","text":"แจ้งเกิดชุดใหญ่ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"แบ็กซ้ายอนาคตไกล อาร์เซนอล","current":true}]
     },
     {
       id: "hincapie",
@@ -421,7 +461,11 @@ const ARSENAL_DATA = {
       stats: { apps: 7, goals: 0, assists: 0, cleanSheets: 2, rating: 7.4 },
       traits: ["สปีดจัดจ้าน", "เข้าปะทะดุดัน", "ออกบอลเท้าซ้ายแม่น"],
       bio: "ปราการหลังเท้าซ้ายทีมชาติเอกวาดอร์ที่มีความเร็วในการซ้อนแนวรับและพลังงานในการไล่เพรสซิ่งสูง",
-      socials: { instagram: "https://www.instagram.com/pierohincapie/", x: "https://x.com/pierohincapie" }
+      socials: { instagram: "https://www.instagram.com/pierohincapie/", x: "https://x.com/pierohincapie" },
+      ovr: 84,
+      cardPos: "CB",
+      natCode: "ECU",
+      career: [{"year":"2020","code":"TAL","text":"แจ้งเกิด ตาเยเรส"},{"year":"2021","code":"B04","text":"แชมป์ไร้พ่าย เลเวอร์คูเซ่น"},{"year":"2025","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
     {
       id: "mosquera",
@@ -440,7 +484,11 @@ const ARSENAL_DATA = {
       stats: { apps: 5, goals: 0, assists: 0, cleanSheets: 2, rating: 7.3 },
       traits: ["เซ็นเตอร์ดาวรุ่งสเปน", "ลูกกลางอากาศแกร่ง", "ความเร็วสูง"],
       bio: "ปราการหลังดาวรุ่งเจ้าของเหรียญทองโอลิมปิกชาวสเปนที่พร้อมพัฒนาสู่แกนหลักแนวรับของอาร์เซนอลในระยะยาว",
-      socials: { instagram: "https://www.instagram.com/crismosquera4/", x: "" }
+      socials: { instagram: "https://www.instagram.com/crismosquera4/", x: "" },
+      ovr: 80,
+      cardPos: "CB",
+      natCode: "ESP",
+      career: [{"year":"2022","code":"VAL","text":"ขึ้นชุดใหญ่ บาเลนเซีย"},{"year":"2024","code":"ESP","text":"เหรียญทองโอลิมปิก สเปน"},{"year":"2025","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
 
     // ================= กองกลาง (MID - 6 คน) =================
@@ -461,7 +509,11 @@ const ARSENAL_DATA = {
       stats: { apps: 15, goals: 5, assists: 2, cleanSheets: 0, rating: 8.3 },
       traits: ["กัปตันทีมปืนใหญ่", "จ่ายบอลทะลุช่องคม", "นำเพรสซิ่ง"],
       bio: "กัปตันทีมและจอมทัพหมายเลข 8 ชาวนอร์เวย์ที่เป็นมันสมองในการสร้างสรรค์เกมรุกและคุมจังหวะแดนกลางของอาร์เซนอล",
-      socials: { instagram: "https://www.instagram.com/odegaard.98/", x: "" }
+      socials: { instagram: "https://www.instagram.com/odegaard.98/", x: "" },
+      ovr: 89,
+      cardPos: "CAM",
+      natCode: "NOR",
+      career: [{"year":"2015","code":"RMA","text":"ย้ายสู่ เรอัล มาดริด"},{"year":"2019","code":"RSO","text":"แจ้งเกิด เรอัล โซเซียดาด"},{"year":"2021","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"กัปตันจอมทัพ อาร์เซนอล","current":true}]
     },
     {
       id: "rice",
@@ -480,7 +532,11 @@ const ARSENAL_DATA = {
       stats: { apps: 15, goals: 0, assists: 6, cleanSheets: 0, rating: 8.2 },
       traits: ["พลังงานไม่รู้จักเหน็ดเหนื่อย", "ตัดเกมระดับโลก", "เปิดลูกเตะมุมคม"],
       bio: "มิดฟิลด์ห้องเครื่องทีมชาติอังกฤษผู้เป็นแกนกลางทั้งเกมรับและเกมรุก พร้อมทีเด็ดลูกตั้งเตะที่สร้างแอสซิสต์อย่างต่อเนื่อง",
-      socials: { instagram: "https://www.instagram.com/declanrice/", x: "https://x.com/_DeclanRice" }
+      socials: { instagram: "https://www.instagram.com/declanrice/", x: "https://x.com/_DeclanRice" },
+      ovr: 90,
+      cardPos: "CDM",
+      natCode: "ENG",
+      career: [{"year":"2017","code":"WHU","text":"ขึ้นชุดใหญ่ เวสต์แฮม"},{"year":"2023","code":"WHU","text":"กัปตันแชมป์คอนเฟอเรนซ์ลีก"},{"year":"2023","code":"ARS","text":"ย้ายสถิติสโมสร อาร์เซนอล"},{"year":"2026","code":"ARS","text":"ห้องเครื่องระดับโลก อาร์เซนอล","current":true}]
     },
     {
       id: "guimaraes",
@@ -499,7 +555,11 @@ const ARSENAL_DATA = {
       stats: { apps: 12, goals: 3, assists: 1, cleanSheets: 0, rating: 8.0 },
       traits: ["คุมจังหวะแดนกลาง", "สู้ยิบตา", "สอดขึ้นมายิงประตูดี"],
       bio: "มิดฟิลด์ทีมชาติบราซิลที่ย้ายมาร่วมทัพในฤดูกาล 2026/27 เพิ่มความดุดัน เทคนิค และการคุมเกมระดับเวิลด์คลาสให้แดนกลางปืนใหญ่",
-      socials: { instagram: "https://www.instagram.com/brunoguimaraes/", x: "" }
+      socials: { instagram: "https://www.instagram.com/brunoguimaraes/", x: "" },
+      ovr: 88,
+      cardPos: "CM",
+      natCode: "BRA",
+      career: [{"year":"2020","code":"OL","text":"ย้ายลุยยุโรปกับ ลียง"},{"year":"2022","code":"NEW","text":"กัปตันจอมทัพ นิวคาสเซิล"},{"year":"2026","code":"ARS","text":"ย้ายบิ๊กดีลสู่ อาร์เซนอล","current":true}]
     },
     {
       id: "merino",
@@ -518,7 +578,11 @@ const ARSENAL_DATA = {
       stats: { apps: 9, goals: 0, assists: 1, cleanSheets: 0, rating: 7.4 },
       traits: ["ราชาลูกกลางอากาศแดนกลาง", "เข้าปะทะหนัก", "สอดเข้าเขตโทษดี"],
       bio: "กองกลางดีกรีแชมป์ยูโรชาวสเปนที่โดดเด่นเรื่องการดวลลูกกลางอากาศ การเก็บบอล และช่วยเติมมิติเกมรุกในกรอบเขตโทษ",
-      socials: { instagram: "https://www.instagram.com/mikelmerino/", x: "" }
+      socials: { instagram: "https://www.instagram.com/mikelmerino/", x: "" },
+      ovr: 84,
+      cardPos: "CM",
+      natCode: "ESP",
+      career: [{"year":"2018","code":"RSO","text":"แกนหลัก เรอัล โซเซียดาด"},{"year":"2024","code":"ESP","text":"แชมป์ยูโร 2024 สเปน"},{"year":"2024","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"มิดฟิลด์จอมขยัน อาร์เซนอล","current":true}]
     },
     {
       id: "zubimendi",
@@ -537,7 +601,11 @@ const ARSENAL_DATA = {
       stats: { apps: 6, goals: 0, assists: 0, cleanSheets: 0, rating: 7.4 },
       traits: ["Deep-Lying Playmaker", "อ่านเกมเฉียบขาด", "จ่ายบอลแกะเพรสซิ่งเนียน"],
       bio: "มิดฟิลด์ตัวรับทีมชาติสเปนผู้เชี่ยวชาญการคุมจังหวะจากแนวลึกและเชื่อมต่อเกมระหว่างแผงหลังกับแนวรุก",
-      socials: { instagram: "https://www.instagram.com/martin_zubimendi/", x: "" }
+      socials: { instagram: "https://www.instagram.com/martin_zubimendi/", x: "" },
+      ovr: 86,
+      cardPos: "CDM",
+      natCode: "ESP",
+      career: [{"year":"2019","code":"RSO","text":"ขึ้นชุดใหญ่ เรอัล โซเซียดาด"},{"year":"2024","code":"ESP","text":"แชมป์ยูโร 2024 สเปน"},{"year":"2025","code":"ARS","text":"ย้ายคุมแดนกลาง อาร์เซนอล","current":true}]
     },
     {
       id: "dowman",
@@ -556,7 +624,11 @@ const ARSENAL_DATA = {
       stats: { apps: 4, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["วันเดอร์คิด Hale End", "เลี้ยงบอลเท้าซ้ายคล่อง", "อายุน้อยที่สุดในทีม"],
       bio: "เพชรเม็ดงามจากอะคาเดมี Hale End ที่ทำลายสถิติลงเล่นให้ทีมชุดใหญ่ตั้งแต่อายุ 16 ปี ด้วยพรสวรรค์อันโดดเด่น",
-      socials: { instagram: "https://www.instagram.com/maxdowman/", x: "" }
+      socials: { instagram: "https://www.instagram.com/maxdowman/", x: "" },
+      ovr: 72,
+      cardPos: "CAM",
+      natCode: "ENG",
+      career: [{"year":"2018","code":"ARS","text":"อะคาเดมี Hale End"},{"year":"2024","code":"ARS","text":"ดาวรุ่งทำลายสถิติ ยูธลีก"},{"year":"2026","code":"ARS","text":"วันเดอร์คิดชุดใหญ่ อาร์เซนอล","current":true}]
     },
 
     // ================= ปีก (WNG - 4 คน) =================
@@ -577,7 +649,11 @@ const ARSENAL_DATA = {
       stats: { apps: 11, goals: 3, assists: 2, cleanSheets: 0, rating: 8.1 },
       traits: ["Starboy ของปืนใหญ่", "ตัดเข้าในยิงปั่นโค้ง", "สร้างโอกาสสม่ำเสมอ"],
       bio: "ปีกขวาซูเปอร์สตาร์ลูกหม้อของสโมสรที่เป็นอาวุธหลักในการเจาะแนวรับคู่แข่งและเป็นขวัญใจอันดับหนึ่งของแฟนบอล",
-      socials: { instagram: "https://www.instagram.com/bukayosaka87/", x: "https://x.com/BukayoSaka87" }
+      socials: { instagram: "https://www.instagram.com/bukayosaka87/", x: "https://x.com/BukayoSaka87" },
+      ovr: 91,
+      cardPos: "RW",
+      natCode: "ENG",
+      career: [{"year":"2008","code":"ARS","text":"อะคาเดมี Hale End"},{"year":"2018","code":"ARS","text":"ขึ้นชุดใหญ่ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"ซูเปอร์สตาร์ อาร์เซนอล","current":true}]
     },
     {
       id: "madueke",
@@ -596,7 +672,11 @@ const ARSENAL_DATA = {
       stats: { apps: 12, goals: 2, assists: 1, cleanSheets: 0, rating: 7.7 },
       traits: ["เลี้ยงจี้ 1v1 ดุดัน", "สปีดต้นจัด", "ยิงเท้าซ้ายเฉียบ"],
       bio: "ปีกความเร็วสูงทีมชาติอังกฤษที่สร้างความปั่นป่วนให้ฟูลแบ็กคู่แข่งได้อย่างต่อเนื่องทั้งฝั่งขวาและฝั่งซ้าย",
-      socials: { instagram: "https://www.instagram.com/nonzinoo10/", x: "https://x.com/NoniMadueke_" }
+      socials: { instagram: "https://www.instagram.com/nonzinoo10/", x: "https://x.com/NoniMadueke_" },
+      ovr: 83,
+      cardPos: "RW",
+      natCode: "ENG",
+      career: [{"year":"2020","code":"PSV","text":"แจ้งเกิด พีเอสวี ไอนด์โฮเฟ่น"},{"year":"2023","code":"CHE","text":"ย้ายร่วมทัพ เชลซี"},{"year":"2025","code":"ARS","text":"ย้ายเสริมปีกขวา อาร์เซนอล","current":true}]
     },
     {
       id: "eze",
@@ -615,7 +695,11 @@ const ARSENAL_DATA = {
       stats: { apps: 10, goals: 2, assists: 1, cleanSheets: 0, rating: 7.7 },
       traits: ["หมายเลข 10 ปืนใหญ่", "ทักษะการเลี้ยงแพรวพราว", "ยิงฟรีคิกคม"],
       bio: "ตัวรุกหมายเลข 10 ผู้เปี่ยมด้วยจินตนาการและการเลี้ยงบอลที่พลิ้วไหว สามารถสร้างความแตกต่างได้ในเกมที่อึดอัด",
-      socials: { instagram: "https://www.instagram.com/eze/", x: "https://x.com/EbereEze10" }
+      socials: { instagram: "https://www.instagram.com/eze/", x: "https://x.com/EbereEze10" },
+      ovr: 86,
+      cardPos: "LW",
+      natCode: "ENG",
+      career: [{"year":"2016","code":"QPR","text":"แจ้งเกิด ควีนส์ปาร์ค"},{"year":"2020","code":"CRY","text":"จอมเทคนิค คริสตัล พาเลซ"},{"year":"2025","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
     {
       id: "tzolis",
@@ -634,7 +718,11 @@ const ARSENAL_DATA = {
       stats: { apps: 11, goals: 0, assists: 4, cleanSheets: 0, rating: 7.6 },
       traits: ["แอสซิสต์เฉียบคม", "วิ่งตัดหลังไลน์เก่ง", "ขยันไล่บอล"],
       bio: "ปีกทีมชาติกรีซที่ย้ายมาเติมความสดในแนวรุกฝั่งซ้ายฤดูกาล 2026/27 พร้อมผลงานการจ่ายบอลสร้างโอกาสที่ยอดเยี่ยม",
-      socials: { instagram: "https://www.instagram.com/christostzolis/", x: "" }
+      socials: { instagram: "https://www.instagram.com/christostzolis/", x: "" },
+      ovr: 82,
+      cardPos: "LW",
+      natCode: "GRE",
+      career: [{"year":"2020","code":"PAO","text":"แจ้งเกิด พีเอโอเค"},{"year":"2023","code":"F95","text":"ดาวซัลโวลีกรอง ดุสเซลดอร์ฟ"},{"year":"2024","code":"BRU","text":"ตัวรุกเด่น คลับ บรูช"},{"year":"2026","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
 
     // ================= กองหน้า (FWD - 2 คน) =================
@@ -655,7 +743,11 @@ const ARSENAL_DATA = {
       stats: { apps: 14, goals: 5, assists: 1, cleanSheets: 0, rating: 8.1 },
       traits: ["ลูกกลางอากาศยอดเยี่ยม", "เชื่อมเกมแดนหน้า", "เพรสซิ่งดุดัน"],
       bio: "กองหน้าสารพัดประโยชน์ทีมชาติเยอรมนีที่ทั้งพักบอล เชื่อมเกม และจบสกอร์สำคัญให้ทัพปืนใหญ่ได้อย่างต่อเนื่อง",
-      socials: { instagram: "https://www.instagram.com/kaihavertz29/", x: "https://x.com/kaihavertz29" }
+      socials: { instagram: "https://www.instagram.com/kaihavertz29/", x: "https://x.com/kaihavertz29" },
+      ovr: 85,
+      cardPos: "ST",
+      natCode: "GER",
+      career: [{"year":"2016","code":"B04","text":"แจ้งเกิด เลเวอร์คูเซ่น"},{"year":"2020","code":"CHE","text":"ยิงประตูชัย UCL เชลซี"},{"year":"2023","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"แนวรุกตัวเก่ง อาร์เซนอล","current":true}]
     },
     {
       id: "gyokeres",
@@ -674,7 +766,11 @@ const ARSENAL_DATA = {
       stats: { apps: 10, goals: 2, assists: 1, cleanSheets: 0, rating: 7.6 },
       traits: ["หมายเลข 14 ตำนาน", "แข็งแกร่งดุดัน", "ทะลุช่องจบสกอร์คม"],
       bio: "ศูนย์หน้าพลังช้างทีมชาติสวีเดนเจ้าของเสื้อหมายเลข 14 ที่มีพละกำลังในการเบียดปะทะและสปีดการพุ่งเข้าหาประตูสุดอันตราย",
-      socials: { instagram: "https://www.instagram.com/viktorgyokeres/", x: "https://x.com/viktor_gyokeres" }
+      socials: { instagram: "https://www.instagram.com/viktorgyokeres/", x: "https://x.com/viktor_gyokeres" },
+      ovr: 88,
+      cardPos: "ST",
+      natCode: "SWE",
+      career: [{"year":"2021","code":"COV","text":"แจ้งเกิด โคเวนทรี ซิตี้"},{"year":"2023","code":"SCP","text":"ดาวซัลโวจอมถล่มประตู สปอร์ติ้ง"},{"year":"2025","code":"ARS","text":"หอกเบอร์หนึ่ง อาร์เซนอล","current":true}]
     }
   ],
 
@@ -700,7 +796,11 @@ const ARSENAL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.5 },
       traits: ["ดาวรุ่ง Hale End", "เท้าซ้ายคม", "กล้าเลี้ยงกินตัว"],
       bio: "ดาวรุ่งพรสวรรค์สูงจากอะคาเดมีอาร์เซนอลที่ถูกส่งไปเก็บประสบการณ์ลงสนามสม่ำเสมอกับโบรุสเซีย ดอร์ทมุนด์ ในบุนเดสลีกา",
-      socials: { instagram: "https://www.instagram.com/ethannwaneri/", x: "" }
+      socials: { instagram: "https://www.instagram.com/ethannwaneri/", x: "" },
+      ovr: 80,
+      cardPos: "CAM",
+      natCode: "ENG",
+      career: [{"year":"2015","code":"ARS","text":"อะคาเดมี Hale End"},{"year":"2022","code":"ARS","text":"แข้งอายุน้อยสุดพรีเมียร์ลีก"},{"year":"2026","code":"BVB","text":"ย้ายยืมตัว ดอร์ทมุนด์","current":true}]
     },
     {
       id: "setford",
@@ -722,7 +822,11 @@ const ARSENAL_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["นายทวารดาวรุ่ง", "ออกบอลด้วยเท้าดี", "เยาวชนทีมชาติอังกฤษ"],
       bio: "ผู้รักษาประตูดาวรุ่งที่ถูกปล่อยยืมตัวไปเก็บชั่วโมงบินในทีมชุดใหญ่กับสตีฟเนจตลอดฤดูกาล 2026/27",
-      socials: { instagram: "https://www.instagram.com/tommysetford/", x: "" }
+      socials: { instagram: "https://www.instagram.com/tommysetford/", x: "" },
+      ovr: 71,
+      cardPos: "GK",
+      natCode: "ENG",
+      career: [{"year":"2013","code":"AJA","text":"เยาวชน อาแจ็กซ์"},{"year":"2024","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"STE","text":"ย้ายยืมตัว สตีฟเนจ","current":true}]
     }
   ],
 
