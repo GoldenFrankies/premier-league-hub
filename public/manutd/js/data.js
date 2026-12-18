@@ -271,6 +271,7 @@ const MANUTD_DATA = {
       ovr: 73,
       cardPos: "GK",
       natCode: "ENG",
+      signature: "images/signatures/heaton.png",
       career: [{"year":"2013","code":"BUR","text":"กัปตันจอมหนึบ เบิร์นลีย์"},{"year":"2019","code":"AVL","text":"ย้ายร่วมทัพ แอสตัน วิลล่า"},{"year":"2021","code":"MUN","text":"หวนคืน แมนเชสเตอร์ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"นายด่านจอมเก๋า แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -319,6 +320,7 @@ const MANUTD_DATA = {
       ovr: 84,
       cardPos: "RB",
       natCode: "POR",
+      signature: "images/signatures/dalot.png",
       career: [{"year":"2018","code":"POR","text":"ขึ้นชุดใหญ่ ปอร์โต้"},{"year":"2018","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2020","code":"ACM","text":"เก็บประสบการณ์ยืมตัว มิลาน"},{"year":"2026","code":"MUN","text":"แบ็กขวาตัวหลัก แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -342,6 +344,7 @@ const MANUTD_DATA = {
       ovr: 83,
       cardPos: "RB",
       natCode: "MAR",
+      signature: "images/signatures/mazraoui.png",
       career: [{"year":"2018","code":"AJA","text":"แชมป์ลีกกับ อาแจ็กซ์"},{"year":"2022","code":"BAY","text":"แชมป์บุนเดสลีกา บาเยิร์น"},{"year":"2024","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"ฟูลแบ็กสารพัดประโยชน์ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -365,6 +368,7 @@ const MANUTD_DATA = {
       ovr: 86,
       cardPos: "CB",
       natCode: "NED",
+      signature: "images/signatures/deligt.png",
       career: [{"year":"2016","code":"AJA","text":"กัปตันดาวรุ่ง อาแจ็กซ์"},{"year":"2019","code":"JUV","text":"แชมป์เซเรีย อา ยูเวนตุส"},{"year":"2022","code":"BAY","text":"แชมป์บุนเดสลีกา บาเยิร์น"},{"year":"2024","code":"MUN","text":"หัวใจแนวรับ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -388,6 +392,7 @@ const MANUTD_DATA = {
       ovr: 81,
       cardPos: "CB",
       natCode: "ENG",
+      signature: "images/signatures/maguire.png",
       career: [{"year":"2017","code":"LEI","text":"แจ้งเกิด เลสเตอร์ ซิตี้"},{"year":"2019","code":"MUN","text":"ย้ายสถิติแนวรับ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"เซ็นเตอร์จอมเก๋า แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -411,6 +416,7 @@ const MANUTD_DATA = {
       ovr: 85,
       cardPos: "CB",
       natCode: "ARG",
+      signature: "images/signatures/martinez.png",
       career: [{"year":"2019","code":"AJA","text":"แข้งยอดเยี่ยมแห่งปี อาแจ็กซ์"},{"year":"2022","code":"ARG","text":"แชมป์ฟุตบอลโลก อาร์เจนตินา"},{"year":"2022","code":"MUN","text":"เซ็นเตอร์จอมดุ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -434,6 +440,7 @@ const MANUTD_DATA = {
       ovr: 80,
       cardPos: "LWB",
       natCode: "DEN",
+      signature: "images/signatures/dorgu.png",
       career: [{"year":"2022","code":"LEC","text":"แจ้งเกิดเซเรีย อา เลชเช่"},{"year":"2025","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"วิงแบ็กซ้ายจอมบุก แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -457,6 +464,7 @@ const MANUTD_DATA = {
       ovr: 83,
       cardPos: "CB",
       natCode: "FRA",
+      signature: "images/signatures/yoro.png",
       career: [{"year":"2022","code":"LIL","text":"แจ้งเกิดดาวรุ่ง ลีลล์"},{"year":"2024","code":"MUN","text":"ย้ายร่วมทัพ แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"ปราการหลังอนาคตไกล แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -551,6 +559,7 @@ const MANUTD_DATA = {
       ovr: 81,
       cardPos: "CAM",
       natCode: "ENG",
+      signature: "images/signatures/mount.png",
       career: [{"year":"2019","code":"CHE","text":"แชมป์ UCL กับ เชลซี"},{"year":"2023","code":"MUN","text":"สวมเสื้อเบอร์ 7 แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"มิดฟิลด์ตัวรุก แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -574,6 +583,7 @@ const MANUTD_DATA = {
       ovr: 90,
       cardPos: "CAM",
       natCode: "POR",
+      signature: "images/signatures/bruno.png",
       career: [{"year":"2017","code":"SCP","text":"กัปตันจอมถล่มประตู สปอร์ติ้ง"},{"year":"2020","code":"MUN","text":"ย้ายพลิกโฉม แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"กัปตันจอมทัพ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -620,6 +630,7 @@ const MANUTD_DATA = {
       ovr: 85,
       cardPos: "CM",
       natCode: "BEL",
+      signature: "images/signatures/tielemans.png",
       career: [{"year":"2019","code":"LEI","text":"ยิงประตูชัย FA Cup เลสเตอร์"},{"year":"2023","code":"AVL","text":"จอมทัพแดนกลาง แอสตัน วิลล่า"},{"year":"2026","code":"MUN","text":"ย้ายคุมจังหวะ แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -666,6 +677,7 @@ const MANUTD_DATA = {
       ovr: 82,
       cardPos: "CDM",
       natCode: "URU",
+      signature: "images/signatures/ugarte.png",
       career: [{"year":"2021","code":"SCP","text":"แจ้งเกิด สปอร์ติ้ง ลิสบอน"},{"year":"2023","code":"PSG","text":"แชมป์ลีกเอิง เปแอสเช"},{"year":"2024","code":"MUN","text":"กลางรับจอมตัดเกม แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -689,6 +701,7 @@ const MANUTD_DATA = {
       ovr: 85,
       cardPos: "CM",
       natCode: "ENG",
+      signature: "images/signatures/mainoo.png",
       career: [{"year":"2014","code":"MUN","text":"อะคาเดมี คาร์ริงตัน"},{"year":"2024","code":"MUN","text":"ยิงนัดชิง FA Cup แมนฯ ยูไนเต็ด"},{"year":"2026","code":"MUN","text":"ห้องเครื่องตัวหลัก แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -760,6 +773,7 @@ const MANUTD_DATA = {
       ovr: 84,
       cardPos: "LW",
       natCode: "ENG",
+      signature: "images/signatures/rashford.png",
       career: [{"year":"2016","code":"MUN","text":"แจ้งเกิดชุดใหญ่ แมนฯ ยูไนเต็ด"},{"year":"2025","code":"AVL","text":"ย้ายยืมตัว แอสตัน วิลล่า"},{"year":"2026","code":"MUN","text":"หวนคืนแนวรุก แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -783,6 +797,7 @@ const MANUTD_DATA = {
       ovr: 84,
       cardPos: "RW",
       natCode: "CIV",
+      signature: "images/signatures/amad.png",
       career: [{"year":"2019","code":"ATA","text":"แจ้งเกิด อตาลันต้า"},{"year":"2022","code":"SUN","text":"ดาวรุ่งยอดเยี่ยม ซันเดอร์แลนด์"},{"year":"2024","code":"MUN","text":"ปีกขวาตัวจี๊ด แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -806,6 +821,7 @@ const MANUTD_DATA = {
       ovr: 86,
       cardPos: "RW",
       natCode: "CMR",
+      signature: "images/signatures/mbeumo.png",
       career: [{"year":"2018","code":"TRO","text":"ขึ้นชุดใหญ่ ทรัวส์"},{"year":"2019","code":"BRE","text":"ดาวซัลโวตัวเก่ง เบรนท์ฟอร์ด"},{"year":"2025","code":"MUN","text":"ปีกขวาจอมถล่มประตู แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -854,6 +870,7 @@ const MANUTD_DATA = {
       ovr: 86,
       cardPos: "ST",
       natCode: "BRA",
+      signature: "images/signatures/cunha.png",
       career: [{"year":"2021","code":"ATM","text":"ย้ายร่วมทัพ แอตเลติโก มาดริด"},{"year":"2023","code":"WOL","text":"เดอะแบกแนวรุก วูล์ฟแฮมป์ตัน"},{"year":"2025","code":"MUN","text":"ตัวรุกหมายเลขหนึ่ง แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -877,6 +894,7 @@ const MANUTD_DATA = {
       ovr: 80,
       cardPos: "ST",
       natCode: "NED",
+      signature: "images/signatures/zirkzee.png",
       career: [{"year":"2019","code":"BAY","text":"ประเดิมชุดใหญ่ บาเยิร์น"},{"year":"2022","code":"BOL","text":"ดาวรุ่งยอดเยี่ยมเซเรีย อา โบโลญญ่า"},{"year":"2024","code":"MUN","text":"กองหน้าเทคนิคสูง แมนฯ ยูไนเต็ด","current":true}]
     },
     {
@@ -900,6 +918,7 @@ const MANUTD_DATA = {
       ovr: 85,
       cardPos: "ST",
       natCode: "SVN",
+      signature: "images/signatures/sesko.png",
       career: [{"year":"2021","code":"SAL","text":"แจ้งเกิด เรดบูลล์ ซัลซ์บวร์ก"},{"year":"2023","code":"RBL","text":"ดาวยิงตัวเก่ง แอร์เบ ไลป์ซิก"},{"year":"2025","code":"MUN","text":"หัวหอกเบอร์ 9 แมนฯ ยูไนเต็ด","current":true}]
     }
   ],

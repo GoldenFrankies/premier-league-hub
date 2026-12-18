@@ -3,19 +3,34 @@
    Shared across / and all 6 club pages (/mancity/, /chelsea/, etc.)
    ========================================================= */
 
+:root {
+  --pl-global-bar-h: 42px;
+}
+
 .pl-global-bar {
-  position: relative;
-  z-index: 65;
+  position: sticky;
+  top: 0;
+  z-index: 80;
   width: 100%;
-  background: linear-gradient(90deg, #16041c 0%, #260530 48%, #10081c 100%);
+  height: var(--pl-global-bar-h);
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(22, 4, 28, 0.96) 0%, rgba(38, 5, 48, 0.96) 48%, rgba(16, 8, 28, 0.96) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(0, 255, 133, 0.22);
   font-family: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
 }
 
+.navbar {
+  top: var(--pl-global-bar-h) !important;
+}
+
 .pl-global-inner {
+  width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 6px 16px;
+  padding: 0 16px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -124,8 +139,12 @@
 }
 
 @media (max-width: 640px) {
+  :root {
+    --pl-global-bar-h: 40px;
+  }
+
   .pl-global-inner {
-    padding: 6px 12px;
+    padding: 0 12px;
     gap: 6px;
   }
 

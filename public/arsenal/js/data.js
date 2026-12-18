@@ -233,6 +233,7 @@ const ARSENAL_DATA = {
       ovr: 87,
       cardPos: "GK",
       natCode: "ESP",
+      signature: "images/signatures/raya.png",
       career: [{"year":"2014","code":"BLB","text":"ประเดิมชุดใหญ่ แบล็คเบิร์น"},{"year":"2019","code":"BRE","text":"ย้ายร่วมทัพ เบรนท์ฟอร์ด"},{"year":"2023","code":"ARS","text":"คว้าถุงมือทองคำ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"มือหนึ่ง อาร์เซนอล","current":true}]
     },
     {
@@ -256,6 +257,7 @@ const ARSENAL_DATA = {
       ovr: 81,
       cardPos: "GK",
       natCode: "ESP",
+      signature: "images/signatures/kepa.png",
       career: [{"year":"2016","code":"ATH","text":"แจ้งเกิด แอธเลติก บิลเบา"},{"year":"2018","code":"CHE","text":"ย้ายสถิติโลกสู่ เชลซี"},{"year":"2024","code":"BOU","text":"เฝ้าเสายืมตัว บอร์นมัธ"},{"year":"2025","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
     {
@@ -279,6 +281,7 @@ const ARSENAL_DATA = {
       ovr: 79,
       cardPos: "GK",
       natCode: "FRA",
+      signature: "images/signatures/meslier.png",
       career: [{"year":"2018","code":"LOR","text":"ประเดิมชุดใหญ่ ลอริยองต์"},{"year":"2019","code":"LEE","text":"มือหนึ่ง ลีดส์ ยูไนเต็ด"},{"year":"2026","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
 
@@ -304,6 +307,7 @@ const ARSENAL_DATA = {
       ovr: 90,
       cardPos: "CB",
       natCode: "FRA",
+      signature: "images/signatures/saliba.png",
       career: [{"year":"2018","code":"STE","text":"แจ้งเกิด แซงต์-เอเตียน"},{"year":"2021","code":"OM","text":"ดาวรุ่งยอดเยี่ยม ลีกเอิง"},{"year":"2022","code":"ARS","text":"หัวใจแนวรับ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"เซ็นเตอร์ระดับโลก อาร์เซนอล","current":true}]
     },
     {
@@ -327,6 +331,7 @@ const ARSENAL_DATA = {
       ovr: 89,
       cardPos: "CB",
       natCode: "BRA",
+      signature: "images/signatures/gabriel.png",
       career: [{"year":"2017","code":"LIL","text":"ย้ายลุยยุโรปกับ ลีลล์"},{"year":"2020","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"ปราการเหล็ก อาร์เซนอล","current":true}]
     },
     {
@@ -373,6 +378,7 @@ const ARSENAL_DATA = {
       ovr: 85,
       cardPos: "CB",
       natCode: "ENG",
+      signature: "images/signatures/konsa.png",
       career: [{"year":"2016","code":"CHA","text":"ประเดิมชุดใหญ่ ชาร์ลตัน"},{"year":"2018","code":"BRE","text":"ย้ายร่วมทัพ เบรนท์ฟอร์ด"},{"year":"2019","code":"AVL","text":"แกนหลัก แอสตัน วิลล่า"},{"year":"2026","code":"ARS","text":"ย้ายเสริมแนวรับ อาร์เซนอล","current":true}]
     },
     {
@@ -396,6 +402,7 @@ const ARSENAL_DATA = {
       ovr: 85,
       cardPos: "RB",
       natCode: "NED",
+      signature: "images/signatures/timber.png",
       career: [{"year":"2020","code":"AJA","text":"แชมป์เอเรดิวิซี่ อาแจ็กซ์"},{"year":"2023","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"ฟูลแบ็กตัวหลัก อาร์เซนอล","current":true}]
     },
     {
@@ -442,6 +449,7 @@ const ARSENAL_DATA = {
       ovr: 81,
       cardPos: "LB",
       natCode: "ENG",
+      signature: "images/signatures/lewisskelly.png",
       career: [{"year":"2015","code":"ARS","text":"อะคาเดมี Hale End"},{"year":"2024","code":"ARS","text":"แจ้งเกิดชุดใหญ่ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"แบ็กซ้ายอนาคตไกล อาร์เซนอล","current":true}]
     },
     {
@@ -465,6 +473,7 @@ const ARSENAL_DATA = {
       ovr: 84,
       cardPos: "CB",
       natCode: "ECU",
+      signature: "images/signatures/hincapie.png",
       career: [{"year":"2020","code":"TAL","text":"แจ้งเกิด ตาเยเรส"},{"year":"2021","code":"B04","text":"แชมป์ไร้พ่าย เลเวอร์คูเซ่น"},{"year":"2025","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
     {
@@ -513,6 +522,7 @@ const ARSENAL_DATA = {
       ovr: 89,
       cardPos: "CAM",
       natCode: "NOR",
+      signature: "images/signatures/odegaard.png",
       career: [{"year":"2015","code":"RMA","text":"ย้ายสู่ เรอัล มาดริด"},{"year":"2019","code":"RSO","text":"แจ้งเกิด เรอัล โซเซียดาด"},{"year":"2021","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"กัปตันจอมทัพ อาร์เซนอล","current":true}]
     },
     {
@@ -536,6 +546,7 @@ const ARSENAL_DATA = {
       ovr: 90,
       cardPos: "CDM",
       natCode: "ENG",
+      signature: "images/signatures/rice.png",
       career: [{"year":"2017","code":"WHU","text":"ขึ้นชุดใหญ่ เวสต์แฮม"},{"year":"2023","code":"WHU","text":"กัปตันแชมป์คอนเฟอเรนซ์ลีก"},{"year":"2023","code":"ARS","text":"ย้ายสถิติสโมสร อาร์เซนอล"},{"year":"2026","code":"ARS","text":"ห้องเครื่องระดับโลก อาร์เซนอล","current":true}]
     },
     {
@@ -559,6 +570,7 @@ const ARSENAL_DATA = {
       ovr: 88,
       cardPos: "CM",
       natCode: "BRA",
+      signature: "images/signatures/guimaraes.png",
       career: [{"year":"2020","code":"OL","text":"ย้ายลุยยุโรปกับ ลียง"},{"year":"2022","code":"NEW","text":"กัปตันจอมทัพ นิวคาสเซิล"},{"year":"2026","code":"ARS","text":"ย้ายบิ๊กดีลสู่ อาร์เซนอล","current":true}]
     },
     {
@@ -582,6 +594,7 @@ const ARSENAL_DATA = {
       ovr: 84,
       cardPos: "CM",
       natCode: "ESP",
+      signature: "images/signatures/merino.png",
       career: [{"year":"2018","code":"RSO","text":"แกนหลัก เรอัล โซเซียดาด"},{"year":"2024","code":"ESP","text":"แชมป์ยูโร 2024 สเปน"},{"year":"2024","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"มิดฟิลด์จอมขยัน อาร์เซนอล","current":true}]
     },
     {
@@ -605,6 +618,7 @@ const ARSENAL_DATA = {
       ovr: 86,
       cardPos: "CDM",
       natCode: "ESP",
+      signature: "images/signatures/zubimendi.png",
       career: [{"year":"2019","code":"RSO","text":"ขึ้นชุดใหญ่ เรอัล โซเซียดาด"},{"year":"2024","code":"ESP","text":"แชมป์ยูโร 2024 สเปน"},{"year":"2025","code":"ARS","text":"ย้ายคุมแดนกลาง อาร์เซนอล","current":true}]
     },
     {
@@ -628,6 +642,7 @@ const ARSENAL_DATA = {
       ovr: 72,
       cardPos: "CAM",
       natCode: "ENG",
+      signature: "images/signatures/dowman.png",
       career: [{"year":"2018","code":"ARS","text":"อะคาเดมี Hale End"},{"year":"2024","code":"ARS","text":"ดาวรุ่งทำลายสถิติ ยูธลีก"},{"year":"2026","code":"ARS","text":"วันเดอร์คิดชุดใหญ่ อาร์เซนอล","current":true}]
     },
 
@@ -653,6 +668,7 @@ const ARSENAL_DATA = {
       ovr: 91,
       cardPos: "RW",
       natCode: "ENG",
+      signature: "images/signatures/saka.png",
       career: [{"year":"2008","code":"ARS","text":"อะคาเดมี Hale End"},{"year":"2018","code":"ARS","text":"ขึ้นชุดใหญ่ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"ซูเปอร์สตาร์ อาร์เซนอล","current":true}]
     },
     {
@@ -676,6 +692,7 @@ const ARSENAL_DATA = {
       ovr: 83,
       cardPos: "RW",
       natCode: "ENG",
+      signature: "images/signatures/madueke.png",
       career: [{"year":"2020","code":"PSV","text":"แจ้งเกิด พีเอสวี ไอนด์โฮเฟ่น"},{"year":"2023","code":"CHE","text":"ย้ายร่วมทัพ เชลซี"},{"year":"2025","code":"ARS","text":"ย้ายเสริมปีกขวา อาร์เซนอล","current":true}]
     },
     {
@@ -699,6 +716,7 @@ const ARSENAL_DATA = {
       ovr: 86,
       cardPos: "LW",
       natCode: "ENG",
+      signature: "images/signatures/eze.png",
       career: [{"year":"2016","code":"QPR","text":"แจ้งเกิด ควีนส์ปาร์ค"},{"year":"2020","code":"CRY","text":"จอมเทคนิค คริสตัล พาเลซ"},{"year":"2025","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
     {
@@ -722,6 +740,7 @@ const ARSENAL_DATA = {
       ovr: 82,
       cardPos: "LW",
       natCode: "GRE",
+      signature: "images/signatures/tzolis.png",
       career: [{"year":"2020","code":"PAO","text":"แจ้งเกิด พีเอโอเค"},{"year":"2023","code":"F95","text":"ดาวซัลโวลีกรอง ดุสเซลดอร์ฟ"},{"year":"2024","code":"BRU","text":"ตัวรุกเด่น คลับ บรูช"},{"year":"2026","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล","current":true}]
     },
 
@@ -747,6 +766,7 @@ const ARSENAL_DATA = {
       ovr: 85,
       cardPos: "ST",
       natCode: "GER",
+      signature: "images/signatures/havertz.png",
       career: [{"year":"2016","code":"B04","text":"แจ้งเกิด เลเวอร์คูเซ่น"},{"year":"2020","code":"CHE","text":"ยิงประตูชัย UCL เชลซี"},{"year":"2023","code":"ARS","text":"ย้ายร่วมทัพ อาร์เซนอล"},{"year":"2026","code":"ARS","text":"แนวรุกตัวเก่ง อาร์เซนอล","current":true}]
     },
     {
@@ -770,6 +790,7 @@ const ARSENAL_DATA = {
       ovr: 88,
       cardPos: "ST",
       natCode: "SWE",
+      signature: "images/signatures/gyokeres.png",
       career: [{"year":"2021","code":"COV","text":"แจ้งเกิด โคเวนทรี ซิตี้"},{"year":"2023","code":"SCP","text":"ดาวซัลโวจอมถล่มประตู สปอร์ติ้ง"},{"year":"2025","code":"ARS","text":"หอกเบอร์หนึ่ง อาร์เซนอล","current":true}]
     }
   ],

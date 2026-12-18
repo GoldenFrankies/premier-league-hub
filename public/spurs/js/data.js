@@ -253,6 +253,7 @@ const SPURS_DATA = {
       ovr: 78,
       cardPos: "GK",
       natCode: "SVK",
+      signature: "images/signatures/dubravka.png",
       career: [{"year":"2018","code":"NEW","text":"นายด่านจอมเซฟ นิวคาสเซิล"},{"year":"2022","code":"MUN","text":"ยืมตัว แมนฯ ยูไนเต็ด"},{"year":"2026","code":"TOT","text":"ย้ายเสริมเก๋า สเปอร์ส","current":true}]
     },
     {
@@ -324,6 +325,7 @@ const SPURS_DATA = {
       ovr: 83,
       cardPos: "LB",
       natCode: "SCO",
+      signature: "images/signatures/robertson.png",
       career: [{"year":"2014","code":"HUL","text":"แจ้งเกิด ฮัลล์ ซิตี้"},{"year":"2017","code":"LIV","text":"กวาดแชมป์พรีเมียร์-UCL ลิเวอร์พูล"},{"year":"2026","code":"TOT","text":"ย้ายเสริมเก๋า สเปอร์ส","current":true}]
     },
     {
@@ -416,6 +418,7 @@ const SPURS_DATA = {
       ovr: 84,
       cardPos: "LB",
       natCode: "ITA",
+      signature: "images/signatures/udogie.png",
       career: [{"year":"2021","code":"UDI","text":"แจ้งเกิด อูดิเนเซ่"},{"year":"2023","code":"TOT","text":"ยึดแบ็กซ้ายตัวจริง สเปอร์ส"},{"year":"2026","code":"TOT","text":"แบ็กซ้ายจอมบุก สเปอร์ส","current":true}]
     },
     {
@@ -439,6 +442,7 @@ const SPURS_DATA = {
       ovr: 86,
       cardPos: "RB",
       natCode: "ESP",
+      signature: "images/signatures/porro.png",
       career: [{"year":"2020","code":"SCP","text":"แชมป์ลีกกับ สปอร์ติ้ง ลิสบอน"},{"year":"2023","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"แบ็กขวาจอมแอสซิสต์ สเปอร์ส","current":true}]
     },
     {
@@ -462,6 +466,7 @@ const SPURS_DATA = {
       ovr: 78,
       cardPos: "CB",
       natCode: "WAL",
+      signature: "images/signatures/davies.png",
       career: [{"year":"2012","code":"SWA","text":"แชมป์ลีกคัพ สวอนซี"},{"year":"2014","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"แนวรับลูกหม้อจอมเก๋า สเปอร์ส","current":true}]
     },
     {
@@ -485,6 +490,7 @@ const SPURS_DATA = {
       ovr: 90,
       cardPos: "CB",
       natCode: "NED",
+      signature: "images/signatures/vandeven.png",
       career: [{"year":"2021","code":"WOB","text":"แจ้งเกิด โวล์ฟสบวร์ก"},{"year":"2023","code":"TOT","text":"แข้งยอดเยี่ยมแห่งปี สเปอร์ส"},{"year":"2026","code":"TOT","text":"เซ็นเตอร์ความเร็วแสง สเปอร์ส","current":true}]
     },
 
@@ -510,6 +516,7 @@ const SPURS_DATA = {
       ovr: 88,
       cardPos: "CAM",
       natCode: "NED",
+      signature: "images/signatures/xavi.png",
       career: [{"year":"2022","code":"PSV","text":"ดาวซัลโวเอเรดิวิซี่ พีเอสวี"},{"year":"2023","code":"RBL","text":"จอมทัพตัวเก่ง แอร์เบ ไลป์ซิก"},{"year":"2025","code":"TOT","text":"เพลย์เมกเกอร์ สเปอร์ส","current":true}]
     },
     {
@@ -533,6 +540,7 @@ const SPURS_DATA = {
       ovr: 84,
       cardPos: "CM",
       natCode: "ENG",
+      signature: "images/signatures/gallagher.png",
       career: [{"year":"2021","code":"CRY","text":"แข้งยอดเยี่ยม คริสตัล พาเลซ"},{"year":"2024","code":"ATM","text":"ลุยลาลีกากับ แอตฯ มาดริด"},{"year":"2026","code":"TOT","text":"มิดฟิลด์จอมขยัน สเปอร์ส","current":true}]
     },
     {
@@ -556,6 +564,7 @@ const SPURS_DATA = {
       ovr: 87,
       cardPos: "CAM",
       natCode: "ENG",
+      signature: "images/signatures/maddison.png",
       career: [{"year":"2018","code":"LEI","text":"จอมทัพแชมป์ FA Cup เลสเตอร์"},{"year":"2023","code":"TOT","text":"สวมเบอร์ 10 รองกัปตัน สเปอร์ส"},{"year":"2026","code":"TOT","text":"จอมปั้นเกม สเปอร์ส","current":true}]
     },
     {
@@ -579,6 +588,7 @@ const SPURS_DATA = {
       ovr: 81,
       cardPos: "CDM",
       natCode: "ENG",
+      signature: "images/signatures/gray.png",
       career: [{"year":"2023","code":"LEE","text":"ดาวรุ่งยอดเยี่ยมแชมเปียนชิพ ลีดส์"},{"year":"2024","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"มิดฟิลด์สารพัดประโยชน์ สเปอร์ส","current":true}]
     },
     {
@@ -602,6 +612,7 @@ const SPURS_DATA = {
       ovr: 82,
       cardPos: "CM",
       natCode: "SWE",
+      signature: "images/signatures/bergvall.png",
       career: [{"year":"2023","code":"DJU","text":"แจ้งเกิด เยอร์การ์เด้น"},{"year":"2024","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"ห้องเครื่องอนาคตไกล สเปอร์ส","current":true}]
     },
     {
@@ -625,6 +636,7 @@ const SPURS_DATA = {
       ovr: 88,
       cardPos: "CDM",
       natCode: "ITA",
+      signature: "images/signatures/tonali.png",
       career: [{"year":"2020","code":"ACM","text":"แชมป์เซเรีย อา เอซี มิลาน"},{"year":"2023","code":"NEW","text":"ห้องเครื่องตัวหลัก นิวคาสเซิล"},{"year":"2026","code":"TOT","text":"ย้ายบิ๊กดีลคุมแดนกลาง สเปอร์ส","current":true}]
     },
     {
@@ -671,6 +683,7 @@ const SPURS_DATA = {
       ovr: 82,
       cardPos: "CM",
       natCode: "URU",
+      signature: "images/signatures/bentancur.png",
       career: [{"year":"2017","code":"JUV","text":"คว้าแชมป์เซเรีย อา ยูเวนตุส"},{"year":"2022","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"มิดฟิลด์จอมเก๋า สเปอร์ส","current":true}]
     },
     {
@@ -717,6 +730,7 @@ const SPURS_DATA = {
       ovr: 70,
       cardPos: "CAM",
       natCode: "ENG",
+      signature: "images/signatures/williamsbarnett.png",
       career: [{"year":"2017","code":"TOT","text":"อะคาเดมี สเปอร์ส"},{"year":"2025","code":"TOT","text":"ดาวรุ่งเด่นชุดเยาวชน สเปอร์ส"},{"year":"2026","code":"TOT","text":"ตัวรุกดาวรุ่ง สเปอร์ส","current":true}]
     },
 
@@ -742,6 +756,7 @@ const SPURS_DATA = {
       ovr: 85,
       cardPos: "RW",
       natCode: "BRA",
+      signature: "images/signatures/savio.png",
       career: [{"year":"2023","code":"GIR","text":"พา จีโรน่า ลุย UCL"},{"year":"2024","code":"MCI","text":"ย้ายร่วมทัพ แมนเชสเตอร์ ซิตี้"},{"year":"2026","code":"TOT","text":"ย้ายเสริมแนวรุก สเปอร์ส","current":true}]
     },
     {
@@ -765,6 +780,7 @@ const SPURS_DATA = {
       ovr: 86,
       cardPos: "RW",
       natCode: "GHA",
+      signature: "images/signatures/kudus.png",
       career: [{"year":"2020","code":"AJA","text":"แชมป์ลีกกับ อาแจ็กซ์"},{"year":"2023","code":"WHU","text":"จอมเลื้อยตัวเก่ง เวสต์แฮม"},{"year":"2025","code":"TOT","text":"ตัวรุกอันตราย สเปอร์ส","current":true}]
     },
     {
@@ -788,6 +804,7 @@ const SPURS_DATA = {
       ovr: 87,
       cardPos: "RW",
       natCode: "SWE",
+      signature: "images/signatures/kulusevski.png",
       career: [{"year":"2020","code":"JUV","text":"ย้ายร่วมทัพ ยูเวนตุส"},{"year":"2022","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"แนวรุกจอมสร้างสรรค์ สเปอร์ส","current":true}]
     },
     {
@@ -811,6 +828,7 @@ const SPURS_DATA = {
       ovr: 80,
       cardPos: "LW",
       natCode: "UKR",
+      signature: "images/signatures/mudryk.png",
       career: [{"year":"2021","code":"SHK","text":"แจ้งเกิด UCL ชัคตาร์ โดเน็ตส์ก"},{"year":"2023","code":"CHE","text":"ย้ายร่วมทัพ เชลซี"},{"year":"2026","code":"TOT","text":"ย้ายเสริมปีกซ้าย สเปอร์ส","current":true}]
     },
     {
@@ -859,6 +877,7 @@ const SPURS_DATA = {
       ovr: 81,
       cardPos: "ST",
       natCode: "BRA",
+      signature: "images/signatures/richarlison.png",
       career: [{"year":"2018","code":"EVE","text":"ดาวยิงตัวหลัก เอฟเวอร์ตัน"},{"year":"2022","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"กองหน้าจอมทุ่มเท สเปอร์ส","current":true}]
     },
     {
@@ -882,6 +901,7 @@ const SPURS_DATA = {
       ovr: 82,
       cardPos: "ST",
       natCode: "FRA",
+      signature: "images/signatures/tel.png",
       career: [{"year":"2022","code":"BAY","text":"ย้ายร่วมทัพ บาเยิร์น มิวนิค"},{"year":"2025","code":"TOT","text":"ย้ายร่วมทัพ สเปอร์ส"},{"year":"2026","code":"TOT","text":"ดาวยิงอนาคตไกล สเปอร์ส","current":true}]
     },
     {
@@ -905,6 +925,7 @@ const SPURS_DATA = {
       ovr: 85,
       cardPos: "ST",
       natCode: "ENG",
+      signature: "images/signatures/solanke.png",
       career: [{"year":"2019","code":"BOU","text":"ดาวยิงตัวเก่ง บอร์นมัธ"},{"year":"2024","code":"TOT","text":"ย้ายสถิติสโมสร สเปอร์ส"},{"year":"2026","code":"TOT","text":"หัวหอกเบอร์ 9 สเปอร์ส","current":true}]
     },
     {
@@ -928,6 +949,7 @@ const SPURS_DATA = {
       ovr: 90,
       cardPos: "ST",
       natCode: "EGY",
+      signature: "images/signatures/marmoush.png",
       career: [{"year":"2023","code":"SGE","text":"ระเบิดฟอร์มบุนเดสลีกา แฟร้งค์เฟิร์ต"},{"year":"2025","code":"MCI","text":"ย้ายบิ๊กดีลสู่ แมนเชสเตอร์ ซิตี้"},{"year":"2026","code":"TOT","text":"ซูเปอร์สตาร์แนวรุก สเปอร์ส","current":true}]
     }
   ],
