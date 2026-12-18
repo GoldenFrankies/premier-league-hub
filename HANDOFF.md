@@ -8,6 +8,12 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มหน้าเปิดซองสุ่มการ์ด (Walkout) & ทายผลพรีเมียร์ลีก:** `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`
+  - ระบบสุ่มการ์ด Walkout 6 เกรด (Bronze / Silver / Platinum / Gold / WORLD STAR / PHANTOM ICON) รวม 60 ใบ: Big Six 50 ใบ + WORLD STAR 7 ใบ + PHANTOM ICON 3 ใบ
+  - ซองฟอยล์ 4 แบบ (Daily Free Pack รีเซ็ตเที่ยงคืนเวลาไทย 5 ใบ/วัน, Silver Pack, Platinum Pack, Gold Pack) พร้อม Modal ดูเรท Drop Rate 100%
+  - ระบบทายผลพรีเมียร์ลีกครบทุกคู่ดึงสดจาก ESPN API พร้อมตรวจผลและแจกซองรางวัลอัตโนมัติ (ทั่วไป=Silver, Big Six 1 ทีม=Platinum, Big Six เจอกันเอง=Gold)
+  - สมุดสะสมการ์ด (Card Collection Binder) เก็บข้อมูลใน `localStorage` + ระบบแต้มการ์ดซ้ำ (ครบ 5 แต้มรับ Silver Pack ฟรี)
+  - เชื่อมลิงก์ `packs.html` จากแถบสลับสโมสรด้านบน (`.pl-global-inner`) และ Navbar หลักของ `public/index.html` แล้ว
 - **แก้บั๊กหน้าแรก (`public/js/hub.js`):** ดึง ESPN `scoreboard` แบบไม่ใส่ `?dates=` เป็นหลัก พร้อม Fallback 1 ช่วง `-7` ถึง `+30` วัน และ Fallback 2 จากตารางแข่ง Big Six (รองรับ `score`/`logos` และตัดคู่ซ้ำด้วย `event.id`)
 - **เพิ่มหน้า Matchday Center สำหรับครบ 20 ทีม:** `public/match.html`, `public/css/match.css`, `public/js/match.js`
   - รองรับ Countdown สด (ก่อนแข่ง), Live/FT Scoreboard, ข้อมูลเปรียบเทียบสองทีม, สถิติแมตช์, ไทม์ไลน์เหตุการณ์/H2H และรายชื่อ 11 ตัวจริง + ตัวสำรอง
@@ -25,6 +31,7 @@
 - `public/css/club-switcher.css` — แถบสลับสโมสรด้านบนสุด (ใช้ร่วมกันทุกหน้า)
 - `public/js/hub.js` — ดึงข้อมูล ESPN Standings / Scoreboard / Big Six Form + จัดการคลิกการ์ดแมตช์
 - `public/match.html`, `public/css/match.css`, `public/js/match.js` — หน้า Matchday Center รายคู่ (ครบ 20 ทีม)
+- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js` — หน้าเปิดซองสุ่มการ์ด Walkout (6 เกรด 60 ใบ, ซองฟอยล์ 4 แบบ, สมุดสะสม localStorage + แต้มการ์ดซ้ำ) & ทายผลพรีเมียร์ลีกจาก ESPN API
 - `public/{mancity,chelsea,liverpool,arsenal,manutd,spurs}/` — หน้าฮับเฉพาะของแต่ละสโมสร Big Six
 - `discord-notifier/worker.js`, `discord-notifier/wrangler.toml` — Worker แจ้งเตือน Discord
 

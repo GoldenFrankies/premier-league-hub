@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เปิดซองสุ่มการ์ด &amp; ทายผลพรีเมียร์ลีก | Premier League Hub</title>
+  <link rel="icon" type="image/png" href="images/crests/premier_league.png" />
+  <link rel="apple-touch-icon" href="images/crests/premier_league.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/club-switcher.css" />
+  <link rel="stylesheet" href="css/packs.css" />
+</head>
+<body>
+  <!-- แถบสลับทีมกลาง (Global Club Switcher) -->
+  <nav class="pl-global-bar" aria-label="สลับสโมสรพรีเมียร์ลีก">
+    <div class="pl-global-inner">
+      <a href="index.html" class="pl-global-chip pl-hub-home" data-club="home">
+        <img src="images/crests/premier_league.png" alt="Premier League" />
+        <span>Premier League</span>
+      </a>
+      <span class="pl-global-divider" aria-hidden="true"></span>
+      <a href="mancity/index.html" class="pl-global-chip" data-club="mancity">
+        <img src="images/crests/mancity.png" alt="Man City" />
+        <span>Man City</span>
+      </a>
+      <a href="chelsea/index.html" class="pl-global-chip" data-club="chelsea">
+        <img src="images/crests/chelsea.png" alt="Chelsea" />
+        <span>Chelsea</span>
+      </a>
+      <a href="liverpool/index.html" class="pl-global-chip" data-club="liverpool">
+        <img src="images/crests/liverpool.png" alt="Liverpool" />
+        <span>Liverpool</span>
+      </a>
+      <a href="arsenal/index.html" class="pl-global-chip" data-club="arsenal">
+        <img src="images/crests/arsenal.png" alt="Arsenal" />
+        <span>Arsenal</span>
+      </a>
+      <a href="manutd/index.html" class="pl-global-chip" data-club="manutd">
+        <img src="images/crests/manutd.png" alt="Man Utd" />
+        <span>Man Utd</span>
+      </a>
+      <a href="spurs/index.html" class="pl-global-chip" data-club="spurs">
+        <img src="images/crests/spurs.png" alt="Spurs" />
+        <span>Spurs</span>
+      </a>
+      <span class="pl-global-divider" aria-hidden="true"></span>
+      <a href="packs.html" class="pl-global-chip is-active" data-club="packs">
+        <span>✨ Packs &amp; ทายผล</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img
+          src="https://a.espncdn.com/i/leaguelogos/soccer/500/23.png"
+          alt="Premier League"
+          class="brand-crest-img"
+        />
+        <div class="brand-text">
+          <span class="brand-title">PL PACKS</span>
+          <span class="brand-sub">PHANTOM GLASS • WALKOUT &amp; PREDICTOR</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">หน้าแรก Hub</a>
+        <a href="#packs-vault" class="nav-link active">ตู้สุ่มการ์ด</a>
+        <a href="#predictor-section" class="nav-link">ทายผลบอล</a>
+        <a href="#collection-section" class="nav-link">สมุดสะสม</a>
+      </nav>
+
+      <div class="nav-status">
+        <span class="live-dot"></span>
+        <span id="nav-total-packs">0 ซองพร้อมสุ่ม</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Phantom Glass Banner -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="phantom-banner">
+          <div class="packs-hero-bg"></div>
+          <div class="phantom-beam"></div>
+
+          <div class="phantom-content packs-hero-content">
+            <div class="packs-hero-left">
+              <div class="hero-badges-row">
+                <span class="comp-badge">
+                  <img
+                    src="https://a.espncdn.com/i/leaguelogos/soccer/500/23.png"
+                    alt="PL"
+                    class="comp-logo"
+                  />
+                  <span>PREMIER LEAGUE PACKS &amp; PREDICTOR</span>
+                </span>
+                <span class="hero-status-pill">♛ PHANTOM ICON &amp; WORLD STAR</span>
+              </div>
+
+              <h1 class="packs-hero-title">
+                สุ่มการ์ดนักเตะ Big Six, <span class="text-worldstar">WORLD STAR</span> &amp; <span class="text-icon">PHANTOM ICON</span>
+              </h1>
+              <p class="packs-hero-desc">
+                รับสิทธิ์ฟรีวันละ 5 ใบ หรือทายผลพรีเมียร์ลีกครบทุกคู่จาก ESPN API เพื่อรับซอง Silver, Platinum และ Gold Pack ลุ้นการ์ด Walkout ทรงหกเหลี่ยมเก็บเข้าสมุดสะสม
+              </p>
+
+              <div class="daily-reset-bar">
+                <div>
+                  <span class="daily-label">DAILY FREE PACK (รีเซ็ตเที่ยงคืนเวลาไทย)</span>
+                  <div class="daily-counter-row">
+                    <strong id="hero-daily-left">5 / 5 ใบ</strong>
+                    <span class="daily-timer" id="daily-reset-timer">รีเซ็ตใน --:--:--</span>
+                  </div>
+                </div>
+                <button type="button" class="cta-squad-btn" id="btn-hero-open-daily">
+                  สุ่มการ์ดฟรีทันที
+                </button>
+              </div>
+            </div>
+
+            <!-- การ์ดตัวอย่างด้านขวา (อยู่นิ่งๆ สวยๆ ไม่ลอยไปมา) -->
+            <div class="packs-hero-showcase" id="hero-showcase-mount" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: ตู้สุ่มการ์ด (Pack Vault) -->
+    <section class="section-block" id="packs-vault">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">PACK VAULT • WALKOUT STYLE</span>
+            <h2 class="section-title">เลือกแพ็คที่ต้องการสุ่ม</h2>
+          </div>
+          <div class="vault-header-right">
+            <span class="dup-meter-badge" id="dup-meter-badge">♻️ แต้มการ์ดซ้ำ: 0 / 5 (ครบ 5 รับ Silver Pack ฟรี)</span>
+          </div>
+        </div>
+
+        <div class="packs-grid">
+          <!-- 1. Daily Free Pack -->
+          <article class="pack-card pack-daily">
+            <div class="pack-visual">
+              <button type="button" class="rate-info-btn" data-rate-modal="daily">ⓘ เรท %</button>
+              <div class="foil-pouch pouch-daily">
+                <div class="foil-crimp-top"></div>
+                <div class="foil-pattern"></div>
+                <div class="foil-emblem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#90ceff" stroke-width="2">
+                    <path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3z" />
+                  </svg>
+                </div>
+                <span class="foil-kicker">FREE DAILY</span>
+                <span class="foil-title">DAILY</span>
+                <span class="foil-sub">FREE PACK</span>
+                <div class="foil-crimp-bottom"></div>
+              </div>
+            </div>
+            <div class="pack-body">
+              <div class="pack-head-row">
+                <h3 class="pack-name">Daily Free Pack</h3>
+                <span class="pack-qty-pill" id="qty-daily">5 ใบ</span>
+              </div>
+              <div class="rate-mini-bar" title="กด ⓘ เรท % เพื่อดูอัตราออกทั้งหมด">
+                <div class="seg-bronze" style="width:50%"></div>
+                <div class="seg-silver" style="width:38%"></div>
+                <div class="seg-platinum" style="width:9.4%"></div>
+                <div class="seg-gold" style="width:2%"></div>
+                <div class="seg-ws" style="width:0.5%"></div>
+                <div class="seg-icon" style="width:0.1%"></div>
+              </div>
+              <button type="button" class="pack-open-btn" data-open-pack="daily">สุ่มการ์ด</button>
+            </div>
+          </article>
+
+          <!-- 2. Silver Pack -->
+          <article class="pack-card pack-silver">
+            <div class="pack-visual">
+              <button type="button" class="rate-info-btn" data-rate-modal="silver">ⓘ เรท %</button>
+              <div class="foil-pouch pouch-silver">
+                <div class="foil-crimp-top"></div>
+                <div class="foil-pattern"></div>
+                <div class="foil-emblem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#f1f5f9" stroke-width="2">
+                    <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z" />
+                  </svg>
+                </div>
+                <span class="foil-kicker">MATCH REWARD</span>
+                <span class="foil-title">SILVER</span>
+                <span class="foil-sub">PACK</span>
+                <div class="foil-crimp-bottom"></div>
+              </div>
+            </div>
+            <div class="pack-body">
+              <div class="pack-head-row">
+                <h3 class="pack-name">Silver Pack</h3>
+                <span class="pack-qty-pill" id="qty-silver">0 ใบ</span>
+              </div>
+              <div class="rate-mini-bar" title="กด ⓘ เรท % เพื่อดูอัตราออกทั้งหมด">
+                <div class="seg-silver" style="width:70%"></div>
+                <div class="seg-platinum" style="width:21.7%"></div>
+                <div class="seg-gold" style="width:7%"></div>
+                <div class="seg-ws" style="width:1%"></div>
+                <div class="seg-icon" style="width:0.3%"></div>
+              </div>
+              <button type="button" class="pack-open-btn btn-silver" data-open-pack="silver">สุ่มการ์ด</button>
+            </div>
+          </article>
+
+          <!-- 3. Platinum Pack -->
+          <article class="pack-card pack-platinum">
+            <div class="pack-visual">
+              <button type="button" class="rate-info-btn" data-rate-modal="platinum">ⓘ เรท %</button>
+              <div class="foil-pouch pouch-platinum">
+                <div class="foil-crimp-top"></div>
+                <div class="foil-pattern"></div>
+                <div class="foil-emblem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#bae6fd" stroke-width="2">
+                    <polygon points="12 2 21 9 12 22 3 9 12 2" />
+                  </svg>
+                </div>
+                <span class="foil-kicker">BIG SIX</span>
+                <span class="foil-title">PLATINUM</span>
+                <span class="foil-sub">PACK</span>
+                <div class="foil-crimp-bottom"></div>
+              </div>
+            </div>
+            <div class="pack-body">
+              <div class="pack-head-row">
+                <h3 class="pack-name">Platinum Pack</h3>
+                <span class="pack-qty-pill" id="qty-platinum">0 ใบ</span>
+              </div>
+              <div class="rate-mini-bar" title="กด ⓘ เรท % เพื่อดูอัตราออกทั้งหมด">
+                <div class="seg-platinum" style="width:71%"></div>
+                <div class="seg-gold" style="width:24%"></div>
+                <div class="seg-ws" style="width:4%"></div>
+                <div class="seg-icon" style="width:1%"></div>
+              </div>
+              <button type="button" class="pack-open-btn" data-open-pack="platinum">สุ่มการ์ด</button>
+            </div>
+          </article>
+
+          <!-- 4. Gold Pack -->
+          <article class="pack-card pack-gold">
+            <div class="pack-visual">
+              <button type="button" class="rate-info-btn" data-rate-modal="gold">ⓘ เรท %</button>
+              <div class="foil-pouch pouch-gold">
+                <div class="foil-crimp-top"></div>
+                <div class="foil-pattern"></div>
+                <div class="foil-emblem">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fef08a" stroke-width="2">
+                    <path d="M3 17l2-10 5 4 2-6 2 6 5-4 2 10H3z" />
+                  </svg>
+                </div>
+                <span class="foil-kicker">BIG MATCH</span>
+                <span class="foil-title">GOLD</span>
+                <span class="foil-sub">PACK</span>
+                <div class="foil-crimp-bottom"></div>
+              </div>
+            </div>
+            <div class="pack-body">
+              <div class="pack-head-row">
+                <h3 class="pack-name">Gold Pack</h3>
+                <span class="pack-qty-pill" id="qty-gold">0 ใบ</span>
+              </div>
+              <div class="rate-mini-bar" title="กด ⓘ เรท % เพื่อดูอัตราออกทั้งหมด">
+                <div class="seg-gold" style="width:83%"></div>
+                <div class="seg-ws" style="width:14%"></div>
+                <div class="seg-icon" style="width:3%"></div>
+              </div>
+              <button type="button" class="pack-open-btn btn-gold" data-open-pack="gold">สุ่มการ์ด</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: ทายผลพรีเมียร์ลีกครบทุกคู่จาก ESPN API -->
+    <section class="section-block" id="predictor-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">ESPN LIVE API • MATCH PREDICTOR</span>
+            <h2 class="section-title">ทายผลพรีเมียร์ลีกเพื่อรับรางวัล</h2>
+            <p class="section-desc">
+              เลือกทีมชนะหรือเสมอครบทุกคู่ก่อนแข่งจริง ระบบตรวจผลจาก ESPN API และแจกซองให้อัตโนมัติเมื่อจบเกม
+            </p>
+          </div>
+          <div class="predictor-stats-strip">
+            <span class="section-meta-badge" id="pred-summary-badge">ทายแล้ว 0 คู่ • ถูก 0 คู่</span>
+            <button type="button" class="refresh-api-btn" id="btn-refresh-matches">รีเฟรชตารางแข่ง</button>
+          </div>
+        </div>
+
+        <div class="filter-pills predictor-filters" id="predictor-filter-bar">
+          <button type="button" class="filter-pill active" data-match-filter="all">ทุกคู่</button>
+          <button type="button" class="filter-pill" data-match-filter="upcoming">เปิดให้ทายผล</button>
+          <button type="button" class="filter-pill" data-match-filter="live">กำลังแข่ง</button>
+          <button type="button" class="filter-pill" data-match-filter="finished">จบเกมแล้ว</button>
+        </div>
+
+        <div class="predictor-grid" id="predictor-grid">
+          <div class="predictor-loading">
+            <span class="hero-skel-dot"></span>
+            <span>กำลังดึงตารางแข่งพรีเมียร์ลีกล่าสุดจาก ESPN API...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: สมุดสะสมการ์ด (Card Collection Binder) -->
+    <section class="section-block" id="collection-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">CARD COLLECTION BINDER</span>
+            <h2 class="section-title">สมุดสะสมการ์ดนักเตะ</h2>
+            <p class="section-desc">
+              คลิกการ์ดที่ปลดล็อกแล้วเพื่อขยายดูใบใหญ่ • การ์ดที่ยังไม่มีจะแสดงเป็นเงามืดลึกลับ
+            </p>
+          </div>
+          <div class="collection-progress-box">
+            <div class="collection-progress-top">
+              <span id="collection-count-label">สะสมแล้ว 0 / 60 ใบ</span>
+              <span id="collection-percent-label">0%</span>
+            </div>
+            <div class="collection-progress-bar">
+              <div class="collection-progress-fill" id="collection-progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="collection-toolbar">
+          <div class="filter-pills" id="tier-filter-pills">
+            <button type="button" class="filter-pill active" data-tier="all">ทุกเกรด</button>
+            <button type="button" class="filter-pill" data-tier="icon">♛ PHANTOM ICON</button>
+            <button type="button" class="filter-pill" data-tier="worldstar">★ WORLD STAR</button>
+            <button type="button" class="filter-pill" data-tier="gold">Gold</button>
+            <button type="button" class="filter-pill" data-tier="platinum">Platinum</button>
+            <button type="button" class="filter-pill" data-tier="silver">Silver</button>
+            <button type="button" class="filter-pill" data-tier="bronze">Bronze</button>
+          </div>
+
+          <div class="collection-right-filters">
+            <select id="club-filter-select" class="club-select" aria-label="กรองตามสโมสร">
+              <option value="all">ทุกสโมสร + ตำนาน</option>
+              <option value="PHANTOM ICON">PHANTOM ICON (3)</option>
+              <option value="WORLD STAR">WORLD STAR (7)</option>
+              <option value="Man City">Manchester City</option>
+              <option value="Arsenal">Arsenal</option>
+              <option value="Liverpool">Liverpool</option>
+              <option value="Chelsea">Chelsea</option>
+              <option value="Man Utd">Manchester United</option>
+              <option value="Spurs">Tottenham Hotspur</option>
+            </select>
+
+            <label class="owned-toggle">
+              <input type="checkbox" id="only-owned-toggle" />
+              <span>เฉพาะที่มีแล้ว</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="collection-grid" id="collection-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>PREMIER LEAGUE HUB — Phantom Glass Packs &amp; Match Predictor</p>
+      <p class="footer-note">
+        ข้อมูลตารางแข่งและผลบอลสดจาก ESPN Public API • ข้อมูลการ์ดและผลทายถูกบันทึกไว้ในอุปกรณ์ของคุณ (localStorage)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="เมนูหลักมือถือ">
+    <a href="index.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+      </svg>
+      <span>หน้าแรก</span>
+    </a>
+    <a href="#packs-vault" class="mobile-nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="3" width="16" height="18" rx="3" />
+        <path d="M9 8h6M9 12h6M9 16h4" />
+      </svg>
+      <span>สุ่มการ์ด</span>
+    </a>
+    <a href="#predictor-section" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+      <span>ทายผล</span>
+    </a>
+    <a href="#collection-section" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 5h16v14H4z" />
+        <path d="M9 5v14M15 5v14" />
+      </svg>
+      <span>สมุดสะสม</span>
+    </a>
+  </nav>
+
+  <!-- Full-Screen Walkout Modal (EA FC Style) -->
+  <div class="walkout-backdrop hidden" id="walkout-modal" role="dialog" aria-modal="true" aria-label="สุ่มการ์ด Walkout">
+    <div class="walkout-stage" id="walkout-stage">
+      <div class="walkout-beams"></div>
+      <div class="walkout-beams-2"></div>
+      <div class="obsidian-aura"></div>
+      <div class="walkout-ring" id="walkout-ring"></div>
+      <div class="walkout-particles" id="walkout-particles"></div>
+      <div class="walkout-flash" id="walkout-flash"></div>
+
+      <button type="button" class="walkout-skip-btn" id="btn-walkout-skip">ข้ามอนิเมชัน ⏭</button>
+
+      <!-- Step 0: Pack Shake -->
+      <div class="walkout-scene" id="scene-pack">
+        <div class="walkout-pack-box" id="walkout-pack-box">
+          <span class="wp-tag" id="wp-tag">PACK</span>
+          <span class="wp-title" id="wp-title">WALKOUT</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Nationality Reveal -->
+      <div class="walkout-scene hidden" id="scene-nation">
+        <span class="walkout-kicker">NATIONALITY</span>
+        <img class="walkout-flag-img" id="walkout-flag-img" src="" alt="Flag" />
+        <div class="walkout-big-label" id="walkout-country">FRANCE</div>
+      </div>
+
+      <!-- Step 2: Position Reveal -->
+      <div class="walkout-scene hidden" id="scene-position">
+        <span class="walkout-kicker">POSITION</span>
+        <div class="walkout-big-pos" id="walkout-pos">ST</div>
+        <div class="walkout-big-label" id="walkout-pos-thai">กองหน้าตัวเป้า</div>
+      </div>
+
+      <!-- Step 3: Club / WORLD STAR / PHANTOM ICON Reveal -->
+      <div class="walkout-scene hidden" id="scene-club">
+        <span class="walkout-kicker" id="walkout-club-kicker">CLUB</span>
+        <div class="walkout-club-emblem" id="walkout-club-emblem"></div>
+        <div class="walkout-big-label" id="walkout-club-name">WORLD STAR</div>
+      </div>
+
+      <!-- Step 4: Final Hexagonal Card Reveal -->
+      <div class="walkout-scene hidden" id="scene-reveal">
+        <div class="walkout-status-badge" id="walkout-new-badge">✨ NEW CARD!</div>
+        <div id="walkout-card-mount"></div>
+        <div class="walkout-dup-note hidden" id="walkout-dup-note"></div>
+        <div class="walkout-actions">
+          <button type="button" class="cta-squad-btn" id="btn-walkout-again">สุ่มต่อ</button>
+          <button type="button" class="walkout-close-btn" id="btn-walkout-close">เก็บเข้าสมุดสะสม</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ดูเรทการ์ด (Drop Rate) -->
+  <div class="modal-overlay hidden" id="rate-modal">
+    <div class="rate-modal-card">
+      <h3 class="rate-modal-title" id="rate-modal-title">Daily Free Pack</h3>
+      <p class="rate-modal-sub">อัตราการออกการ์ดจริง (Drop Rate 100%)</p>
+      <div id="rate-modal-body"></div>
+      <button type="button" class="walkout-close-btn" style="width:100%;margin-top:14px;" id="btn-close-rate">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <!-- Modal ขยายดูการ์ดในสมุดสะสม -->
+  <div class="modal-overlay hidden" id="inspect-modal">
+    <div class="inspect-box">
+      <div id="inspect-card-mount" style="width:270px;"></div>
+      <div class="inspect-meta" id="inspect-meta"></div>
+      <button type="button" class="walkout-close-btn" id="btn-close-inspect">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/packs.js"></script>
+</body>
+</html>
