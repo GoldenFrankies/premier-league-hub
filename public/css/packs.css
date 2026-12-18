@@ -160,9 +160,9 @@ img { display: block; max-width: 100%; }
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
   padding: 14px 18px; border-radius: 16px; background: rgba(5, 11, 24, 0.78); border: 1px solid rgba(144, 206, 255, 0.28);
 }
-.daily-label { display: block; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; color: var(--city-blue-bright); }
+.daily-label { display: block; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; color: var(--city-blue-bright); line-height: 1.4; margin-bottom: 6px; }
 .daily-counter-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.daily-counter-row strong { font-family: var(--font-display); font-size: 1.6rem; color: var(--gold); line-height: 1.1; }
+.daily-counter-row strong { font-family: var(--font-display); font-size: 1.5rem; color: var(--gold); line-height: 1.35; }
 .daily-timer { font-size: 0.82rem; color: var(--text-secondary); }
 
 .cta-squad-btn {
