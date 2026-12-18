@@ -1,14 +1,25 @@
 # Dependencies & build artifacts
 node_modules/
+dist/
+build/
+.cache/
 .wrangler/
+
+# Secrets & environment files
 .dev.vars
 .env
 .env.*
+*.pem
+*.key
+*.secret
 
-# OS & Editor files
+# OS, Editor & temp files
 .DS_Store
 Thumbs.db
+desktop.ini
 *.log
+*.tmp
+*.bak
 
 # Temporary / staging folders
 .deploy-staging/
