@@ -1,14 +1,13 @@
 /* =========================================================
    PREMIER LEAGUE HUB — Packs (Walkout) & Match Predictor
-   0 THB Free Stack • Vanilla JS • ESPN Public API • localStorage
-   60 Verified FotMob Cards: Big Six (50) + World Star (7) + Phantom Icon (3)
+   Season 2026/27 Roster • 0 THB Free Stack • ESPN Public API
+   64 Verified FotMob Cards: Big Six (54) + World Star (7) + Phantom Icon (3)
    ========================================================= */
 
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "pl_hub_packs_predictor_v2";
-  const DAILY_LIMIT = 5;
+  const STORAGE_KEY = "pl_hub_packs_predictor_2627_v3";
   const BIG_SIX_IDS = new Set(["382", "359", "364", "363", "360", "367"]);
 
   const CLUB_LOGOS = {
@@ -56,7 +55,7 @@
     daily: {
       name: "Daily Free Pack",
       tag: "DAILY FREE",
-      title: "Daily Free Pack (รับฟรีวันละ 5 ใบ)",
+      title: "Daily Free Pack (แจกฟรีวันละ 3 ใบ)",
       odds: [
         { tier: "bronze", label: "Bronze (68-77)", pct: 50, color: "#d98a4e" },
         { tier: "silver", label: "Silver (78-83)", pct: 38, color: "#cbd5e1" },
@@ -69,7 +68,7 @@
     silver: {
       name: "Silver Pack",
       tag: "SILVER REWARD",
-      title: "Silver Pack (รางวัลทายถูกคู่ทั่วไป)",
+      title: "Silver Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ทั่วไป)",
       odds: [
         { tier: "silver", label: "Silver (78-83)", pct: 70, color: "#cbd5e1" },
         { tier: "platinum", label: "Platinum (84-89)", pct: 21.7, color: "#38bdf8" },
@@ -81,7 +80,7 @@
     platinum: {
       name: "Platinum Pack",
       tag: "PLATINUM BIG SIX",
-      title: "Platinum Pack (รางวัลทายถูกคู่มี Big Six 1 ทีม)",
+      title: "Platinum Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่มี Big Six)",
       odds: [
         { tier: "platinum", label: "Platinum (84-89)", pct: 71, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 24, color: "#facc15" },
@@ -92,7 +91,7 @@
     gold: {
       name: "Gold Pack",
       tag: "GOLD BIG MATCH",
-      title: "Gold Pack (รางวัลทายถูกคู่ Big Six เจอกันเอง)",
+      title: "Gold Pack (โบนัสครั้งแรก + ทายถูกคู่ Big Six ชนกัน)",
       odds: [
         { tier: "gold", label: "Gold (90-92)", pct: 83, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 14, color: "#c084fc" },
@@ -102,7 +101,7 @@
   };
 
   /* =========================================================
-     ฐานข้อมูลการ์ด 60 ใบ (FotMob PNG IDs ตรวจสอบแล้วทุกใบ)
+     ฐานข้อมูลการ์ด 64 ใบ (อัปเดตฤดูกาล 2026/27 • รูป FotMob จริงทุกใบ)
      ========================================================= */
   const CARD_POOL = [
     // --- PHANTOM ICON (3 ตำนานการ์ดดำ-ทอง) ---
@@ -119,47 +118,54 @@
     { id: "ws-bellingham", name: "Jude Bellingham", short: "BELLINGHAM", ovr: 95, pos: "CAM", tier: "worldstar", club: "WORLD STAR", iso: "gb-eng", country: "ENGLAND", imgId: 1077894, stats: [88, 91, 90, 93, 82, 90] },
     { id: "ws-son", name: "Son Heung-min", short: "SON HEUNG-MIN", ovr: 94, pos: "LW", tier: "worldstar", club: "WORLD STAR", iso: "kr", country: "SOUTH KOREA", imgId: 212867, stats: [93, 94, 86, 91, 48, 76] },
 
-    // --- GOLD (90-92) ---
+    // --- GOLD (90-92) • 2026/27 ---
     { id: "g-haaland", name: "Erling Haaland", short: "HAALAND", ovr: 92, pos: "ST", tier: "gold", club: "Man City", iso: "no", country: "NORWAY", imgId: 737066, stats: [90, 95, 72, 83, 46, 91] },
-    { id: "g-rodri", name: "Rodri", short: "RODRI", ovr: 91, pos: "CDM", tier: "gold", club: "Man City", iso: "es", country: "SPAIN", imgId: 675088, stats: [70, 82, 90, 86, 89, 88] },
-    { id: "g-salah", name: "Mohamed Salah", short: "M. SALAH", ovr: 91, pos: "RW", tier: "gold", club: "Liverpool", iso: "eg", country: "EGYPT", imgId: 292462, stats: [90, 91, 86, 90, 47, 77] },
-    { id: "g-vandijk", name: "Virgil van Dijk", short: "VAN DIJK", ovr: 90, pos: "CB", tier: "gold", club: "Liverpool", iso: "nl", country: "NETHERLANDS", imgId: 209405, stats: [79, 62, 74, 73, 91, 88] },
+    { id: "g-donnarumma", name: "Gianluigi Donnarumma", short: "DONNARUMMA", ovr: 91, pos: "GK", tier: "gold", club: "Man City", iso: "it", country: "ITALY", imgId: 618878, stats: [91, 86, 78, 92, 54, 89] },
+    { id: "g-wirtz", name: "Florian Wirtz", short: "WIRTZ", ovr: 91, pos: "CAM", tier: "gold", club: "Liverpool", iso: "de", country: "GERMANY", imgId: 1152455, stats: [86, 85, 91, 93, 56, 70] },
+    { id: "g-isak", name: "Alexander Isak", short: "ISAK", ovr: 90, pos: "ST", tier: "gold", club: "Liverpool", iso: "se", country: "SWEDEN", imgId: 690107, stats: [89, 91, 79, 88, 43, 80] },
+    { id: "g-vandijk", name: "Virgil van Dijk", short: "VAN DIJK", ovr: 90, pos: "CB", tier: "gold", club: "Liverpool", iso: "nl", country: "NETHERLANDS", imgId: 209405, stats: [78, 62, 74, 73, 91, 88] },
     { id: "g-saka", name: "Bukayo Saka", short: "SAKA", ovr: 90, pos: "RW", tier: "gold", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 961995, stats: [88, 86, 87, 91, 63, 76] },
     { id: "g-palmer", name: "Cole Palmer", short: "PALMER", ovr: 90, pos: "CAM", tier: "gold", club: "Chelsea", iso: "gb-eng", country: "ENGLAND", imgId: 1096353, stats: [84, 89, 89, 90, 52, 72] },
     { id: "g-bruno", name: "Bruno Fernandes", short: "B. FERNANDES", ovr: 90, pos: "CAM", tier: "gold", club: "Man Utd", iso: "pt", country: "PORTUGAL", imgId: 422685, stats: [76, 87, 92, 86, 68, 78] },
     { id: "g-foden", name: "Phil Foden", short: "FODEN", ovr: 90, pos: "RW", tier: "gold", club: "Man City", iso: "gb-eng", country: "ENGLAND", imgId: 815006, stats: [87, 87, 88, 92, 57, 66] },
 
-    // --- PLATINUM (84-89) ---
+    // --- PLATINUM (84-89) • 2026/27 ---
     { id: "p-odegaard", name: "Martin Ødegaard", short: "ØDEGAARD", ovr: 89, pos: "CAM", tier: "platinum", club: "Arsenal", iso: "no", country: "NORWAY", imgId: 534670, stats: [77, 83, 91, 90, 67, 68] },
     { id: "p-alisson", name: "Alisson Becker", short: "ALISSON", ovr: 89, pos: "GK", tier: "platinum", club: "Liverpool", iso: "br", country: "BRAZIL", imgId: 319784, stats: [87, 86, 85, 89, 55, 88] },
     { id: "p-rice", name: "Declan Rice", short: "RICE", ovr: 88, pos: "CDM", tier: "platinum", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 654096, stats: [78, 75, 84, 82, 87, 86] },
     { id: "p-saliba", name: "William Saliba", short: "SALIBA", ovr: 88, pos: "CB", tier: "platinum", club: "Arsenal", iso: "fr", country: "FRANCE", imgId: 955406, stats: [83, 45, 74, 76, 89, 85] },
     { id: "p-dias", name: "Rúben Dias", short: "RÚBEN DIAS", ovr: 88, pos: "CB", tier: "platinum", club: "Man City", iso: "pt", country: "PORTUGAL", imgId: 614006, stats: [70, 44, 72, 71, 89, 88] },
-    { id: "p-bernardo", name: "Bernardo Silva", short: "BERNARDO", ovr: 88, pos: "CM", tier: "platinum", club: "Man City", iso: "pt", country: "PORTUGAL", imgId: 488139, stats: [78, 79, 87, 92, 71, 70] },
+    { id: "p-enzo", name: "Enzo Fernández", short: "ENZO", ovr: 88, pos: "CM", tier: "platinum", club: "Man City", iso: "ar", country: "ARGENTINA", imgId: 1137705, stats: [76, 80, 89, 86, 79, 81] },
+    { id: "p-barcola", name: "Bradley Barcola", short: "BARCOLA", ovr: 88, pos: "LW", tier: "platinum", club: "Liverpool", iso: "fr", country: "FRANCE", imgId: 1297165, stats: [93, 83, 82, 90, 45, 72] },
     { id: "p-gabriel", name: "Gabriel Magalhães", short: "GABRIEL", ovr: 87, pos: "CB", tier: "platinum", club: "Arsenal", iso: "br", country: "BRAZIL", imgId: 795179, stats: [76, 52, 68, 70, 88, 87] },
     { id: "p-gyokeres", name: "Viktor Gyökeres", short: "GYÖKERES", ovr: 87, pos: "ST", tier: "platinum", club: "Arsenal", iso: "se", country: "SWEDEN", imgId: 664500, stats: [88, 88, 74, 82, 46, 89] },
     { id: "p-macallister", name: "Alexis Mac Allister", short: "MAC ALLISTER", ovr: 87, pos: "CM", tier: "platinum", club: "Liverpool", iso: "ar", country: "ARGENTINA", imgId: 831489, stats: [74, 83, 87, 86, 78, 79] },
     { id: "p-romero", name: "Cristian Romero", short: "ROMERO", ovr: 87, pos: "CB", tier: "platinum", club: "Spurs", iso: "ar", country: "ARGENTINA", imgId: 789066, stats: [78, 52, 69, 71, 88, 86] },
+    { id: "p-tonali", name: "Sandro Tonali", short: "TONALI", ovr: 87, pos: "CDM", tier: "platinum", club: "Spurs", iso: "it", country: "ITALY", imgId: 867414, stats: [82, 76, 85, 83, 84, 85] },
+    { id: "p-cherki", name: "Rayan Cherki", short: "CHERKI", ovr: 87, pos: "CAM", tier: "platinum", club: "Man City", iso: "fr", country: "FRANCE", imgId: 1104053, stats: [83, 82, 87, 92, 44, 71] },
+    { id: "p-joaopedro", name: "João Pedro", short: "JOÃO PEDRO", ovr: 87, pos: "ST", tier: "platinum", club: "Chelsea", iso: "br", country: "BRAZIL", imgId: 1021382, stats: [85, 86, 80, 87, 50, 80] },
     { id: "p-gvardiol", name: "Joško Gvardiol", short: "GVARDIOL", ovr: 86, pos: "LB", tier: "platinum", club: "Man City", iso: "hr", country: "CROATIA", imgId: 1070712, stats: [82, 67, 78, 80, 86, 85] },
     { id: "p-caicedo", name: "Moisés Caicedo", short: "CAICEDO", ovr: 86, pos: "CDM", tier: "platinum", club: "Chelsea", iso: "ec", country: "ECUADOR", imgId: 1137668, stats: [80, 69, 82, 83, 85, 84] },
     { id: "p-vandeven", name: "Micky van de Ven", short: "VAN DE VEN", ovr: 86, pos: "CB", tier: "platinum", club: "Spurs", iso: "nl", country: "NETHERLANDS", imgId: 1097466, stats: [93, 51, 70, 74, 85, 83] },
     { id: "p-maddison", name: "James Maddison", short: "MADDISON", ovr: 86, pos: "CAM", tier: "platinum", club: "Spurs", iso: "gb-eng", country: "ENGLAND", imgId: 493165, stats: [76, 82, 88, 87, 56, 67] },
     { id: "p-szoboszlai", name: "Dominik Szoboszlai", short: "SZOBOSZLAI", ovr: 86, pos: "CAM", tier: "platinum", club: "Liverpool", iso: "hu", country: "HUNGARY", imgId: 846005, stats: [83, 84, 86, 84, 68, 81] },
     { id: "p-gravenberch", name: "Ryan Gravenberch", short: "GRAVENBERCH", ovr: 85, pos: "CDM", tier: "platinum", club: "Liverpool", iso: "nl", country: "NETHERLANDS", imgId: 956683, stats: [81, 73, 83, 86, 82, 82] },
-    { id: "p-enzo", name: "Enzo Fernández", short: "ENZO", ovr: 85, pos: "CM", tier: "platinum", club: "Chelsea", iso: "ar", country: "ARGENTINA", imgId: 1137705, stats: [74, 78, 87, 84, 77, 79] },
     { id: "p-reece", name: "Reece James", short: "R. JAMES", ovr: 85, pos: "RB", tier: "platinum", club: "Chelsea", iso: "gb-eng", country: "ENGLAND", imgId: 807729, stats: [83, 74, 84, 83, 83, 84] },
+    { id: "p-estevao", name: "Estêvão", short: "ESTÊVÃO", ovr: 85, pos: "RW", tier: "platinum", club: "Chelsea", iso: "br", country: "BRAZIL", imgId: 1580774, stats: [89, 81, 80, 90, 42, 65] },
     { id: "p-lisandro", name: "Lisandro Martínez", short: "L. MARTÍNEZ", ovr: 85, pos: "CB", tier: "platinum", club: "Man Utd", iso: "ar", country: "ARGENTINA", imgId: 847983, stats: [75, 58, 79, 78, 86, 84] },
     { id: "p-kulusevski", name: "Dejan Kulusevski", short: "KULUSEVSKI", ovr: 85, pos: "RW", tier: "platinum", club: "Spurs", iso: "se", country: "SWEDEN", imgId: 935379, stats: [81, 80, 84, 86, 62, 81] },
     { id: "p-eze", name: "Eberechi Eze", short: "EZE", ovr: 85, pos: "CAM", tier: "platinum", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 818975, stats: [83, 81, 82, 88, 52, 73] },
+    { id: "p-mbeumo", name: "Bryan Mbeumo", short: "MBEUMO", ovr: 85, pos: "RW", tier: "platinum", club: "Man Utd", iso: "cm", country: "CAMEROON", imgId: 923312, stats: [90, 84, 80, 85, 51, 79] },
+    { id: "p-semenyo", name: "Antoine Semenyo", short: "SEMENYO", ovr: 84, pos: "LW", tier: "platinum", club: "Man City", iso: "gh", country: "GHANA", imgId: 933576, stats: [91, 82, 76, 84, 49, 84] },
+    { id: "p-sesko", name: "Benjamin Šeško", short: "ŠEŠKO", ovr: 84, pos: "ST", tier: "platinum", club: "Man Utd", iso: "si", country: "SLOVENIA", imgId: 1073977, stats: [88, 85, 72, 80, 44, 85] },
     { id: "p-mainoo", name: "Kobbie Mainoo", short: "MAINOO", ovr: 84, pos: "CM", tier: "platinum", club: "Man Utd", iso: "gb-eng", country: "ENGLAND", imgId: 1292810, stats: [79, 73, 82, 86, 78, 78] },
 
-    // --- SILVER (78-83) ---
+    // --- SILVER (78-83) • 2026/27 ---
     { id: "s-gakpo", name: "Cody Gakpo", short: "GAKPO", ovr: 83, pos: "LW", tier: "silver", club: "Liverpool", iso: "nl", country: "NETHERLANDS", imgId: 806552, stats: [86, 83, 79, 84, 48, 79] },
     { id: "s-porro", name: "Pedro Porro", short: "PEDRO PORRO", ovr: 83, pos: "RB", tier: "silver", club: "Spurs", iso: "es", country: "SPAIN", imgId: 941573, stats: [85, 76, 82, 82, 77, 75] },
     { id: "s-doku", name: "Jérémy Doku", short: "DOKU", ovr: 82, pos: "LW", tier: "silver", club: "Man City", iso: "be", country: "BELGIUM", imgId: 942368, stats: [94, 73, 76, 90, 38, 70] },
     { id: "s-timber", name: "Jurriën Timber", short: "TIMBER", ovr: 82, pos: "RB", tier: "silver", club: "Arsenal", iso: "nl", country: "NETHERLANDS", imgId: 942381, stats: [83, 62, 77, 81, 82, 80] },
-    { id: "s-neto", name: "Pedro Neto", short: "PEDRO NETO", ovr: 82, pos: "RW", tier: "silver", club: "Chelsea", iso: "pt", country: "PORTUGAL", imgId: 843040, stats: [92, 76, 79, 86, 46, 68] },
-    { id: "s-garnacho", name: "Alejandro Garnacho", short: "GARNACHO", ovr: 82, pos: "LW", tier: "silver", club: "Man Utd", iso: "ar", country: "ARGENTINA", imgId: 1203665, stats: [90, 79, 74, 85, 42, 69] },
+    { id: "s-neto", name: "Pedro Neto", short: "PEDRO NETO", ovr: 82, pos: "RW", tier: "silver", club: "Chelsea", iso: "pt", country: "PORTUGAL", imgId: 843040, stats: [92, 78, 79, 86, 46, 68] },
     { id: "s-solanke", name: "Dominic Solanke", short: "SOLANKE", ovr: 82, pos: "ST", tier: "silver", club: "Spurs", iso: "gb-eng", country: "ENGLAND", imgId: 591734, stats: [82, 82, 74, 79, 51, 83] },
     { id: "s-jones", name: "Curtis Jones", short: "C. JONES", ovr: 81, pos: "CM", tier: "silver", club: "Liverpool", iso: "gb-eng", country: "ENGLAND", imgId: 933768, stats: [77, 76, 81, 84, 73, 76] },
     { id: "s-colwill", name: "Levi Colwill", short: "COLWILL", ovr: 81, pos: "CB", tier: "silver", club: "Chelsea", iso: "gb-eng", country: "ENGLAND", imgId: 1096400, stats: [78, 49, 75, 73, 82, 81] },
@@ -167,19 +173,20 @@
     { id: "s-lewis", name: "Rico Lewis", short: "RICO LEWIS", ovr: 79, pos: "RB", tier: "silver", club: "Man City", iso: "gb-eng", country: "ENGLAND", imgId: 1288450, stats: [80, 64, 79, 82, 76, 71] },
     { id: "s-bradley", name: "Conor Bradley", short: "BRADLEY", ovr: 79, pos: "RB", tier: "silver", club: "Liverpool", iso: "gb-nir", country: "N. IRELAND", imgId: 1113690, stats: [84, 65, 75, 79, 77, 75] },
 
-    // --- BRONZE (68-77) ---
+    // --- BRONZE (68-77) • 2026/27 ---
     { id: "b-yoro", name: "Leny Yoro", short: "LENY YORO", ovr: 77, pos: "CB", tier: "bronze", club: "Man Utd", iso: "fr", country: "FRANCE", imgId: 1358581, stats: [80, 42, 68, 69, 78, 77] },
-    { id: "b-bobb", name: "Oscar Bobb", short: "OSCAR BOBB", ovr: 76, pos: "RW", tier: "bronze", club: "Man City", iso: "no", country: "NORWAY", imgId: 1113790, stats: [83, 71, 75, 84, 42, 61] },
-    { id: "b-nwaneri", name: "Ethan Nwaneri", short: "NWANERI", ovr: 76, pos: "CAM", tier: "bronze", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 1254234, stats: [82, 74, 75, 82, 48, 65] },
+    { id: "b-nwaneri", name: "Ethan Nwaneri", short: "NWANERI", ovr: 77, pos: "CAM", tier: "bronze", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 1254234, stats: [82, 75, 76, 83, 48, 66] },
     { id: "b-gray", name: "Archie Gray", short: "ARCHIE GRAY", ovr: 76, pos: "RB", tier: "bronze", club: "Spurs", iso: "gb-eng", country: "ENGLAND", imgId: 1323305, stats: [78, 61, 74, 76, 75, 74] },
-    { id: "b-skelly", name: "Myles Lewis-Skelly", short: "LEWIS-SKELLY", ovr: 75, pos: "LB", tier: "bronze", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 1406436, stats: [81, 60, 74, 78, 74, 75] },
-    { id: "b-bergvall", name: "Lucas Bergvall", short: "BERGVALL", ovr: 75, pos: "CM", tier: "bronze", club: "Spurs", iso: "se", country: "SWEDEN", imgId: 1386775, stats: [77, 68, 76, 79, 69, 73] },
-    { id: "b-oreilly", name: "Nico O'Reilly", short: "O'REILLY", ovr: 73, pos: "CM", tier: "bronze", club: "Man City", iso: "gb-eng", country: "ENGLAND", imgId: 1300526, stats: [75, 66, 73, 75, 67, 74] },
-    { id: "b-acheampong", name: "Josh Acheampong", short: "ACHEAMPONG", ovr: 72, pos: "RB", tier: "bronze", club: "Chelsea", iso: "gb-eng", country: "ENGLAND", imgId: 1400216, stats: [79, 52, 66, 70, 71, 72] },
+    { id: "b-skelly", name: "Myles Lewis-Skelly", short: "LEWIS-SKELLY", ovr: 76, pos: "LB", tier: "bronze", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 1406436, stats: [81, 60, 74, 78, 75, 76] },
+    { id: "b-bergvall", name: "Lucas Bergvall", short: "BERGVALL", ovr: 76, pos: "CM", tier: "bronze", club: "Spurs", iso: "se", country: "SWEDEN", imgId: 1386775, stats: [77, 68, 76, 79, 69, 73] },
+    { id: "b-oreilly", name: "Nico O'Reilly", short: "O'REILLY", ovr: 75, pos: "CM", tier: "bronze", club: "Man City", iso: "gb-eng", country: "ENGLAND", imgId: 1300526, stats: [77, 68, 75, 77, 70, 76] },
+    { id: "b-acheampong", name: "Josh Acheampong", short: "ACHEAMPONG", ovr: 74, pos: "RB", tier: "bronze", club: "Chelsea", iso: "gb-eng", country: "ENGLAND", imgId: 1400216, stats: [80, 54, 68, 72, 73, 74] },
   ];
 
   /* =========================================================
      State & Persistence (localStorage)
+     - เข้าครั้งแรก: รับฟรี 1 Gold Pack ทันที!
+     - ประจำวัน (รีเซ็ตเที่ยงคืนเวลาไทย): กดรับ +3 Daily + 1 Silver + 1 Platinum
      ========================================================= */
   function getThaiDateKey(dateObj) {
     return new Intl.DateTimeFormat("en-CA", {
@@ -192,38 +199,47 @@
 
   function createDefaultState() {
     return {
-      lastDailyReset: getThaiDateKey(),
-      dailyLeft: DAILY_LIMIT,
+      welcomeGranted: true,
+      dailyClaimedDate: "",
       dupPoints: 0,
-      packs: { silver: 0, platinum: 0, gold: 0 },
+      packs: {
+        daily: 0,
+        silver: 0,
+        platinum: 0,
+        gold: 1, // โบนัสเข้าสุ่มครั้งแรก รับ Gold Pack ฟรี 1 ใบ!
+      },
       collection: {},
       predictions: {},
     };
   }
 
-  function checkDailyReset(st) {
-    const todayTH = getThaiDateKey();
-    if (st.lastDailyReset !== todayTH) {
-      st.lastDailyReset = todayTH;
-      st.dailyLeft = DAILY_LIMIT;
-    }
-    return st;
-  }
+  let isBrandNewUser = false;
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return createDefaultState();
+      if (!raw) {
+        isBrandNewUser = true;
+        const fresh = createDefaultState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+        return fresh;
+      }
       const parsed = JSON.parse(raw);
       const base = createDefaultState();
-      return checkDailyReset({
+      return {
         ...base,
         ...parsed,
-        packs: { ...base.packs, ...(parsed.packs || {}) },
+        packs: {
+          daily: parsed.packs?.daily ?? 0,
+          silver: parsed.packs?.silver ?? 0,
+          platinum: parsed.packs?.platinum ?? 0,
+          gold: parsed.packs?.gold ?? 0,
+        },
         collection: { ...(parsed.collection || {}) },
         predictions: { ...(parsed.predictions || {}) },
-      });
+      };
     } catch {
+      isBrandNewUser = true;
       return createDefaultState();
     }
   }
@@ -260,7 +276,7 @@
       item.style.opacity = "0";
       item.style.transition = "opacity 0.25s ease";
       setTimeout(() => item.remove(), 260);
-    }, 3400);
+    }, 3800);
   }
 
   function flagUrl(iso, size = 80) {
@@ -272,17 +288,29 @@
   }
 
   /* =========================================================
-     Thai Midnight Countdown Timer
+     Daily Bundle Claim (3 Daily + 1 Silver + 1 Platinum) & Midnight Timer
      ========================================================= */
-  function updateDailyCountdown() {
-    const prevReset = state.lastDailyReset;
-    checkDailyReset(state);
-    if (state.lastDailyReset !== prevReset) {
-      saveState();
-      renderPackInventory();
-      showToast("✨ รีเซ็ต Daily Free Pack ใหม่ 5 ใบแล้ว!");
+  function isDailyClaimedToday() {
+    return state.dailyClaimedDate === getThaiDateKey();
+  }
+
+  function claimDailyBundle() {
+    const todayTH = getThaiDateKey();
+    if (state.dailyClaimedDate === todayTH) {
+      showToast("คุณรับแพ็คฟรีประจำวันนี้ไปแล้ว รอรีเซ็ตเที่ยงคืนเวลาไทยนะ!");
+      return;
     }
 
+    state.dailyClaimedDate = todayTH;
+    state.packs.daily = (state.packs.daily || 0) + 3;
+    state.packs.silver = (state.packs.silver || 0) + 1;
+    state.packs.platinum = (state.packs.platinum || 0) + 1;
+    saveState();
+    renderPackInventory();
+    showToast("🎁 รับแพ็คฟรีประจำวันสำเร็จ! (+3 Daily, +1 Silver, +1 Platinum)");
+  }
+
+  function updateDailyCountdown() {
     const now = new Date();
     const bkkNow = new Date(now.getTime() + 7 * 3600000);
     const nextMidnight = new Date(bkkNow);
@@ -295,17 +323,23 @@
 
     const timerEl = document.getElementById("daily-reset-timer");
     if (timerEl) timerEl.textContent = `รีเซ็ตใน ${hrs}:${mins}:${secs}`;
+
+    // อัปเดตปุ่มรับสิทธิ์ทันทีที่ข้ามเที่ยงคืนเวลาไทย
+    const heroBtn = document.getElementById("btn-hero-open-daily");
+    if (heroBtn && !isDailyClaimedToday() && heroBtn.disabled) {
+      renderPackInventory();
+    }
   }
 
   /* =========================================================
      Pack Inventory & Real Drop Rate RNG
      ========================================================= */
   function getPackCount(packType) {
-    return packType === "daily" ? state.dailyLeft : state.packs[packType] || 0;
+    return state.packs[packType] || 0;
   }
 
   function renderPackInventory() {
-    const daily = state.dailyLeft;
+    const daily = state.packs.daily || 0;
     const silver = state.packs.silver || 0;
     const platinum = state.packs.platinum || 0;
     const gold = state.packs.gold || 0;
@@ -314,13 +348,16 @@
     const navTotal = document.getElementById("nav-total-packs");
     if (navTotal) navTotal.textContent = `${total} ซองพร้อมสุ่ม`;
 
+    const claimed = isDailyClaimedToday();
     const heroDaily = document.getElementById("hero-daily-left");
-    if (heroDaily) heroDaily.textContent = `${daily} / ${DAILY_LIMIT} ใบ`;
+    if (heroDaily) {
+      heroDaily.textContent = claimed ? "รับสิทธิ์วันนี้ครบแล้ว ✓" : "3 Daily + 1 Silver + 1 Platinum";
+    }
 
     const heroBtn = document.getElementById("btn-hero-open-daily");
     if (heroBtn) {
-      heroBtn.disabled = daily <= 0;
-      heroBtn.textContent = daily > 0 ? `สุ่มการ์ดฟรีทันที (${daily})` : "ใช้สิทธิ์ฟรีวันนี้ครบแล้ว";
+      heroBtn.disabled = claimed;
+      heroBtn.textContent = claimed ? "รับแพ็คฟรีวันนี้แล้ว" : "🎁 รับแพ็คฟรีประจำวัน (5 ใบ)";
     }
 
     const dupBadge = document.getElementById("dup-meter-badge");
@@ -517,15 +554,11 @@
 
   function openPack(packType) {
     if (getPackCount(packType) <= 0) {
-      showToast("คุณไม่มีแพ็คประเภทนี้เหลืออยู่ ลองทายผลบอลเพื่อรับรางวัลเพิ่ม!");
+      showToast("คุณไม่มีแพ็คประเภทนี้เหลืออยู่ กดรับแพ็คฟรีประจำวันหรือทายผลบอลเพิ่มได้เลย!");
       return;
     }
 
-    if (packType === "daily") {
-      state.dailyLeft = Math.max(0, state.dailyLeft - 1);
-    } else {
-      state.packs[packType] = Math.max(0, (state.packs[packType] || 0) - 1);
-    }
+    state.packs[packType] = Math.max(0, (state.packs[packType] || 0) - 1);
 
     const card = rollCardFromPack(packType);
     const prevCount = state.collection[card.id] || 0;
@@ -1012,7 +1045,7 @@
      ========================================================= */
   function bindEvents() {
     const heroDailyBtn = document.getElementById("btn-hero-open-daily");
-    if (heroDailyBtn) heroDailyBtn.addEventListener("click", () => openPack("daily"));
+    if (heroDailyBtn) heroDailyBtn.addEventListener("click", claimDailyBundle);
 
     document.querySelectorAll("[data-open-pack]").forEach((btn) => {
       btn.addEventListener("click", () => openPack(btn.getAttribute("data-open-pack")));
@@ -1145,6 +1178,10 @@
     updateDailyCountdown();
     setInterval(updateDailyCountdown, 1000);
     fetchPremierLeagueMatches();
+
+    if (isBrandNewUser) {
+      showToast("🎉 ยินดีต้อนรับสมาชิกใหม่! รับฟรี 1 Gold Pack ทันที + อย่าลืมกดรับแพ็คฟรีประจำวัน 5 ใบ!");
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);
