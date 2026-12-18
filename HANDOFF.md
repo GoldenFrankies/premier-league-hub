@@ -12,7 +12,8 @@
 - **เพิ่มหน้า Matchday Center สำหรับครบ 20 ทีม:** `public/match.html`, `public/css/match.css`, `public/js/match.js`
   - รองรับ Countdown สด (ก่อนแข่ง), Live/FT Scoreboard, ข้อมูลเปรียบเทียบสองทีม, สถิติแมตช์, ไทม์ไลน์เหตุการณ์/H2H และรายชื่อ 11 ตัวจริง + ตัวสำรอง
   - เชื่อมคลิกการ์ดแมตช์ทุกคู่จากหน้าแรก (`public/js/hub.js`, `public/css/styles.css`) ไปยัง `match.html?id={eventId}` โดยคงลิงก์ชื่อทีม Big Six เข้าหน้าสโมสรไว้เหมือนเดิม
-- **Deploy & Sync ล่าสุด:** Deploy Cloudflare Pages และ Push ขึ้น `origin/main` แล้ว (commit `dbcb021`)
+- **เพิ่มวันเวลาแข่ง (เวลาไทย พ.ศ.) ใน Countdown Banner ทั้ง 6 ทีม Big Six:** เพิ่มฟังก์ชัน `formatThaiKickoff(isoString)` และอัปเดต `countdown-fixture-meta` ใน `public/{arsenal,chelsea,liverpool,mancity,manutd,spurs}/js/app.js` ให้แสดง `${m.nextCompetition} • ${m.nextVenue} • วัน...ที่ ... • HH:MM น. (เวลาไทย)` พร้อม fallback กรณีไม่มี `m.nextKickoffISO`
+- **Deploy & Sync ล่าสุด:** Deploy Cloudflare Pages และ Push ขึ้น `origin/main` เรียบร้อยแล้ว
 
 ## 3. งานที่ค้าง / บั๊กปัจจุบัน
 - ไม่มีบั๊กเร่งด่วนค้างอยู่

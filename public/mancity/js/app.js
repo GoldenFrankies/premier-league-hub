@@ -130,6 +130,55 @@
     }
   }
 
+  function formatThaiKickoff(isoString) {
+    if (!isoString) return "";
+    const date = new Date(isoString);
+    if (Number.isNaN(date.getTime())) return "";
+
+    const formatter = new Intl.DateTimeFormat("th-TH", {
+      timeZone: "Asia/Bangkok",
+      calendar: "buddhist",
+      numberingSystem: "latn",
+      weekday: "long",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
+
+    const parts = {};
+    for (const part of formatter.formatToParts(date)) {
+      if (part.type !== "literal") {
+        parts[part.type] = part.value;
+      }
+    }
+
+    if (
+      !parts.weekday ||
+      !parts.day ||
+      !parts.month ||
+      !parts.year ||
+      !parts.hour ||
+      !parts.minute
+    ) {
+      return "";
+    }
+
+    const weekday = parts.weekday.startsWith("วัน")
+      ? parts.weekday
+      : `วัน${parts.weekday}`;
+    const yearNum = Number(parts.year);
+    const buddhistYear =
+      Number.isFinite(yearNum) && yearNum < 2400
+        ? String(yearNum + 543)
+        : parts.year;
+    const hour = parts.hour === "24" ? "00" : parts.hour;
+
+    return `${weekday}ที่ ${parts.day} ${parts.month} ${buddhistYear} • ${hour}:${parts.minute} น. (เวลาไทย)`;
+  }
+
   function renderHero() {
     if (!hasLiveHeroData) {
       setHeroLoading(true);
@@ -165,7 +214,10 @@
 
     document.getElementById("countdown-fixture-title").textContent = `MAN CITY vs ${m.nextOpponent}`;
     document.getElementById("countdown-opponent-crest").src = m.nextOpponentCrest;
-    document.getElementById("countdown-fixture-meta").textContent = `${m.nextCompetition} • ${m.nextVenue}`;
+    const thaiDateTime = formatThaiKickoff(m.nextKickoffISO);
+    document.getElementById("countdown-fixture-meta").textContent = thaiDateTime
+      ? `${m.nextCompetition} • ${m.nextVenue} • ${thaiDateTime}`
+      : `${m.nextCompetition} • ${m.nextVenue}`;
 
     const eventsBar = document.getElementById("events-bar");
     const eventsEl = document.getElementById("match-events-list");
