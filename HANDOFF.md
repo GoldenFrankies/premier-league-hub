@@ -8,6 +8,7 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มแจ้งเตือนเปลี่ยนตัวผู้เล่นใน Discord Notifier (`discord-notifier/worker.js`):** เพิ่ม `buildSubEmbed()` แจ้งเตือนแบบสด (`🟢 เข้า (IN)` / `🔴 ออก (OUT)` พร้อมนาทีและทีม) เฉพาะระหว่างแมตช์กำลังแข่ง (`state === "in"`) ป้องกันสแปมย้อนหลังเมื่อเกมจบแล้ว พร้อม Deploy Worker ใหม่แล้ว
 - **เพิ่มแถบ Man of the Match แนวยาวในหน้า Matchday Center (`public/match.html`, `public/css/match.css`, `public/js/match.js`):** วางเหนือโซนข้อมูลแมตช์ & เปรียบเทียบสองทีม แสดงรูปหน้านักเตะ (ดึงรูปตัดพื้นหลัง Local จาก Big Six `data.js` ก่อน → Wikipedia REST API พร้อมแคช `localStorage` สำหรับอีก 14 ทีม → Fallback ตราสโมสร), เบอร์เสื้อ, ชื่อ, สโมสร, ตำแหน่ง, สถิติเด่น และคะแนน Match Rating ที่คำนวณจากสถิติรายบุคคลจริงของ ESPN (รองรับทั้ง `★ MAN OF THE MATCH` หลังจบเกม และ `⚡ LIVE LEADER` ระหว่างแข่ง)
 - **แก้บั๊ก Discord Notifier Worker (`discord-notifier/worker.js`):** แก้ `fetchCentralScoreboards()` ให้ดึง ESPN `/scoreboard` แบบไม่ใส่ `?dates=` เป็นหลัก (เสริม `eng.1?dates=YYYYMMDD` รายวัน) แทนช่วงวันที่ `YYYYMMDD-YYYYMMDD` ที่ ESPN คืนค่าว่าง `0 events`, เพิ่มการตรวจ `res.ok` ใน `sendDiscordEmbed()` ก่อนบันทึก `STATE_KV` เพื่อไม่ให้พลาดการแจ้งเตือนเมื่อเกิด error และขยายหน้าต่างตรวจ FT เป็น `<= 4` ชม. พร้อม Deploy Worker ใหม่แล้ว
 - **เพิ่มหน้าเปิดซองสุ่มการ์ด (Walkout) & ทายผลพรีเมียร์ลีก:** `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`

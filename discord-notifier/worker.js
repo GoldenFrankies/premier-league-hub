@@ -14,6 +14,7 @@
 const GOLD_HEX = 0xe5b84b;
 const YELLOW_HEX = 0xf59e0b;
 const RED_HEX = 0xef4444;
+const SUB_HEX = 0x10b981;
 
 const LEAGUES = [
   { slug: "eng.1", fallbackName: "Premier League" },
@@ -201,6 +202,22 @@ function buildCardEmbed(club, { cardType, player, team, minute }) {
     description: `**${player}**${teamTag} ได้รับ${isRed ? "ใบแดงไล่ออกจากสนาม" : "ใบเหลือง"}`,
     color: isRed ? RED_HEX : YELLOW_HEX,
     footer: { text: `${club.shortName} • Live Card Alert` },
+    timestamp: new Date().toISOString()
+  };
+}
+
+function buildSubEmbed(club, { playerIn, playerOut, team, minute, detail }) {
+  const cleanTeam = String(team || "").trim();
+  const teamTag = cleanTeam ? ` (${cleanTeam})` : "";
+  const lines = [];
+  if (playerIn) lines.push(`🟢 **เข้า (IN):** ${playerIn}`);
+  if (playerOut) lines.push(`🔴 **ออก (OUT):** ${playerOut}`);
+  const desc = lines.length ? lines.join("\n") : (detail || "มีการเปลี่ยนตัวผู้เล่น");
+  return {
+    title: `🔄 เปลี่ยนตัวผู้เล่น${teamTag} ${minute ? `นาทีที่ ${minute}` : ""}`.trim(),
+    description: desc,
+    color: SUB_HEX,
+    footer: { text: `${club.shortName} • Live Substitution` },
     timestamp: new Date().toISOString()
   };
 }
@@ -532,13 +549,15 @@ async function processClub(club, allItems, env, summaryCache) {
     return { club: club.slug, status: "summary_unavailable" };
   }
 
-  // 2b) ประตู (OG แสดง (OG) ชัดเจน ไม่มีวงเล็บว่าง) และใบเหลือง/ใบแดง
+  // 2b) ประตู (OG แสดง (OG) ชัดเจน ไม่มีวงเล็บว่าง), ใบเหลือง/ใบแดง และเปลี่ยนตัวผู้เล่น (เฉพาะระหว่างแข่งสด)
+  const isMatchLive = comp.status?.type?.state === "in";
   for (const ke of sum?.keyEvents || []) {
     const t = (ke.type?.text || "").toLowerCase();
     const isGoal = t.includes("goal");
     const isYellow = t.includes("yellow");
     const isRed = t.includes("red");
-    if (!isGoal && !isYellow && !isRed) continue;
+    const isSub = t.includes("substitution") || String(ke.type?.type || "").toLowerCase() === "substitution";
+    if (!isGoal && !isYellow && !isRed && !(isSub && isMatchLive)) continue;
 
     const evKey = kvKey(`ev_${liveEv.id}_${ke.id || ke.clock?.displayValue}_${t}`);
     if (await env.STATE_KV.get(evKey)) continue;
@@ -563,6 +582,20 @@ async function processClub(club, allItems, env, summaryCache) {
           awayScore,
           detail: ke.text,
           isOwnGoal
+        })
+      );
+    } else if (isSub) {
+      const playerIn = ke.participants?.[0]?.athlete?.displayName || "";
+      const playerOut = ke.participants?.[1]?.athlete?.displayName || "";
+      sent = await sendDiscordEmbed(
+        webhookUrl,
+        club,
+        buildSubEmbed(club, {
+          playerIn,
+          playerOut,
+          team,
+          minute,
+          detail: ke.text
         })
       );
     } else {
