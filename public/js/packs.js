@@ -2,8 +2,8 @@
    PREMIER LEAGUE HUB — Packs (Walkout) & Match Predictor
    Season 2026/27 Roster • 0 THB Free Stack • ESPN Public API
    Synced 100% from all 6 Big Six data.js (173 players + Local Photos)
-   + 70 Premier League (Other) + 30 La Liga (extra-cards.js)
-   + 8 World Star + 3 Phantom Icon + 5 Special Edition = 289 Cards Total
+   + 70 PL (Other) + 30 La Liga + 17 Ligue 1 + 17 Bundesliga + 17 Serie A (extra-cards.js)
+   + 8 World Star + 3 Phantom Icon + 5 Special Edition = 340 Cards Total
    ========================================================= */
 
 (function () {
@@ -1278,7 +1278,13 @@
       clubEmblem.innerHTML = `<div class="walkout-ws-star">★</div>`;
       clubName.textContent = "WORLD STAR";
     } else {
-      clubKicker.textContent = card.league === "LA_LIGA" ? "LA LIGA CLUB" : "PREMIER LEAGUE CLUB";
+      const LEAGUE_KICKERS = {
+        LA_LIGA: "LA LIGA CLUB",
+        LIGUE_1: "LIGUE 1 CLUB",
+        BUNDESLIGA: "BUNDESLIGA CLUB",
+        SERIE_A: "SERIE A CLUB",
+      };
+      clubKicker.textContent = LEAGUE_KICKERS[card.league] || "PREMIER LEAGUE CLUB";
       clubEmblem.innerHTML = `<img src="${clubLogoUrl(card)}" alt="${card.club}" />`;
       clubName.textContent = card.club.toUpperCase();
     }
@@ -1428,10 +1434,8 @@
     const filtered = CARD_POOL.filter((card) => {
       if (activeTierFilter !== "all" && card.tier !== activeTierFilter) return false;
       if (activeClubFilter !== "all") {
-        if (activeClubFilter === "LEAGUE:PL_OTHER") {
-          if (card.league !== "PL_OTHER") return false;
-        } else if (activeClubFilter === "LEAGUE:LA_LIGA") {
-          if (card.league !== "LA_LIGA") return false;
+        if (activeClubFilter.startsWith("LEAGUE:")) {
+          if (card.league !== activeClubFilter.slice(7)) return false;
         } else if (card.club !== activeClubFilter) {
           return false;
         }

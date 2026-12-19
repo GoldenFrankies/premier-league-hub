@@ -1,7 +1,10 @@
 /* =========================================================
-   PREMIER LEAGUE HUB — Extra Cards Database (100 Players)
+   PREMIER LEAGUE HUB — Extra Cards Database (151 Players)
    - Premier League (14 ทีมนอก Big Six): 70 Players
    - La Liga (8 สโมสรชั้นนำ): 30 Players
+   - Ligue 1 (6 สโมสรชั้นนำ): 17 Players
+   - Bundesliga (6 สโมสรชั้นนำ): 17 Players
+   - Serie A (6 สโมสรชั้นนำ): 17 Players
    - โลโก้สโมสรจาก ESPN CDN • รูปนักเตะจริงจาก FotMob CDN
    ========================================================= */
 
@@ -34,6 +37,30 @@
     "Real Sociedad": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
     "Real Betis": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
     Valencia: "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+
+    // Ligue 1 (6 สโมสร)
+    PSG: "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+    Marseille: "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+    Monaco: "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+    Lyon: "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+    Lille: "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+    Nice: "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+
+    // Bundesliga (6 สโมสร)
+    "Bayern Munich": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+    "Borussia Dortmund": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+    "Bayer Leverkusen": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+    "RB Leipzig": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
+    "VfB Stuttgart": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+    "Eintracht Frankfurt": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
+
+    // Serie A (6 สโมสร)
+    "Inter Milan": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+    "AC Milan": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+    Juventus: "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+    Napoli: "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+    Atalanta: "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+    "AS Roma": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
   };
 
   const EXTRA_CARDS_DATA = [
@@ -188,6 +215,105 @@
 
     // --- Valencia (1) ---
     { id: "ll-jguerra", name: "Javi Guerra", ovr: 77, pos: "CM", club: "Valencia", espnTeamId: 94, league: "LA_LIGA", iso: "es", country: "SPAIN", imgId: 1284429 },
+
+    // =========================================================
+    // LIGUE 1 (6 สโมสรชั้นนำ) — 17 คน
+    // =========================================================
+
+    // --- PSG (5) ---
+    { id: "l1-dembele", name: "Ousmane Dembélé", ovr: 90, pos: "RW", club: "PSG", espnTeamId: 160, league: "LIGUE_1", iso: "fr", country: "FRANCE", imgId: 692984 },
+    { id: "l1-hakimi", name: "Achraf Hakimi", ovr: 89, pos: "RB", club: "PSG", espnTeamId: 160, league: "LIGUE_1", iso: "ma", country: "MOROCCO", imgId: 770881 },
+    { id: "l1-vitinha", name: "Vitinha", ovr: 88, pos: "CM", club: "PSG", espnTeamId: 160, league: "LIGUE_1", iso: "pt", country: "PORTUGAL", imgId: 1061249 },
+    { id: "l1-kvaratskhelia", name: "Khvicha Kvaratskhelia", ovr: 88, pos: "LW", club: "PSG", espnTeamId: 160, league: "LIGUE_1", iso: "ge", country: "GEORGIA", imgId: 900433 },
+    { id: "l1-nunomendes", name: "Nuno Mendes", ovr: 86, pos: "LB", club: "PSG", espnTeamId: 160, league: "LIGUE_1", iso: "pt", country: "PORTUGAL", imgId: 1158945 },
+
+    // --- Marseille (3) ---
+    { id: "l1-greenwood", name: "Mason Greenwood", ovr: 84, pos: "RW", club: "Marseille", espnTeamId: 176, league: "LIGUE_1", iso: "gb-eng", country: "ENGLAND", imgId: 950473 },
+    { id: "l1-rabiot", name: "Adrien Rabiot", ovr: 83, pos: "CM", club: "Marseille", espnTeamId: 176, league: "LIGUE_1", iso: "fr", country: "FRANCE", imgId: 352879 },
+    { id: "l1-balerdi", name: "Leonardo Balerdi", ovr: 81, pos: "CB", club: "Marseille", espnTeamId: 176, league: "LIGUE_1", iso: "ar", country: "ARGENTINA", imgId: 958464 },
+
+    // --- Monaco (3) ---
+    { id: "l1-zakaria", name: "Denis Zakaria", ovr: 82, pos: "CDM", club: "Monaco", espnTeamId: 174, league: "LIGUE_1", iso: "ch", country: "SWITZERLAND", imgId: 598355 },
+    { id: "l1-akliouche", name: "Maghnes Akliouche", ovr: 81, pos: "RW", club: "Monaco", espnTeamId: 174, league: "LIGUE_1", iso: "fr", country: "FRANCE", imgId: 1305618 },
+    { id: "l1-minamino", name: "Takumi Minamino", ovr: 80, pos: "CAM", club: "Monaco", espnTeamId: 174, league: "LIGUE_1", iso: "jp", country: "JAPAN", imgId: 408943 },
+
+    // --- Lyon (2) ---
+    { id: "l1-tolisso", name: "Corentin Tolisso", ovr: 81, pos: "CM", club: "Lyon", espnTeamId: 167, league: "LIGUE_1", iso: "fr", country: "FRANCE", imgId: 473852 },
+    { id: "l1-malickfofana", name: "Malick Fofana", ovr: 77, pos: "LW", club: "Lyon", espnTeamId: 167, league: "LIGUE_1", iso: "be", country: "BELGIUM", imgId: 1364069 },
+
+    // --- Lille (2) ---
+    { id: "l1-chevalier", name: "Lucas Chevalier", ovr: 83, pos: "GK", club: "Lille", espnTeamId: 166, league: "LIGUE_1", iso: "fr", country: "FRANCE", imgId: 1177131 },
+    { id: "l1-diakite", name: "Bafodé Diakité", ovr: 80, pos: "CB", club: "Lille", espnTeamId: 166, league: "LIGUE_1", iso: "fr", country: "FRANCE", imgId: 979752 },
+
+    // --- Nice (2) ---
+    { id: "l1-bulka", name: "Marcin Bułka", ovr: 81, pos: "GK", club: "Nice", espnTeamId: 2502, league: "LIGUE_1", iso: "pl", country: "POLAND", imgId: 863455 },
+    { id: "l1-guessand", name: "Evann Guessand", ovr: 77, pos: "ST", club: "Nice", espnTeamId: 2502, league: "LIGUE_1", iso: "ci", country: "IVORY COAST", imgId: 1087966 },
+
+    // =========================================================
+    // BUNDESLIGA (6 สโมสรชั้นนำ) — 17 คน
+    // =========================================================
+
+    // --- Bayern Munich (5) ---
+    { id: "bl-kane", name: "Harry Kane", ovr: 91, pos: "ST", club: "Bayern Munich", espnTeamId: 132, league: "BUNDESLIGA", iso: "gb-eng", country: "ENGLAND", imgId: 194165 },
+    { id: "bl-musiala", name: "Jamal Musiala", ovr: 90, pos: "CAM", club: "Bayern Munich", espnTeamId: 132, league: "BUNDESLIGA", iso: "de", country: "GERMANY", imgId: 1156141 },
+    { id: "bl-kimmich", name: "Joshua Kimmich", ovr: 88, pos: "CDM", club: "Bayern Munich", espnTeamId: 132, league: "BUNDESLIGA", iso: "de", country: "GERMANY", imgId: 460632 },
+    { id: "bl-olise", name: "Michael Olise", ovr: 87, pos: "RW", club: "Bayern Munich", espnTeamId: 132, league: "BUNDESLIGA", iso: "fr", country: "FRANCE", imgId: 1029063 },
+    { id: "bl-davies", name: "Alphonso Davies", ovr: 85, pos: "LB", club: "Bayern Munich", espnTeamId: 132, league: "BUNDESLIGA", iso: "ca", country: "CANADA", imgId: 751202 },
+
+    // --- Borussia Dortmund (3) ---
+    { id: "bl-kobel", name: "Gregor Kobel", ovr: 86, pos: "GK", club: "Borussia Dortmund", espnTeamId: 124, league: "BUNDESLIGA", iso: "ch", country: "SWITZERLAND", imgId: 764018 },
+    { id: "bl-guirassy", name: "Serhou Guirassy", ovr: 85, pos: "ST", club: "Borussia Dortmund", espnTeamId: 124, league: "BUNDESLIGA", iso: "gn", country: "GUINEA", imgId: 448540 },
+    { id: "bl-schlotterbeck", name: "Nico Schlotterbeck", ovr: 85, pos: "CB", club: "Borussia Dortmund", espnTeamId: 124, league: "BUNDESLIGA", iso: "de", country: "GERMANY", imgId: 1002058 },
+
+    // --- Bayer Leverkusen (3) ---
+    { id: "bl-grimaldo", name: "Alejandro Grimaldo", ovr: 86, pos: "LWB", club: "Bayer Leverkusen", espnTeamId: 131, league: "BUNDESLIGA", iso: "es", country: "SPAIN", imgId: 288406 },
+    { id: "bl-palacios", name: "Exequiel Palacios", ovr: 83, pos: "CM", club: "Bayer Leverkusen", espnTeamId: 131, league: "BUNDESLIGA", iso: "ar", country: "ARGENTINA", imgId: 693599 },
+    { id: "bl-schick", name: "Patrik Schick", ovr: 82, pos: "ST", club: "Bayer Leverkusen", espnTeamId: 131, league: "BUNDESLIGA", iso: "cz", country: "CZECHIA", imgId: 540097 },
+
+    // --- RB Leipzig (2) ---
+    { id: "bl-openda", name: "Loïs Openda", ovr: 84, pos: "ST", club: "RB Leipzig", espnTeamId: 11420, league: "BUNDESLIGA", iso: "be", country: "BELGIUM", imgId: 747767 },
+    { id: "bl-nusa", name: "Antonio Nusa", ovr: 77, pos: "LW", club: "RB Leipzig", espnTeamId: 11420, league: "BUNDESLIGA", iso: "no", country: "NORWAY", imgId: 1248482 },
+
+    // --- VfB Stuttgart (2) ---
+    { id: "bl-stiller", name: "Angelo Stiller", ovr: 81, pos: "CDM", club: "VfB Stuttgart", espnTeamId: 134, league: "BUNDESLIGA", iso: "de", country: "GERMANY", imgId: 1071186 },
+    { id: "bl-undav", name: "Deniz Undav", ovr: 81, pos: "ST", club: "VfB Stuttgart", espnTeamId: 134, league: "BUNDESLIGA", iso: "de", country: "GERMANY", imgId: 661519 },
+
+    // --- Eintracht Frankfurt (2) ---
+    { id: "bl-hlarsson", name: "Hugo Larsson", ovr: 79, pos: "CM", club: "Eintracht Frankfurt", espnTeamId: 125, league: "BUNDESLIGA", iso: "se", country: "SWEDEN", imgId: 1339269 },
+    { id: "bl-canuzun", name: "Can Uzun", ovr: 76, pos: "CAM", club: "Eintracht Frankfurt", espnTeamId: 125, league: "BUNDESLIGA", iso: "tr", country: "TURKEY", imgId: 1367924 },
+
+    // =========================================================
+    // SERIE A (6 สโมสรชั้นนำ) — 17 คน
+    // =========================================================
+
+    // --- Inter Milan (4) ---
+    { id: "sa-lautaro", name: "Lautaro Martínez", ovr: 90, pos: "ST", club: "Inter Milan", espnTeamId: 110, league: "SERIE_A", iso: "ar", country: "ARGENTINA", imgId: 690230 },
+    { id: "sa-barella", name: "Nicolò Barella", ovr: 88, pos: "CM", club: "Inter Milan", espnTeamId: 110, league: "SERIE_A", iso: "it", country: "ITALY", imgId: 541820 },
+    { id: "sa-bastoni", name: "Alessandro Bastoni", ovr: 88, pos: "CB", club: "Inter Milan", espnTeamId: 110, league: "SERIE_A", iso: "it", country: "ITALY", imgId: 805451 },
+    { id: "sa-dimarco", name: "Federico Dimarco", ovr: 86, pos: "LWB", club: "Inter Milan", espnTeamId: 110, league: "SERIE_A", iso: "it", country: "ITALY", imgId: 605224 },
+
+    // --- AC Milan (3) ---
+    { id: "sa-leao", name: "Rafael Leão", ovr: 87, pos: "LW", club: "AC Milan", espnTeamId: 103, league: "SERIE_A", iso: "pt", country: "PORTUGAL", imgId: 848844 },
+    { id: "sa-maignan", name: "Mike Maignan", ovr: 86, pos: "GK", club: "AC Milan", espnTeamId: 103, league: "SERIE_A", iso: "fr", country: "FRANCE", imgId: 466439 },
+    { id: "sa-pulisic", name: "Christian Pulisic", ovr: 85, pos: "RW", club: "AC Milan", espnTeamId: 103, league: "SERIE_A", iso: "us", country: "USA", imgId: 688295 },
+
+    // --- Juventus (3) ---
+    { id: "sa-bremer", name: "Bremer", ovr: 86, pos: "CB", club: "Juventus", espnTeamId: 111, league: "SERIE_A", iso: "br", country: "BRAZIL", imgId: 857269 },
+    { id: "sa-yildiz", name: "Kenan Yıldız", ovr: 83, pos: "LW", club: "Juventus", espnTeamId: 111, league: "SERIE_A", iso: "tr", country: "TURKEY", imgId: 1412132 },
+    { id: "sa-cambiaso", name: "Andrea Cambiaso", ovr: 82, pos: "LB", club: "Juventus", espnTeamId: 111, league: "SERIE_A", iso: "it", country: "ITALY", imgId: 1078846 },
+
+    // --- Napoli (3) ---
+    { id: "sa-mctominay", name: "Scott McTominay", ovr: 84, pos: "CM", club: "Napoli", espnTeamId: 114, league: "SERIE_A", iso: "gb-sct", country: "SCOTLAND", imgId: 843099 },
+    { id: "sa-buongiorno", name: "Alessandro Buongiorno", ovr: 83, pos: "CB", club: "Napoli", espnTeamId: 114, league: "SERIE_A", iso: "it", country: "ITALY", imgId: 823018 },
+    { id: "sa-gilmour", name: "Billy Gilmour", ovr: 77, pos: "CDM", club: "Napoli", espnTeamId: 114, league: "SERIE_A", iso: "gb-sct", country: "SCOTLAND", imgId: 942549 },
+
+    // --- Atalanta (2) ---
+    { id: "sa-lookman", name: "Ademola Lookman", ovr: 85, pos: "LW", club: "Atalanta", espnTeamId: 105, league: "SERIE_A", iso: "ng", country: "NIGERIA", imgId: 690516 },
+    { id: "sa-retegui", name: "Mateo Retegui", ovr: 82, pos: "ST", club: "Atalanta", espnTeamId: 105, league: "SERIE_A", iso: "it", country: "ITALY", imgId: 905546 },
+
+    // --- AS Roma (2) ---
+    { id: "sa-dybala", name: "Paulo Dybala", ovr: 86, pos: "CAM", club: "AS Roma", espnTeamId: 104, league: "SERIE_A", iso: "ar", country: "ARGENTINA", imgId: 325916 },
+    { id: "sa-pisilli", name: "Niccolò Pisilli", ovr: 75, pos: "CM", club: "AS Roma", espnTeamId: 104, league: "SERIE_A", iso: "it", country: "ITALY", imgId: 1451196 },
   ];
 
   global.EXTRA_CLUB_LOGOS = EXTRA_CLUB_LOGOS;
