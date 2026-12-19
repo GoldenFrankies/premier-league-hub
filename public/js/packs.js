@@ -9,6 +9,9 @@
   "use strict";
 
   const STORAGE_KEY = "pl_hub_packs_predictor_2627_v4";
+  const CLOUD_API_BASE = "https://premier-league-hub-discord-notifier.frangbam1230.workers.dev";
+  const CLOUD_SESSION_KEY = "pl_hub_cloud_session_v1";
+  const CLOUD_CACHE_KEY = "pl_hub_packs_cloud_cache_v1";
   const MANCITY_ID = "382";
   const BIG_SIX_IDS = new Set(["382", "359", "364", "363", "360", "367"]);
 
@@ -335,8 +338,56 @@
   }
 
   let isBrandNewUser = false;
+  let cloudSyncTimer = null;
+  let lastCloudSyncLabel = "ซิงค์คลาวด์อัตโนมัติเปิดอยู่";
 
-  function loadState() {
+  function loadCloudSession() {
+    try {
+      const raw = localStorage.getItem(CLOUD_SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed?.token ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  let cloudSession = loadCloudSession();
+
+  function saveCloudSession(sess) {
+    cloudSession = sess;
+    try {
+      if (sess) {
+        localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(sess));
+      } else {
+        localStorage.removeItem(CLOUD_SESSION_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function normalizeLoadedState(parsed) {
+    const base = createDefaultState();
+    if (!parsed || typeof parsed !== "object") return base;
+    const cleanedCollection = { ...(parsed.collection || {}) };
+    delete cleanedCollection["sp-jew"];
+    return {
+      ...base,
+      ...parsed,
+      packs: {
+        daily: parsed.packs?.daily ?? 0,
+        silver: parsed.packs?.silver ?? 0,
+        platinum: parsed.packs?.platinum ?? 0,
+        gold: parsed.packs?.gold ?? 0,
+      },
+      collection: cleanedCollection,
+      predictions: { ...(parsed.predictions || {}) },
+      cityWinClaimed: { ...(parsed.cityWinClaimed || {}) },
+    };
+  }
+
+  function loadGuestState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
@@ -345,27 +396,23 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
         return fresh;
       }
-      const parsed = JSON.parse(raw);
-      const base = createDefaultState();
-      const cleanedCollection = { ...(parsed.collection || {}) };
-      delete cleanedCollection["sp-jew"];
-      return {
-        ...base,
-        ...parsed,
-        packs: {
-          daily: parsed.packs?.daily ?? 0,
-          silver: parsed.packs?.silver ?? 0,
-          platinum: parsed.packs?.platinum ?? 0,
-          gold: parsed.packs?.gold ?? 0,
-        },
-        collection: cleanedCollection,
-        predictions: { ...(parsed.predictions || {}) },
-        cityWinClaimed: { ...(parsed.cityWinClaimed || {}) },
-      };
+      return normalizeLoadedState(JSON.parse(raw));
     } catch {
       isBrandNewUser = true;
       return createDefaultState();
     }
+  }
+
+  function loadState() {
+    if (cloudSession) {
+      try {
+        const raw = localStorage.getItem(CLOUD_CACHE_KEY);
+        if (raw) return normalizeLoadedState(JSON.parse(raw));
+      } catch {
+        // fallback to guest state until cloud fetch returns
+      }
+    }
+    return loadGuestState();
   }
 
   let state = loadState();
@@ -381,12 +428,294 @@
   let currentWalkoutIsNew = false;
   let currentDupMsg = "";
 
+  function formatSyncTime(iso) {
+    try {
+      const t = new Date(iso || Date.now()).toLocaleTimeString("th-TH", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+        timeZone: "Asia/Bangkok",
+      });
+      return `ซิงค์คลาวด์ล่าสุด ${t} น.`;
+    } catch {
+      return "ซิงค์คลาวด์เรียบร้อย";
+    }
+  }
+
+  async function pushStateToCloud(showSuccessToast = false) {
+    if (!cloudSession?.token) return false;
+    try {
+      const res = await fetch(`${CLOUD_API_BASE}/api/packs/sync`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${cloudSession.token}`,
+        },
+        body: JSON.stringify({ state }),
+      });
+      if (res.status === 401) {
+        saveCloudSession(null);
+        localStorage.removeItem(CLOUD_CACHE_KEY);
+        state = loadGuestState();
+        renderAccountUI();
+        renderPackInventory();
+        renderCollection();
+        renderPredictorMatches();
+        showToast("เซสชันคลาวด์หมดอายุ กรุณากรอกรหัสเข้าสู่ระบบใหม่");
+        return false;
+      }
+      const data = await res.json();
+      if (data?.ok) {
+        lastCloudSyncLabel = formatSyncTime(data.updatedAt);
+        const syncEl = document.getElementById("account-sync-status");
+        if (syncEl) syncEl.textContent = lastCloudSyncLabel;
+        if (showSuccessToast) showToast("☁️ ซิงค์ข้อมูลขึ้นคลาวด์เรียบร้อยแล้ว!");
+        return true;
+      }
+    } catch {
+      if (showSuccessToast) showToast("เชื่อมต่อคลาวด์ไม่สำเร็จ ข้อมูลยังเซฟไว้ในเครื่องแล้ว");
+    }
+    return false;
+  }
+
+  function scheduleCloudSync() {
+    if (!cloudSession?.token) return;
+    if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      pushStateToCloud(false);
+    }, 550);
+  }
+
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (cloudSession?.token) {
+        localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
+        scheduleCloudSync();
+      } else {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
     } catch {
       // ignore storage quota errors
     }
+  }
+
+  function renderAccountUI() {
+    const pillBtn = document.getElementById("btn-cloud-account");
+    const pillIcon = document.getElementById("account-pill-icon");
+    const pillLabel = document.getElementById("account-pill-label");
+    const modeBadge = document.getElementById("account-mode-badge");
+    const guestView = document.getElementById("account-guest-view");
+    const loggedView = document.getElementById("account-logged-view");
+    const connName = document.getElementById("account-connected-name");
+    const slotBadge = document.getElementById("account-slot-badge");
+    const syncEl = document.getElementById("account-sync-status");
+    const nameInput = document.getElementById("input-display-name");
+
+    const isCloud = Boolean(cloudSession?.token);
+    if (pillBtn) pillBtn.classList.toggle("is-logged-in", isCloud);
+    if (pillIcon) pillIcon.textContent = isCloud ? "☁️" : "🔐";
+    if (pillLabel) pillLabel.textContent = isCloud ? (cloudSession.displayName || "คลาวด์") : "เข้าสู่ระบบ";
+
+    if (modeBadge) {
+      modeBadge.classList.toggle("is-cloud", isCloud);
+      modeBadge.textContent = isCloud ? "☁️ โหมดบัญชีคลาวด์" : "👤 โหมดผู้เยี่ยมชม";
+    }
+    if (guestView) guestView.classList.toggle("hidden", isCloud);
+    if (loggedView) loggedView.classList.toggle("hidden", !isCloud);
+
+    if (isCloud) {
+      const slotText = `VIP #${String(cloudSession.slot || 1).padStart(2, "0")}`;
+      if (connName) connName.textContent = cloudSession.displayName || slotText;
+      if (slotBadge) slotBadge.textContent = slotText;
+      if (syncEl) syncEl.textContent = lastCloudSyncLabel;
+      if (nameInput && document.activeElement !== nameInput) {
+        nameInput.value = cloudSession.displayName || "";
+      }
+    }
+  }
+
+  function openAccountModal() {
+    const errEl = document.getElementById("account-error-msg");
+    if (errEl) errEl.classList.add("hidden");
+    renderAccountUI();
+    const modal = document.getElementById("account-modal");
+    if (modal) modal.classList.remove("hidden");
+  }
+
+  function closeAccountModal() {
+    const modal = document.getElementById("account-modal");
+    if (modal) modal.classList.add("hidden");
+  }
+
+  async function syncFromCloudOnLoad() {
+    if (!cloudSession?.token) return;
+    try {
+      const res = await fetch(`${CLOUD_API_BASE}/api/packs/state`, {
+        headers: { Authorization: `Bearer ${cloudSession.token}` },
+      });
+      if (res.status === 401) {
+        saveCloudSession(null);
+        localStorage.removeItem(CLOUD_CACHE_KEY);
+        state = loadGuestState();
+        renderAccountUI();
+        renderPackInventory();
+        renderCollection();
+        renderPredictorMatches();
+        return;
+      }
+      const data = await res.json();
+      if (data?.ok) {
+        saveCloudSession({
+          ...cloudSession,
+          slot: data.slot || cloudSession.slot,
+          displayName: data.displayName || cloudSession.displayName,
+        });
+        if (data.state) {
+          state = normalizeLoadedState(data.state);
+          localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
+        } else {
+          await pushStateToCloud(false);
+        }
+        if (data.updatedAt) lastCloudSyncLabel = formatSyncTime(data.updatedAt);
+        renderAccountUI();
+        renderPackInventory();
+        renderCollection();
+        evaluateFinishedPredictions();
+        renderPredictorMatches();
+      }
+    } catch {
+      // keep cached cloud state when offline
+    }
+  }
+
+  async function handleCloudLogin(e) {
+    e.preventDefault();
+    const input = document.getElementById("input-access-code");
+    const errEl = document.getElementById("account-error-msg");
+    const submitBtn = document.getElementById("btn-cloud-login");
+    const code = (input?.value || "").trim();
+    if (!code) return;
+
+    if (errEl) errEl.classList.add("hidden");
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "กำลังตรวจสอบรหัส...";
+    }
+
+    try {
+      const guestSnapshot = loadGuestState();
+      const res = await fetch(`${CLOUD_API_BASE}/api/packs/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, initialState: guestSnapshot }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) {
+        if (errEl) {
+          errEl.textContent = data?.error || "รหัสผ่านไม่ถูกต้อง";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      saveCloudSession({
+        token: data.token,
+        slot: data.slot,
+        displayName: data.displayName,
+      });
+
+      if (data.state) {
+        state = normalizeLoadedState(data.state);
+      } else {
+        state = createDefaultState();
+        await pushStateToCloud(false);
+      }
+      localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
+
+      // กันปั๊มซอง: ถ้ารหัสนี้รับสิทธิ์วันนี้ไปแล้ว ให้จำวันรับสิทธิ์ไว้ใน Guest ของเครื่องนี้ด้วย
+      if (state.dailyClaimedDate === getThaiDateKey()) {
+        guestSnapshot.dailyClaimedDate = state.dailyClaimedDate;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(guestSnapshot));
+      }
+
+      lastCloudSyncLabel = formatSyncTime(data.updatedAt);
+      if (input) input.value = "";
+      renderAccountUI();
+      renderPackInventory();
+      renderCollection();
+      evaluateFinishedPredictions();
+      renderPredictorMatches();
+      closeAccountModal();
+
+      showToast(
+        data.migrated
+          ? `☁️ เข้าสู่ระบบ ${data.displayName} สำเร็จ! โอนการ์ดจากเครื่องนี้ขึ้นคลาวด์แล้ว`
+          : `☁️ ยินดีต้อนรับกลับ ${data.displayName}! โหลดข้อมูลจากคลาวด์เรียบร้อย`
+      );
+    } catch {
+      if (errEl) {
+        errEl.textContent = "เชื่อมต่อเซิร์ฟเวอร์คลาวด์ไม่สำเร็จ กรุณาลองใหม่";
+        errEl.classList.remove("hidden");
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "🔐 เข้าสู่ระบบ & ซิงค์คลาวด์";
+      }
+    }
+  }
+
+  async function handleCloudSaveProfile(e) {
+    e.preventDefault();
+    if (!cloudSession?.token) return;
+    const input = document.getElementById("input-display-name");
+    const btn = document.getElementById("btn-save-display-name");
+    const displayName = (input?.value || "").trim();
+    if (!displayName) return;
+
+    if (btn) btn.disabled = true;
+    try {
+      const res = await fetch(`${CLOUD_API_BASE}/api/packs/profile`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${cloudSession.token}`,
+        },
+        body: JSON.stringify({ displayName }),
+      });
+      const data = await res.json();
+      if (data?.ok) {
+        saveCloudSession({ ...cloudSession, displayName: data.displayName });
+        renderAccountUI();
+        showToast(`✅ เปลี่ยนชื่อเล่นเป็น "${data.displayName}" เรียบร้อย!`);
+      } else {
+        showToast(data?.error || "บันทึกชื่อไม่สำเร็จ");
+      }
+    } catch {
+      showToast("เชื่อมต่อคลาวด์ไม่สำเร็จ กรุณาลองใหม่");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function handleCloudLogout() {
+    if (cloudSession?.token) {
+      await pushStateToCloud(false);
+      fetch(`${CLOUD_API_BASE}/api/packs/logout`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${cloudSession.token}` },
+      }).catch(() => {});
+    }
+    saveCloudSession(null);
+    localStorage.removeItem(CLOUD_CACHE_KEY);
+    state = loadGuestState();
+    renderAccountUI();
+    renderPackInventory();
+    renderCollection();
+    renderPredictorMatches();
+    closeAccountModal();
+    showToast("ออกจากระบบแล้ว กลับสู่โหมดผู้เยี่ยมชม (ข้อมูลคลาวด์ยังอยู่ครบ 100%)");
   }
 
   function showToast(message) {
@@ -1470,6 +1799,32 @@
         openInspectModal(cardEl.getAttribute("data-inspect-card"));
       });
     }
+
+    // Cloud Account Modal Events
+    const accountBtn = document.getElementById("btn-cloud-account");
+    if (accountBtn) accountBtn.addEventListener("click", openAccountModal);
+
+    const closeAccBtn = document.getElementById("btn-close-account");
+    if (closeAccBtn) closeAccBtn.addEventListener("click", closeAccountModal);
+
+    const accModal = document.getElementById("account-modal");
+    if (accModal) {
+      accModal.addEventListener("click", (e) => {
+        if (e.target === accModal) closeAccountModal();
+      });
+    }
+
+    const loginForm = document.getElementById("cloud-login-form");
+    if (loginForm) loginForm.addEventListener("submit", handleCloudLogin);
+
+    const profileForm = document.getElementById("cloud-profile-form");
+    if (profileForm) profileForm.addEventListener("submit", handleCloudSaveProfile);
+
+    const syncNowBtn = document.getElementById("btn-cloud-sync-now");
+    if (syncNowBtn) syncNowBtn.addEventListener("click", () => pushStateToCloud(true));
+
+    const logoutBtn = document.getElementById("btn-cloud-logout");
+    if (logoutBtn) logoutBtn.addEventListener("click", handleCloudLogout);
   }
 
   function init() {
@@ -1481,13 +1836,15 @@
     }
 
     bindEvents();
+    renderAccountUI();
     renderPackInventory();
     renderCollection();
     updateDailyCountdown();
     setInterval(updateDailyCountdown, 1000);
     fetchPremierLeagueMatches();
+    syncFromCloudOnLoad();
 
-    if (isBrandNewUser) {
+    if (isBrandNewUser && !cloudSession) {
       if (getThaiDateKey() === "2026-12-19") {
         showToast("🎉 รีเซ็ตซีซั่นใหม่! แจกฟรีอย่างละ 5 ใบ (5 Daily + 5 Silver + 5 Platinum + 5 Gold) สุ่มได้เลย!");
       } else {

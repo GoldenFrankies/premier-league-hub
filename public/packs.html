@@ -77,9 +77,15 @@
         <a href="#collection-section" class="nav-link">สมุดสะสม</a>
       </nav>
 
-      <div class="nav-status">
-        <span class="live-dot"></span>
-        <span id="nav-total-packs">0 ซองพร้อมสุ่ม</span>
+      <div class="nav-right-group">
+        <div class="nav-status">
+          <span class="live-dot"></span>
+          <span id="nav-total-packs">0 ซองพร้อมสุ่ม</span>
+        </div>
+        <button type="button" class="account-pill-btn" id="btn-cloud-account" title="เข้าสู่ระบบด้วยรหัสเพื่อซิงค์ข้อมูลขึ้นคลาวด์">
+          <span id="account-pill-icon">🔐</span>
+          <span id="account-pill-label">เข้าสู่ระบบ</span>
+        </button>
       </div>
     </div>
   </header>
@@ -496,6 +502,72 @@
       <div id="inspect-card-mount" style="width:270px;"></div>
       <div class="inspect-meta" id="inspect-meta"></div>
       <button type="button" class="walkout-close-btn" id="btn-close-inspect">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <!-- Modal บัญชีคลาวด์ (เข้าสู่ระบบด้วยรหัส / โหมดผู้เยี่ยมชม) -->
+  <div class="modal-overlay hidden" id="account-modal" role="dialog" aria-modal="true" aria-label="บัญชีคลาวด์ PL Packs">
+    <div class="rate-modal-card account-modal-card">
+      <div class="account-modal-head">
+        <h3 class="rate-modal-title">☁️ บัญชีคลาวด์ PL Packs</h3>
+        <span class="account-mode-badge" id="account-mode-badge">👤 โหมดผู้เยี่ยมชม</span>
+      </div>
+
+      <!-- Guest View -->
+      <div id="account-guest-view">
+        <p class="account-desc">
+          ตอนนี้คุณเล่นใน <strong>โหมดผู้เยี่ยมชม</strong> (บันทึกในเครื่องนี้และจำกัดสิทธิ์รายวันตามปกติ) หากมีรหัสผ่าน VIP สามารถกรอกด้านล่างเพื่อเซฟการ์ดขึ้นคลาวด์และเล่นข้ามเครื่องได้ทันที
+        </p>
+        <form id="cloud-login-form" class="account-form">
+          <label class="account-label" for="input-access-code">รหัสผ่านเข้าสู่ระบบ (Access Code)</label>
+          <input
+            type="text"
+            id="input-access-code"
+            class="account-input"
+            placeholder="เช่น PL-XXXX-XXXX"
+            autocomplete="off"
+            spellcheck="false"
+            required
+          />
+          <div class="account-error hidden" id="account-error-msg"></div>
+          <button type="submit" class="cta-squad-btn account-submit-btn" id="btn-cloud-login">
+            🔐 เข้าสู่ระบบ &amp; ซิงค์คลาวด์
+          </button>
+        </form>
+        <p class="account-footnote">
+          * ใช้รหัสครั้งแรก ระบบจะโอนการ์ด ซอง และสิทธิ์รับฟรีวันนี้จากเครื่องนี้ขึ้นบัญชีคลาวด์ให้อัตโนมัติ (ไม่แจกซองซ้ำหากรับสิทธิ์วันนี้ไปแล้ว)
+        </p>
+      </div>
+
+      <!-- Logged-in View -->
+      <div id="account-logged-view" class="hidden">
+        <div class="account-connected-card">
+          <div class="account-connected-top">
+            <strong id="account-connected-name">VIP #01</strong>
+            <span class="account-slot-pill" id="account-slot-badge">VIP #01</span>
+          </div>
+          <span class="account-sync-status" id="account-sync-status">ซิงค์คลาวด์อัตโนมัติเปิดอยู่</span>
+        </div>
+
+        <form id="cloud-profile-form" class="account-profile-row">
+          <input
+            type="text"
+            id="input-display-name"
+            class="account-input"
+            placeholder="ตั้งชื่อเล่นของคุณ (1-20 ตัว)"
+            maxlength="20"
+            required
+          />
+          <button type="submit" class="account-save-name-btn" id="btn-save-display-name">บันทึกชื่อ</button>
+        </form>
+
+        <div class="account-actions-row">
+          <button type="button" class="account-secondary-btn" id="btn-cloud-sync-now">🔄 ซิงค์ตอนนี้</button>
+          <button type="button" class="account-logout-btn" id="btn-cloud-logout">ออกจากระบบ</button>
+        </div>
+      </div>
+
+      <button type="button" class="walkout-close-btn" style="width:100%;margin-top:14px;" id="btn-close-account">ปิดหน้าต่าง</button>
     </div>
   </div>
 

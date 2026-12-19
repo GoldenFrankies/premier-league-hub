@@ -707,6 +707,267 @@ async function runAllClubsCheck(env) {
   };
 }
 
+/* =========================================================
+   PACKS CLOUD ACCOUNT API (0 THB Free Stack — Cloudflare KV)
+   Keys: packs_user:{u}, packs_data:{u}, packs_sess:{token}
+   ========================================================= */
+const PACKS_SESSION_TTL = 60 * 60 * 24 * 30; // 30 days
+const PACKS_MAX_STATE_BYTES = 65536; // 64 KB cap
+
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  try {
+    const u = new URL(origin);
+    if (u.hostname === "premier-league-hub.pages.dev" || u.hostname.endsWith(".premier-league-hub.pages.dev")) {
+      return true;
+    }
+    if (u.hostname === "localhost" || u.hostname === "127.0.0.1") {
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+function corsHeadersFor(request) {
+  const origin = request.headers.get("Origin") || "";
+  const allowOrigin = isAllowedOrigin(origin) ? origin : "https://premier-league-hub.pages.dev";
+  return {
+    "Access-Control-Allow-Origin": allowOrigin,
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin"
+  };
+}
+
+function jsonWithCors(request, body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...corsHeadersFor(request)
+    }
+  });
+}
+
+function randomHex(byteLen = 16) {
+  const bytes = new Uint8Array(byteLen);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  const hashBuf = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuf), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function normalizeAccessCode(raw) {
+  return String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+}
+
+function getBearerToken(request) {
+  const auth = request.headers.get("Authorization") || "";
+  const match = auth.match(/^Bearer\s+([a-zA-Z0-9_-]{16,128})$/);
+  return match ? match[1] : "";
+}
+
+function sanitizePacksState(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const cleaned = {
+    welcomeGranted: Boolean(raw.welcomeGranted),
+    dailyClaimedDate: typeof raw.dailyClaimedDate === "string" ? raw.dailyClaimedDate.slice(0, 16) : "",
+    dupPoints: Number.isFinite(Number(raw.dupPoints)) ? Math.max(0, Math.min(999, Math.floor(Number(raw.dupPoints)))) : 0,
+    packs: {
+      daily: Math.max(0, Math.min(999, Math.floor(Number(raw.packs?.daily) || 0))),
+      silver: Math.max(0, Math.min(999, Math.floor(Number(raw.packs?.silver) || 0))),
+      platinum: Math.max(0, Math.min(999, Math.floor(Number(raw.packs?.platinum) || 0))),
+      gold: Math.max(0, Math.min(999, Math.floor(Number(raw.packs?.gold) || 0)))
+    },
+    collection: raw.collection && typeof raw.collection === "object" && !Array.isArray(raw.collection) ? raw.collection : {},
+    predictions: raw.predictions && typeof raw.predictions === "object" && !Array.isArray(raw.predictions) ? raw.predictions : {},
+    cityWinClaimed: raw.cityWinClaimed && typeof raw.cityWinClaimed === "object" && !Array.isArray(raw.cityWinClaimed) ? raw.cityWinClaimed : {}
+  };
+  const serialized = JSON.stringify(cleaned);
+  if (serialized.length > PACKS_MAX_STATE_BYTES) return null;
+  return cleaned;
+}
+
+async function handlePacksApi(request, env, url) {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeadersFor(request) });
+  }
+  if (!env.STATE_KV) {
+    return jsonWithCors(request, { ok: false, error: "ระบบจัดเก็บคลาวด์ไม่พร้อมใช้งาน" }, 500);
+  }
+
+  const path = url.pathname;
+
+  // POST /api/packs/login (Pre-issued VIP Access Code)
+  if (path === "/api/packs/login" && request.method === "POST") {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonWithCors(request, { ok: false, error: "รูปแบบข้อมูลไม่ถูกต้อง" }, 400);
+    }
+
+    const code = normalizeAccessCode(body.code);
+    if (code.length < 6 || code.length > 40) {
+      return jsonWithCors(request, { ok: false, error: "กรุณากรอกรหัสผ่านให้ถูกต้อง" }, 400);
+    }
+
+    const codeHash = await sha256Hex(`plhub_v1:${code}`);
+    const codeKey = `packs_code:${codeHash}`;
+    const codeRaw = await env.STATE_KV.get(codeKey);
+    if (!codeRaw) {
+      return jsonWithCors(request, { ok: false, error: "รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง" }, 401);
+    }
+
+    let account;
+    try {
+      account = JSON.parse(codeRaw);
+    } catch {
+      return jsonWithCors(request, { ok: false, error: "ข้อมูลบัญชีเสียหาย" }, 500);
+    }
+
+    const dataKey = `packs_data:${codeHash}`;
+    let savedState = null;
+    let updatedAt = null;
+    let migrated = false;
+
+    const dataRaw = await env.STATE_KV.get(dataKey);
+    if (dataRaw) {
+      try {
+        const parsed = JSON.parse(dataRaw);
+        savedState = parsed.state || null;
+        updatedAt = parsed.updatedAt || null;
+      } catch {
+        // ignore corrupt state
+      }
+    } else if (body.initialState) {
+      // โอนข้อมูลจากโหมดผู้เยี่ยมชมขึ้นคลาวด์อัตโนมัติเมื่อใช้รหัสนี้ครั้งแรก (พร้อมเก็บวันที่รับสิทธิ์รายวันกันปั๊มซอง)
+      const initial = sanitizePacksState(body.initialState);
+      if (initial) {
+        updatedAt = new Date().toISOString();
+        await env.STATE_KV.put(dataKey, JSON.stringify({ state: initial, updatedAt }));
+        savedState = initial;
+        migrated = true;
+      }
+    }
+
+    const token = `${crypto.randomUUID().replace(/-/g, "")}${randomHex(12)}`;
+    await env.STATE_KV.put(
+      `packs_sess:${token}`,
+      JSON.stringify({ codeHash, slot: account.slot }),
+      { expirationTtl: PACKS_SESSION_TTL }
+    );
+
+    return jsonWithCors(request, {
+      ok: true,
+      token,
+      slot: account.slot,
+      displayName: account.displayName || `VIP #${String(account.slot).padStart(2, "0")}`,
+      state: savedState,
+      updatedAt,
+      migrated
+    });
+  }
+
+  // Authenticated routes: /api/packs/state, /api/packs/sync, /api/packs/profile, /api/packs/logout
+  const token = getBearerToken(request);
+  if (!token) {
+    return jsonWithCors(request, { ok: false, error: "กรุณาเข้าสู่ระบบก่อน" }, 401);
+  }
+
+  const sessRaw = await env.STATE_KV.get(`packs_sess:${token}`);
+  if (!sessRaw) {
+    return jsonWithCors(request, { ok: false, error: "เซสชันหมดอายุ กรุณากรอกรหัสเข้าสู่ระบบใหม่" }, 401);
+  }
+
+  let sess;
+  try {
+    sess = JSON.parse(sessRaw);
+  } catch {
+    return jsonWithCors(request, { ok: false, error: "เซสชันไม่ถูกต้อง" }, 401);
+  }
+  const { codeHash, slot } = sess;
+
+  if (path === "/api/packs/state" && request.method === "GET") {
+    const [codeRaw, dataRaw] = await Promise.all([
+      env.STATE_KV.get(`packs_code:${codeHash}`),
+      env.STATE_KV.get(`packs_data:${codeHash}`)
+    ]);
+    let displayName = `VIP #${String(slot || 1).padStart(2, "0")}`;
+    if (codeRaw) {
+      try {
+        displayName = JSON.parse(codeRaw).displayName || displayName;
+      } catch {
+        // ignore
+      }
+    }
+    let savedState = null;
+    let updatedAt = null;
+    if (dataRaw) {
+      try {
+        const parsed = JSON.parse(dataRaw);
+        savedState = parsed.state || null;
+        updatedAt = parsed.updatedAt || null;
+      } catch {
+        // ignore
+      }
+    }
+    return jsonWithCors(request, { ok: true, slot, displayName, state: savedState, updatedAt });
+  }
+
+  if (path === "/api/packs/sync" && request.method === "POST") {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonWithCors(request, { ok: false, error: "รูปแบบข้อมูลไม่ถูกต้อง" }, 400);
+    }
+    const cleanState = sanitizePacksState(body.state);
+    if (!cleanState) {
+      return jsonWithCors(request, { ok: false, error: "ข้อมูลไม่ถูกต้องหรือขนาดใหญ่เกินกำหนด" }, 400);
+    }
+    const updatedAt = new Date().toISOString();
+    await env.STATE_KV.put(`packs_data:${codeHash}`, JSON.stringify({ state: cleanState, updatedAt }));
+    return jsonWithCors(request, { ok: true, updatedAt });
+  }
+
+  if (path === "/api/packs/profile" && request.method === "POST") {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonWithCors(request, { ok: false, error: "รูปแบบข้อมูลไม่ถูกต้อง" }, 400);
+    }
+    const displayName = String(body.displayName || "").trim().slice(0, 20);
+    if (!displayName) {
+      return jsonWithCors(request, { ok: false, error: "กรุณากรอกชื่อเล่น (1-20 ตัวอักษร)" }, 400);
+    }
+    const codeKey = `packs_code:${codeHash}`;
+    const codeRaw = await env.STATE_KV.get(codeKey);
+    if (!codeRaw) {
+      return jsonWithCors(request, { ok: false, error: "ไม่พบบัญชี" }, 404);
+    }
+    const account = JSON.parse(codeRaw);
+    account.displayName = displayName;
+    await env.STATE_KV.put(codeKey, JSON.stringify(account));
+    return jsonWithCors(request, { ok: true, displayName });
+  }
+
+  if (path === "/api/packs/logout" && request.method === "POST") {
+    await env.STATE_KV.delete(`packs_sess:${token}`);
+    return jsonWithCors(request, { ok: true });
+  }
+
+  return jsonWithCors(request, { ok: false, error: "ไม่พบเส้นทาง API" }, 404);
+}
+
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runAllClubsCheck(env));
@@ -714,6 +975,9 @@ export default {
 
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/packs/")) {
+      return handlePacksApi(request, env, url);
+    }
     if (url.pathname === "/health") {
       const configured = CLUBS.filter((c) => Boolean(env[c.secretKey])).map((c) => c.slug);
       return Response.json({ ok: true, service: "premier-league-hub-discord-notifier", configuredClubs: configured });

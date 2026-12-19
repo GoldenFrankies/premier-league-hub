@@ -956,6 +956,96 @@ img { display: block; max-width: 100%; }
 .toast-container { position: fixed; right: 18px; bottom: 20px; z-index: 250; display: flex; flex-direction: column; gap: 10px; max-width: 340px; }
 .toast-item { padding: 12px 16px; border-radius: 14px; background: rgba(10, 19, 36, 0.96); border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6); font-size: 0.85rem; }
 
+/* Cloud Account Navbar Button & Modal */
+.nav-right-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.account-pill-btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
+  background: rgba(62, 166, 255, 0.14); border: 1px solid rgba(108, 171, 221, 0.45);
+  color: var(--city-blue-bright); font-size: 0.84rem; font-weight: 600;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+.account-pill-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(62, 166, 255, 0.24);
+  border-color: var(--city-blue-bright);
+  box-shadow: 0 0 16px rgba(62, 166, 255, 0.28);
+}
+.account-pill-btn.is-logged-in {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+}
+.account-pill-btn.is-logged-in:hover {
+  background: rgba(16, 185, 129, 0.26);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.3);
+}
+
+.account-modal-card { max-width: 440px; }
+.account-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.account-mode-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.76rem; font-weight: 600; color: var(--text-secondary);
+}
+.account-mode-badge.is-cloud {
+  background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.5); color: #6ee7b7;
+}
+.account-desc { font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.55; }
+.account-form { display: flex; flex-direction: column; gap: 10px; }
+.account-label { font-size: 0.82rem; font-weight: 600; color: var(--city-blue-bright); }
+.account-input {
+  width: 100%; padding: 11px 14px; border-radius: 12px;
+  background: rgba(5, 10, 22, 0.88); border: 1px solid rgba(144, 206, 255, 0.32);
+  color: #ffffff; font-family: inherit; font-size: 0.95rem; outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.account-input:focus { border-color: var(--city-blue-bright); box-shadow: 0 0 0 3px rgba(62, 166, 255, 0.2); }
+.account-error {
+  padding: 8px 12px; border-radius: 10px;
+  background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5; font-size: 0.82rem; font-weight: 500;
+}
+.account-submit-btn { width: 100%; margin-top: 2px; }
+.account-footnote { margin-top: 12px; font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+
+.account-connected-card {
+  padding: 14px; border-radius: 14px; margin-bottom: 12px;
+  background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.32);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.account-connected-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.account-connected-top strong { font-size: 1.05rem; color: #ffffff; }
+.account-slot-pill {
+  padding: 2px 9px; border-radius: 999px;
+  background: rgba(229, 184, 75, 0.18); border: 1px solid rgba(229, 184, 75, 0.45);
+  color: #fde68a; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700;
+}
+.account-sync-status { font-size: 0.78rem; color: #a7f3d0; }
+
+.account-profile-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.account-save-name-btn {
+  padding: 0 16px; border-radius: 12px; white-space: nowrap;
+  background: rgba(62, 166, 255, 0.2); border: 1px solid rgba(108, 171, 221, 0.48);
+  color: #ffffff; font-size: 0.84rem; font-weight: 600; transition: background 0.18s ease;
+}
+.account-save-name-btn:hover { background: rgba(62, 166, 255, 0.34); }
+
+.account-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.account-secondary-btn {
+  padding: 10px 12px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f4f8fd; font-size: 0.84rem; font-weight: 600; transition: background 0.18s ease;
+}
+.account-secondary-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.account-logout-btn {
+  padding: 10px 12px; border-radius: 12px;
+  background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.42);
+  color: #fca5a5; font-size: 0.84rem; font-weight: 600; transition: background 0.18s ease;
+}
+.account-logout-btn:hover { background: rgba(239, 68, 68, 0.25); }
+
 .footer { margin-top: 28px; border-top: 1px solid var(--border-glass); background: rgba(5, 9, 18, 0.9); padding: 28px 0; }
 .footer-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; font-size: 0.86rem; color: var(--text-secondary); }
 .footer-note { font-size: 0.78rem; color: var(--text-muted); }
@@ -981,7 +1071,9 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 720px) {
   .container { padding: 0 14px; }
-  .nav-inner { height: 60px; }
+  .nav-inner { height: 60px; gap: 8px; }
+  .nav-status { padding: 5px 10px; font-size: 0.78rem; }
+  .account-pill-btn { padding: 5px 10px; font-size: 0.78rem; }
   .brand-sub { display: none; }
   .packs-hero-title { font-size: 1.45rem; }
   .packs-grid, .predictor-grid { grid-template-columns: 1fr; }
