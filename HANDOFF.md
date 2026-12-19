@@ -8,6 +8,7 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มปุ่ม `🕳️ กล่องปริศนา ???` ข้างๆ `⚖️ แพ็คพิเศษ` (`public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `discord-notifier/worker.js`):** ปุ่มสีม่วงนีออน-ดำเอฟเฟกต์ Glitch ให้สิทธิ์คนละ **3 ใบ** (ซิงค์กับ Cloudflare KV และ `localStorage`) สุ่มนักเตะทั้งหมดในเกม (184 ใบ: Phantom Icon + World Star + Big Six ทุกเกรด) ด้วย **เรทเท่ากัน 100% ทุกใบ** พร้อมเอฟเฟกต์ Walkout `SYSTEM ERROR ???`
 - **เพิ่มระบบ 2 โหมด + Cloud Sync ด้วยรหัส VIP 10 รหัส (`discord-notifier/worker.js`, `discord-notifier/wrangler.toml`, `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`):**
   - รองรับทั้ง **โหมดผู้เยี่ยมชม (Guest Mode)** จำกัดสิทธิ์รายวันใน `localStorage` และ **โหมดบัญชีคลาวด์ (Cloud Account)** กรอกรหัสผ่าน VIP ที่ปุ่มมุมขวาบน Navbar เพื่อซิงค์สมุดสะสม ซองการ์ด ผลทายผล และชื่อเล่นข้ามเครื่องผ่าน **Cloudflare KV (`STATE_KV`)** ฟรี 0 บาท (เก็บรหัสแบบ SHA-256 hash เท่านั้น ไม่เก็บรหัสจริงในโค้ด/Git)
   - ใช้รหัสครั้งแรกจะโอนการ์ดและสถานะรับสิทธิ์รายวันจากโหมดผู้เยี่ยมชมขึ้นคลาวด์อัตโนมัติ (ไม่แจกซองซ้ำหากรับสิทธิ์วันนี้ไปแล้ว) และซิงค์อัตโนมัติทุกครั้งที่เปิดซอง/ทายผล

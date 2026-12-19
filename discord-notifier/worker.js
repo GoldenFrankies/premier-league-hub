@@ -784,7 +784,10 @@ function sanitizePacksState(raw) {
       daily: Math.max(0, Math.min(999, Math.floor(Number(raw.packs?.daily) || 0))),
       silver: Math.max(0, Math.min(999, Math.floor(Number(raw.packs?.silver) || 0))),
       platinum: Math.max(0, Math.min(999, Math.floor(Number(raw.packs?.platinum) || 0))),
-      gold: Math.max(0, Math.min(999, Math.floor(Number(raw.packs?.gold) || 0)))
+      gold: Math.max(0, Math.min(999, Math.floor(Number(raw.packs?.gold) || 0))),
+      mystery: raw.packs && raw.packs.mystery !== undefined
+        ? Math.max(0, Math.min(99, Math.floor(Number(raw.packs.mystery) || 0)))
+        : 3
     },
     collection: raw.collection && typeof raw.collection === "object" && !Array.isArray(raw.collection) ? raw.collection : {},
     predictions: raw.predictions && typeof raw.predictions === "object" && !Array.isArray(raw.predictions) ? raw.predictions : {},

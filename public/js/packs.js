@@ -156,6 +156,12 @@
         { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 3, color: "#fef08a" },
       ],
     },
+    mystery: {
+      name: "กล่องปริศนา ???",
+      tag: "SYSTEM ERROR ???",
+      title: "กล่องปริศนา ??? (คนละ 3 ใบ • เรทนักเตะทุกคนเท่ากัน 100%)",
+      odds: [],
+    },
   };
 
   /* =========================================================
@@ -315,6 +321,7 @@
           silver: 5,
           platinum: 5,
           gold: 5,
+          mystery: 3,
         },
         collection: {},
         predictions: {},
@@ -330,6 +337,7 @@
         silver: 0,
         platinum: 0,
         gold: 1, // โบนัสเข้าสุ่มครั้งแรก รับ Gold Pack ฟรี 1 ใบ!
+        mystery: 3, // กล่องปริศนา ??? คนละ 3 ใบ (เรทเท่ากันหมดทุกคน!)
       },
       collection: {},
       predictions: {},
@@ -380,6 +388,7 @@
         silver: parsed.packs?.silver ?? 0,
         platinum: parsed.packs?.platinum ?? 0,
         gold: parsed.packs?.gold ?? 0,
+        mystery: parsed.packs?.mystery !== undefined ? parsed.packs.mystery : 3,
       },
       collection: cleanedCollection,
       predictions: { ...(parsed.predictions || {}) },
@@ -830,9 +839,23 @@
       const btn = document.querySelector(`[data-open-pack="${type}"]`);
       if (btn) btn.disabled = map[type] <= 0;
     });
+
+    const mystery = state.packs.mystery !== undefined ? state.packs.mystery : 3;
+    const mysteryQty = document.getElementById("qty-mystery");
+    const mysteryBtn = document.getElementById("btn-open-mystery-pack");
+    const mysteryText = document.getElementById("mystery-btn-text");
+    if (mysteryQty) mysteryQty.textContent = `${mystery}`;
+    if (mysteryBtn) mysteryBtn.disabled = mystery <= 0;
+    if (mysteryText) mysteryText.textContent = mystery > 0 ? "กล่องปริศนา ???" : "เปิดครบ 3/3 แล้ว";
   }
 
   function rollCardFromPack(packType) {
+    if (packType === "mystery") {
+      // เรทเท่ากันหมดทุกคน 100% (รวม Phantom Icon + World Star + Big Six ทุกเกรด)
+      const equalPool = CARD_POOL.filter((c) => c.tier !== "special");
+      return equalPool[Math.floor(Math.random() * equalPool.length)];
+    }
+
     const odds = (PACK_RATES[packType] || PACK_RATES.daily).odds;
     let roll = Math.random() * 100;
     let chosenTier = odds[0].tier;
@@ -1129,8 +1152,10 @@
 
     spawnParticles(card.tier);
 
+    const packBox = document.getElementById("walkout-pack-box");
+    if (packBox) packBox.classList.toggle("is-mystery-glitch", packType === "mystery");
     document.getElementById("wp-tag").textContent = PACK_RATES[packType].tag;
-    document.getElementById("wp-title").textContent = "WALKOUT";
+    document.getElementById("wp-title").textContent = packType === "mystery" ? "???" : "WALKOUT";
     document.getElementById("walkout-flag-img").src = flagUrl(card.iso, 320);
     document.getElementById("walkout-country").textContent = card.country;
     document.getElementById("walkout-pos").textContent = card.pos;
@@ -1825,6 +1850,9 @@
 
     const logoutBtn = document.getElementById("btn-cloud-logout");
     if (logoutBtn) logoutBtn.addEventListener("click", handleCloudLogout);
+
+    const mysteryPackBtn = document.getElementById("btn-open-mystery-pack");
+    if (mysteryPackBtn) mysteryPackBtn.addEventListener("click", () => openPack("mystery"));
   }
 
   function init() {
