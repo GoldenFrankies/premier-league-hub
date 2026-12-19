@@ -1,7 +1,8 @@
 /* =========================================================
    PREMIER LEAGUE HUB — Packs (Walkout) & Match Predictor
    Season 2026/27 Roster • 0 THB Free Stack • ESPN Public API
-   64 Verified FotMob Cards: Big Six (54) + World Star (7) + Phantom Icon (3)
+   Synced 100% from all 6 Big Six data.js (174 players + Local Photos)
+   + 7 World Star + 3 Phantom Icon = 184 Cards Total
    ========================================================= */
 
 (function () {
@@ -11,25 +12,76 @@
   const BIG_SIX_IDS = new Set(["382", "359", "364", "363", "360", "367"]);
 
   const CLUB_LOGOS = {
-    "Man City": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-    Arsenal: "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-    Liverpool: "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-    Chelsea: "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-    "Man Utd": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-    Spurs: "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+    "Man City": "images/crests/mancity.png",
+    Arsenal: "images/crests/arsenal.png",
+    Liverpool: "images/crests/liverpool.png",
+    Chelsea: "images/crests/chelsea.png",
+    "Man Utd": "images/crests/manutd.png",
+    Spurs: "images/crests/spurs.png",
   };
 
   const POS_THAI = {
     GK: "ผู้รักษาประตู",
     CB: "เซ็นเตอร์แบ็ก",
     LB: "แบ็กซ้าย",
+    LWB: "วิงแบ็กซ้าย",
     RB: "แบ็กขวา",
+    RWB: "วิงแบ็กขวา",
     CDM: "กองกลางตัวรับ",
     CM: "กองกลาง",
     CAM: "กองกลางตัวรุก",
     LW: "ปีกซ้าย",
     RW: "ปีกขวา",
     ST: "กองหน้าตัวเป้า",
+  };
+
+  const NAT_CODE_MAP = {
+    ALG: { iso: "dz", country: "ALGERIA" },
+    ARG: { iso: "ar", country: "ARGENTINA" },
+    AUS: { iso: "au", country: "AUSTRALIA" },
+    AUT: { iso: "at", country: "AUSTRIA" },
+    BEL: { iso: "be", country: "BELGIUM" },
+    BRA: { iso: "br", country: "BRAZIL" },
+    CIV: { iso: "ci", country: "IVORY COAST" },
+    CMR: { iso: "cm", country: "CAMEROON" },
+    COL: { iso: "co", country: "COLOMBIA" },
+    CRO: { iso: "hr", country: "CROATIA" },
+    CZE: { iso: "cz", country: "CZECHIA" },
+    DEN: { iso: "dk", country: "DENMARK" },
+    ECU: { iso: "ec", country: "ECUADOR" },
+    EGY: { iso: "eg", country: "EGYPT" },
+    ENG: { iso: "gb-eng", country: "ENGLAND" },
+    ESP: { iso: "es", country: "SPAIN" },
+    FRA: { iso: "fr", country: "FRANCE" },
+    GEO: { iso: "ge", country: "GEORGIA" },
+    GER: { iso: "de", country: "GERMANY" },
+    GHA: { iso: "gh", country: "GHANA" },
+    GRE: { iso: "gr", country: "GREECE" },
+    HUN: { iso: "hu", country: "HUNGARY" },
+    IRL: { iso: "ie", country: "IRELAND" },
+    ITA: { iso: "it", country: "ITALY" },
+    JPN: { iso: "jp", country: "JAPAN" },
+    KOR: { iso: "kr", country: "SOUTH KOREA" },
+    MAR: { iso: "ma", country: "MOROCCO" },
+    NED: { iso: "nl", country: "NETHERLANDS" },
+    NGA: { iso: "ng", country: "NIGERIA" },
+    NIR: { iso: "gb-nir", country: "N. IRELAND" },
+    NOR: { iso: "no", country: "NORWAY" },
+    POL: { iso: "pl", country: "POLAND" },
+    POR: { iso: "pt", country: "PORTUGAL" },
+    SCO: { iso: "gb-sct", country: "SCOTLAND" },
+    SEN: { iso: "sn", country: "SENEGAL" },
+    SRB: { iso: "rs", country: "SERBIA" },
+    SUI: { iso: "ch", country: "SWITZERLAND" },
+    SVK: { iso: "sk", country: "SLOVAKIA" },
+    SVN: { iso: "si", country: "SLOVENIA" },
+    SWE: { iso: "se", country: "SWEDEN" },
+    TUR: { iso: "tr", country: "TURKEY" },
+    UKR: { iso: "ua", country: "UKRAINE" },
+    URU: { iso: "uy", country: "URUGUAY" },
+    USA: { iso: "us", country: "USA" },
+    UZB: { iso: "uz", country: "UZBEKISTAN" },
+    WAL: { iso: "gb-wls", country: "WALES" },
   };
 
   const TIER_LABELS = {
@@ -101,9 +153,11 @@
   };
 
   /* =========================================================
-     ฐานข้อมูลการ์ด 64 ใบ (อัปเดตฤดูกาล 2026/27 • รูป FotMob จริงทุกใบ)
+     ฐานข้อมูลการ์ด 184 ใบ:
+     - PHANTOM ICON (3) + WORLD STAR (7)
+     - Big Six ครบทั้ง 174 คน ดึงสดจาก js/data.js ของทั้ง 6 สโมสร + รูป Local เดียวกัน 100%
      ========================================================= */
-  const CARD_POOL = [
+  const SPECIAL_CARDS = [
     // --- PHANTOM ICON (3 ตำนานการ์ดดำ-ทอง) ---
     { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 99, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [96, 98, 95, 99, 62, 79] },
     { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 98, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [93, 95, 96, 99, 45, 78] },
@@ -117,71 +171,108 @@
     { id: "ws-yamal", name: "Lamine Yamal", short: "LAMINE YAMAL", ovr: 95, pos: "RW", tier: "worldstar", club: "WORLD STAR", iso: "es", country: "SPAIN", imgId: 1467236, stats: [94, 88, 91, 97, 45, 70] },
     { id: "ws-bellingham", name: "Jude Bellingham", short: "BELLINGHAM", ovr: 95, pos: "CAM", tier: "worldstar", club: "WORLD STAR", iso: "gb-eng", country: "ENGLAND", imgId: 1077894, stats: [88, 91, 90, 93, 82, 90] },
     { id: "ws-son", name: "Son Heung-min", short: "SON HEUNG-MIN", ovr: 94, pos: "LW", tier: "worldstar", club: "WORLD STAR", iso: "kr", country: "SOUTH KOREA", imgId: 212867, stats: [93, 94, 86, 91, 48, 76] },
-
-    // --- GOLD (90-92) • 2026/27 ---
-    { id: "g-haaland", name: "Erling Haaland", short: "HAALAND", ovr: 92, pos: "ST", tier: "gold", club: "Man City", iso: "no", country: "NORWAY", imgId: 737066, stats: [90, 95, 72, 83, 46, 91] },
-    { id: "g-donnarumma", name: "Gianluigi Donnarumma", short: "DONNARUMMA", ovr: 91, pos: "GK", tier: "gold", club: "Man City", iso: "it", country: "ITALY", imgId: 618878, stats: [91, 86, 78, 92, 54, 89] },
-    { id: "g-wirtz", name: "Florian Wirtz", short: "WIRTZ", ovr: 91, pos: "CAM", tier: "gold", club: "Liverpool", iso: "de", country: "GERMANY", imgId: 1152455, stats: [86, 85, 91, 93, 56, 70] },
-    { id: "g-isak", name: "Alexander Isak", short: "ISAK", ovr: 90, pos: "ST", tier: "gold", club: "Liverpool", iso: "se", country: "SWEDEN", imgId: 690107, stats: [89, 91, 79, 88, 43, 80] },
-    { id: "g-vandijk", name: "Virgil van Dijk", short: "VAN DIJK", ovr: 90, pos: "CB", tier: "gold", club: "Liverpool", iso: "nl", country: "NETHERLANDS", imgId: 209405, stats: [78, 62, 74, 73, 91, 88] },
-    { id: "g-saka", name: "Bukayo Saka", short: "SAKA", ovr: 90, pos: "RW", tier: "gold", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 961995, stats: [88, 86, 87, 91, 63, 76] },
-    { id: "g-palmer", name: "Cole Palmer", short: "PALMER", ovr: 90, pos: "CAM", tier: "gold", club: "Chelsea", iso: "gb-eng", country: "ENGLAND", imgId: 1096353, stats: [84, 89, 89, 90, 52, 72] },
-    { id: "g-bruno", name: "Bruno Fernandes", short: "B. FERNANDES", ovr: 90, pos: "CAM", tier: "gold", club: "Man Utd", iso: "pt", country: "PORTUGAL", imgId: 422685, stats: [76, 87, 92, 86, 68, 78] },
-    { id: "g-foden", name: "Phil Foden", short: "FODEN", ovr: 90, pos: "RW", tier: "gold", club: "Man City", iso: "gb-eng", country: "ENGLAND", imgId: 815006, stats: [87, 87, 88, 92, 57, 66] },
-
-    // --- PLATINUM (84-89) • 2026/27 ---
-    { id: "p-odegaard", name: "Martin Ødegaard", short: "ØDEGAARD", ovr: 89, pos: "CAM", tier: "platinum", club: "Arsenal", iso: "no", country: "NORWAY", imgId: 534670, stats: [77, 83, 91, 90, 67, 68] },
-    { id: "p-alisson", name: "Alisson Becker", short: "ALISSON", ovr: 89, pos: "GK", tier: "platinum", club: "Liverpool", iso: "br", country: "BRAZIL", imgId: 319784, stats: [87, 86, 85, 89, 55, 88] },
-    { id: "p-rice", name: "Declan Rice", short: "RICE", ovr: 88, pos: "CDM", tier: "platinum", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 654096, stats: [78, 75, 84, 82, 87, 86] },
-    { id: "p-saliba", name: "William Saliba", short: "SALIBA", ovr: 88, pos: "CB", tier: "platinum", club: "Arsenal", iso: "fr", country: "FRANCE", imgId: 955406, stats: [83, 45, 74, 76, 89, 85] },
-    { id: "p-dias", name: "Rúben Dias", short: "RÚBEN DIAS", ovr: 88, pos: "CB", tier: "platinum", club: "Man City", iso: "pt", country: "PORTUGAL", imgId: 614006, stats: [70, 44, 72, 71, 89, 88] },
-    { id: "p-enzo", name: "Enzo Fernández", short: "ENZO", ovr: 88, pos: "CM", tier: "platinum", club: "Man City", iso: "ar", country: "ARGENTINA", imgId: 1137705, stats: [76, 80, 89, 86, 79, 81] },
-    { id: "p-barcola", name: "Bradley Barcola", short: "BARCOLA", ovr: 88, pos: "LW", tier: "platinum", club: "Liverpool", iso: "fr", country: "FRANCE", imgId: 1297165, stats: [93, 83, 82, 90, 45, 72] },
-    { id: "p-gabriel", name: "Gabriel Magalhães", short: "GABRIEL", ovr: 87, pos: "CB", tier: "platinum", club: "Arsenal", iso: "br", country: "BRAZIL", imgId: 795179, stats: [76, 52, 68, 70, 88, 87] },
-    { id: "p-gyokeres", name: "Viktor Gyökeres", short: "GYÖKERES", ovr: 87, pos: "ST", tier: "platinum", club: "Arsenal", iso: "se", country: "SWEDEN", imgId: 664500, stats: [88, 88, 74, 82, 46, 89] },
-    { id: "p-macallister", name: "Alexis Mac Allister", short: "MAC ALLISTER", ovr: 87, pos: "CM", tier: "platinum", club: "Liverpool", iso: "ar", country: "ARGENTINA", imgId: 831489, stats: [74, 83, 87, 86, 78, 79] },
-    { id: "p-romero", name: "Cristian Romero", short: "ROMERO", ovr: 87, pos: "CB", tier: "platinum", club: "Spurs", iso: "ar", country: "ARGENTINA", imgId: 789066, stats: [78, 52, 69, 71, 88, 86] },
-    { id: "p-tonali", name: "Sandro Tonali", short: "TONALI", ovr: 87, pos: "CDM", tier: "platinum", club: "Spurs", iso: "it", country: "ITALY", imgId: 867414, stats: [82, 76, 85, 83, 84, 85] },
-    { id: "p-cherki", name: "Rayan Cherki", short: "CHERKI", ovr: 87, pos: "CAM", tier: "platinum", club: "Man City", iso: "fr", country: "FRANCE", imgId: 1104053, stats: [83, 82, 87, 92, 44, 71] },
-    { id: "p-joaopedro", name: "João Pedro", short: "JOÃO PEDRO", ovr: 87, pos: "ST", tier: "platinum", club: "Chelsea", iso: "br", country: "BRAZIL", imgId: 1021382, stats: [85, 86, 80, 87, 50, 80] },
-    { id: "p-gvardiol", name: "Joško Gvardiol", short: "GVARDIOL", ovr: 86, pos: "LB", tier: "platinum", club: "Man City", iso: "hr", country: "CROATIA", imgId: 1070712, stats: [82, 67, 78, 80, 86, 85] },
-    { id: "p-caicedo", name: "Moisés Caicedo", short: "CAICEDO", ovr: 86, pos: "CDM", tier: "platinum", club: "Chelsea", iso: "ec", country: "ECUADOR", imgId: 1137668, stats: [80, 69, 82, 83, 85, 84] },
-    { id: "p-vandeven", name: "Micky van de Ven", short: "VAN DE VEN", ovr: 86, pos: "CB", tier: "platinum", club: "Spurs", iso: "nl", country: "NETHERLANDS", imgId: 1097466, stats: [93, 51, 70, 74, 85, 83] },
-    { id: "p-maddison", name: "James Maddison", short: "MADDISON", ovr: 86, pos: "CAM", tier: "platinum", club: "Spurs", iso: "gb-eng", country: "ENGLAND", imgId: 493165, stats: [76, 82, 88, 87, 56, 67] },
-    { id: "p-szoboszlai", name: "Dominik Szoboszlai", short: "SZOBOSZLAI", ovr: 86, pos: "CAM", tier: "platinum", club: "Liverpool", iso: "hu", country: "HUNGARY", imgId: 846005, stats: [83, 84, 86, 84, 68, 81] },
-    { id: "p-gravenberch", name: "Ryan Gravenberch", short: "GRAVENBERCH", ovr: 85, pos: "CDM", tier: "platinum", club: "Liverpool", iso: "nl", country: "NETHERLANDS", imgId: 956683, stats: [81, 73, 83, 86, 82, 82] },
-    { id: "p-reece", name: "Reece James", short: "R. JAMES", ovr: 85, pos: "RB", tier: "platinum", club: "Chelsea", iso: "gb-eng", country: "ENGLAND", imgId: 807729, stats: [83, 74, 84, 83, 83, 84] },
-    { id: "p-estevao", name: "Estêvão", short: "ESTÊVÃO", ovr: 85, pos: "RW", tier: "platinum", club: "Chelsea", iso: "br", country: "BRAZIL", imgId: 1580774, stats: [89, 81, 80, 90, 42, 65] },
-    { id: "p-lisandro", name: "Lisandro Martínez", short: "L. MARTÍNEZ", ovr: 85, pos: "CB", tier: "platinum", club: "Man Utd", iso: "ar", country: "ARGENTINA", imgId: 847983, stats: [75, 58, 79, 78, 86, 84] },
-    { id: "p-kulusevski", name: "Dejan Kulusevski", short: "KULUSEVSKI", ovr: 85, pos: "RW", tier: "platinum", club: "Spurs", iso: "se", country: "SWEDEN", imgId: 935379, stats: [81, 80, 84, 86, 62, 81] },
-    { id: "p-eze", name: "Eberechi Eze", short: "EZE", ovr: 85, pos: "CAM", tier: "platinum", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 818975, stats: [83, 81, 82, 88, 52, 73] },
-    { id: "p-mbeumo", name: "Bryan Mbeumo", short: "MBEUMO", ovr: 85, pos: "RW", tier: "platinum", club: "Man Utd", iso: "cm", country: "CAMEROON", imgId: 923312, stats: [90, 84, 80, 85, 51, 79] },
-    { id: "p-semenyo", name: "Antoine Semenyo", short: "SEMENYO", ovr: 84, pos: "LW", tier: "platinum", club: "Man City", iso: "gh", country: "GHANA", imgId: 933576, stats: [91, 82, 76, 84, 49, 84] },
-    { id: "p-sesko", name: "Benjamin Šeško", short: "ŠEŠKO", ovr: 84, pos: "ST", tier: "platinum", club: "Man Utd", iso: "si", country: "SLOVENIA", imgId: 1073977, stats: [88, 85, 72, 80, 44, 85] },
-    { id: "p-mainoo", name: "Kobbie Mainoo", short: "MAINOO", ovr: 84, pos: "CM", tier: "platinum", club: "Man Utd", iso: "gb-eng", country: "ENGLAND", imgId: 1292810, stats: [79, 73, 82, 86, 78, 78] },
-
-    // --- SILVER (78-83) • 2026/27 ---
-    { id: "s-gakpo", name: "Cody Gakpo", short: "GAKPO", ovr: 83, pos: "LW", tier: "silver", club: "Liverpool", iso: "nl", country: "NETHERLANDS", imgId: 806552, stats: [86, 83, 79, 84, 48, 79] },
-    { id: "s-porro", name: "Pedro Porro", short: "PEDRO PORRO", ovr: 83, pos: "RB", tier: "silver", club: "Spurs", iso: "es", country: "SPAIN", imgId: 941573, stats: [85, 76, 82, 82, 77, 75] },
-    { id: "s-doku", name: "Jérémy Doku", short: "DOKU", ovr: 82, pos: "LW", tier: "silver", club: "Man City", iso: "be", country: "BELGIUM", imgId: 942368, stats: [94, 73, 76, 90, 38, 70] },
-    { id: "s-timber", name: "Jurriën Timber", short: "TIMBER", ovr: 82, pos: "RB", tier: "silver", club: "Arsenal", iso: "nl", country: "NETHERLANDS", imgId: 942381, stats: [83, 62, 77, 81, 82, 80] },
-    { id: "s-neto", name: "Pedro Neto", short: "PEDRO NETO", ovr: 82, pos: "RW", tier: "silver", club: "Chelsea", iso: "pt", country: "PORTUGAL", imgId: 843040, stats: [92, 78, 79, 86, 46, 68] },
-    { id: "s-solanke", name: "Dominic Solanke", short: "SOLANKE", ovr: 82, pos: "ST", tier: "silver", club: "Spurs", iso: "gb-eng", country: "ENGLAND", imgId: 591734, stats: [82, 82, 74, 79, 51, 83] },
-    { id: "s-jones", name: "Curtis Jones", short: "C. JONES", ovr: 81, pos: "CM", tier: "silver", club: "Liverpool", iso: "gb-eng", country: "ENGLAND", imgId: 933768, stats: [77, 76, 81, 84, 73, 76] },
-    { id: "s-colwill", name: "Levi Colwill", short: "COLWILL", ovr: 81, pos: "CB", tier: "silver", club: "Chelsea", iso: "gb-eng", country: "ENGLAND", imgId: 1096400, stats: [78, 49, 75, 73, 82, 81] },
-    { id: "s-amad", name: "Amad Diallo", short: "AMAD", ovr: 80, pos: "RW", tier: "silver", club: "Man Utd", iso: "ci", country: "IVORY COAST", imgId: 1070052, stats: [87, 76, 77, 86, 48, 63] },
-    { id: "s-lewis", name: "Rico Lewis", short: "RICO LEWIS", ovr: 79, pos: "RB", tier: "silver", club: "Man City", iso: "gb-eng", country: "ENGLAND", imgId: 1288450, stats: [80, 64, 79, 82, 76, 71] },
-    { id: "s-bradley", name: "Conor Bradley", short: "BRADLEY", ovr: 79, pos: "RB", tier: "silver", club: "Liverpool", iso: "gb-nir", country: "N. IRELAND", imgId: 1113690, stats: [84, 65, 75, 79, 77, 75] },
-
-    // --- BRONZE (68-77) • 2026/27 ---
-    { id: "b-yoro", name: "Leny Yoro", short: "LENY YORO", ovr: 77, pos: "CB", tier: "bronze", club: "Man Utd", iso: "fr", country: "FRANCE", imgId: 1358581, stats: [80, 42, 68, 69, 78, 77] },
-    { id: "b-nwaneri", name: "Ethan Nwaneri", short: "NWANERI", ovr: 77, pos: "CAM", tier: "bronze", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 1254234, stats: [82, 75, 76, 83, 48, 66] },
-    { id: "b-gray", name: "Archie Gray", short: "ARCHIE GRAY", ovr: 76, pos: "RB", tier: "bronze", club: "Spurs", iso: "gb-eng", country: "ENGLAND", imgId: 1323305, stats: [78, 61, 74, 76, 75, 74] },
-    { id: "b-skelly", name: "Myles Lewis-Skelly", short: "LEWIS-SKELLY", ovr: 76, pos: "LB", tier: "bronze", club: "Arsenal", iso: "gb-eng", country: "ENGLAND", imgId: 1406436, stats: [81, 60, 74, 78, 75, 76] },
-    { id: "b-bergvall", name: "Lucas Bergvall", short: "BERGVALL", ovr: 76, pos: "CM", tier: "bronze", club: "Spurs", iso: "se", country: "SWEDEN", imgId: 1386775, stats: [77, 68, 76, 79, 69, 73] },
-    { id: "b-oreilly", name: "Nico O'Reilly", short: "O'REILLY", ovr: 75, pos: "CM", tier: "bronze", club: "Man City", iso: "gb-eng", country: "ENGLAND", imgId: 1300526, stats: [77, 68, 75, 77, 70, 76] },
-    { id: "b-acheampong", name: "Josh Acheampong", short: "ACHEAMPONG", ovr: 74, pos: "RB", tier: "bronze", club: "Chelsea", iso: "gb-eng", country: "ENGLAND", imgId: 1400216, stats: [80, 54, 68, 72, 73, 74] },
   ];
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h);
+  }
+
+  function clampStat(val) {
+    return Math.max(38, Math.min(99, Math.round(val)));
+  }
+
+  function buildPlayerStats(ovr, pos, seedKey) {
+    const h = hashSeed(seedKey);
+    const jitter = (idx) => ((h >> (idx * 3)) % 7) - 3; // -3..+3
+    const templates = {
+      GK: [0, -2, -5, 1, -30, -1],
+      CB: [-10, -34, -14, -14, 1, 0],
+      LB: [-1, -20, -6, -4, -2, -3],
+      LWB: [1, -16, -4, -2, -4, -3],
+      RB: [-1, -20, -6, -4, -2, -3],
+      RWB: [1, -16, -4, -2, -4, -3],
+      CDM: [-8, -14, -3, -4, 0, -1],
+      CM: [-7, -8, 1, 0, -9, -7],
+      CAM: [-5, -3, 1, 2, -32, -16],
+      LW: [5, -4, -6, 3, -38, -14],
+      RW: [5, -4, -6, 3, -38, -14],
+      ST: [1, 2, -12, -3, -40, -2],
+    };
+    const off = templates[pos] || templates.CM;
+    return off.map((delta, i) => clampStat(ovr + delta + jitter(i)));
+  }
+
+  function formatShortCardName(fullName) {
+    const clean = (fullName || "").trim();
+    if (clean.length <= 13) return clean.toUpperCase();
+    const parts = clean.split(/\s+/);
+    if (parts.length === 1) return clean.toUpperCase();
+    const prefixes = new Set(["van", "de", "da", "do", "dos", "del", "di", "al", "el", "mac", "mc", "o'", "le", "la"]);
+    if (parts.length >= 3 && prefixes.has(parts[parts.length - 2].toLowerCase())) {
+      const tail = parts.slice(-2).join(" ");
+      if (parts.length >= 4 && prefixes.has(parts[parts.length - 3].toLowerCase())) {
+        return parts.slice(-3).join(" ").toUpperCase();
+      }
+      return tail.toUpperCase();
+    }
+    return parts[parts.length - 1].toUpperCase();
+  }
+
+  function tierFromOvr(ovr) {
+    if (ovr >= 90) return "gold";
+    if (ovr >= 84) return "platinum";
+    if (ovr >= 78) return "silver";
+    return "bronze";
+  }
+
+  function buildBigSixCardsFromClubData() {
+    const sources = [
+      { club: "Man City", slug: "mancity", data: typeof MANCITY_DATA !== "undefined" ? MANCITY_DATA : null },
+      { club: "Arsenal", slug: "arsenal", data: typeof ARSENAL_DATA !== "undefined" ? ARSENAL_DATA : null },
+      { club: "Liverpool", slug: "liverpool", data: typeof LIVERPOOL_DATA !== "undefined" ? LIVERPOOL_DATA : null },
+      { club: "Chelsea", slug: "chelsea", data: typeof CHELSEA_DATA !== "undefined" ? CHELSEA_DATA : null },
+      { club: "Man Utd", slug: "manutd", data: typeof MANUTD_DATA !== "undefined" ? MANUTD_DATA : null },
+      { club: "Spurs", slug: "spurs", data: typeof SPURS_DATA !== "undefined" ? SPURS_DATA : null },
+    ];
+
+    const cards = [];
+    sources.forEach(({ club, slug, data }) => {
+      if (!data || !Array.isArray(data.squad)) return;
+      data.squad.forEach((p) => {
+        const ovr = Number(p.ovr) || 75;
+        const pos = p.cardPos || "CM";
+        const nat = NAT_CODE_MAP[p.natCode] || { iso: "gb-eng", country: p.natCode || "ENGLAND" };
+        cards.push({
+          id: `${slug}-${p.id}`,
+          name: p.name,
+          short: formatShortCardName(p.name),
+          ovr,
+          pos,
+          tier: tierFromOvr(ovr),
+          club,
+          iso: nat.iso,
+          country: nat.country,
+          photo: `${slug}/${p.photo}`,
+          stats: buildPlayerStats(ovr, pos, `${slug}-${p.id}`),
+        });
+      });
+    });
+
+    const tierRank = { icon: 0, worldstar: 1, gold: 2, platinum: 3, silver: 4, bronze: 5 };
+    return [...SPECIAL_CARDS, ...cards].sort((a, b) => {
+      const tr = (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9);
+      if (tr !== 0) return tr;
+      if (b.ovr !== a.ovr) return b.ovr - a.ovr;
+      return a.name.localeCompare(b.name);
+    });
+  }
+
+  const CARD_POOL = buildBigSixCardsFromClubData();
 
   /* =========================================================
      State & Persistence (localStorage)
@@ -283,8 +374,9 @@
     return `https://flagcdn.com/w${size}/${iso}.png`;
   }
 
-  function playerImgUrl(imgId) {
-    return `https://images.fotmob.com/image_resources/playerimages/${imgId}.png`;
+  function playerImgUrl(card) {
+    if (card && card.photo) return card.photo;
+    return `https://images.fotmob.com/image_resources/playerimages/${card.imgId}.png`;
   }
 
   /* =========================================================
@@ -427,7 +519,7 @@
             ${emblemHtml}
           </div>
           <div class="hex-photo-wrap">
-            <img src="${playerImgUrl(card.imgId)}" alt="${card.name}" loading="lazy" />
+            <img src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" />
           </div>
           <div class="hex-name-bar">
             <span class="hex-player-name">${card.short}</span>
