@@ -321,7 +321,7 @@
           silver: 5,
           platinum: 5,
           gold: 5,
-          mystery: 3,
+          mystery: 0,
         },
         collection: {},
         predictions: {},
@@ -337,7 +337,7 @@
         silver: 0,
         platinum: 0,
         gold: 1, // โบนัสเข้าสุ่มครั้งแรก รับ Gold Pack ฟรี 1 ใบ!
-        mystery: 3, // กล่องปริศนา ??? คนละ 3 ใบ (เรทเท่ากันหมดทุกคน!)
+        mystery: 0, // เฉพาะ VIP #01 & #02 (เติมจากคลาวด์)
       },
       collection: {},
       predictions: {},
@@ -388,7 +388,7 @@
         silver: parsed.packs?.silver ?? 0,
         platinum: parsed.packs?.platinum ?? 0,
         gold: parsed.packs?.gold ?? 0,
-        mystery: parsed.packs?.mystery !== undefined ? parsed.packs.mystery : 3,
+        mystery: parsed.packs?.mystery !== undefined ? parsed.packs.mystery : 0,
       },
       collection: cleanedCollection,
       predictions: { ...(parsed.predictions || {}) },
@@ -840,13 +840,17 @@
       if (btn) btn.disabled = map[type] <= 0;
     });
 
-    const mystery = state.packs.mystery !== undefined ? state.packs.mystery : 3;
+    const isVip12 = Boolean(cloudSession && (cloudSession.slot === 1 || cloudSession.slot === 2));
+    const mystery = state.packs.mystery || 0;
     const mysteryQty = document.getElementById("qty-mystery");
     const mysteryBtn = document.getElementById("btn-open-mystery-pack");
     const mysteryText = document.getElementById("mystery-btn-text");
+    if (mysteryBtn) {
+      mysteryBtn.classList.toggle("hidden", !isVip12);
+      mysteryBtn.disabled = !isVip12 || mystery <= 0;
+    }
     if (mysteryQty) mysteryQty.textContent = `${mystery}`;
-    if (mysteryBtn) mysteryBtn.disabled = mystery <= 0;
-    if (mysteryText) mysteryText.textContent = mystery > 0 ? "กล่องปริศนา ???" : "เปิดครบ 3/3 แล้ว";
+    if (mysteryText) mysteryText.textContent = mystery > 0 ? "กล่องปริศนา ???" : "เปิดครบแล้ว";
   }
 
   function rollCardFromPack(packType) {
@@ -1096,6 +1100,9 @@
   }
 
   function openPack(packType) {
+    if (packType === "mystery" && !(cloudSession && (cloudSession.slot === 1 || cloudSession.slot === 2))) {
+      return;
+    }
     if (getPackCount(packType) <= 0) {
       showToast("คุณไม่มีแพ็คประเภทนี้เหลืออยู่ กดรับแพ็คฟรีประจำวันหรือทายผลบอลเพิ่มได้เลย!");
       return;
