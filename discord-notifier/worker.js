@@ -99,16 +99,26 @@ const CLUBS = [
 ];
 
 async function sendDiscordEmbed(webhookUrl, club, embed) {
-  if (!webhookUrl) return;
-  await fetch(webhookUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      username: `${club.shortName} MATCHDAY`,
-      avatar_url: club.avatarUrl,
-      embeds: [embed]
-    })
-  });
+  if (!webhookUrl) return false;
+  try {
+    const res = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: `${club.shortName} MATCHDAY`,
+        avatar_url: club.avatarUrl,
+        embeds: [embed]
+      })
+    });
+    if (!res.ok) {
+      console.error(`[Discord] ${club.slug} webhook HTTP ${res.status}`);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error(`[Discord] ${club.slug} fetch error:`, err?.message || err);
+    return false;
+  }
 }
 
 function formatScorerTag(team, isOwnGoal) {
@@ -348,17 +358,23 @@ function formatUtcDate(dateObj) {
 }
 
 async function fetchCentralScoreboards() {
-  const now = new Date();
-  const start = new Date(now.getTime() - 86400000);
-  const end = new Date(now.getTime() + 86400000);
-  const range = `${formatUtcDate(start)}-${formatUtcDate(end)}`;
+  const todayUtc = formatUtcDate(new Date());
+
+  // 1) ดึง Scoreboard หลักแบบไม่ใส่ ?dates= (ESPN คืนแมตช์รอบปัจจุบัน/สดครบถ้วนกว่าแบบช่วงวันที่)
+  const urls = LEAGUES.map((lg) => ({
+    lg,
+    url: `https://site.api.espn.com/apis/site/v2/sports/soccer/${lg.slug}/scoreboard`
+  }));
+  // เสริม Premier League รายวันแบบ single-day ป้องกันช่วงรอยต่อเปลี่ยนวัน UTC
+  urls.push({
+    lg: LEAGUES[0],
+    url: `https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=${todayUtc}`
+  });
 
   const results = await Promise.all(
-    LEAGUES.map(async (lg) => {
+    urls.map(async ({ lg, url }) => {
       try {
-        const res = await fetch(
-          `https://site.api.espn.com/apis/site/v2/sports/soccer/${lg.slug}/scoreboard?dates=${range}`
-        );
+        const res = await fetch(url);
         if (!res.ok) return [];
         const json = await res.json();
         const leagueName = json?.leagues?.[0]?.name || lg.fallbackName;
@@ -437,7 +453,7 @@ async function processClub(club, allItems, env, summaryCache) {
     // 1a) ก่อนแข่ง 60 นาที
     const preKey = kvKey(`pre_${upEv.id}`);
     if (diffMin > 0 && diffMin <= 60 && !(await env.STATE_KV.get(preKey))) {
-      await sendDiscordEmbed(
+      const sent = await sendDiscordEmbed(
         webhookUrl,
         club,
         buildPreMatchEmbed(club, {
@@ -447,7 +463,7 @@ async function processClub(club, allItems, env, summaryCache) {
           kickoffThai
         })
       );
-      await env.STATE_KV.put(preKey, "1", { expirationTtl: 86400 });
+      if (sent) await env.STATE_KV.put(preKey, "1", { expirationTtl: 86400 });
     }
 
     // 1b) รายชื่อ 11 ตัวจริง (แบบข้อความ)
@@ -456,7 +472,7 @@ async function processClub(club, allItems, env, summaryCache) {
       const sum = await getEventSummaryCached(summaryCache, leagueSlug, upEv.id);
       const lineup = sum ? extractClubLineupFromSummary(sum, club.espnId) : null;
       if (lineup) {
-        await sendDiscordEmbed(
+        const sent = await sendDiscordEmbed(
           webhookUrl,
           club,
           buildLineupEmbed(club, {
@@ -468,7 +484,7 @@ async function processClub(club, allItems, env, summaryCache) {
             subs: lineup.subs
           })
         );
-        await env.STATE_KV.put(lineupKey, "1", { expirationTtl: 86400 });
+        if (sent) await env.STATE_KV.put(lineupKey, "1", { expirationTtl: 86400 });
       }
     }
   }
@@ -477,7 +493,7 @@ async function processClub(club, allItems, env, summaryCache) {
   const liveOrRecentItem = clubItems.find(({ event }) => {
     const st = event.competitions?.[0]?.status?.type?.state;
     const ageHours = (nowMs - new Date(event.date).getTime()) / 3600000;
-    return st === "in" || (st === "post" && ageHours >= 0 && ageHours <= 3);
+    return st === "in" || (st === "post" && ageHours >= 0 && ageHours <= 4);
   });
 
   if (!liveOrRecentItem) {
@@ -497,7 +513,7 @@ async function processClub(club, allItems, env, summaryCache) {
   if (comp.status?.type?.state === "in") {
     const koKey = kvKey(`ko_${liveEv.id}`);
     if (!(await env.STATE_KV.get(koKey))) {
-      await sendDiscordEmbed(
+      const sent = await sendDiscordEmbed(
         webhookUrl,
         club,
         buildKickoffEmbed(club, {
@@ -507,7 +523,7 @@ async function processClub(club, allItems, env, summaryCache) {
           stadium: comp.venue?.fullName || club.defaultStadium
         })
       );
-      await env.STATE_KV.put(koKey, "1", { expirationTtl: 86400 });
+      if (sent) await env.STATE_KV.put(koKey, "1", { expirationTtl: 86400 });
     }
   }
 
@@ -532,8 +548,9 @@ async function processClub(club, allItems, env, summaryCache) {
     const minute = ke.clock?.displayValue || "";
     const isOwnGoal = t.includes("own goal") || /own goal/i.test(ke.text || "");
 
+    let sent = false;
     if (isGoal) {
-      await sendDiscordEmbed(
+      sent = await sendDiscordEmbed(
         webhookUrl,
         club,
         buildGoalEmbed(club, {
@@ -549,7 +566,7 @@ async function processClub(club, allItems, env, summaryCache) {
         })
       );
     } else {
-      await sendDiscordEmbed(
+      sent = await sendDiscordEmbed(
         webhookUrl,
         club,
         buildCardEmbed(club, {
@@ -560,7 +577,7 @@ async function processClub(club, allItems, env, summaryCache) {
         })
       );
     }
-    await env.STATE_KV.put(evKey, "1", { expirationTtl: 86400 });
+    if (sent) await env.STATE_KV.put(evKey, "1", { expirationTtl: 86400 });
   }
 
   // 2c) พักครึ่ง (Half-Time)
@@ -586,7 +603,7 @@ async function processClub(club, allItems, env, summaryCache) {
           const m = ke.clock?.displayValue || "";
           return `• ${m} **${p}**${tag}`;
         });
-      await sendDiscordEmbed(
+      const sent = await sendDiscordEmbed(
         webhookUrl,
         club,
         buildHalfTimeEmbed(club, {
@@ -598,7 +615,7 @@ async function processClub(club, allItems, env, summaryCache) {
           scorersText: goalLines.join("\n")
         })
       );
-      await env.STATE_KV.put(htKey, "1", { expirationTtl: 86400 });
+      if (sent) await env.STATE_KV.put(htKey, "1", { expirationTtl: 86400 });
     }
   }
 
@@ -617,7 +634,7 @@ async function processClub(club, allItems, env, summaryCache) {
           return `• ${m} **${p}**${tag}`;
         });
       const motm = computeClubMotmFromSummary(sum, club.espnId);
-      await sendDiscordEmbed(
+      const sent = await sendDiscordEmbed(
         webhookUrl,
         club,
         buildFullTimeEmbed(club, {
@@ -632,7 +649,7 @@ async function processClub(club, allItems, env, summaryCache) {
           motmSummary: motm?.summary || ""
         })
       );
-      await env.STATE_KV.put(ftKey, "1", { expirationTtl: 86400 });
+      if (sent) await env.STATE_KV.put(ftKey, "1", { expirationTtl: 86400 });
     }
   }
 

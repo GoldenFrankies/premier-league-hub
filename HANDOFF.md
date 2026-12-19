@@ -8,6 +8,7 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **แก้บั๊ก Discord Notifier Worker (`discord-notifier/worker.js`):** แก้ `fetchCentralScoreboards()` ให้ดึง ESPN `/scoreboard` แบบไม่ใส่ `?dates=` เป็นหลัก (เสริม `eng.1?dates=YYYYMMDD` รายวัน) แทนช่วงวันที่ `YYYYMMDD-YYYYMMDD` ที่ ESPN คืนค่าว่าง `0 events`, เพิ่มการตรวจ `res.ok` ใน `sendDiscordEmbed()` ก่อนบันทึก `STATE_KV` เพื่อไม่ให้พลาดการแจ้งเตือนเมื่อเกิด error และขยายหน้าต่างตรวจ FT เป็น `<= 4` ชม. พร้อม Deploy Worker ใหม่แล้ว
 - **เพิ่มหน้าเปิดซองสุ่มการ์ด (Walkout) & ทายผลพรีเมียร์ลีก:** `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`
   - ซิงค์ข้อมูลนักเตะ Big Six **ครบ 173 คน** (ไม่ซ้ำ Haaland ที่อัปเกรดขึ้น WORLD STAR 96) โดยตรงจาก `public/{mancity,arsenal,liverpool,chelsea,manutd,spurs}/js/data.js` (Single Source of Truth) รวม **SPECIAL EDITION 5 ใบ (การ์ดภาพเต็มใบไร้สแตด 5 โทนสี: ทองอำพัน/แดงทับทิม/น้ำเงินไพลิน/ม่วงอเมทิสต์/ชมพูหัวใจ ที่ `public/images/special/kid-{1..5}.jpg` เปิดได้เฉพาะปุ่มเล็ก `⚖️ แพ็คพิเศษ` ใต้กล่องรับสิทธิ์ สุ่มไม่ซ้ำจนครบ 5 ใบ)** + **PHANTOM ICON 3 ใบ** + **WORLD STAR 8 ใบ (รวม Haaland 96)** = **189 ใบ** (Gold ≥ 90: 10 ใบ, Platinum 84–89: 58 ใบ, Silver 78–83: 60 ใบ, Bronze ≤ 77: 45 ใบ)
   - การ์ดที่ยังไม่ปลดล็อกในสมุดสะสมซ่อนข้อมูลทั้งหมดแสดงเป็นเงามืด `?` เท่านั้น
