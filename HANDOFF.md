@@ -8,7 +8,14 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
-- **เพิ่มปุ่ม `🕳️ กล่องปริศนา ???` ข้างๆ `⚖️ แพ็คพิเศษ` (`public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `discord-notifier/worker.js`):** ปุ่มสีม่วงนีออน-ดำเอฟเฟกต์ Glitch แสดงเฉพาะบัญชี **VIP #01 และ VIP #02 เท่านั้น** (ซ่อนสำหรับผู้เยี่ยมชมและ VIP #03–#10, ค่าเริ่มต้น `mystery: 0` เพื่อเติมสิทธิ์ผ่าน KV) สุ่มนักเตะทั้งหมดในเกม (184 ใบ: Phantom Icon + World Star + Big Six ทุกเกรด) ด้วย **เรทเท่ากัน 100% ทุกใบ** พร้อมเอฟเฟกต์ Walkout `SYSTEM ERROR ???`
+- **เพิ่มการ์ดนักเตะใหม่ 100 คนเข้าสู่ระบบสุ่มการ์ด (`public/js/extra-cards.js`, `public/packs.html`, `public/js/packs.js`):**
+  - แยกข้อมูลการ์ดใหม่ 100 คนไว้ใน `public/js/extra-cards.js` (รวมเข้า `CARD_POOL` ใน `public/js/packs.js` เป็น **289 ใบ** โดยไม่แก้หน้าสโมสร Big Six และไม่รีเซ็ตข้อมูลผู้เล่นเดิม `pl_hub_packs_predictor_2627_v4`):
+    - **Premier League (14 ทีมนอก Big Six):** 70 คน (Newcastle, Aston Villa, Brighton, West Ham, Crystal Palace, Fulham, Brentford, Bournemouth, Nottingham Forest, Everton, Wolves, Leeds, Sunderland, Ipswich)
+    - **La Liga (8 สโมสรชั้นนำ):** 30 คน (Real Madrid, Barcelona, Atlético Madrid, Athletic Club, Villarreal, Real Sociedad, Real Betis, Valencia — ไม่ซ้ำกลุ่ม WORLD STAR และ Big Six)
+  - แบ่งเกรดสมดุล (Gold 90–92: +7 ใบ, Platinum 84–89: +33 ใบ, Silver 78–83: +43 ใบ, Bronze ≤77: +17 ใบ) รวมทั้งหมดในเกมเป็น 289 ใบ (Special Edition 5 + Phantom Icon 3 + World Star 8 + Gold 17 + Platinum 91 + Silver 103 + Bronze 62)
+  - โลโก้สโมสรจาก ESPN CDN (`https://a.espncdn.com/i/teamlogos/soccer/500/{espnTeamId}.png`) และรูปนักเตะจริงจาก FotMob CDN (`playerimages/{imgId}.png`) ตรวจสอบ HTTP 200 ครบ 100/100 รูป + โลโก้ 22/22 พร้อม fallback โลโก้สโมสรหากโหลดไม่สำเร็จ และแสดง Kicker `LA LIGA CLUB` ใน Walkout
+  - เพิ่มตัวเลือกกรอง `Premier League (อื่นๆ) (70)` และ `La Liga (30)` ใน `#club-filter-select` สมุดสะสม และอัปเดตตัวนับรวมเป็น 289 ใบอัตโนมัติ
+- **เพิ่มปุ่ม `🕳️ กล่องปริศนา ???` ข้างๆ `⚖️ แพ็คพิเศษ` (`public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `discord-notifier/worker.js`):** ปุ่มสีม่วงนีออน-ดำเอฟเฟกต์ Glitch แสดงเฉพาะบัญชี **VIP #01 และ VIP #02 เท่านั้น** (ซ่อนสำหรับผู้เยี่ยมชมและ VIP #03–#10, ค่าเริ่มต้น `mystery: 0` เพื่อเติมสิทธิ์ผ่าน KV) สุ่มนักเตะทั้งหมดในเกม (284 ใบ: Phantom Icon + World Star + Big Six + PL อื่นๆ + La Liga ทุกเกรด) ด้วย **เรทเท่ากัน 100% ทุกใบ** พร้อมเอฟเฟกต์ Walkout `SYSTEM ERROR ???`
 - **เพิ่มระบบ 2 โหมด + Cloud Sync ด้วยรหัส VIP 10 รหัส (`discord-notifier/worker.js`, `discord-notifier/wrangler.toml`, `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`):**
   - รองรับทั้ง **โหมดผู้เยี่ยมชม (Guest Mode)** จำกัดสิทธิ์รายวันใน `localStorage` และ **โหมดบัญชีคลาวด์ (Cloud Account)** กรอกรหัสผ่าน VIP ที่ปุ่มมุมขวาบน Navbar เพื่อซิงค์สมุดสะสม ซองการ์ด ผลทายผล และชื่อเล่นข้ามเครื่องผ่าน **Cloudflare KV (`STATE_KV`)** ฟรี 0 บาท (เก็บรหัสแบบ SHA-256 hash เท่านั้น ไม่เก็บรหัสจริงในโค้ด/Git)
   - ใช้รหัสครั้งแรกจะโอนการ์ดและสถานะรับสิทธิ์รายวันจากโหมดผู้เยี่ยมชมขึ้นคลาวด์อัตโนมัติ (ไม่แจกซองซ้ำหากรับสิทธิ์วันนี้ไปแล้ว) และซิงค์อัตโนมัติทุกครั้งที่เปิดซอง/ทายผล
@@ -39,7 +46,7 @@
 - `public/css/club-switcher.css` — แถบสลับสโมสรด้านบนสุด (ใช้ร่วมกันทุกหน้า)
 - `public/js/hub.js` — ดึงข้อมูล ESPN Standings / Scoreboard / Big Six Form + จัดการคลิกการ์ดแมตช์
 - `public/match.html`, `public/css/match.css`, `public/js/match.js` — หน้า Matchday Center รายคู่ (ครบ 20 ทีม)
-- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (189 ใบ: SPECIAL EDITION 5 ใบภาพเต็มใบไร้สแตด + PHANTOM ICON 3 + WORLD STAR 8 รวม Haaland 96 + Big Six 173 ซิงค์ตรงจาก `data.js` ทั้ง 6 สโมสร, ปุ่มเล็ก `⚖️ แพ็คพิเศษ` สุ่มไม่ซ้ำจนครบ 5 ใบ, แพ็คฟรีประจำวัน 3 Daily + 2 Silver + 1 Platinum + 1 Gold, สมุดสะสม localStorage ซ่อนเงา `?` + แต้มการ์ดซ้ำ) & ทายผลพรีเมียร์ลีกจาก ESPN API
+- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/js/extra-cards.js`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (289 ใบ: SPECIAL EDITION 5 ใบภาพเต็มใบไร้สแตด + PHANTOM ICON 3 + WORLD STAR 8 รวม Haaland 96 + Big Six 173 ซิงค์ตรงจาก `data.js` ทั้ง 6 สโมสร + Premier League อื่นๆ 70 + La Liga 30 จาก `extra-cards.js`, ปุ่มเล็ก `⚖️ แพ็คพิเศษ` สุ่มไม่ซ้ำจนครบ 5 ใบ, ปุ่ม `🕳️ กล่องปริศนา ???` เฉพาะ VIP #01/#02, แพ็คฟรีประจำวัน 3 Daily + 2 Silver + 1 Platinum + 1 Gold, สมุดสะสม localStorage + Cloud Sync 10 รหัส VIP) & ทายผลพรีเมียร์ลีกจาก ESPN API
 - `public/{mancity,chelsea,liverpool,arsenal,manutd,spurs}/` — หน้าฮับเฉพาะของแต่ละสโมสร Big Six
 - `discord-notifier/worker.js`, `discord-notifier/wrangler.toml` — Worker แจ้งเตือน Discord
 

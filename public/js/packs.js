@@ -1,8 +1,9 @@
 /* =========================================================
    PREMIER LEAGUE HUB — Packs (Walkout) & Match Predictor
    Season 2026/27 Roster • 0 THB Free Stack • ESPN Public API
-   Synced 100% from all 6 Big Six data.js (174 players + Local Photos)
-   + 7 World Star + 3 Phantom Icon = 184 Cards Total
+   Synced 100% from all 6 Big Six data.js (173 players + Local Photos)
+   + 70 Premier League (Other) + 30 La Liga (extra-cards.js)
+   + 8 World Star + 3 Phantom Icon + 5 Special Edition = 289 Cards Total
    ========================================================= */
 
 (function () {
@@ -22,7 +23,16 @@
     Chelsea: "images/crests/chelsea.png",
     "Man Utd": "images/crests/manutd.png",
     Spurs: "images/crests/spurs.png",
+    ...(typeof EXTRA_CLUB_LOGOS !== "undefined" ? EXTRA_CLUB_LOGOS : {}),
   };
+
+  function clubLogoUrl(card) {
+    if (card && card.club && CLUB_LOGOS[card.club]) return CLUB_LOGOS[card.club];
+    if (card && card.espnTeamId) {
+      return `https://a.espncdn.com/i/teamlogos/soccer/500/${card.espnTeamId}.png`;
+    }
+    return "images/crests/premier_league.png";
+  }
 
   const POS_THAI = {
     GK: "ผู้รักษาประตู",
@@ -261,28 +271,58 @@
     ];
 
     const cards = [];
+    const seenIds = new Set(SPECIAL_CARDS.map((c) => c.id));
     sources.forEach(({ club, slug, data }) => {
       if (!data || !Array.isArray(data.squad)) return;
       data.squad.forEach((p) => {
         if (slug === "mancity" && p.id === "haaland") return; // อัปเกรดขึ้น WORLD STAR (OVR 96) แล้ว
+        const cardId = `${slug}-${p.id}`;
+        if (seenIds.has(cardId)) return;
+        seenIds.add(cardId);
         const ovr = Number(p.ovr) || 75;
         const pos = p.cardPos || "CM";
         const nat = NAT_CODE_MAP[p.natCode] || { iso: "gb-eng", country: p.natCode || "ENGLAND" };
         cards.push({
-          id: `${slug}-${p.id}`,
+          id: cardId,
           name: p.name,
           short: formatShortCardName(p.name),
           ovr,
           pos,
           tier: tierFromOvr(ovr),
           club,
+          league: "PL_BIG6",
           iso: nat.iso,
           country: nat.country,
           photo: `${slug}/${p.photo}`,
-          stats: buildPlayerStats(ovr, pos, `${slug}-${p.id}`),
+          stats: buildPlayerStats(ovr, pos, cardId),
         });
       });
     });
+
+    if (typeof EXTRA_CARDS_DATA !== "undefined" && Array.isArray(EXTRA_CARDS_DATA)) {
+      EXTRA_CARDS_DATA.forEach((p) => {
+        if (!p || !p.id || seenIds.has(p.id)) return;
+        seenIds.add(p.id);
+        const ovr = Number(p.ovr) || 75;
+        const pos = p.pos || "CM";
+        cards.push({
+          id: p.id,
+          name: p.name,
+          short: p.short || formatShortCardName(p.name),
+          ovr,
+          pos,
+          tier: tierFromOvr(ovr),
+          club: p.club,
+          espnTeamId: p.espnTeamId,
+          league: p.league || "PL_OTHER",
+          iso: p.iso || "gb-eng",
+          country: p.country || "ENGLAND",
+          imgId: p.imgId,
+          photo: p.photo || "",
+          stats: Array.isArray(p.stats) && p.stats.length === 6 ? p.stats : buildPlayerStats(ovr, pos, p.id),
+        });
+      });
+    }
 
     const tierRank = { special: 0, icon: 1, worldstar: 2, gold: 3, platinum: 4, silver: 5, bronze: 6 };
     return [...SPECIAL_CARDS, ...cards].sort((a, b) => {
@@ -893,7 +933,7 @@
     } else if (card.tier === "worldstar") {
       emblemHtml = `<span class="hex-club-badge ws-badge" title="WORLD STAR">★</span>`;
     } else {
-      emblemHtml = `<img class="hex-club-logo" src="${CLUB_LOGOS[card.club]}" alt="${card.club}" loading="lazy" />`;
+      emblemHtml = `<img class="hex-club-logo" src="${clubLogoUrl(card)}" alt="${card.club}" loading="lazy" />`;
     }
 
     const dupBadge = ownedCount > 1 ? `<span class="hex-dup-badge">x${ownedCount}</span>` : "";
@@ -936,7 +976,7 @@
             ${emblemHtml}
           </div>
           <div class="hex-photo-wrap">
-            <img src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" />
+            <img src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" onerror="this.onerror=null;this.src='${clubLogoUrl(card)}';" />
           </div>
           <div class="hex-name-bar">
             <span class="hex-player-name">${card.short}</span>
@@ -1181,8 +1221,8 @@
       clubEmblem.innerHTML = `<div class="walkout-ws-star">★</div>`;
       clubName.textContent = "WORLD STAR";
     } else {
-      clubKicker.textContent = "PREMIER LEAGUE CLUB";
-      clubEmblem.innerHTML = `<img src="${CLUB_LOGOS[card.club]}" alt="${card.club}" />`;
+      clubKicker.textContent = card.league === "LA_LIGA" ? "LA LIGA CLUB" : "PREMIER LEAGUE CLUB";
+      clubEmblem.innerHTML = `<img src="${clubLogoUrl(card)}" alt="${card.club}" />`;
       clubName.textContent = card.club.toUpperCase();
     }
 
@@ -1330,7 +1370,15 @@
 
     const filtered = CARD_POOL.filter((card) => {
       if (activeTierFilter !== "all" && card.tier !== activeTierFilter) return false;
-      if (activeClubFilter !== "all" && card.club !== activeClubFilter) return false;
+      if (activeClubFilter !== "all") {
+        if (activeClubFilter === "LEAGUE:PL_OTHER") {
+          if (card.league !== "PL_OTHER") return false;
+        } else if (activeClubFilter === "LEAGUE:LA_LIGA") {
+          if (card.league !== "LA_LIGA") return false;
+        } else if (card.club !== activeClubFilter) {
+          return false;
+        }
+      }
       if (onlyOwnedFilter && !(state.collection[card.id] > 0)) return false;
       return true;
     });
