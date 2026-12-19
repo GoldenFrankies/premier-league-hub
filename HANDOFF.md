@@ -9,7 +9,7 @@
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
 - **เพิ่มหน้าเปิดซองสุ่มการ์ด (Walkout) & ทายผลพรีเมียร์ลีก:** `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`
-  - ซิงค์ข้อมูลนักเตะ Big Six **ครบ 173 คน** (ไม่ซ้ำ Haaland ที่อัปเกรดขึ้น WORLD STAR 96) โดยตรงจาก `public/{mancity,arsenal,liverpool,chelsea,manutd,spurs}/js/data.js` (Single Source of Truth) รวม **SPECIAL EDITION 1 ใบ (`JEW` 99 OVR ธีมสีชมพู รูป `public/images/special/jew.jpg` เปิดได้เฉพาะปุ่มเล็ก `💖 แพ็คพิเศษ` ใต้กล่องรับสิทธิ์)** + **PHANTOM ICON 3 ใบ** + **WORLD STAR 8 ใบ (รวม Haaland 96)** = **185 ใบ** (Gold ≥ 90: 10 ใบ, Platinum 84–89: 58 ใบ, Silver 78–83: 60 ใบ, Bronze ≤ 77: 45 ใบ)
+  - ซิงค์ข้อมูลนักเตะ Big Six **ครบ 173 คน** (ไม่ซ้ำ Haaland ที่อัปเกรดขึ้น WORLD STAR 96) โดยตรงจาก `public/{mancity,arsenal,liverpool,chelsea,manutd,spurs}/js/data.js` (Single Source of Truth) รวม **SPECIAL EDITION 5 ใบ (การ์ดภาพเต็มใบไร้สแตด 5 โทนสี: ทองอำพัน/แดงทับทิม/น้ำเงินไพลิน/ม่วงอเมทิสต์/ชมพูหัวใจ ที่ `public/images/special/kid-{1..5}.jpg` เปิดได้เฉพาะปุ่มเล็ก `⚖️ แพ็คพิเศษ` ใต้กล่องรับสิทธิ์ สุ่มไม่ซ้ำจนครบ 5 ใบ)** + **PHANTOM ICON 3 ใบ** + **WORLD STAR 8 ใบ (รวม Haaland 96)** = **189 ใบ** (Gold ≥ 90: 10 ใบ, Platinum 84–89: 58 ใบ, Silver 78–83: 60 ใบ, Bronze ≤ 77: 45 ใบ)
   - การ์ดที่ยังไม่ปลดล็อกในสมุดสะสมซ่อนข้อมูลทั้งหมดแสดงเป็นเงามืด `?` เท่านั้น
   - รีเซ็ตซีซั่น (`pl_hub_packs_predictor_2627_v4`): แจกพิเศษวันที่ 19/12/2569 อย่างละ 5 ใบ (5 Daily + 5 Silver + 5 Platinum + 5 Gold) และหลัง 19/12/2569 รีเซ็ตแพ็คฟรีประจำวันทุกเที่ยงคืนเวลาไทยเป็น **3 Daily + 2 Silver + 1 Platinum + 1 Gold (7 ใบ/วัน)** พร้อมซองฟอยล์ 4 แบบและ Modal ดูเรท Drop Rate 100%
   - ระบบทายผลพรีเมียร์ลีกครบทุกคู่ดึงสดจาก ESPN API พร้อมตรวจผลและแจกซองรางวัลอัตโนมัติ (ทั่วไป=Silver, Big Six 1 ทีม=Platinum, Big Six เจอกันเอง=Gold)
@@ -32,7 +32,7 @@
 - `public/css/club-switcher.css` — แถบสลับสโมสรด้านบนสุด (ใช้ร่วมกันทุกหน้า)
 - `public/js/hub.js` — ดึงข้อมูล ESPN Standings / Scoreboard / Big Six Form + จัดการคลิกการ์ดแมตช์
 - `public/match.html`, `public/css/match.css`, `public/js/match.js` — หน้า Matchday Center รายคู่ (ครบ 20 ทีม)
-- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/images/special/jew.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (185 ใบ: SPECIAL EDITION `JEW` 99 สีชมพู + PHANTOM ICON 3 + WORLD STAR 8 รวม Haaland 96 + Big Six 173 ซิงค์ตรงจาก `data.js` ทั้ง 6 สโมสร, ปุ่มเล็ก `💖 แพ็คพิเศษ` เปิด Walkout สีชมพู, แพ็คฟรีประจำวัน 3 Daily + 2 Silver + 1 Platinum + 1 Gold, สมุดสะสม localStorage ซ่อนเงา `?` + แต้มการ์ดซ้ำ) & ทายผลพรีเมียร์ลีกจาก ESPN API
+- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (189 ใบ: SPECIAL EDITION 5 ใบภาพเต็มใบไร้สแตด + PHANTOM ICON 3 + WORLD STAR 8 รวม Haaland 96 + Big Six 173 ซิงค์ตรงจาก `data.js` ทั้ง 6 สโมสร, ปุ่มเล็ก `⚖️ แพ็คพิเศษ` สุ่มไม่ซ้ำจนครบ 5 ใบ, แพ็คฟรีประจำวัน 3 Daily + 2 Silver + 1 Platinum + 1 Gold, สมุดสะสม localStorage ซ่อนเงา `?` + แต้มการ์ดซ้ำ) & ทายผลพรีเมียร์ลีกจาก ESPN API
 - `public/{mancity,chelsea,liverpool,arsenal,manutd,spurs}/` — หน้าฮับเฉพาะของแต่ละสโมสร Big Six
 - `discord-notifier/worker.js`, `discord-notifier/wrangler.toml` — Worker แจ้งเตือน Discord
 

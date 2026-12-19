@@ -160,8 +160,12 @@
      - Big Six ครบทั้ง 174 คน ดึงสดจาก js/data.js ของทั้ง 6 สโมสร + รูป Local เดียวกัน 100%
      ========================================================= */
   const SPECIAL_CARDS = [
-    // --- SPECIAL EDITION (1 การ์ดพิเศษสีชมพู 99 OVR เปิดได้เฉพาะปุ่ม "แพ็คพิเศษ") ---
-    { id: "sp-jew", name: "Jew", short: "JEW", ovr: 99, pos: "CAM", tier: "special", club: "SPECIAL EDITION", iso: "th", country: "THAILAND", photo: "images/special/jew.jpg", stats: [99, 99, 99, 99, 99, 99] },
+    // --- SPECIAL EDITION (5 การ์ดภาพเต็มใบ ไร้สแตด เปิดได้เฉพาะปุ่ม "แพ็คพิเศษ") ---
+    { id: "sp-kid-1", name: "Special Collection #1", short: "SPECIAL #1", ovr: 0, pos: "", tier: "special", theme: "gold", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-1.jpg", stats: [] },
+    { id: "sp-kid-2", name: "Special Collection #2", short: "SPECIAL #2", ovr: 0, pos: "", tier: "special", theme: "crimson", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-2.jpg", stats: [] },
+    { id: "sp-kid-3", name: "Special Collection #3", short: "SPECIAL #3", ovr: 0, pos: "", tier: "special", theme: "sapphire", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-3.jpg", stats: [] },
+    { id: "sp-kid-4", name: "Special Collection #4", short: "SPECIAL #4", ovr: 0, pos: "", tier: "special", theme: "amethyst", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-4.jpg", stats: [] },
+    { id: "sp-kid-5", name: "Special Collection #5", short: "SPECIAL #5", ovr: 0, pos: "", tier: "special", theme: "pink", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-5.jpg", stats: [] },
 
     // --- PHANTOM ICON (3 ตำนานการ์ดดำ-ทอง) ---
     { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 99, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [96, 98, 95, 99, 62, 79] },
@@ -340,6 +344,8 @@
       }
       const parsed = JSON.parse(raw);
       const base = createDefaultState();
+      const cleanedCollection = { ...(parsed.collection || {}) };
+      delete cleanedCollection["sp-jew"];
       return {
         ...base,
         ...parsed,
@@ -349,7 +355,7 @@
           platinum: parsed.packs?.platinum ?? 0,
           gold: parsed.packs?.gold ?? 0,
         },
-        collection: { ...(parsed.collection || {}) },
+        collection: cleanedCollection,
         predictions: { ...(parsed.predictions || {}) },
       };
     } catch {
@@ -546,6 +552,18 @@
       `;
     }
 
+    if (card.fullArt) {
+      const themeClass = card.theme ? `theme-${card.theme}` : "";
+      return `
+        <div class="hex-card-shell tier-${card.tier} ${themeClass} ${extraClass}" ${inspectAttr}>
+          <div class="hex-card hex-card-fullart">
+            <div class="hex-card-glare"></div>
+            <img class="hex-fullart-img" src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" />
+          </div>
+        </div>
+      `;
+    }
+
     return `
       <div class="hex-card-shell tier-${card.tier} ${extraClass}" ${inspectAttr}>
         <div class="hex-card">
@@ -651,7 +669,7 @@
     if (badge) {
       badge.classList.remove("is-dup", "is-icon", "is-special");
       if (card.tier === "special") {
-        badge.textContent = currentWalkoutIsNew ? "💖 SPECIAL EDITION UNLOCKED!" : "💖 SPECIAL EDITION • JEW 99";
+        badge.textContent = currentWalkoutIsNew ? "✨ SPECIAL EDITION UNLOCKED!" : "✨ SPECIAL EDITION";
         badge.classList.add("is-special");
       } else if (card.tier === "icon" && currentWalkoutIsNew) {
         badge.textContent = "♛ PHANTOM ICON UNLOCKED!";
@@ -682,7 +700,10 @@
     const againBtn = document.getElementById("btn-walkout-again");
     if (againBtn) {
       if (currentWalkoutPackType === "special") {
-        againBtn.classList.add("hidden");
+        const specialCards = CARD_POOL.filter((c) => c.tier === "special");
+        const remaining = specialCards.filter((c) => !(state.collection[c.id] > 0)).length;
+        againBtn.classList.remove("hidden");
+        againBtn.textContent = remaining > 0 ? `เปิดแพ็คพิเศษต่อ (เหลืออีก ${remaining} ใบใหม่)` : "เปิดแพ็คพิเศษอีกครั้ง";
       } else {
         const left = getPackCount(currentWalkoutPackType);
         againBtn.classList.toggle("hidden", left <= 0);
@@ -786,9 +807,18 @@
     walkoutTimers.push(setTimeout(() => revealFinalWalkoutCard(), 3950));
   }
 
+  let lastSpecialId = null;
+
   function openSpecialPack() {
-    const card = CARD_POOL.find((c) => c.id === "sp-jew");
-    if (!card) return;
+    const specialCards = CARD_POOL.filter((c) => c.tier === "special");
+    if (specialCards.length === 0) return;
+
+    // สุ่มใบที่ยังไม่มีก่อนเสมอ (ไม่ซ้ำจนครบทั้ง 5 ใบ) ถ้าครบแล้วสุ่มไม่ให้ซ้ำใบก่อนหน้า
+    const unowned = specialCards.filter((c) => !(state.collection[c.id] > 0));
+    let pool = unowned.length > 0 ? unowned : specialCards.filter((c) => c.id !== lastSpecialId);
+    if (pool.length === 0) pool = specialCards;
+    const card = pool[Math.floor(Math.random() * pool.length)];
+    lastSpecialId = card.id;
 
     const prevCount = state.collection[card.id] || 0;
     if (prevCount === 0) {
@@ -802,6 +832,21 @@
     currentWalkoutPackType = "special";
     currentWalkoutIsNew = prevCount === 0;
 
+    const themeRingColors = {
+      gold: "#f59e0b",
+      crimson: "#f43f5e",
+      sapphire: "#38bdf8",
+      amethyst: "#c084fc",
+      pink: "#f472b6",
+    };
+    const themeIcons = {
+      gold: "⚖️",
+      crimson: "⚖️",
+      sapphire: "⚖️",
+      amethyst: "⚖️",
+      pink: "💖",
+    };
+
     const modal = document.getElementById("walkout-modal");
     const stage = document.getElementById("walkout-stage");
     const ring = document.getElementById("walkout-ring");
@@ -812,7 +857,7 @@
     if (skipBtn) skipBtn.classList.remove("hidden");
 
     if (ring) {
-      ring.style.borderColor = "#f472b6";
+      ring.style.borderColor = themeRingColors[card.theme] || "#f472b6";
       ring.classList.add("pulse");
     }
 
@@ -820,27 +865,21 @@
 
     document.getElementById("wp-tag").textContent = "SPECIAL PACK";
     document.getElementById("wp-title").textContent = "SPECIAL";
-    document.getElementById("walkout-flag-img").src = flagUrl(card.iso, 320);
-    document.getElementById("walkout-country").textContent = card.country;
-    document.getElementById("walkout-pos").textContent = card.pos;
-    document.getElementById("walkout-pos-thai").textContent = POS_THAI[card.pos] || card.pos;
 
     const clubKicker = document.getElementById("walkout-club-kicker");
     const clubEmblem = document.getElementById("walkout-club-emblem");
     const clubName = document.getElementById("walkout-club-name");
 
-    clubKicker.textContent = "LIMITED EDITION • 99 OVR";
-    clubEmblem.innerHTML = `<div class="walkout-special-crest">♥</div>`;
+    clubKicker.textContent = "SPECIAL COLLECTION";
+    clubEmblem.innerHTML = `<div class="walkout-special-crest">${themeIcons[card.theme] || "✨"}</div>`;
     clubName.textContent = "SPECIAL EDITION";
 
     document.body.style.overflow = "hidden";
     clearWalkoutTimers();
     showWalkoutScene("scene-pack");
 
-    walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-nation"), 850));
-    walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-position"), 1850));
-    walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-club"), 2850));
-    walkoutTimers.push(setTimeout(() => revealFinalWalkoutCard(), 3950));
+    walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-club"), 850));
+    walkoutTimers.push(setTimeout(() => revealFinalWalkoutCard(), 1950));
   }
 
   function closeWalkoutModal() {
@@ -874,7 +913,9 @@
     const count = state.collection[card.id] || 0;
     if (count <= 0) return;
     document.getElementById("inspect-card-mount").innerHTML = buildHexCardHTML(card, { ownedCount: count });
-    document.getElementById("inspect-meta").textContent = `${card.name} • ${card.club} • OVR ${card.ovr} (สะสมแล้ว x${count})`;
+    document.getElementById("inspect-meta").textContent = card.fullArt
+      ? "SPECIAL EDITION • คอลเลกชันพิเศษ"
+      : `${card.name} • ${card.club} • OVR ${card.ovr} (สะสมแล้ว x${count})`;
     document.getElementById("inspect-modal").classList.remove("hidden");
   }
 
@@ -1284,7 +1325,9 @@
     const againBtn = document.getElementById("btn-walkout-again");
     if (againBtn) {
       againBtn.addEventListener("click", () => {
-        if (currentWalkoutPackType && getPackCount(currentWalkoutPackType) > 0) {
+        if (currentWalkoutPackType === "special") {
+          openSpecialPack();
+        } else if (currentWalkoutPackType && getPackCount(currentWalkoutPackType) > 0) {
           openPack(currentWalkoutPackType);
         } else {
           closeWalkoutModal();
