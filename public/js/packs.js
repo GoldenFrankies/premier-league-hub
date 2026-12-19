@@ -16,19 +16,12 @@
   const MANCITY_ID = "382";
   const BIG_SIX_IDS = new Set(["382", "359", "364", "363", "360", "367"]);
 
-  // กิจกรรมพิเศษตามเวลาไทย (UTC+7) วันที่ 20/12/2569 — หมดเวลาแล้วกลับค่าปกติอัตโนมัติ
-  const EVENT_R1_START_MS = Date.parse("2026-12-20T04:20:00+07:00");
-  const VIP1_PRANK_END_MS = Date.parse("2026-12-20T04:55:00+07:00");
-  const EVENT_R2_START_MS = Date.parse("2026-12-20T05:00:00+07:00");
-  const EVENT_R2_END_MS = Date.parse("2026-12-20T06:00:00+07:00");
-  const VIP1_LOCK_CARD_ID = "sp-kid-5";
-
-  function isVip1PrankActive(nowMs = Date.now()) {
-    return Boolean(cloudSession && cloudSession.slot === 1 && nowMs >= EVENT_R1_START_MS && nowMs < VIP1_PRANK_END_MS);
-  }
+  // กิจกรรมพิเศษตามเวลาไทย (UTC+7) วันที่ 20/12/2569 (ตอนนี้ - 06:00 น.) — หมดเวลาแล้วกลับค่าปกติอัตโนมัติ
+  const EVENT_SPECIAL_START_MS = Date.parse("2026-12-20T04:30:00+07:00");
+  const EVENT_SPECIAL_END_MS = Date.parse("2026-12-20T06:00:00+07:00");
 
   function isGuaranteedNewModeActive(nowMs = Date.now()) {
-    return nowMs >= EVENT_R2_START_MS && nowMs < EVENT_R2_END_MS;
+    return nowMs >= EVENT_SPECIAL_START_MS && nowMs < EVENT_SPECIAL_END_MS;
   }
 
   const CLUB_LOGOS = {
@@ -837,37 +830,19 @@
     if (!state.eventGrants || typeof state.eventGrants !== "object") {
       state.eventGrants = {};
     }
-    let granted = false;
 
-    // รอบที่ 1 (ตอนนี้ - 05:00 น. เวลาไทย): เติม PACK VAULT อย่างละ 2 ใบ
-    if (nowMs >= EVENT_R1_START_MS && nowMs < EVENT_R2_START_MS && !state.eventGrants.r1_20261220) {
-      state.packs.daily = (state.packs.daily || 0) + 2;
-      state.packs.silver = (state.packs.silver || 0) + 2;
-      state.packs.platinum = (state.packs.platinum || 0) + 2;
-      state.packs.gold = (state.packs.gold || 0) + 2;
-      state.eventGrants.r1_20261220 = true;
-      granted = true;
-      if (showNotice) {
-        showToast("🎁 โบนัสพิเศษ! เติมซอง PACK VAULT อย่างละ +2 ใบเรียบร้อยแล้ว!");
-      }
-    }
-
-    // รอบที่ 2 (05:00 - 06:00 น. เวลาไทย): เติม PACK VAULT อย่างละ 2 ใบ + โหมดการันตีการ์ดใหม่
-    if (nowMs >= EVENT_R2_START_MS && nowMs < EVENT_R2_END_MS && !state.eventGrants.r2_20261220) {
-      state.packs.daily = (state.packs.daily || 0) + 2;
-      state.packs.silver = (state.packs.silver || 0) + 2;
-      state.packs.platinum = (state.packs.platinum || 0) + 2;
-      state.packs.gold = (state.packs.gold || 0) + 2;
-      state.eventGrants.r2_20261220 = true;
-      granted = true;
-      if (showNotice) {
-        showToast("✨ รอบพิเศษ 05:00–06:00 น.! เติมซองอย่างละ +2 ใบ (การันตีออกการ์ดใหม่ทุกใบ!)");
-      }
-    }
-
-    if (granted) {
+    // รอบพิเศษ (ตอนนี้ - 06:00 น. เวลาไทย): เติม PACK VAULT อย่างละ +3 ใบ + การันตีออกการ์ดใหม่ทุกใบ
+    if (nowMs >= EVENT_SPECIAL_START_MS && nowMs < EVENT_SPECIAL_END_MS && !state.eventGrants.r3_20261220) {
+      state.packs.daily = (state.packs.daily || 0) + 3;
+      state.packs.silver = (state.packs.silver || 0) + 3;
+      state.packs.platinum = (state.packs.platinum || 0) + 3;
+      state.packs.gold = (state.packs.gold || 0) + 3;
+      state.eventGrants.r3_20261220 = true;
       saveState();
       renderPackInventory();
+      if (showNotice) {
+        showToast("✨ รอบพิเศษถึง 06:00 น.! เติมซอง PACK VAULT อย่างละ +3 ใบ (การันตีออกการ์ดใหม่ทุกใบ!)");
+      }
     }
   }
 
@@ -952,12 +927,6 @@
   }
 
   function rollCardFromPack(packType) {
-    // VIP #01 ช่วงพิเศษ (ตอนนี้ - 04:55 น. เวลาไทย): ล็อกออกเฉพาะ sp-kid-5 ทุกซอง
-    if (isVip1PrankActive()) {
-      const lockedCard = CARD_POOL.find((c) => c.id === VIP1_LOCK_CARD_ID);
-      if (lockedCard) return lockedCard;
-    }
-
     const guaranteeNew = isGuaranteedNewModeActive();
     const isUnowned = (c) => !(state.collection[c.id] > 0);
 
@@ -1271,36 +1240,6 @@
     const ring = document.getElementById("walkout-ring");
     const skipBtn = document.getElementById("btn-walkout-skip");
 
-    if (card.tier === "special") {
-      const theme = card.theme || "pink";
-      if (modal) modal.className = `walkout-backdrop bg-special-${theme}`;
-      if (stage) stage.className = `walkout-stage glow-special-${theme}`;
-      if (skipBtn) skipBtn.classList.remove("hidden");
-      if (ring) {
-        ring.style.borderColor = "#f472b6";
-        ring.classList.add("pulse");
-      }
-      spawnParticles("special", theme);
-      const packBox = document.getElementById("walkout-pack-box");
-      if (packBox) packBox.classList.toggle("is-mystery-glitch", packType === "mystery");
-      document.getElementById("wp-tag").textContent = PACK_RATES[packType].tag;
-      document.getElementById("wp-title").textContent = packType === "mystery" ? "???" : "WALKOUT";
-
-      const clubKicker = document.getElementById("walkout-club-kicker");
-      const clubEmblem = document.getElementById("walkout-club-emblem");
-      const clubName = document.getElementById("walkout-club-name");
-      clubKicker.textContent = "SPECIAL COLLECTION";
-      clubEmblem.innerHTML = `<div class="walkout-special-crest">💖</div>`;
-      clubName.textContent = "SPECIAL EDITION";
-
-      document.body.style.overflow = "hidden";
-      clearWalkoutTimers();
-      showWalkoutScene("scene-pack");
-      walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-club"), 850));
-      walkoutTimers.push(setTimeout(() => revealFinalWalkoutCard(), 1950));
-      return;
-    }
-
     if (modal) modal.className = `walkout-backdrop bg-${card.tier}`;
     if (stage) stage.className = `walkout-stage glow-${card.tier}`;
     if (skipBtn) skipBtn.classList.remove("hidden");
@@ -1364,8 +1303,7 @@
     const unowned = specialCards.filter((c) => !(state.collection[c.id] > 0));
     let pool = unowned.length > 0 ? unowned : specialCards.filter((c) => c.id !== lastSpecialId);
     if (pool.length === 0) pool = specialCards;
-    const lockedSpecial = isVip1PrankActive() ? specialCards.find((c) => c.id === VIP1_LOCK_CARD_ID) : null;
-    const card = lockedSpecial || pool[Math.floor(Math.random() * pool.length)];
+    const card = pool[Math.floor(Math.random() * pool.length)];
     lastSpecialId = card.id;
 
     const prevCount = state.collection[card.id] || 0;
