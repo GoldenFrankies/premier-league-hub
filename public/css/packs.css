@@ -473,10 +473,10 @@ img { display: block; max-width: 100%; }
 }
 
 .hex-photo-wrap {
-  position: relative; z-index: 2; height: 47%;
-  display: flex; align-items: flex-end; justify-content: flex-end; padding-right: 4px; margin-bottom: 2px;
+  position: relative; z-index: 2; height: 50%;
+  display: flex; align-items: flex-end; justify-content: center; padding: 0 6px; margin-bottom: 2px;
 }
-.hex-photo-wrap img { height: 100%; width: auto; max-width: 78%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7)); }
+.hex-photo-wrap img { height: 100%; width: auto; max-width: 86%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7)); }
 
 .hex-name-bar {
   position: relative; z-index: 4; text-align: center; padding: 4px 6px; margin-bottom: 6px;

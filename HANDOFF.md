@@ -10,7 +10,7 @@
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
 - **เพิ่มหน้าเปิดซองสุ่มการ์ด (Walkout) & ทายผลพรีเมียร์ลีก:** `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`
   - ซิงค์ข้อมูลนักเตะ Big Six **ครบ 174 คน** (ชื่อ, OVR, ตำแหน่ง, สัญชาติ และรูป Local `.png`) โดยตรงจาก `public/{mancity,arsenal,liverpool,chelsea,manutd,spurs}/js/data.js` (Single Source of Truth) รวม WORLD STAR 7 ใบ + PHANTOM ICON 3 ใบ = **184 ใบ** แบ่ง 6 เกรด (Gold ≥ 90: 11 ใบ, Platinum 84–89: 58 ใบ, Silver 78–83: 60 ใบ, Bronze ≤ 77: 45 ใบ)
-  - โบนัสเข้าครั้งแรก +1 Gold Pack และแพ็คฟรีประจำวัน (3 Daily + 1 Silver + 1 Platinum) รีเซ็ตเที่ยงคืนเวลาไทย พร้อมซองฟอยล์ 4 แบบและ Modal ดูเรท Drop Rate 100%
+  - รีเซ็ตซีซั่น (`pl_hub_packs_predictor_2627_v4`): แจกพิเศษวันที่ 19/12/2569 อย่างละ 5 ใบ (5 Daily + 5 Silver + 5 Platinum + 5 Gold) และหลัง 19/12/2569 รีเซ็ตแพ็คฟรีประจำวันทุกเที่ยงคืนเวลาไทยเป็น **3 Daily + 2 Silver + 1 Platinum + 1 Gold (7 ใบ/วัน)** พร้อมซองฟอยล์ 4 แบบและ Modal ดูเรท Drop Rate 100%
   - ระบบทายผลพรีเมียร์ลีกครบทุกคู่ดึงสดจาก ESPN API พร้อมตรวจผลและแจกซองรางวัลอัตโนมัติ (ทั่วไป=Silver, Big Six 1 ทีม=Platinum, Big Six เจอกันเอง=Gold)
   - สมุดสะสมการ์ด (Card Collection Binder) เก็บข้อมูลใน `localStorage` + ระบบแต้มการ์ดซ้ำ (ครบ 5 แต้มรับ Silver Pack ฟรี)
   - เชื่อมลิงก์ `packs.html` จากแถบสลับสโมสรด้านบน (`.pl-global-inner`) และ Navbar หลักของ `public/index.html` แล้ว
@@ -31,7 +31,7 @@
 - `public/css/club-switcher.css` — แถบสลับสโมสรด้านบนสุด (ใช้ร่วมกันทุกหน้า)
 - `public/js/hub.js` — ดึงข้อมูล ESPN Standings / Scoreboard / Big Six Form + จัดการคลิกการ์ดแมตช์
 - `public/match.html`, `public/css/match.css`, `public/js/match.js` — หน้า Matchday Center รายคู่ (ครบ 20 ทีม)
-- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js` — หน้าเปิดซองสุ่มการ์ด Walkout (6 เกรด 184 ใบ ซิงค์ตรงจาก `data.js` ของทั้ง 6 สโมสร 174 คน + รูป Local เดียวกัน + WORLD STAR 7 + PHANTOM ICON 3, โบนัสครั้งแรก +1 Gold Pack, แพ็คฟรีประจำวัน 3 Daily + 1 Silver + 1 Platinum, สมุดสะสม localStorage + แต้มการ์ดซ้ำ) & ทายผลพรีเมียร์ลีกจาก ESPN API
+- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js` — หน้าเปิดซองสุ่มการ์ด Walkout (6 เกรด 184 ใบ ซิงค์ตรงจาก `data.js` ของทั้ง 6 สโมสร 174 คน + รูป Local เดียวกัน + WORLD STAR 7 + PHANTOM ICON 3, แพ็คฟรีประจำวัน 3 Daily + 2 Silver + 1 Platinum + 1 Gold, สมุดสะสม localStorage + แต้มการ์ดซ้ำ) & ทายผลพรีเมียร์ลีกจาก ESPN API
 - `public/{mancity,chelsea,liverpool,arsenal,manutd,spurs}/` — หน้าฮับเฉพาะของแต่ละสโมสร Big Six
 - `discord-notifier/worker.js`, `discord-notifier/wrangler.toml` — Worker แจ้งเตือน Discord
 

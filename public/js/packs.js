@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "pl_hub_packs_predictor_2627_v3";
+  const STORAGE_KEY = "pl_hub_packs_predictor_2627_v4";
   const BIG_SIX_IDS = new Set(["382", "359", "364", "363", "360", "367"]);
 
   const CLUB_LOGOS = {
@@ -120,7 +120,7 @@
     silver: {
       name: "Silver Pack",
       tag: "SILVER REWARD",
-      title: "Silver Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ทั่วไป)",
+      title: "Silver Pack (แจกฟรีวันละ 2 ใบ + ทายถูกคู่ทั่วไป)",
       odds: [
         { tier: "silver", label: "Silver (78-83)", pct: 70, color: "#cbd5e1" },
         { tier: "platinum", label: "Platinum (84-89)", pct: 21.7, color: "#38bdf8" },
@@ -143,7 +143,7 @@
     gold: {
       name: "Gold Pack",
       tag: "GOLD BIG MATCH",
-      title: "Gold Pack (โบนัสครั้งแรก + ทายถูกคู่ Big Six ชนกัน)",
+      title: "Gold Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ Big Six ชนกัน)",
       odds: [
         { tier: "gold", label: "Gold (90-92)", pct: 83, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 14, color: "#c084fc" },
@@ -276,8 +276,8 @@
 
   /* =========================================================
      State & Persistence (localStorage)
-     - เข้าครั้งแรก: รับฟรี 1 Gold Pack ทันที!
-     - ประจำวัน (รีเซ็ตเที่ยงคืนเวลาไทย): กดรับ +3 Daily + 1 Silver + 1 Platinum
+     - วันที่ 19/12/2569 (2026-12-19): รีเซ็ต v4 แจกพิเศษอย่างละ 5 ใบ (5 Daily + 5 Silver + 5 Platinum + 5 Gold)
+     - หลัง 19/12/2569 (รีเซ็ตเที่ยงคืนเวลาไทยทุกวัน): กดรับ +3 Daily + 2 Silver + 1 Platinum + 1 Gold (7 ใบ/วัน)
      ========================================================= */
   function getThaiDateKey(dateObj) {
     return new Intl.DateTimeFormat("en-CA", {
@@ -289,6 +289,22 @@
   }
 
   function createDefaultState() {
+    const todayTH = getThaiDateKey();
+    if (todayTH === "2026-12-19") {
+      return {
+        welcomeGranted: true,
+        dailyClaimedDate: "2026-12-19",
+        dupPoints: 0,
+        packs: {
+          daily: 5,
+          silver: 5,
+          platinum: 5,
+          gold: 5,
+        },
+        collection: {},
+        predictions: {},
+      };
+    }
     return {
       welcomeGranted: true,
       dailyClaimedDate: "",
@@ -380,7 +396,7 @@
   }
 
   /* =========================================================
-     Daily Bundle Claim (3 Daily + 1 Silver + 1 Platinum) & Midnight Timer
+     Daily Bundle Claim (3 Daily + 2 Silver + 1 Platinum + 1 Gold) & Midnight Timer
      ========================================================= */
   function isDailyClaimedToday() {
     return state.dailyClaimedDate === getThaiDateKey();
@@ -395,11 +411,12 @@
 
     state.dailyClaimedDate = todayTH;
     state.packs.daily = (state.packs.daily || 0) + 3;
-    state.packs.silver = (state.packs.silver || 0) + 1;
+    state.packs.silver = (state.packs.silver || 0) + 2;
     state.packs.platinum = (state.packs.platinum || 0) + 1;
+    state.packs.gold = (state.packs.gold || 0) + 1;
     saveState();
     renderPackInventory();
-    showToast("🎁 รับแพ็คฟรีประจำวันสำเร็จ! (+3 Daily, +1 Silver, +1 Platinum)");
+    showToast("🎁 รับแพ็คฟรีประจำวันสำเร็จ! (+3 Daily, +2 Silver, +1 Platinum, +1 Gold)");
   }
 
   function updateDailyCountdown() {
@@ -443,13 +460,13 @@
     const claimed = isDailyClaimedToday();
     const heroDaily = document.getElementById("hero-daily-left");
     if (heroDaily) {
-      heroDaily.textContent = claimed ? "รับสิทธิ์วันนี้ครบแล้ว ✓" : "3 Daily + 1 Silver + 1 Platinum";
+      heroDaily.textContent = claimed ? "รับสิทธิ์วันนี้ครบแล้ว ✓" : "3 Daily + 2 Silver + 1 Platinum + 1 Gold";
     }
 
     const heroBtn = document.getElementById("btn-hero-open-daily");
     if (heroBtn) {
       heroBtn.disabled = claimed;
-      heroBtn.textContent = claimed ? "รับแพ็คฟรีวันนี้แล้ว" : "🎁 รับแพ็คฟรีประจำวัน (5 ใบ)";
+      heroBtn.textContent = claimed ? "รับแพ็คฟรีวันนี้แล้ว" : "🎁 รับแพ็คฟรีประจำวัน (7 ใบ)";
     }
 
     const dupBadge = document.getElementById("dup-meter-badge");
@@ -1272,7 +1289,11 @@
     fetchPremierLeagueMatches();
 
     if (isBrandNewUser) {
-      showToast("🎉 ยินดีต้อนรับสมาชิกใหม่! รับฟรี 1 Gold Pack ทันที + อย่าลืมกดรับแพ็คฟรีประจำวัน 5 ใบ!");
+      if (getThaiDateKey() === "2026-12-19") {
+        showToast("🎉 รีเซ็ตซีซั่นใหม่! แจกฟรีอย่างละ 5 ใบ (5 Daily + 5 Silver + 5 Platinum + 5 Gold) สุ่มได้เลย!");
+      } else {
+        showToast("🎉 ยินดีต้อนรับสมาชิกใหม่! รับฟรี 1 Gold Pack ทันที + อย่าลืมกดรับแพ็คฟรีประจำวัน 7 ใบ!");
+      }
     }
   }
 
