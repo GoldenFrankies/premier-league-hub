@@ -607,15 +607,23 @@
     });
   }
 
-  function spawnParticles(tier) {
+  function spawnParticles(tier, theme) {
     const box = document.getElementById("walkout-particles");
     if (!box) return;
     box.innerHTML = "";
     if (tier === "bronze" || tier === "silver") return;
 
+    const specialPalettes = {
+      gold: ["#fef9c3", "#fde047", "#f59e0b", "#fbbf24", "#ffffff"],
+      crimson: ["#ffe4e6", "#fda4af", "#f43f5e", "#e11d48", "#ffffff"],
+      sapphire: ["#e0f2fe", "#7dd3fc", "#38bdf8", "#2563eb", "#ffffff"],
+      amethyst: ["#f3e8ff", "#d8b4fe", "#c084fc", "#9333ea", "#ffffff"],
+      pink: ["#fdf2f8", "#fbcfe8", "#f472b6", "#ec4899", "#ffffff"],
+    };
+
     const palette =
       tier === "special"
-        ? ["#fdf2f8", "#fbcfe8", "#f472b6", "#ec4899", "#ffffff"]
+        ? specialPalettes[theme] || specialPalettes.pink
         : tier === "icon"
           ? ["#fef08a", "#e5b84b", "#f59e0b", "#ffffff"]
           : tier === "worldstar"
@@ -637,12 +645,19 @@
     }
   }
 
-  function triggerFlash(tier) {
+  function triggerFlash(tier, theme) {
     const flash = document.getElementById("walkout-flash");
     if (!flash || tier === "bronze" || tier === "silver") return;
+    const specialFlashes = {
+      gold: "radial-gradient(circle, #ffffff, #fef08a 48%, #f59e0b 88%)",
+      crimson: "radial-gradient(circle, #ffffff, #fecdd3 48%, #e11d48 88%)",
+      sapphire: "radial-gradient(circle, #ffffff, #bae6fd 48%, #2563eb 88%)",
+      amethyst: "radial-gradient(circle, #ffffff, #e9d5ff 48%, #9333ea 88%)",
+      pink: "radial-gradient(circle, #ffffff, #fbcfe8 48%, #ec4899 88%)",
+    };
     flash.style.background =
       tier === "special"
-        ? "radial-gradient(circle, #ffffff, #fbcfe8 48%, #ec4899 88%)"
+        ? specialFlashes[theme] || specialFlashes.pink
         : tier === "icon"
           ? "radial-gradient(circle, #ffffff, #fef08a 45%, #000000 95%)"
           : tier === "worldstar"
@@ -667,10 +682,19 @@
 
     const badge = document.getElementById("walkout-new-badge");
     if (badge) {
-      badge.classList.remove("is-dup", "is-icon", "is-special");
+      badge.classList.remove(
+        "is-dup",
+        "is-icon",
+        "is-special",
+        "is-special-gold",
+        "is-special-crimson",
+        "is-special-sapphire",
+        "is-special-amethyst",
+        "is-special-pink"
+      );
       if (card.tier === "special") {
         badge.textContent = currentWalkoutIsNew ? "✨ SPECIAL EDITION UNLOCKED!" : "✨ SPECIAL EDITION";
-        badge.classList.add("is-special");
+        badge.classList.add(card.theme ? `is-special-${card.theme}` : "is-special");
       } else if (card.tier === "icon" && currentWalkoutIsNew) {
         badge.textContent = "♛ PHANTOM ICON UNLOCKED!";
         badge.classList.add("is-icon");
@@ -711,7 +735,7 @@
       }
     }
 
-    triggerFlash(card.tier);
+    triggerFlash(card.tier, card.theme);
     showWalkoutScene("scene-reveal");
   }
 
@@ -852,16 +876,17 @@
     const ring = document.getElementById("walkout-ring");
     const skipBtn = document.getElementById("btn-walkout-skip");
 
-    if (modal) modal.className = "walkout-backdrop bg-special";
-    if (stage) stage.className = "walkout-stage glow-special";
+    const theme = card.theme || "pink";
+    if (modal) modal.className = `walkout-backdrop bg-special-${theme}`;
+    if (stage) stage.className = `walkout-stage glow-special-${theme}`;
     if (skipBtn) skipBtn.classList.remove("hidden");
 
     if (ring) {
-      ring.style.borderColor = themeRingColors[card.theme] || "#f472b6";
+      ring.style.borderColor = themeRingColors[theme] || "#f472b6";
       ring.classList.add("pulse");
     }
 
-    spawnParticles("special");
+    spawnParticles("special", theme);
 
     document.getElementById("wp-tag").textContent = "SPECIAL PACK";
     document.getElementById("wp-title").textContent = "SPECIAL";

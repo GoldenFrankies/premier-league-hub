@@ -660,7 +660,12 @@ img { display: block; max-width: 100%; }
 .walkout-backdrop.bg-gold { background: radial-gradient(circle at 50% 45%, #4a3504 0%, #090702 74%); }
 .walkout-backdrop.bg-worldstar { background: radial-gradient(circle at 50% 42%, #3b1764 0%, #0d2240 42%, #04030c 78%); }
 .walkout-backdrop.bg-icon { background: radial-gradient(circle at 50% 45%, #1c1507 0%, #020203 74%); }
-.walkout-backdrop.bg-special { background: radial-gradient(circle at 50% 44%, #5c1042 0%, #240519 46%, #070208 82%); }
+.walkout-backdrop.bg-special,
+.walkout-backdrop.bg-special-pink { background: radial-gradient(circle at 50% 44%, #69144a 0%, #2a071d 46%, #080208 82%); }
+.walkout-backdrop.bg-special-gold { background: radial-gradient(circle at 50% 44%, #6b4708 0%, #2b1a03 46%, #090602 82%); }
+.walkout-backdrop.bg-special-crimson { background: radial-gradient(circle at 50% 44%, #6e0e22 0%, #2a040c 46%, #090204 82%); }
+.walkout-backdrop.bg-special-sapphire { background: radial-gradient(circle at 50% 44%, #0c3b75 0%, #051836 46%, #020612 82%); }
+.walkout-backdrop.bg-special-amethyst { background: radial-gradient(circle at 50% 44%, #4c177d 0%, #1d0833 46%, #06020d 82%); }
 
 .walkout-stage {
   position: relative; width: 100%; max-width: 680px; min-height: 580px;
@@ -708,22 +713,94 @@ img { display: block; max-width: 100%; }
   background: radial-gradient(ellipse 54% 48% at 50% 50%, rgba(229, 184, 75, 0.3) 0%, rgba(180, 83, 9, 0.1) 46%, transparent 74%);
 }
 
-/* SPECIAL EDITION — ออร่าสีชมพู-พลัมโรสโกลด์ */
-.walkout-stage.glow-special {
-  background: #140410;
+/* SPECIAL EDITION — สีเวที Walkout แยกตามสีกาดทั้ง 5 สี (ทอง / แดง / น้ำเงิน / ม่วง / ชมพู) */
+.walkout-stage.glow-special,
+.walkout-stage.glow-special-pink {
+  background: #170512;
   border-color: #f9a8d4;
   box-shadow: 0 0 130px rgba(236, 72, 153, 0.72), 0 0 55px rgba(244, 114, 182, 0.45), inset 0 0 80px rgba(0, 0, 0, 0.85);
 }
-.walkout-stage.glow-special .walkout-beams {
+.walkout-stage.glow-special .walkout-beams,
+.walkout-stage.glow-special-pink .walkout-beams {
   background: conic-gradient(from 0deg, rgba(244, 114, 182, 0.46) 0deg, transparent 34deg, rgba(236, 72, 153, 0.42) 95deg, transparent 130deg, rgba(251, 207, 232, 0.48) 195deg, transparent 230deg, rgba(219, 39, 119, 0.4) 290deg, transparent 325deg);
 }
-.walkout-stage.glow-special .walkout-beams-2 {
+.walkout-stage.glow-special .walkout-beams-2,
+.walkout-stage.glow-special-pink .walkout-beams-2 {
   display: block;
   background: conic-gradient(from 40deg, transparent 0deg, rgba(255, 245, 250, 0.25) 16deg, transparent 38deg, rgba(244, 114, 182, 0.36) 150deg, transparent 185deg, rgba(236, 72, 153, 0.34) 270deg, transparent 305deg);
 }
-.walkout-stage.glow-special .obsidian-aura {
+.walkout-stage.glow-special .obsidian-aura,
+.walkout-stage.glow-special-pink .obsidian-aura {
   display: block;
   background: radial-gradient(ellipse 56% 50% at 50% 50%, rgba(236, 72, 153, 0.34) 0%, rgba(157, 23, 77, 0.14) 48%, transparent 76%);
+}
+
+.walkout-stage.glow-special-gold {
+  background: #170f03;
+  border-color: #fde047;
+  box-shadow: 0 0 130px rgba(245, 158, 11, 0.72), 0 0 55px rgba(250, 204, 21, 0.45), inset 0 0 80px rgba(0, 0, 0, 0.85);
+}
+.walkout-stage.glow-special-gold .walkout-beams {
+  background: conic-gradient(from 0deg, rgba(250, 204, 21, 0.48) 0deg, transparent 34deg, rgba(217, 119, 6, 0.42) 95deg, transparent 130deg, rgba(254, 240, 138, 0.5) 195deg, transparent 230deg, rgba(245, 158, 11, 0.42) 290deg, transparent 325deg);
+}
+.walkout-stage.glow-special-gold .walkout-beams-2 {
+  display: block;
+  background: conic-gradient(from 40deg, transparent 0deg, rgba(255, 251, 235, 0.24) 16deg, transparent 38deg, rgba(250, 204, 21, 0.36) 150deg, transparent 185deg, rgba(245, 158, 11, 0.32) 270deg, transparent 305deg);
+}
+.walkout-stage.glow-special-gold .obsidian-aura {
+  display: block;
+  background: radial-gradient(ellipse 56% 50% at 50% 50%, rgba(245, 158, 11, 0.34) 0%, rgba(146, 64, 14, 0.16) 48%, transparent 76%);
+}
+
+.walkout-stage.glow-special-crimson {
+  background: #170408;
+  border-color: #fda4af;
+  box-shadow: 0 0 130px rgba(225, 29, 72, 0.75), 0 0 55px rgba(244, 63, 94, 0.45), inset 0 0 80px rgba(0, 0, 0, 0.85);
+}
+.walkout-stage.glow-special-crimson .walkout-beams {
+  background: conic-gradient(from 0deg, rgba(244, 63, 94, 0.48) 0deg, transparent 34deg, rgba(190, 18, 60, 0.44) 95deg, transparent 130deg, rgba(253, 164, 175, 0.46) 195deg, transparent 230deg, rgba(225, 29, 72, 0.42) 290deg, transparent 325deg);
+}
+.walkout-stage.glow-special-crimson .walkout-beams-2 {
+  display: block;
+  background: conic-gradient(from 40deg, transparent 0deg, rgba(255, 241, 242, 0.24) 16deg, transparent 38deg, rgba(244, 63, 94, 0.36) 150deg, transparent 185deg, rgba(190, 18, 60, 0.34) 270deg, transparent 305deg);
+}
+.walkout-stage.glow-special-crimson .obsidian-aura {
+  display: block;
+  background: radial-gradient(ellipse 56% 50% at 50% 50%, rgba(225, 29, 72, 0.35) 0%, rgba(136, 19, 55, 0.16) 48%, transparent 76%);
+}
+
+.walkout-stage.glow-special-sapphire {
+  background: #040c1c;
+  border-color: #7dd3fc;
+  box-shadow: 0 0 130px rgba(37, 99, 235, 0.75), 0 0 55px rgba(56, 189, 248, 0.48), inset 0 0 80px rgba(0, 0, 0, 0.85);
+}
+.walkout-stage.glow-special-sapphire .walkout-beams {
+  background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.48) 0deg, transparent 34deg, rgba(37, 99, 235, 0.44) 95deg, transparent 130deg, rgba(186, 230, 253, 0.48) 195deg, transparent 230deg, rgba(59, 130, 246, 0.42) 290deg, transparent 325deg);
+}
+.walkout-stage.glow-special-sapphire .walkout-beams-2 {
+  display: block;
+  background: conic-gradient(from 40deg, transparent 0deg, rgba(240, 249, 255, 0.24) 16deg, transparent 38deg, rgba(56, 189, 248, 0.36) 150deg, transparent 185deg, rgba(37, 99, 235, 0.34) 270deg, transparent 305deg);
+}
+.walkout-stage.glow-special-sapphire .obsidian-aura {
+  display: block;
+  background: radial-gradient(ellipse 56% 50% at 50% 50%, rgba(37, 99, 235, 0.36) 0%, rgba(30, 58, 138, 0.18) 48%, transparent 76%);
+}
+
+.walkout-stage.glow-special-amethyst {
+  background: #10051c;
+  border-color: #d8b4fe;
+  box-shadow: 0 0 130px rgba(147, 51, 234, 0.75), 0 0 55px rgba(192, 132, 252, 0.48), inset 0 0 80px rgba(0, 0, 0, 0.85);
+}
+.walkout-stage.glow-special-amethyst .walkout-beams {
+  background: conic-gradient(from 0deg, rgba(192, 132, 252, 0.48) 0deg, transparent 34deg, rgba(126, 34, 206, 0.44) 95deg, transparent 130deg, rgba(233, 213, 255, 0.48) 195deg, transparent 230deg, rgba(147, 51, 234, 0.42) 290deg, transparent 325deg);
+}
+.walkout-stage.glow-special-amethyst .walkout-beams-2 {
+  display: block;
+  background: conic-gradient(from 40deg, transparent 0deg, rgba(250, 245, 255, 0.24) 16deg, transparent 38deg, rgba(192, 132, 252, 0.36) 150deg, transparent 185deg, rgba(126, 34, 206, 0.34) 270deg, transparent 305deg);
+}
+.walkout-stage.glow-special-amethyst .obsidian-aura {
+  display: block;
+  background: radial-gradient(ellipse 56% 50% at 50% 50%, rgba(147, 51, 234, 0.36) 0%, rgba(88, 28, 135, 0.18) 48%, transparent 76%);
 }
 
 .walkout-ring {
@@ -764,26 +841,54 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(150deg, #1c1917 0%, #09090b 50%, #b45309 100%);
   border-color: #fef08a; box-shadow: 0 0 60px rgba(254, 240, 138, 0.5);
 }
-.glow-special .walkout-pack-box {
+.glow-special .walkout-pack-box,
+.glow-special-pink .walkout-pack-box {
   background: linear-gradient(150deg, #f472b6 0%, #831843 48%, #db2777 100%);
   border-color: #fbcfe8; box-shadow: 0 0 65px rgba(244, 114, 182, 0.72);
 }
+.glow-special-gold .walkout-pack-box {
+  background: linear-gradient(150deg, #facc15 0%, #78350f 48%, #d97706 100%);
+  border-color: #fef08a; box-shadow: 0 0 65px rgba(245, 158, 11, 0.72);
+}
+.glow-special-crimson .walkout-pack-box {
+  background: linear-gradient(150deg, #fb7185 0%, #881337 48%, #e11d48 100%);
+  border-color: #fecdd3; box-shadow: 0 0 65px rgba(225, 29, 72, 0.75);
+}
+.glow-special-sapphire .walkout-pack-box {
+  background: linear-gradient(150deg, #38bdf8 0%, #1e3a8a 48%, #2563eb 100%);
+  border-color: #bae6fd; box-shadow: 0 0 65px rgba(56, 189, 248, 0.75);
+}
+.glow-special-amethyst .walkout-pack-box {
+  background: linear-gradient(150deg, #c084fc 0%, #4c1d95 48%, #9333ea 100%);
+  border-color: #e9d5ff; box-shadow: 0 0 65px rgba(168, 85, 247, 0.75);
+}
 @keyframes packShake { 0%, 100% { transform: rotate(0) scale(1); } 25% { transform: rotate(-4deg) scale(1.05); } 50% { transform: rotate(4deg) scale(1.09); } 75% { transform: rotate(-3deg) scale(1.05); } }
 .wp-tag { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; color: var(--gold); }
-.glow-special .wp-tag { color: #fdf2f8; }
+.glow-special .wp-tag, .glow-special-pink .wp-tag { color: #fdf2f8; }
+.glow-special-gold .wp-tag { color: #fef9c3; }
+.glow-special-crimson .wp-tag { color: #ffe4e6; }
+.glow-special-sapphire .wp-tag { color: #e0f2fe; }
+.glow-special-amethyst .wp-tag { color: #f3e8ff; }
 .wp-title { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; letter-spacing: 0.1em; }
 
 .walkout-kicker { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: 0.28em; color: var(--city-blue-bright); }
-.glow-icon .walkout-kicker { color: var(--gold); }
-.glow-special .walkout-kicker { color: #f9a8d4; }
+.glow-icon .walkout-kicker, .glow-special-gold .walkout-kicker { color: #fde047; }
+.glow-special .walkout-kicker, .glow-special-pink .walkout-kicker { color: #f9a8d4; }
+.glow-special-crimson .walkout-kicker { color: #fda4af; }
+.glow-special-sapphire .walkout-kicker { color: #7dd3fc; }
+.glow-special-amethyst .walkout-kicker { color: #d8b4fe; }
 
 .walkout-flag-img { width: 170px; height: 112px; object-fit: cover; border-radius: 14px; border: 2px solid rgba(255, 255, 255, 0.45); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7); }
 .walkout-big-pos { font-family: var(--font-display); font-size: 6rem; font-weight: 700; line-height: 0.95; color: var(--gold); text-shadow: 0 0 36px rgba(229, 184, 75, 0.6); }
-.glow-special .walkout-big-pos { color: #fbcfe8; text-shadow: 0 0 40px rgba(236, 72, 153, 0.82); }
+.glow-special .walkout-big-pos, .glow-special-pink .walkout-big-pos { color: #fbcfe8; text-shadow: 0 0 40px rgba(236, 72, 153, 0.82); }
 .walkout-club-emblem img { width: 126px; height: 126px; object-fit: contain; filter: drop-shadow(0 0 28px rgba(144, 206, 255, 0.55)); }
 .walkout-ws-star { width: 122px; height: 122px; border-radius: 50%; background: linear-gradient(135deg, #c084fc, #38bdf8, #facc15); display: flex; align-items: center; justify-content: center; font-size: 3.8rem; color: #090d1a; box-shadow: 0 0 52px rgba(192, 132, 252, 0.85); }
 .walkout-icon-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #292524, #09090b); border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fef08a; box-shadow: 0 0 55px rgba(250, 204, 21, 0.7); }
 .walkout-special-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #be185d, #3b0724); border: 3px solid #fbcfe8; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fdf2f8; box-shadow: 0 0 58px rgba(236, 72, 153, 0.82); }
+.glow-special-gold .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #b45309, #2b1603); border-color: #fef08a; color: #fef9c3; box-shadow: 0 0 58px rgba(245, 158, 11, 0.82); }
+.glow-special-crimson .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #be123c, #3b0512); border-color: #fecdd3; color: #fff1f2; box-shadow: 0 0 58px rgba(225, 29, 72, 0.85); }
+.glow-special-sapphire .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #1d4ed8, #07193d); border-color: #bae6fd; color: #f0f9ff; box-shadow: 0 0 58px rgba(56, 189, 248, 0.85); }
+.glow-special-amethyst .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #7e22ce, #22083d); border-color: #e9d5ff; color: #faf5ff; box-shadow: 0 0 58px rgba(168, 85, 247, 0.85); }
 .walkout-big-label { font-family: var(--font-display); font-size: 2.15rem; font-weight: 700; letter-spacing: 0.1em; }
 
 .walkout-status-badge {
@@ -793,7 +898,12 @@ img { display: block; max-width: 100%; }
 }
 .walkout-status-badge.is-dup { background: rgba(229, 184, 75, 0.2); border-color: var(--gold); color: var(--gold); }
 .walkout-status-badge.is-icon { background: rgba(229, 184, 75, 0.2); border: 1.5px solid #fef08a; color: #fef08a; }
-.walkout-status-badge.is-special { background: rgba(236, 72, 153, 0.24); border: 1.5px solid #fbcfe8; color: #fdf2f8; box-shadow: 0 0 22px rgba(236, 72, 153, 0.45); }
+.walkout-status-badge.is-special,
+.walkout-status-badge.is-special-pink { background: rgba(236, 72, 153, 0.24); border: 1.5px solid #fbcfe8; color: #fdf2f8; box-shadow: 0 0 22px rgba(236, 72, 153, 0.45); }
+.walkout-status-badge.is-special-gold { background: rgba(245, 158, 11, 0.24); border: 1.5px solid #fef08a; color: #fef9c3; box-shadow: 0 0 22px rgba(245, 158, 11, 0.48); }
+.walkout-status-badge.is-special-crimson { background: rgba(225, 29, 72, 0.24); border: 1.5px solid #fecdd3; color: #fff1f2; box-shadow: 0 0 22px rgba(225, 29, 72, 0.48); }
+.walkout-status-badge.is-special-sapphire { background: rgba(37, 99, 235, 0.24); border: 1.5px solid #bae6fd; color: #f0f9ff; box-shadow: 0 0 22px rgba(56, 189, 248, 0.48); }
+.walkout-status-badge.is-special-amethyst { background: rgba(147, 51, 234, 0.24); border: 1.5px solid #e9d5ff; color: #faf5ff; box-shadow: 0 0 22px rgba(168, 85, 247, 0.48); }
 
 #walkout-card-mount { width: 256px; margin-bottom: 8px; }
 .walkout-dup-note { font-size: 0.84rem; color: var(--gold); margin-bottom: 4px; }
