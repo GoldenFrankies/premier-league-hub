@@ -91,6 +91,7 @@
     gold: "GOLD",
     worldstar: "WORLD STAR",
     icon: "PHANTOM ICON",
+    special: "SPECIAL EDITION",
   };
 
   const DUP_POINTS = {
@@ -100,6 +101,7 @@
     gold: 3,
     worldstar: 5,
     icon: 5,
+    special: 0,
   };
 
   /* อัตราออกจริง 100% (WORLD STAR ออกยาก • Gold Pack: WS 14% / Phantom Icon 3%) */
@@ -158,6 +160,9 @@
      - Big Six ครบทั้ง 174 คน ดึงสดจาก js/data.js ของทั้ง 6 สโมสร + รูป Local เดียวกัน 100%
      ========================================================= */
   const SPECIAL_CARDS = [
+    // --- SPECIAL EDITION (1 การ์ดพิเศษสีชมพู 99 OVR เปิดได้เฉพาะปุ่ม "แพ็คพิเศษ") ---
+    { id: "sp-jew", name: "Jew", short: "JEW", ovr: 99, pos: "CAM", tier: "special", club: "SPECIAL EDITION", iso: "th", country: "THAILAND", photo: "images/special/jew.jpg", stats: [99, 99, 99, 99, 99, 99] },
+
     // --- PHANTOM ICON (3 ตำนานการ์ดดำ-ทอง) ---
     { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 99, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [96, 98, 95, 99, 62, 79] },
     { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 98, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [93, 95, 96, 99, 45, 78] },
@@ -265,7 +270,7 @@
       });
     });
 
-    const tierRank = { icon: 0, worldstar: 1, gold: 2, platinum: 3, silver: 4, bronze: 5 };
+    const tierRank = { special: 0, icon: 1, worldstar: 2, gold: 3, platinum: 4, silver: 5, bronze: 6 };
     return [...SPECIAL_CARDS, ...cards].sort((a, b) => {
       const tr = (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9);
       if (tr !== 0) return tr;
@@ -515,7 +520,9 @@
     const allowInspect = Boolean(options.allowInspect && !locked);
 
     let emblemHtml = "";
-    if (card.tier === "icon") {
+    if (card.tier === "special") {
+      emblemHtml = `<span class="hex-club-badge special-badge" title="SPECIAL EDITION">♥</span>`;
+    } else if (card.tier === "icon") {
       emblemHtml = `<span class="hex-club-badge icon-badge" title="PHANTOM ICON">♛</span>`;
     } else if (card.tier === "worldstar") {
       emblemHtml = `<span class="hex-club-badge ws-badge" title="WORLD STAR">★</span>`;
@@ -589,15 +596,17 @@
     if (tier === "bronze" || tier === "silver") return;
 
     const palette =
-      tier === "icon"
-        ? ["#fef08a", "#e5b84b", "#f59e0b", "#ffffff"]
-        : tier === "worldstar"
-          ? ["#c084fc", "#38bdf8", "#facc15", "#f472b6", "#ffffff"]
-          : tier === "gold"
-            ? ["#facc15", "#fde68a", "#f59e0b", "#ffffff"]
-            : ["#38bdf8", "#bae6fd", "#60a5fa"];
+      tier === "special"
+        ? ["#fdf2f8", "#fbcfe8", "#f472b6", "#ec4899", "#ffffff"]
+        : tier === "icon"
+          ? ["#fef08a", "#e5b84b", "#f59e0b", "#ffffff"]
+          : tier === "worldstar"
+            ? ["#c084fc", "#38bdf8", "#facc15", "#f472b6", "#ffffff"]
+            : tier === "gold"
+              ? ["#facc15", "#fde68a", "#f59e0b", "#ffffff"]
+              : ["#38bdf8", "#bae6fd", "#60a5fa"];
 
-    const count = tier === "worldstar" || tier === "icon" ? 36 : tier === "gold" ? 24 : 14;
+    const count = tier === "special" || tier === "worldstar" || tier === "icon" ? 38 : tier === "gold" ? 24 : 14;
     for (let i = 0; i < count; i++) {
       const s = document.createElement("span");
       s.className = "w-spark";
@@ -614,13 +623,15 @@
     const flash = document.getElementById("walkout-flash");
     if (!flash || tier === "bronze" || tier === "silver") return;
     flash.style.background =
-      tier === "icon"
-        ? "radial-gradient(circle, #ffffff, #fef08a 45%, #000000 95%)"
-        : tier === "worldstar"
-          ? "radial-gradient(circle, #ffffff, #c084fc 60%, #38bdf8)"
-          : tier === "gold"
-            ? "radial-gradient(circle, #ffffff, #facc15 70%)"
-            : "radial-gradient(circle, #ffffff, #38bdf8 70%)";
+      tier === "special"
+        ? "radial-gradient(circle, #ffffff, #fbcfe8 48%, #ec4899 88%)"
+        : tier === "icon"
+          ? "radial-gradient(circle, #ffffff, #fef08a 45%, #000000 95%)"
+          : tier === "worldstar"
+            ? "radial-gradient(circle, #ffffff, #c084fc 60%, #38bdf8)"
+            : tier === "gold"
+              ? "radial-gradient(circle, #ffffff, #facc15 70%)"
+              : "radial-gradient(circle, #ffffff, #38bdf8 70%)";
     flash.classList.remove("trigger");
     void flash.offsetWidth;
     flash.classList.add("trigger");
@@ -638,8 +649,11 @@
 
     const badge = document.getElementById("walkout-new-badge");
     if (badge) {
-      badge.classList.remove("is-dup", "is-icon");
-      if (card.tier === "icon" && currentWalkoutIsNew) {
+      badge.classList.remove("is-dup", "is-icon", "is-special");
+      if (card.tier === "special") {
+        badge.textContent = currentWalkoutIsNew ? "💖 SPECIAL EDITION UNLOCKED!" : "💖 SPECIAL EDITION • JEW 99";
+        badge.classList.add("is-special");
+      } else if (card.tier === "icon" && currentWalkoutIsNew) {
         badge.textContent = "♛ PHANTOM ICON UNLOCKED!";
         badge.classList.add("is-icon");
       } else if (currentWalkoutIsNew) {
@@ -667,9 +681,13 @@
 
     const againBtn = document.getElementById("btn-walkout-again");
     if (againBtn) {
-      const left = getPackCount(currentWalkoutPackType);
-      againBtn.classList.toggle("hidden", left <= 0);
-      againBtn.textContent = `สุ่ม ${PACK_RATES[currentWalkoutPackType].name} ต่อ (${left})`;
+      if (currentWalkoutPackType === "special") {
+        againBtn.classList.add("hidden");
+      } else {
+        const left = getPackCount(currentWalkoutPackType);
+        againBtn.classList.toggle("hidden", left <= 0);
+        againBtn.textContent = `สุ่ม ${PACK_RATES[currentWalkoutPackType].name} ต่อ (${left})`;
+      }
     }
 
     triggerFlash(card.tier);
@@ -757,6 +775,63 @@
       clubEmblem.innerHTML = `<img src="${CLUB_LOGOS[card.club]}" alt="${card.club}" />`;
       clubName.textContent = card.club.toUpperCase();
     }
+
+    document.body.style.overflow = "hidden";
+    clearWalkoutTimers();
+    showWalkoutScene("scene-pack");
+
+    walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-nation"), 850));
+    walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-position"), 1850));
+    walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-club"), 2850));
+    walkoutTimers.push(setTimeout(() => revealFinalWalkoutCard(), 3950));
+  }
+
+  function openSpecialPack() {
+    const card = CARD_POOL.find((c) => c.id === "sp-jew");
+    if (!card) return;
+
+    const prevCount = state.collection[card.id] || 0;
+    if (prevCount === 0) {
+      state.collection[card.id] = 1;
+      saveState();
+      renderCollection();
+    }
+
+    currentDupMsg = "";
+    currentWalkoutCard = card;
+    currentWalkoutPackType = "special";
+    currentWalkoutIsNew = prevCount === 0;
+
+    const modal = document.getElementById("walkout-modal");
+    const stage = document.getElementById("walkout-stage");
+    const ring = document.getElementById("walkout-ring");
+    const skipBtn = document.getElementById("btn-walkout-skip");
+
+    if (modal) modal.className = "walkout-backdrop bg-special";
+    if (stage) stage.className = "walkout-stage glow-special";
+    if (skipBtn) skipBtn.classList.remove("hidden");
+
+    if (ring) {
+      ring.style.borderColor = "#f472b6";
+      ring.classList.add("pulse");
+    }
+
+    spawnParticles("special");
+
+    document.getElementById("wp-tag").textContent = "SPECIAL PACK";
+    document.getElementById("wp-title").textContent = "SPECIAL";
+    document.getElementById("walkout-flag-img").src = flagUrl(card.iso, 320);
+    document.getElementById("walkout-country").textContent = card.country;
+    document.getElementById("walkout-pos").textContent = card.pos;
+    document.getElementById("walkout-pos-thai").textContent = POS_THAI[card.pos] || card.pos;
+
+    const clubKicker = document.getElementById("walkout-club-kicker");
+    const clubEmblem = document.getElementById("walkout-club-emblem");
+    const clubName = document.getElementById("walkout-club-name");
+
+    clubKicker.textContent = "LIMITED EDITION • 99 OVR";
+    clubEmblem.innerHTML = `<div class="walkout-special-crest">♥</div>`;
+    clubName.textContent = "SPECIAL EDITION";
 
     document.body.style.overflow = "hidden";
     clearWalkoutTimers();
@@ -1171,6 +1246,9 @@
     const heroDailyBtn = document.getElementById("btn-hero-open-daily");
     if (heroDailyBtn) heroDailyBtn.addEventListener("click", claimDailyBundle);
 
+    const specialPackBtn = document.getElementById("btn-open-special-pack");
+    if (specialPackBtn) specialPackBtn.addEventListener("click", openSpecialPack);
+
     document.querySelectorAll("[data-open-pack]").forEach((btn) => {
       btn.addEventListener("click", () => openPack(btn.getAttribute("data-open-pack")));
     });
@@ -1293,7 +1371,8 @@
     // การ์ดโชว์ตัวอย่างตรง Hero (Thierry Henry PHANTOM ICON อยู่นิ่งๆ สง่าๆ)
     const heroMount = document.getElementById("hero-showcase-mount");
     if (heroMount) {
-      heroMount.innerHTML = buildHexCardHTML(CARD_POOL[2], { ownedCount: 1, extraClass: "showcase-card-main" });
+      const showcaseCard = CARD_POOL.find((c) => c.id === "ic-henry") || CARD_POOL[0];
+      heroMount.innerHTML = buildHexCardHTML(showcaseCard, { ownedCount: 1, extraClass: "showcase-card-main" });
     }
 
     bindEvents();

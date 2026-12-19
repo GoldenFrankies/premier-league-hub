@@ -174,6 +174,47 @@ img { display: block; max-width: 100%; }
 .cta-squad-btn:hover:not(:disabled) { transform: translateY(-2px); }
 .cta-squad-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
+.special-pack-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-special-pack {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+  border: 1px solid rgba(251, 207, 232, 0.72);
+  color: #fff5fa;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 16px rgba(236, 72, 153, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-special-pack:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(244, 114, 182, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  filter: brightness(1.06);
+}
+
+.sp-btn-heart {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.special-pack-hint {
+  font-size: 0.76rem;
+  color: #f9a8d4;
+  opacity: 0.88;
+}
+
 .packs-hero-showcase { display: flex; justify-content: center; align-items: center; }
 .showcase-card-main { width: 225px; }
 
@@ -422,6 +463,11 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(145deg, #fef08a 0%, #785513 24%, #18181b 50%, #e5b84b 78%, #fef9c3 100%);
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(229, 184, 75, 0.45));
 }
+.hex-card-shell.tier-special {
+  padding: 3px;
+  background: linear-gradient(145deg, #fdf2f8 0%, #f472b6 24%, #9d174d 50%, #fbcfe8 78%, #f472b6 100%);
+  filter: drop-shadow(0 16px 32px rgba(236, 72, 153, 0.52)) drop-shadow(0 0 22px rgba(244, 114, 182, 0.4));
+}
 
 .hex-card {
   position: relative; width: 100%; height: 100%; clip-path: var(--hex-clip); overflow: hidden;
@@ -437,6 +483,13 @@ img { display: block; max-width: 100%; }
     radial-gradient(circle at 60% 30%, rgba(229, 184, 75, 0.24), transparent 52%),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 2px, transparent 2px, transparent 9px),
     linear-gradient(175deg, #161412 0%, #070709 55%, #120f0b 100%);
+}
+.tier-special .hex-card {
+  background:
+    radial-gradient(circle at 55% 26%, rgba(236, 72, 153, 0.46), transparent 56%),
+    radial-gradient(circle at 82% 74%, rgba(244, 114, 182, 0.26), transparent 52%),
+    repeating-linear-gradient(135deg, rgba(251, 207, 232, 0.035) 0px, rgba(251, 207, 232, 0.035) 2px, transparent 2px, transparent 10px),
+    linear-gradient(175deg, #420c2e 0%, #180414 56%, #2f0822 100%);
 }
 
 .hex-card-glare { position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255, 255, 255, 0.16), transparent 42%, rgba(255, 255, 255, 0.05)); pointer-events: none; z-index: 3; }
@@ -457,9 +510,11 @@ img { display: block; max-width: 100%; }
 .tier-platinum .hex-ovr { color: #bae6fd; }
 .tier-worldstar .hex-ovr { background: linear-gradient(180deg, #fff, #facc15); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-icon .hex-ovr { background: linear-gradient(180deg, #fffbeb 0%, #e5b84b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tier-special .hex-ovr { background: linear-gradient(180deg, #ffffff 0%, #fbcfe8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .hex-pos { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; }
 .tier-icon .hex-pos { color: #f5d88a; }
+.tier-special .hex-pos { color: #fbcfe8; }
 
 .hex-flag-img { width: 22px; height: 15px; object-fit: cover; border-radius: 2px; border: 1px solid rgba(255, 255, 255, 0.35); }
 .hex-club-logo { width: 22px; height: 22px; object-fit: contain; margin-top: 1px; }
@@ -471,34 +526,55 @@ img { display: block; max-width: 100%; }
   width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, #fef08a, #b45309); border: 1px solid #fffbeb; color: #09090b; font-size: 0.76rem; font-weight: 700;
 }
+.hex-club-badge.special-badge {
+  width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #fbcfe8, #ec4899); border: 1px solid #fff5fa; color: #3b0724; font-size: 0.78rem; font-weight: 700;
+  box-shadow: 0 0 10px rgba(244, 114, 182, 0.65);
+}
 
 .hex-photo-wrap {
   position: relative; z-index: 2; height: 50%;
   display: flex; align-items: flex-end; justify-content: center; padding: 0 6px; margin-bottom: 2px;
 }
 .hex-photo-wrap img { height: 100%; width: auto; max-width: 86%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7)); }
+.tier-special .hex-photo-wrap { height: 53%; padding: 0; }
+.tier-special .hex-photo-wrap img {
+  height: 100%;
+  width: 84%;
+  max-width: 88%;
+  object-fit: cover;
+  object-position: center 18%;
+  -webkit-mask-image: radial-gradient(ellipse 68% 78% at 50% 45%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 78% at 50% 45%, #000 58%, transparent 100%);
+  filter: contrast(1.06) saturate(1.05) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.72));
+}
 
 .hex-name-bar {
   position: relative; z-index: 4; text-align: center; padding: 4px 6px; margin-bottom: 6px;
   border-top: 1px solid rgba(255, 255, 255, 0.22); border-bottom: 1px solid rgba(255, 255, 255, 0.14); background: rgba(5, 10, 20, 0.65);
 }
 .tier-icon .hex-name-bar { border-top-color: rgba(229, 184, 75, 0.45); border-bottom-color: rgba(229, 184, 75, 0.25); background: rgba(5, 5, 8, 0.78); }
+.tier-special .hex-name-bar { border-top-color: rgba(244, 114, 182, 0.62); border-bottom-color: rgba(244, 114, 182, 0.34); background: rgba(26, 5, 20, 0.8); }
 
 .hex-player-name { display: block; font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tier-icon .hex-player-name { color: #fffbeb; }
+.tier-special .hex-player-name { color: #fff5fa; text-shadow: 0 0 12px rgba(244, 114, 182, 0.55); }
 .hex-tier-tag { display: block; font-family: var(--font-display); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; color: var(--city-blue-bright); }
 .tier-gold .hex-tier-tag { color: var(--gold); }
 .tier-worldstar .hex-tier-tag { color: #e9d5ff; }
 .tier-bronze .hex-tier-tag { color: #f3b57d; }
 .tier-silver .hex-tier-tag { color: #e2e8f0; }
 .tier-icon .hex-tier-tag { color: #e5b84b; letter-spacing: 0.2em; }
+.tier-special .hex-tier-tag { color: #f9a8d4; letter-spacing: 0.2em; }
 
 .hex-stats-grid { position: relative; z-index: 4; width: 68%; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1px 8px; }
 .hex-stats-grid div { display: flex; align-items: baseline; justify-content: center; gap: 3px; line-height: 1.18; }
 .hex-stats-grid b { font-family: var(--font-display); font-size: 0.84rem; font-weight: 700; color: #fff; }
 .tier-icon .hex-stats-grid b { color: #fef9c3; }
+.tier-special .hex-stats-grid b { color: #fff5fa; }
 .hex-stats-grid span { font-family: var(--font-display); font-size: 0.62rem; color: var(--text-secondary); }
 .tier-icon .hex-stats-grid span { color: #a89f8d; }
+.tier-special .hex-stats-grid span { color: #f9a8d4; }
 
 /* เงามืดลึกลับสำหรับการ์ดที่ยังไม่มีในสมุดสะสม (ซ่อนข้อมูลทั้งหมด) */
 .hex-card-shell.is-locked { background: linear-gradient(160deg, #273142, #0f1522); filter: none; opacity: 0.78; cursor: default; }
@@ -548,6 +624,7 @@ img { display: block; max-width: 100%; }
 .walkout-backdrop.bg-gold { background: radial-gradient(circle at 50% 45%, #4a3504 0%, #090702 74%); }
 .walkout-backdrop.bg-worldstar { background: radial-gradient(circle at 50% 42%, #3b1764 0%, #0d2240 42%, #04030c 78%); }
 .walkout-backdrop.bg-icon { background: radial-gradient(circle at 50% 45%, #1c1507 0%, #020203 74%); }
+.walkout-backdrop.bg-special { background: radial-gradient(circle at 50% 44%, #5c1042 0%, #240519 46%, #070208 82%); }
 
 .walkout-stage {
   position: relative; width: 100%; max-width: 680px; min-height: 580px;
@@ -595,6 +672,24 @@ img { display: block; max-width: 100%; }
   background: radial-gradient(ellipse 54% 48% at 50% 50%, rgba(229, 184, 75, 0.3) 0%, rgba(180, 83, 9, 0.1) 46%, transparent 74%);
 }
 
+/* SPECIAL EDITION — ออร่าสีชมพู-พลัมโรสโกลด์ */
+.walkout-stage.glow-special {
+  background: #140410;
+  border-color: #f9a8d4;
+  box-shadow: 0 0 130px rgba(236, 72, 153, 0.72), 0 0 55px rgba(244, 114, 182, 0.45), inset 0 0 80px rgba(0, 0, 0, 0.85);
+}
+.walkout-stage.glow-special .walkout-beams {
+  background: conic-gradient(from 0deg, rgba(244, 114, 182, 0.46) 0deg, transparent 34deg, rgba(236, 72, 153, 0.42) 95deg, transparent 130deg, rgba(251, 207, 232, 0.48) 195deg, transparent 230deg, rgba(219, 39, 119, 0.4) 290deg, transparent 325deg);
+}
+.walkout-stage.glow-special .walkout-beams-2 {
+  display: block;
+  background: conic-gradient(from 40deg, transparent 0deg, rgba(255, 245, 250, 0.25) 16deg, transparent 38deg, rgba(244, 114, 182, 0.36) 150deg, transparent 185deg, rgba(236, 72, 153, 0.34) 270deg, transparent 305deg);
+}
+.walkout-stage.glow-special .obsidian-aura {
+  display: block;
+  background: radial-gradient(ellipse 56% 50% at 50% 50%, rgba(236, 72, 153, 0.34) 0%, rgba(157, 23, 77, 0.14) 48%, transparent 76%);
+}
+
 .walkout-ring {
   position: absolute; top: 50%; left: 50%; width: 140px; height: 140px;
   border-radius: 50%; border: 3px solid transparent; transform: translate(-50%, -50%) scale(0.3);
@@ -633,18 +728,26 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(150deg, #1c1917 0%, #09090b 50%, #b45309 100%);
   border-color: #fef08a; box-shadow: 0 0 60px rgba(254, 240, 138, 0.5);
 }
+.glow-special .walkout-pack-box {
+  background: linear-gradient(150deg, #f472b6 0%, #831843 48%, #db2777 100%);
+  border-color: #fbcfe8; box-shadow: 0 0 65px rgba(244, 114, 182, 0.72);
+}
 @keyframes packShake { 0%, 100% { transform: rotate(0) scale(1); } 25% { transform: rotate(-4deg) scale(1.05); } 50% { transform: rotate(4deg) scale(1.09); } 75% { transform: rotate(-3deg) scale(1.05); } }
 .wp-tag { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.2em; color: var(--gold); }
+.glow-special .wp-tag { color: #fdf2f8; }
 .wp-title { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; letter-spacing: 0.1em; }
 
 .walkout-kicker { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: 0.28em; color: var(--city-blue-bright); }
 .glow-icon .walkout-kicker { color: var(--gold); }
+.glow-special .walkout-kicker { color: #f9a8d4; }
 
 .walkout-flag-img { width: 170px; height: 112px; object-fit: cover; border-radius: 14px; border: 2px solid rgba(255, 255, 255, 0.45); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7); }
 .walkout-big-pos { font-family: var(--font-display); font-size: 6rem; font-weight: 700; line-height: 0.95; color: var(--gold); text-shadow: 0 0 36px rgba(229, 184, 75, 0.6); }
+.glow-special .walkout-big-pos { color: #fbcfe8; text-shadow: 0 0 40px rgba(236, 72, 153, 0.82); }
 .walkout-club-emblem img { width: 126px; height: 126px; object-fit: contain; filter: drop-shadow(0 0 28px rgba(144, 206, 255, 0.55)); }
 .walkout-ws-star { width: 122px; height: 122px; border-radius: 50%; background: linear-gradient(135deg, #c084fc, #38bdf8, #facc15); display: flex; align-items: center; justify-content: center; font-size: 3.8rem; color: #090d1a; box-shadow: 0 0 52px rgba(192, 132, 252, 0.85); }
 .walkout-icon-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #292524, #09090b); border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fef08a; box-shadow: 0 0 55px rgba(250, 204, 21, 0.7); }
+.walkout-special-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #be185d, #3b0724); border: 3px solid #fbcfe8; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fdf2f8; box-shadow: 0 0 58px rgba(236, 72, 153, 0.82); }
 .walkout-big-label { font-family: var(--font-display); font-size: 2.15rem; font-weight: 700; letter-spacing: 0.1em; }
 
 .walkout-status-badge {
@@ -654,6 +757,7 @@ img { display: block; max-width: 100%; }
 }
 .walkout-status-badge.is-dup { background: rgba(229, 184, 75, 0.2); border-color: var(--gold); color: var(--gold); }
 .walkout-status-badge.is-icon { background: rgba(229, 184, 75, 0.2); border: 1.5px solid #fef08a; color: #fef08a; }
+.walkout-status-badge.is-special { background: rgba(236, 72, 153, 0.24); border: 1.5px solid #fbcfe8; color: #fdf2f8; box-shadow: 0 0 22px rgba(236, 72, 153, 0.45); }
 
 #walkout-card-mount { width: 256px; margin-bottom: 8px; }
 .walkout-dup-note { font-size: 0.84rem; color: var(--gold); margin-bottom: 4px; }
