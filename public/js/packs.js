@@ -9,6 +9,7 @@
   "use strict";
 
   const STORAGE_KEY = "pl_hub_packs_predictor_2627_v4";
+  const MANCITY_ID = "382";
   const BIG_SIX_IDS = new Set(["382", "359", "364", "363", "360", "367"]);
 
   const CLUB_LOGOS = {
@@ -145,7 +146,7 @@
     gold: {
       name: "Gold Pack",
       tag: "GOLD BIG MATCH",
-      title: "Gold Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ Big Six ชนกัน)",
+      title: "Gold Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ Big Six ชนกัน + แมนซิชนะทุกนัด)",
       odds: [
         { tier: "gold", label: "Gold (90-92)", pct: 83, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 14, color: "#c084fc" },
@@ -314,6 +315,7 @@
         },
         collection: {},
         predictions: {},
+        cityWinClaimed: {},
       };
     }
     return {
@@ -328,6 +330,7 @@
       },
       collection: {},
       predictions: {},
+      cityWinClaimed: {},
     };
   }
 
@@ -357,6 +360,7 @@
         },
         collection: cleanedCollection,
         predictions: { ...(parsed.predictions || {}) },
+        cityWinClaimed: { ...(parsed.cityWinClaimed || {}) },
       };
     } catch {
       isBrandNewUser = true;
@@ -1057,6 +1061,11 @@
       const homeId = String(home.team.id);
       const awayId = String(away.team.id);
       const reward = getMatchRewardTier(homeId, awayId);
+      const isManCity = homeId === MANCITY_ID || awayId === MANCITY_ID;
+      const manCityWon =
+        matchState === "post" &&
+        ((homeId === MANCITY_ID && actualOutcome === "home") ||
+          (awayId === MANCITY_ID && actualOutcome === "away"));
 
       list.push({
         id: String(ev.id),
@@ -1065,6 +1074,8 @@
         state: matchState,
         statusDetail,
         actualOutcome,
+        isManCity,
+        manCityWon,
         rewardTier: reward.tier,
         rewardLabel: reward.label,
         home: {
@@ -1123,9 +1134,20 @@
 
   function evaluateFinishedPredictions() {
     const newlyRewarded = [];
+    const cityWinRewards = [];
     let stateChanged = false;
 
+    if (!state.cityWinClaimed) state.cityWinClaimed = {};
+
     matchesCache.forEach((m) => {
+      // โบนัสพิเศษ: ทุกนัดที่ Man City แข่งแล้วชนะ รับ Gold Pack ฟรี 1 ใบอัตโนมัติ
+      if (m.isManCity && m.manCityWon && !state.cityWinClaimed[m.id]) {
+        state.packs.gold = (state.packs.gold || 0) + 1;
+        state.cityWinClaimed[m.id] = true;
+        stateChanged = true;
+        cityWinRewards.push(`${m.home.name} ${m.home.score}-${m.away.score} ${m.away.name}`);
+      }
+
       const pred = state.predictions[m.id];
       if (!pred || pred.rewarded) return;
       if (m.state === "post" && m.actualOutcome) {
@@ -1146,6 +1168,9 @@
       renderPackInventory();
     }
 
+    if (cityWinRewards.length > 0) {
+      showToast(`🩵 Man City ชนะ! รับฟรี +${cityWinRewards.length} Gold Pack (${cityWinRewards.join(", ")})`);
+    }
     if (newlyRewarded.length > 0) {
       showToast(`🎉 ทายผลถูก! ได้รับรางวัล: ${newlyRewarded.join(", ")}`);
     }
@@ -1249,6 +1274,17 @@
           footerStatus = `<span class="pred-result-tag">ปิดรับทายผลแล้ว</span>`;
         }
 
+        let cityBonusBar = "";
+        if (m.isManCity) {
+          if (m.manCityWon) {
+            cityBonusBar = `<div class="pred-city-bonus is-won">🩵 Man City ชนะ! รับโบนัส +1 Gold Pack แล้ว</div>`;
+          } else if (isPost) {
+            cityBonusBar = `<div class="pred-city-bonus is-missed">🩵 โบนัสแมนซิชนะ +1 Gold Pack (นัดนี้ไม่ชนะ)</div>`;
+          } else {
+            cityBonusBar = `<div class="pred-city-bonus">🩵 พิเศษ! นัดนี้ Man City ชนะ รับฟรีทันที +1 Gold Pack</div>`;
+          }
+        }
+
         return `
           <article class="pred-card tier-${m.rewardTier}">
             <div class="pred-top-row">
@@ -1258,6 +1294,7 @@
               <span class="pred-time-meta">${formatThaiMatchDate(m.date)}</span>
             </div>
 
+            ${cityBonusBar}
             ${scoreBar}
 
             <div class="pred-pick-grid">
