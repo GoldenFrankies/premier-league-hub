@@ -500,21 +500,25 @@ img { display: block; max-width: 100%; }
 .hex-stats-grid span { font-family: var(--font-display); font-size: 0.62rem; color: var(--text-secondary); }
 .tier-icon .hex-stats-grid span { color: #a89f8d; }
 
-/* เงามืดลึกลับสำหรับการ์ดที่ยังไม่มีในสมุดสะสม */
-.hex-card-shell.is-locked { background: linear-gradient(160deg, #273142, #0f1522); filter: none; opacity: 0.72; cursor: default; }
+/* เงามืดลึกลับสำหรับการ์ดที่ยังไม่มีในสมุดสะสม (ซ่อนข้อมูลทั้งหมด) */
+.hex-card-shell.is-locked { background: linear-gradient(160deg, #273142, #0f1522); filter: none; opacity: 0.78; cursor: default; }
 .hex-card-shell.is-locked:hover { transform: none; }
-.hex-card-shell.is-locked .hex-card { background: linear-gradient(180deg, #0b101b 0%, #05080f 100%); }
-.hex-card-shell.is-locked .hex-photo-wrap img { filter: brightness(0) opacity(0.85); }
-.hex-card-shell.is-locked .hex-flag-img,
-.hex-card-shell.is-locked .hex-club-logo,
-.hex-card-shell.is-locked .hex-club-badge { filter: grayscale(1) brightness(0.42); }
-.hex-card-shell.is-locked .hex-ovr,
-.hex-card-shell.is-locked .hex-pos,
-.hex-card-shell.is-locked .hex-player-name,
-.hex-card-shell.is-locked .hex-tier-tag,
-.hex-card-shell.is-locked .hex-stats-grid b,
-.hex-card-shell.is-locked .hex-stats-grid span {
-  color: #3b475e !important; background: none !important; -webkit-background-clip: initial !important;
+.hex-card-shell.is-locked .hex-card { background: radial-gradient(circle at 50% 42%, rgba(59, 71, 94, 0.22), transparent 58%), linear-gradient(180deg, #0b101b 0%, #05080f 100%); }
+.hex-card.hex-card-mystery { justify-content: center; align-items: center; padding: 0; }
+.hex-mystery-wrap {
+  position: relative; z-index: 4;
+  width: 68px; height: 68px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1.5px solid rgba(100, 116, 139, 0.35);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.7);
+}
+.hex-mystery-q {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: rgba(148, 163, 184, 0.45);
+  line-height: 1;
 }
 
 /* =========================================================

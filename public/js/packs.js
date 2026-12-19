@@ -163,10 +163,11 @@
     { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 98, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [93, 95, 96, 99, 45, 78] },
     { id: "ic-henry", name: "Thierry Henry", short: "HENRY", ovr: 98, pos: "ST", tier: "icon", club: "PHANTOM ICON", iso: "fr", country: "FRANCE", imgId: 30626, stats: [98, 97, 89, 95, 53, 84] },
 
-    // --- WORLD STAR (7 คน ยุคปัจจุบัน) ---
+    // --- WORLD STAR (8 คน ยุคปัจจุบัน) ---
     { id: "ws-messi", name: "Lionel Messi", short: "MESSI", ovr: 97, pos: "RW", tier: "worldstar", club: "WORLD STAR", iso: "ar", country: "ARGENTINA", imgId: 30981, stats: [89, 95, 96, 98, 42, 68] },
     { id: "ws-ronaldo", name: "Cristiano Ronaldo", short: "RONALDO", ovr: 96, pos: "ST", tier: "worldstar", club: "WORLD STAR", iso: "pt", country: "PORTUGAL", imgId: 30893, stats: [91, 97, 86, 92, 40, 88] },
     { id: "ws-mbappe", name: "Kylian Mbappé", short: "MBAPPÉ", ovr: 96, pos: "ST", tier: "worldstar", club: "WORLD STAR", iso: "fr", country: "FRANCE", imgId: 701154, stats: [99, 94, 86, 96, 41, 82] },
+    { id: "ws-haaland", name: "Erling Haaland", short: "HAALAND", ovr: 96, pos: "ST", tier: "worldstar", club: "WORLD STAR", iso: "no", country: "NORWAY", photo: "mancity/images/players/haaland.png", stats: [91, 97, 76, 86, 48, 94] },
     { id: "ws-neymar", name: "Neymar Jr", short: "NEYMAR JR", ovr: 95, pos: "LW", tier: "worldstar", club: "WORLD STAR", iso: "br", country: "BRAZIL", imgId: 19533, stats: [92, 90, 92, 98, 38, 66] },
     { id: "ws-yamal", name: "Lamine Yamal", short: "LAMINE YAMAL", ovr: 95, pos: "RW", tier: "worldstar", club: "WORLD STAR", iso: "es", country: "SPAIN", imgId: 1467236, stats: [94, 88, 91, 97, 45, 70] },
     { id: "ws-bellingham", name: "Jude Bellingham", short: "BELLINGHAM", ovr: 95, pos: "CAM", tier: "worldstar", club: "WORLD STAR", iso: "gb-eng", country: "ENGLAND", imgId: 1077894, stats: [88, 91, 90, 93, 82, 90] },
@@ -244,6 +245,7 @@
     sources.forEach(({ club, slug, data }) => {
       if (!data || !Array.isArray(data.squad)) return;
       data.squad.forEach((p) => {
+        if (slug === "mancity" && p.id === "haaland") return; // อัปเกรดขึ้น WORLD STAR (OVR 96) แล้ว
         const ovr = Number(p.ovr) || 75;
         const pos = p.cardPos || "CM";
         const nat = NAT_CODE_MAP[p.natCode] || { iso: "gb-eng", country: p.natCode || "ENGLAND" };
@@ -524,8 +526,21 @@
     const dupBadge = ownedCount > 1 ? `<span class="hex-dup-badge">x${ownedCount}</span>` : "";
     const inspectAttr = allowInspect ? `data-inspect-card="${card.id}"` : "";
 
+    if (locked) {
+      return `
+        <div class="hex-card-shell tier-${card.tier} is-locked ${extraClass}" aria-label="การ์ดที่ยังไม่ปลดล็อก">
+          <div class="hex-card hex-card-mystery">
+            <div class="hex-card-glare"></div>
+            <div class="hex-mystery-wrap">
+              <span class="hex-mystery-q">?</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     return `
-      <div class="hex-card-shell tier-${card.tier} ${locked ? "is-locked" : ""} ${extraClass}" ${inspectAttr}>
+      <div class="hex-card-shell tier-${card.tier} ${extraClass}" ${inspectAttr}>
         <div class="hex-card">
           <div class="hex-card-glare"></div>
           ${dupBadge}
