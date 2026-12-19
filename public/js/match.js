@@ -31,6 +31,39 @@
     passPct: "ความแม่นยำการจ่าย (%)"
   };
 
+  const PHOTO_CACHE_KEY = "pl_hub_player_photo_v1";
+  const POS_LABEL_TH = {
+    G: "ผู้รักษาประตู",
+    GK: "ผู้รักษาประตู",
+    D: "กองหลัง",
+    CD: "เซ็นเตอร์แบ็ก",
+    "CD-L": "เซ็นเตอร์แบ็ก",
+    "CD-R": "เซ็นเตอร์แบ็ก",
+    CB: "เซ็นเตอร์แบ็ก",
+    LB: "แบ็กซ้าย",
+    RB: "แบ็กขวา",
+    WB: "วิงแบ็ก",
+    LWB: "วิงแบ็กซ้าย",
+    RWB: "วิงแบ็กขวา",
+    M: "กองกลาง",
+    DM: "กองกลางตัวรับ",
+    CDM: "กองกลางตัวรับ",
+    CM: "กองกลาง",
+    AM: "กองกลางตัวรุก",
+    CAM: "กองกลางตัวรุก",
+    LM: "ปีกซ้าย",
+    RM: "ปีกขวา",
+    F: "กองหน้า",
+    CF: "กองหน้าตัวเป้า",
+    ST: "กองหน้าตัวเป้า",
+    LW: "ปีกซ้าย",
+    RW: "ปีกขวา",
+    SUB: "ตัวสำรอง"
+  };
+
+  const clubScriptPromises = new Map();
+  let lastMotmRenderKey = "";
+
   let countdownTimer = null;
   let refreshTimer = null;
   let standingsById = new Map();
@@ -509,6 +542,300 @@
       .join("");
   }
 
+  function normalizePlayerName(name) {
+    return String(name || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+
+  function getLoadedClubData(slug) {
+    if (slug === "mancity" && typeof MANCITY_DATA !== "undefined") return MANCITY_DATA;
+    if (slug === "arsenal" && typeof ARSENAL_DATA !== "undefined") return ARSENAL_DATA;
+    if (slug === "liverpool" && typeof LIVERPOOL_DATA !== "undefined") return LIVERPOOL_DATA;
+    if (slug === "chelsea" && typeof CHELSEA_DATA !== "undefined") return CHELSEA_DATA;
+    if (slug === "manutd" && typeof MANUTD_DATA !== "undefined") return MANUTD_DATA;
+    if (slug === "spurs" && typeof SPURS_DATA !== "undefined") return SPURS_DATA;
+    return null;
+  }
+
+  function loadBigSixClubData(slug) {
+    const existing = getLoadedClubData(slug);
+    if (existing) return Promise.resolve(existing);
+    if (clubScriptPromises.has(slug)) return clubScriptPromises.get(slug);
+
+    const promise = new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = `${slug}/js/data.js`;
+      script.async = true;
+      script.onload = () => resolve(getLoadedClubData(slug));
+      script.onerror = () => resolve(null);
+      document.head.appendChild(script);
+    });
+    clubScriptPromises.set(slug, promise);
+    return promise;
+  }
+
+  function readPhotoCache() {
+    try {
+      const raw = localStorage.getItem(PHOTO_CACHE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function writePhotoCache(key, url) {
+    try {
+      const cache = readPhotoCache();
+      cache[key] = url || "";
+      const keys = Object.keys(cache);
+      if (keys.length > 160) {
+        delete cache[keys[0]];
+      }
+      localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(cache));
+    } catch {
+      // ignore storage quota errors
+    }
+  }
+
+  async function resolvePlayerPhoto(player) {
+    // 1) Local Big Six cutout photo (instant, crisp PNG)
+    const bigSix = BIG_SIX_MAP[String(player.teamId || "")];
+    if (bigSix) {
+      const data = await loadBigSixClubData(bigSix.slug);
+      const squad = Array.isArray(data?.squad) ? data.squad : [];
+      if (squad.length > 0) {
+        const targetNorm = normalizePlayerName(player.name);
+        const targetParts = targetNorm.split(" ").filter(Boolean);
+        const targetLast = targetParts[targetParts.length - 1] || "";
+
+        let found = squad.find((p) => normalizePlayerName(p.name) === targetNorm);
+        if (!found && targetLast.length >= 3) {
+          found = squad.find((p) => {
+            const pNorm = normalizePlayerName(p.name);
+            const pParts = pNorm.split(" ").filter(Boolean);
+            const pLast = pParts[pParts.length - 1] || "";
+            return pLast === targetLast && (!targetParts[0] || !pParts[0] || pParts[0][0] === targetParts[0][0]);
+          });
+        }
+        if (!found && player.jersey) {
+          found = squad.find((p) => String(p.number) === String(player.jersey));
+        }
+        if (found?.photo) {
+          return `${bigSix.slug}/${found.photo}`;
+        }
+      }
+    }
+
+    // 2) Wikipedia REST API thumbnail (CORS *, works for all 20 PL clubs)
+    const cacheKey = normalizePlayerName(player.name);
+    if (!cacheKey) return null;
+    const cache = readPhotoCache();
+    if (Object.prototype.hasOwnProperty.call(cache, cacheKey)) {
+      return cache[cacheKey] || null;
+    }
+
+    const title = String(player.name || "").trim().replace(/\s+/g, "_");
+    const wikiJson = await fetchJsonSafe(
+      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`
+    );
+    const thumb = wikiJson?.thumbnail?.source || null;
+    writePhotoCache(cacheKey, thumb);
+    return thumb;
+  }
+
+  function computeManOfTheMatch(match) {
+    if (!match || (match.state !== "final" && match.state !== "live")) return null;
+    if (!Array.isArray(match.rosters) || match.rosters.length === 0) return null;
+
+    const homeScore = Number(match.home.score) || 0;
+    const awayScore = Number(match.away.score) || 0;
+    const isDraw = homeScore === awayScore;
+    const winnerTeamId = isDraw ? null : homeScore > awayScore ? match.home.id : match.away.id;
+
+    let best = null;
+
+    for (const r of match.rosters) {
+      const teamId = String(r.teamId || "");
+      const isWinner = Boolean(winnerTeamId && teamId === winnerTeamId);
+      const teamConceded = teamId === match.home.id ? awayScore : homeScore;
+
+      for (const p of r.allPlayers || []) {
+        const st = p.statsMap || {};
+        const apps = Number(st.appearances) || 0;
+        const subIns = Number(st.subIns) || 0;
+        if (!p.starter && apps <= 0 && subIns <= 0) continue;
+
+        const goals = Number(st.totalGoals) || 0;
+        const assists = Number(st.goalAssists) || 0;
+        const sog = Number(st.shotsOnTarget) || 0;
+        const shots = Number(st.totalShots) || 0;
+        const saves = Number(st.saves) || 0;
+        const ga = Number(st.goalsConceded) || 0;
+        const yc = Number(st.yellowCards) || 0;
+        const rc = Number(st.redCards) || 0;
+        const og = Number(st.ownGoals) || 0;
+        const fc = Number(st.foulsCommitted) || 0;
+        const fa = Number(st.foulsSuffered) || 0;
+
+        const posUpper = String(p.pos || "").toUpperCase();
+        const isGK = posUpper === "G" || posUpper === "GK";
+        const isDef = posUpper.startsWith("D") || posUpper === "CB" || posUpper === "LB" || posUpper === "RB" || posUpper.includes("WB") || posUpper.startsWith("CD");
+
+        let rating = p.starter ? 6.2 : 6.0;
+
+        if (goals > 0) {
+          rating += 1.15;
+          if (goals >= 2) rating += 1.05;
+          if (goals >= 3) rating += (goals - 2) * 0.95;
+        }
+        rating += assists * 0.75;
+        rating += Math.min(0.9, sog * 0.18);
+        rating += Math.min(0.25, Math.max(0, shots - sog) * 0.04);
+        rating += Math.min(0.25, fa * 0.05);
+
+        if (isGK) {
+          rating += Math.min(1.8, saves * 0.3);
+          if (p.starter && teamConceded === 0 && ga === 0) rating += 0.75;
+          rating -= ga * 0.22;
+        } else if (isDef && p.starter && teamConceded === 0) {
+          rating += 0.45;
+        }
+
+        if (isWinner) rating += 0.35;
+        else if (isDraw) rating += 0.1;
+
+        rating -= yc * 0.3;
+        rating -= rc * 1.4;
+        rating -= og * 0.9;
+        rating -= Math.min(0.2, fc * 0.05);
+
+        rating = Math.max(5.0, Math.min(9.9, Math.round(rating * 10) / 10));
+
+        const candidate = {
+          name: p.name,
+          jersey: p.jersey,
+          pos: p.pos,
+          posTh: POS_LABEL_TH[posUpper] || p.pos || "ผู้เล่น",
+          teamId,
+          teamName: r.teamName,
+          teamCrest: r.crest,
+          rating,
+          isWinner,
+          starter: p.starter,
+          goals,
+          assists,
+          sog,
+          saves,
+          cleanSheet: (isGK || isDef) && p.starter && teamConceded === 0
+        };
+
+        if (
+          !best ||
+          candidate.rating > best.rating ||
+          (candidate.rating === best.rating && candidate.goals > best.goals) ||
+          (candidate.rating === best.rating && candidate.goals === best.goals && candidate.assists > best.assists) ||
+          (candidate.rating === best.rating && candidate.goals === best.goals && candidate.assists === best.assists && candidate.isWinner && !best.isWinner)
+        ) {
+          best = candidate;
+        }
+      }
+    }
+
+    return best;
+  }
+
+  function renderManOfTheMatch(match) {
+    const section = document.getElementById("motm-section");
+    if (!section) return;
+
+    const motm = computeManOfTheMatch(match);
+    if (!motm) {
+      section.classList.add("hidden");
+      return;
+    }
+
+    section.classList.remove("hidden");
+
+    const banner = document.getElementById("motm-banner");
+    const badgeEl = document.getElementById("motm-badge");
+    const subTagEl = document.getElementById("motm-sub-tag");
+    const nameEl = document.getElementById("motm-name");
+    const clubCrestEl = document.getElementById("motm-club-crest");
+    const clubNameEl = document.getElementById("motm-club-name");
+    const posEl = document.getElementById("motm-pos");
+    const statsEl = document.getElementById("motm-stats");
+    const jerseyEl = document.getElementById("motm-jersey");
+    const ratingBox = document.getElementById("motm-rating-box");
+    const ratingValEl = document.getElementById("motm-rating");
+    const photoEl = document.getElementById("motm-photo");
+
+    const isLive = match.state === "live";
+    if (banner) banner.classList.toggle("is-live-leader", isLive);
+    if (badgeEl) badgeEl.textContent = isLive ? "⚡ LIVE LEADER" : "★ MAN OF THE MATCH";
+    if (subTagEl) subTagEl.textContent = isLive ? "ผู้เล่นเด่นสุด ณ ตอนนี้ (ESPN)" : "คำนวณจากสถิติ ESPN";
+    if (nameEl) nameEl.textContent = motm.name;
+    if (clubCrestEl) {
+      clubCrestEl.src = motm.teamCrest;
+      clubCrestEl.alt = motm.teamName;
+    }
+    if (clubNameEl) clubNameEl.textContent = motm.teamName;
+    if (posEl) posEl.textContent = motm.posTh;
+
+    if (jerseyEl) {
+      if (motm.jersey) {
+        jerseyEl.textContent = `#${motm.jersey}`;
+        jerseyEl.classList.remove("hidden");
+      } else {
+        jerseyEl.classList.add("hidden");
+      }
+    }
+
+    if (ratingValEl) ratingValEl.textContent = motm.rating.toFixed(1);
+    if (ratingBox) {
+      ratingBox.classList.remove("rating-gold", "rating-cyan", "rating-mint");
+      if (motm.rating >= 8.5) ratingBox.classList.add("rating-gold");
+      else if (motm.rating >= 7.5) ratingBox.classList.add("rating-cyan");
+      else ratingBox.classList.add("rating-mint");
+    }
+
+    if (statsEl) {
+      const chips = [];
+      if (motm.goals > 0) chips.push(`⚽ ${motm.goals} ประตู`);
+      if (motm.assists > 0) chips.push(`🅰️ ${motm.assists} แอสซิสต์`);
+      if (motm.saves > 0) chips.push(`🧤 ${motm.saves} เซฟ`);
+      if (motm.cleanSheet) chips.push("🛡️ คลีนชีต");
+      if (motm.sog > 0 && chips.length < 3) chips.push(`🎯 ตรงกรอบ ${motm.sog}`);
+      statsEl.innerHTML = chips
+        .map((c) => `<span class="motm-stat-chip">${escapeHtml(c)}</span>`)
+        .join("");
+    }
+
+    // Resolve player portrait (avoid re-fetching on 30s/60s poll if same player)
+    const renderKey = `${motm.teamId}:${motm.name}`;
+    if (photoEl && renderKey !== lastMotmRenderKey) {
+      lastMotmRenderKey = renderKey;
+      photoEl.src = motm.teamCrest;
+      photoEl.alt = motm.name;
+      photoEl.classList.add("is-crest-fallback");
+
+      resolvePlayerPhoto(motm).then((url) => {
+        if (!url || lastMotmRenderKey !== renderKey) return;
+        const probe = new Image();
+        probe.onload = () => {
+          if (lastMotmRenderKey !== renderKey) return;
+          photoEl.src = url;
+          photoEl.classList.remove("is-crest-fallback");
+        };
+        probe.src = url;
+      });
+    }
+  }
+
   function parseSummary(json) {
     const comp = json?.header?.competitions?.[0];
     if (!comp) return null;
@@ -604,16 +931,28 @@
     const rosters = rawRosters
       .filter((r) => Array.isArray(r.roster) && r.roster.length > 0)
       .map((r) => {
-        const players = r.roster.map((p) => ({
-          starter: Boolean(p.starter),
-          jersey: p.jersey || "",
-          name: p.athlete?.displayName || p.athlete?.shortName || "Player",
-          pos: p.position?.abbreviation || ""
-        }));
+        const players = r.roster.map((p) => {
+          const statsMap = {};
+          for (const st of p.stats || []) {
+            if (st?.name) {
+              const val = Number(st.value);
+              statsMap[st.name] = Number.isNaN(val) ? 0 : val;
+            }
+          }
+          return {
+            starter: Boolean(p.starter),
+            jersey: p.jersey || "",
+            name: p.athlete?.displayName || p.athlete?.shortName || "Player",
+            pos: p.position?.abbreviation || "",
+            statsMap
+          };
+        });
         return {
+          teamId: String(r.team?.id || ""),
           teamName: extractTeamName(r.team),
           crest: extractLogo(r.team),
           formation: r.formation || "",
+          allPlayers: players,
           starters: players.filter((p) => p.starter),
           subs: players.filter((p) => !p.starter)
         };
@@ -730,6 +1069,7 @@
     }
 
     renderHero(match);
+    renderManOfTheMatch(match);
     renderOverview(match);
     renderStats(match);
     renderTimelineOrH2H(match);
