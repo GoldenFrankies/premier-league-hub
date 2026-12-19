@@ -827,17 +827,17 @@
 
   function applyTimedEventGrants(showNotice = true) {
     const nowMs = Date.now();
-    if (!state.eventGrants || typeof state.eventGrants !== "object") {
-      state.eventGrants = {};
+    if (!state.cityWinClaimed || typeof state.cityWinClaimed !== "object") {
+      state.cityWinClaimed = {};
     }
 
     // รอบพิเศษ (ตอนนี้ - 06:00 น. เวลาไทย): เติม PACK VAULT อย่างละ +3 ใบ + การันตีออกการ์ดใหม่ทุกใบ
-    if (nowMs >= EVENT_SPECIAL_START_MS && nowMs < EVENT_SPECIAL_END_MS && !state.eventGrants.r3_20261220) {
+    if (nowMs >= EVENT_SPECIAL_START_MS && nowMs < EVENT_SPECIAL_END_MS && !state.cityWinClaimed.ev_r3_20261220) {
       state.packs.daily = (state.packs.daily || 0) + 3;
       state.packs.silver = (state.packs.silver || 0) + 3;
       state.packs.platinum = (state.packs.platinum || 0) + 3;
       state.packs.gold = (state.packs.gold || 0) + 3;
-      state.eventGrants.r3_20261220 = true;
+      state.cityWinClaimed.ev_r3_20261220 = true;
       saveState();
       renderPackInventory();
       if (showNotice) {
