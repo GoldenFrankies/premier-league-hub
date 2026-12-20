@@ -530,6 +530,16 @@
     }
   }
 
+  function isAdminSession() {
+    return Boolean(cloudSession?.token && (cloudSession.isAdmin || cloudSession.slot === 0));
+  }
+
+  function hasMysteryAccess() {
+    return Boolean(
+      cloudSession?.token && (cloudSession.slot === 1 || cloudSession.slot === 2 || isAdminSession())
+    );
+  }
+
   function renderAccountUI() {
     const pillBtn = document.getElementById("btn-cloud-account");
     const pillIcon = document.getElementById("account-pill-icon");
@@ -543,19 +553,23 @@
     const nameInput = document.getElementById("input-display-name");
 
     const isCloud = Boolean(cloudSession?.token);
+    const isAdmin = isAdminSession();
     if (pillBtn) pillBtn.classList.toggle("is-logged-in", isCloud);
-    if (pillIcon) pillIcon.textContent = isCloud ? "☁️" : "🔐";
-    if (pillLabel) pillLabel.textContent = isCloud ? (cloudSession.displayName || "คลาวด์") : "เข้าสู่ระบบ";
+    if (pillIcon) pillIcon.textContent = isAdmin ? "🛡️" : isCloud ? "☁️" : "🔐";
+    if (pillLabel) pillLabel.textContent = isCloud ? (cloudSession.displayName || (isAdmin ? "ADMIN" : "คลาวด์")) : "เข้าสู่ระบบ";
 
     if (modeBadge) {
       modeBadge.classList.toggle("is-cloud", isCloud);
-      modeBadge.textContent = isCloud ? "☁️ โหมดบัญชีคลาวด์" : "👤 โหมดผู้เยี่ยมชม";
+      modeBadge.textContent = isAdmin ? "🛡️ โหมดผู้ดูแลระบบ (ADMIN)" : isCloud ? "☁️ โหมดบัญชีคลาวด์" : "👤 โหมดผู้เยี่ยมชม";
     }
     if (guestView) guestView.classList.toggle("hidden", isCloud);
     if (loggedView) loggedView.classList.toggle("hidden", !isCloud);
 
+    const adminBox = document.getElementById("admin-tools-box");
+    if (adminBox) adminBox.classList.toggle("hidden", !isAdmin);
+
     if (isCloud) {
-      const slotText = `VIP #${String(cloudSession.slot || 1).padStart(2, "0")}`;
+      const slotText = isAdmin ? "ADMIN" : `VIP #${String(cloudSession.slot || 1).padStart(2, "0")}`;
       if (connName) connName.textContent = cloudSession.displayName || slotText;
       if (slotBadge) slotBadge.textContent = slotText;
       if (syncEl) syncEl.textContent = lastCloudSyncLabel;
@@ -598,7 +612,8 @@
       if (data?.ok) {
         saveCloudSession({
           ...cloudSession,
-          slot: data.slot || cloudSession.slot,
+          slot: data.slot !== undefined ? data.slot : cloudSession.slot,
+          isAdmin: Boolean(data.isAdmin || data.slot === 0),
           displayName: data.displayName || cloudSession.displayName,
         });
         if (data.state) {
@@ -652,6 +667,7 @@
       saveCloudSession({
         token: data.token,
         slot: data.slot,
+        isAdmin: Boolean(data.isAdmin || data.slot === 0),
         displayName: data.displayName,
       });
 
@@ -671,7 +687,6 @@
 
       lastCloudSyncLabel = formatSyncTime(data.updatedAt);
       if (input) input.value = "";
-      applyTimedEventGrants(false);
       renderAccountUI();
       renderPackInventory();
       renderCollection();
@@ -862,14 +877,14 @@
       if (btn) btn.disabled = map[type] <= 0;
     });
 
-    const isVip12 = Boolean(cloudSession && (cloudSession.slot === 1 || cloudSession.slot === 2));
+    const canMystery = hasMysteryAccess();
     const mystery = state.packs.mystery || 0;
     const mysteryQty = document.getElementById("qty-mystery");
     const mysteryBtn = document.getElementById("btn-open-mystery-pack");
     const mysteryText = document.getElementById("mystery-btn-text");
     if (mysteryBtn) {
-      mysteryBtn.classList.toggle("hidden", !isVip12);
-      mysteryBtn.disabled = !isVip12 || mystery <= 0;
+      mysteryBtn.classList.toggle("hidden", !canMystery);
+      mysteryBtn.disabled = !canMystery || mystery <= 0;
     }
     if (mysteryQty) mysteryQty.textContent = `${mystery}`;
     if (mysteryText) mysteryText.textContent = mystery > 0 ? "กล่องปริศนา ???" : "เปิดครบแล้ว";
@@ -1122,7 +1137,7 @@
   }
 
   function openPack(packType) {
-    if (packType === "mystery" && !(cloudSession && (cloudSession.slot === 1 || cloudSession.slot === 2))) {
+    if (packType === "mystery" && !hasMysteryAccess()) {
       return;
     }
     if (getPackCount(packType) <= 0) {
@@ -1895,6 +1910,67 @@
 
     const mysteryPackBtn = document.getElementById("btn-open-mystery-pack");
     if (mysteryPackBtn) mysteryPackBtn.addEventListener("click", () => openPack("mystery"));
+
+    // Admin Test Tool Events (ทำงานเฉพาะเมื่อล็อกอินด้วยบัญชี ADMIN เท่านั้น)
+    const adminAddPacksBtn = document.getElementById("btn-admin-add-packs");
+    if (adminAddPacksBtn) {
+      adminAddPacksBtn.addEventListener("click", () => {
+        if (!isAdminSession()) return;
+        state.packs.daily = Math.min(999, (state.packs.daily || 0) + 10);
+        state.packs.silver = Math.min(999, (state.packs.silver || 0) + 10);
+        state.packs.platinum = Math.min(999, (state.packs.platinum || 0) + 10);
+        state.packs.gold = Math.min(999, (state.packs.gold || 0) + 10);
+        state.packs.mystery = Math.min(99, (state.packs.mystery || 0) + 10);
+        saveState();
+        renderPackInventory();
+        showToast("🛡️ [ADMIN] เติมซองทุกแบบอย่างละ +10 ใบแล้ว!");
+      });
+    }
+
+    const adminResetDailyBtn = document.getElementById("btn-admin-reset-daily");
+    if (adminResetDailyBtn) {
+      adminResetDailyBtn.addEventListener("click", () => {
+        if (!isAdminSession()) return;
+        state.dailyClaimedDate = "";
+        saveState();
+        renderPackInventory();
+        showToast("🛡️ [ADMIN] รีเซ็ตสิทธิ์รับแพ็คฟรีวันนี้แล้ว สามารถกดทดสอบใหม่ได้ทันที");
+      });
+    }
+
+    const adminUnlockAllBtn = document.getElementById("btn-admin-unlock-all");
+    if (adminUnlockAllBtn) {
+      adminUnlockAllBtn.addEventListener("click", () => {
+        if (!isAdminSession()) return;
+        CARD_POOL.forEach((c) => {
+          if (!(state.collection[c.id] > 0)) state.collection[c.id] = 1;
+        });
+        saveState();
+        renderCollection();
+        showToast(`🛡️ [ADMIN] ปลดล็อกการ์ดครบทั้งหมด ${CARD_POOL.length} ใบแล้ว!`);
+      });
+    }
+
+    const adminResetAllBtn = document.getElementById("btn-admin-reset-all");
+    if (adminResetAllBtn) {
+      adminResetAllBtn.addEventListener("click", () => {
+        if (!isAdminSession()) return;
+        state = {
+          welcomeGranted: true,
+          dailyClaimedDate: "",
+          dupPoints: 0,
+          packs: { daily: 10, silver: 10, platinum: 10, gold: 10, mystery: 10 },
+          collection: {},
+          predictions: {},
+          cityWinClaimed: {},
+        };
+        saveState();
+        renderPackInventory();
+        renderCollection();
+        renderPredictorMatches();
+        showToast("🛡️ [ADMIN] รีเซ็ตข้อมูลทดสอบเรียบร้อย (ซองอย่างละ 10 ใบ + สมุดสะสมว่าง)");
+      });
+    }
   }
 
   function init() {

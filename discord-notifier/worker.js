@@ -861,10 +861,13 @@ async function handlePacksApi(request, env, url) {
       }
     }
 
+    const isAdmin = Boolean(account.isAdmin || account.slot === 0);
+    const defaultLabel = isAdmin ? "ADMIN" : `VIP #${String(account.slot).padStart(2, "0")}`;
+
     const token = `${crypto.randomUUID().replace(/-/g, "")}${randomHex(12)}`;
     await env.STATE_KV.put(
       `packs_sess:${token}`,
-      JSON.stringify({ codeHash, slot: account.slot }),
+      JSON.stringify({ codeHash, slot: account.slot, isAdmin }),
       { expirationTtl: PACKS_SESSION_TTL }
     );
 
@@ -872,7 +875,8 @@ async function handlePacksApi(request, env, url) {
       ok: true,
       token,
       slot: account.slot,
-      displayName: account.displayName || `VIP #${String(account.slot).padStart(2, "0")}`,
+      isAdmin,
+      displayName: account.displayName || defaultLabel,
       state: savedState,
       updatedAt,
       migrated
@@ -897,16 +901,19 @@ async function handlePacksApi(request, env, url) {
     return jsonWithCors(request, { ok: false, error: "เซสชันไม่ถูกต้อง" }, 401);
   }
   const { codeHash, slot } = sess;
+  let isAdmin = Boolean(sess.isAdmin || slot === 0);
 
   if (path === "/api/packs/state" && request.method === "GET") {
     const [codeRaw, dataRaw] = await Promise.all([
       env.STATE_KV.get(`packs_code:${codeHash}`),
       env.STATE_KV.get(`packs_data:${codeHash}`)
     ]);
-    let displayName = `VIP #${String(slot || 1).padStart(2, "0")}`;
+    let displayName = isAdmin ? "ADMIN" : `VIP #${String(slot || 1).padStart(2, "0")}`;
     if (codeRaw) {
       try {
-        displayName = JSON.parse(codeRaw).displayName || displayName;
+        const acc = JSON.parse(codeRaw);
+        if (acc.isAdmin || acc.slot === 0) isAdmin = true;
+        displayName = acc.displayName || (isAdmin ? "ADMIN" : displayName);
       } catch {
         // ignore
       }
@@ -922,7 +929,7 @@ async function handlePacksApi(request, env, url) {
         // ignore
       }
     }
-    return jsonWithCors(request, { ok: true, slot, displayName, state: savedState, updatedAt });
+    return jsonWithCors(request, { ok: true, slot, isAdmin, displayName, state: savedState, updatedAt });
   }
 
   if (path === "/api/packs/sync" && request.method === "POST") {

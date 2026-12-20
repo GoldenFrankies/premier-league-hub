@@ -8,6 +8,9 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มบัญชีผู้ดูแลระบบ (`ADMIN`, Slot 0) พร้อมแผงเครื่องมือทดสอบ (`discord-notifier/worker.js`, `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`):**
+  - รองรับฟิลด์ `isAdmin` ใน Cloudflare Worker (`/api/packs/login`, `/api/packs/state`) และเก็บรหัสผ่านแบบ SHA-256 hash ใน `STATE_KV` (ไม่เก็บรหัสจริงในโค้ด/Git)
+  - บัญชี `ADMIN` แสดงป้าย `🛡️ ADMIN`, เปิด `🕳️ กล่องปริศนา ???` ได้ และมีแผง **🛡️ เครื่องมือทดสอบระบบ (ADMIN ONLY)** ใน Modal บัญชีคลาวด์ (ซ่อนจากผู้เยี่ยมชมและ VIP #01–#10): `+10 ซองทุกแบบ`, `รีเซ็ตสิทธิ์รับฟรีวันนี้`, `ปลดล็อกครบ 340 ใบ` และ `รีเซ็ตข้อมูลทดสอบ` (มีผลเฉพาะบัญชี Admin เท่านั้น)
 - **เพิ่มการ์ดนักเตะใหม่รวม 151 คนเข้าสู่ระบบสุ่มการ์ด (`public/js/extra-cards.js`, `public/packs.html`, `public/js/packs.js`):**
   - แยกข้อมูลการ์ดใหม่ 151 คนไว้ใน `public/js/extra-cards.js` (ซิงค์สโมสรล่าสุด 2026/27 จาก FotMob Live API ครบ 100%, รวมเข้า `CARD_POOL` ใน `public/js/packs.js` เป็น **340 ใบ** โดยไม่แก้หน้าสโมสร Big Six และไม่รีเซ็ตข้อมูลผู้เล่นเดิม `pl_hub_packs_predictor_2627_v4`):
     - **Premier League (ทีมนอก Big Six):** 64 คน
