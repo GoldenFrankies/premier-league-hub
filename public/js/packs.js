@@ -16,14 +16,6 @@
   const MANCITY_ID = "382";
   const BIG_SIX_IDS = new Set(["382", "359", "364", "363", "360", "367"]);
 
-  // กิจกรรมพิเศษตามเวลาไทย (UTC+7) วันที่ 20/12/2569 (ตอนนี้ - 06:00 น.) — หมดเวลาแล้วกลับค่าปกติอัตโนมัติ
-  const EVENT_SPECIAL_START_MS = Date.parse("2026-12-20T04:30:00+07:00");
-  const EVENT_SPECIAL_END_MS = Date.parse("2026-12-20T06:00:00+07:00");
-
-  function isGuaranteedNewModeActive(nowMs = Date.now()) {
-    return nowMs >= EVENT_SPECIAL_START_MS && nowMs < EVENT_SPECIAL_END_MS;
-  }
-
   const CLUB_LOGOS = {
     "Man City": "images/crests/mancity.png",
     Arsenal: "images/crests/arsenal.png",
@@ -183,9 +175,9 @@
   };
 
   /* =========================================================
-     ฐานข้อมูลการ์ด 184 ใบ:
-     - PHANTOM ICON (3) + WORLD STAR (7)
-     - Big Six ครบทั้ง 174 คน ดึงสดจาก js/data.js ของทั้ง 6 สโมสร + รูป Local เดียวกัน 100%
+     ฐานข้อมูลการ์ด 340 ใบ:
+     - SPECIAL EDITION (5) + PHANTOM ICON (3) + WORLD STAR (8)
+     - Big Six 173 คน ดึงสดจาก js/data.js ทั้ง 6 สโมสร + Extra 5 ลีก 151 คนจาก extra-cards.js
      ========================================================= */
   const SPECIAL_CARDS = [
     // --- SPECIAL EDITION (5 การ์ดภาพเต็มใบ ไร้สแตด เปิดได้เฉพาะปุ่ม "แพ็คพิเศษ") ---
@@ -345,8 +337,7 @@
 
   /* =========================================================
      State & Persistence (localStorage)
-     - วันที่ 19/12/2569 (2026-12-19): รีเซ็ต v4 แจกพิเศษอย่างละ 5 ใบ (5 Daily + 5 Silver + 5 Platinum + 5 Gold)
-     - หลัง 19/12/2569 (รีเซ็ตเที่ยงคืนเวลาไทยทุกวัน): กดรับ +3 Daily + 2 Silver + 1 Platinum + 1 Gold (7 ใบ/วัน)
+     - รีเซ็ตเที่ยงคืนเวลาไทยทุกวัน: กดรับ +3 Daily + 2 Silver + 1 Platinum + 1 Gold (7 ใบ/วัน)
      ========================================================= */
   function getThaiDateKey(dateObj) {
     return new Intl.DateTimeFormat("en-CA", {
@@ -358,24 +349,6 @@
   }
 
   function createDefaultState() {
-    const todayTH = getThaiDateKey();
-    if (todayTH === "2026-12-19") {
-      return {
-        welcomeGranted: true,
-        dailyClaimedDate: "2026-12-19",
-        dupPoints: 0,
-        packs: {
-          daily: 5,
-          silver: 5,
-          platinum: 5,
-          gold: 5,
-          mystery: 0,
-        },
-        collection: {},
-        predictions: {},
-        cityWinClaimed: {},
-      };
-    }
     return {
       welcomeGranted: true,
       dailyClaimedDate: "",
@@ -441,7 +414,6 @@
       collection: cleanedCollection,
       predictions: { ...(parsed.predictions || {}) },
       cityWinClaimed: { ...(parsed.cityWinClaimed || {}) },
-      eventGrants: { ...(parsed.eventGrants || {}) },
     };
   }
 
@@ -636,7 +608,6 @@
           await pushStateToCloud(false);
         }
         if (data.updatedAt) lastCloudSyncLabel = formatSyncTime(data.updatedAt);
-        applyTimedEventGrants(false);
         renderAccountUI();
         renderPackInventory();
         renderCollection();
@@ -825,29 +796,7 @@
     showToast("🎁 รับแพ็คฟรีประจำวันสำเร็จ! (+3 Daily, +2 Silver, +1 Platinum, +1 Gold)");
   }
 
-  function applyTimedEventGrants(showNotice = true) {
-    const nowMs = Date.now();
-    if (!state.cityWinClaimed || typeof state.cityWinClaimed !== "object") {
-      state.cityWinClaimed = {};
-    }
-
-    // รอบพิเศษ (ตอนนี้ - 06:00 น. เวลาไทย): เติม PACK VAULT อย่างละ +3 ใบ + การันตีออกการ์ดใหม่ทุกใบ
-    if (nowMs >= EVENT_SPECIAL_START_MS && nowMs < EVENT_SPECIAL_END_MS && !state.cityWinClaimed.ev_r3_20261220) {
-      state.packs.daily = (state.packs.daily || 0) + 3;
-      state.packs.silver = (state.packs.silver || 0) + 3;
-      state.packs.platinum = (state.packs.platinum || 0) + 3;
-      state.packs.gold = (state.packs.gold || 0) + 3;
-      state.cityWinClaimed.ev_r3_20261220 = true;
-      saveState();
-      renderPackInventory();
-      if (showNotice) {
-        showToast("✨ รอบพิเศษถึง 06:00 น.! เติมซอง PACK VAULT อย่างละ +3 ใบ (การันตีออกการ์ดใหม่ทุกใบ!)");
-      }
-    }
-  }
-
   function updateDailyCountdown() {
-    applyTimedEventGrants(true);
     const now = new Date();
     const bkkNow = new Date(now.getTime() + 7 * 3600000);
     const nextMidnight = new Date(bkkNow);
@@ -927,18 +876,9 @@
   }
 
   function rollCardFromPack(packType) {
-    const guaranteeNew = isGuaranteedNewModeActive();
-    const isUnowned = (c) => !(state.collection[c.id] > 0);
-
     if (packType === "mystery") {
-      // เรทเท่ากันหมดทุกคน 100% (รวม Phantom Icon + World Star + Big Six + PL อื่นๆ + La Liga ทุกเกรด)
+      // เรทเท่ากันหมดทุกคน 100% (รวม Phantom Icon + World Star + Big Six + Extra 5 ลีก ทุกเกรด)
       const equalPool = CARD_POOL.filter((c) => c.tier !== "special");
-      if (guaranteeNew) {
-        const unownedPool = equalPool.filter(isUnowned);
-        if (unownedPool.length > 0) {
-          return unownedPool[Math.floor(Math.random() * unownedPool.length)];
-        }
-      }
       return equalPool[Math.floor(Math.random() * equalPool.length)];
     }
 
@@ -955,21 +895,6 @@
     }
 
     const candidates = CARD_POOL.filter((c) => c.tier === chosenTier);
-    if (guaranteeNew) {
-      const unownedInTier = candidates.filter(isUnowned);
-      if (unownedInTier.length > 0) {
-        return unownedInTier[Math.floor(Math.random() * unownedInTier.length)];
-      }
-      const allowedTiers = new Set(odds.map((o) => o.tier));
-      const unownedInPack = CARD_POOL.filter((c) => allowedTiers.has(c.tier) && isUnowned(c));
-      if (unownedInPack.length > 0) {
-        return unownedInPack[Math.floor(Math.random() * unownedInPack.length)];
-      }
-      const unownedAny = CARD_POOL.filter((c) => c.tier !== "special" && isUnowned(c));
-      if (unownedAny.length > 0) {
-        return unownedAny[Math.floor(Math.random() * unownedAny.length)];
-      }
-    }
     return candidates[Math.floor(Math.random() * candidates.length)];
   }
 
@@ -1980,7 +1905,6 @@
     }
 
     bindEvents();
-    applyTimedEventGrants(true);
     renderAccountUI();
     renderPackInventory();
     renderCollection();
@@ -1990,11 +1914,7 @@
     syncFromCloudOnLoad();
 
     if (isBrandNewUser && !cloudSession) {
-      if (getThaiDateKey() === "2026-12-19") {
-        showToast("🎉 รีเซ็ตซีซั่นใหม่! แจกฟรีอย่างละ 5 ใบ (5 Daily + 5 Silver + 5 Platinum + 5 Gold) สุ่มได้เลย!");
-      } else {
-        showToast("🎉 ยินดีต้อนรับสมาชิกใหม่! รับฟรี 1 Gold Pack ทันที + อย่าลืมกดรับแพ็คฟรีประจำวัน 7 ใบ!");
-      }
+      showToast("🎉 ยินดีต้อนรับสมาชิกใหม่! รับฟรี 1 Gold Pack ทันที + อย่าลืมกดรับแพ็คฟรีประจำวัน 7 ใบ!");
     }
   }
 
