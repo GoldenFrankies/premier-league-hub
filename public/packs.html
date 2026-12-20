@@ -512,7 +512,10 @@
     <div class="inspect-box">
       <div id="inspect-card-mount" style="width:270px;"></div>
       <div class="inspect-meta" id="inspect-meta"></div>
-      <button type="button" class="walkout-close-btn" id="btn-close-inspect">ปิดหน้าต่าง</button>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="admin-tool-btn is-danger hidden" id="btn-admin-remove-card">🗑️ รีการ์ดใบนี้</button>
+        <button type="button" class="walkout-close-btn" id="btn-close-inspect">ปิดหน้าต่าง</button>
+      </div>
     </div>
   </div>
 
@@ -579,12 +582,12 @@
 
         <!-- Admin Test Panel (แสดงเฉพาะบัญชี ADMIN เท่านั้น) -->
         <div class="admin-tools-box hidden" id="admin-tools-box">
-          <div class="admin-tools-title">🛡️ เครื่องมือทดสอบระบบ (ADMIN ONLY)</div>
+          <div class="admin-tools-title">🛡️ เครื่องมือทดสอบระบบ (ADMIN • ซอง ∞ ไม่จำกัด)</div>
           <div class="admin-tools-grid">
-            <button type="button" class="admin-tool-btn" id="btn-admin-add-packs">📦 +10 ซองทุกแบบ</button>
-            <button type="button" class="admin-tool-btn" id="btn-admin-reset-daily">🎁 รีเซ็ตสิทธิ์รับฟรีวันนี้</button>
             <button type="button" class="admin-tool-btn" id="btn-admin-unlock-all">🔓 ปลดล็อกครบ 340 ใบ</button>
-            <button type="button" class="admin-tool-btn is-danger" id="btn-admin-reset-all">🔄 รีเซ็ตข้อมูลทดสอบ</button>
+            <button type="button" class="admin-tool-btn" id="btn-admin-reset-daily">🎁 รีเซ็ตสิทธิ์รับฟรีวันนี้</button>
+            <button type="button" class="admin-tool-btn is-danger" id="btn-admin-clear-cards">🗑️ รีการ์ดทั้งหมด</button>
+            <button type="button" class="admin-tool-btn is-danger" id="btn-admin-reset-all">🔄 รีเซ็ตทุกอย่าง</button>
           </div>
         </div>
       </div>

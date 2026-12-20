@@ -846,8 +846,9 @@
     const gold = state.packs.gold || 0;
     const total = daily + silver + platinum + gold;
 
+    const isAdmin = isAdminSession();
     const navTotal = document.getElementById("nav-total-packs");
-    if (navTotal) navTotal.textContent = `${total} ซองพร้อมสุ่ม`;
+    if (navTotal) navTotal.textContent = isAdmin ? "∞ ซอง (ADMIN)" : `${total} ซองพร้อมสุ่ม`;
 
     const claimed = isDailyClaimedToday();
     const heroDaily = document.getElementById("hero-daily-left");
@@ -870,11 +871,11 @@
     Object.keys(map).forEach((type) => {
       const qtyEl = document.getElementById(`qty-${type}`);
       if (qtyEl) {
-        qtyEl.textContent = `${map[type]} ใบ`;
-        qtyEl.classList.toggle("has-pack", map[type] > 0);
+        qtyEl.textContent = isAdmin ? "∞ ไม่จำกัด" : `${map[type]} ใบ`;
+        qtyEl.classList.toggle("has-pack", isAdmin || map[type] > 0);
       }
       const btn = document.querySelector(`[data-open-pack="${type}"]`);
-      if (btn) btn.disabled = map[type] <= 0;
+      if (btn) btn.disabled = !isAdmin && map[type] <= 0;
     });
 
     const canMystery = hasMysteryAccess();
@@ -884,10 +885,10 @@
     const mysteryText = document.getElementById("mystery-btn-text");
     if (mysteryBtn) {
       mysteryBtn.classList.toggle("hidden", !canMystery);
-      mysteryBtn.disabled = !canMystery || mystery <= 0;
+      mysteryBtn.disabled = !canMystery || (!isAdmin && mystery <= 0);
     }
-    if (mysteryQty) mysteryQty.textContent = `${mystery}`;
-    if (mysteryText) mysteryText.textContent = mystery > 0 ? "กล่องปริศนา ???" : "เปิดครบแล้ว";
+    if (mysteryQty) mysteryQty.textContent = isAdmin ? "∞" : `${mystery}`;
+    if (mysteryText) mysteryText.textContent = isAdmin || mystery > 0 ? "กล่องปริศนา ???" : "เปิดครบแล้ว";
   }
 
   function rollCardFromPack(packType) {
@@ -1125,6 +1126,9 @@
         const remaining = specialCards.filter((c) => !(state.collection[c.id] > 0)).length;
         againBtn.classList.remove("hidden");
         againBtn.textContent = remaining > 0 ? `เปิดแพ็คพิเศษต่อ (เหลืออีก ${remaining} ใบใหม่)` : "เปิดแพ็คพิเศษอีกครั้ง";
+      } else if (isAdminSession()) {
+        againBtn.classList.remove("hidden");
+        againBtn.textContent = `สุ่ม ${PACK_RATES[currentWalkoutPackType].name} ต่อ (∞)`;
       } else {
         const left = getPackCount(currentWalkoutPackType);
         againBtn.classList.toggle("hidden", left <= 0);
@@ -1140,12 +1144,15 @@
     if (packType === "mystery" && !hasMysteryAccess()) {
       return;
     }
-    if (getPackCount(packType) <= 0) {
+    const isAdmin = isAdminSession();
+    if (!isAdmin && getPackCount(packType) <= 0) {
       showToast("คุณไม่มีแพ็คประเภทนี้เหลืออยู่ กดรับแพ็คฟรีประจำวันหรือทายผลบอลเพิ่มได้เลย!");
       return;
     }
 
-    state.packs[packType] = Math.max(0, (state.packs[packType] || 0) - 1);
+    if (!isAdmin) {
+      state.packs[packType] = Math.max(0, (state.packs[packType] || 0) - 1);
+    }
 
     const card = rollCardFromPack(packType);
     const prevCount = state.collection[card.id] || 0;
@@ -1341,15 +1348,20 @@
     document.getElementById("rate-modal").classList.remove("hidden");
   }
 
+  let currentInspectCardId = null;
+
   function openInspectModal(cardId) {
     const card = CARD_POOL.find((c) => c.id === cardId);
     if (!card) return;
     const count = state.collection[card.id] || 0;
     if (count <= 0) return;
+    currentInspectCardId = card.id;
     document.getElementById("inspect-card-mount").innerHTML = buildHexCardHTML(card, { ownedCount: count });
     document.getElementById("inspect-meta").textContent = card.fullArt
       ? "SPECIAL EDITION • คอลเลกชันพิเศษ"
       : `${card.name} • ${card.club} • OVR ${card.ovr} (สะสมแล้ว x${count})`;
+    const removeBtn = document.getElementById("btn-admin-remove-card");
+    if (removeBtn) removeBtn.classList.toggle("hidden", !isAdminSession());
     document.getElementById("inspect-modal").classList.remove("hidden");
   }
 
@@ -1912,18 +1924,30 @@
     if (mysteryPackBtn) mysteryPackBtn.addEventListener("click", () => openPack("mystery"));
 
     // Admin Test Tool Events (ทำงานเฉพาะเมื่อล็อกอินด้วยบัญชี ADMIN เท่านั้น)
-    const adminAddPacksBtn = document.getElementById("btn-admin-add-packs");
-    if (adminAddPacksBtn) {
-      adminAddPacksBtn.addEventListener("click", () => {
+    const adminClearCardsBtn = document.getElementById("btn-admin-clear-cards");
+    if (adminClearCardsBtn) {
+      adminClearCardsBtn.addEventListener("click", () => {
         if (!isAdminSession()) return;
-        state.packs.daily = Math.min(999, (state.packs.daily || 0) + 10);
-        state.packs.silver = Math.min(999, (state.packs.silver || 0) + 10);
-        state.packs.platinum = Math.min(999, (state.packs.platinum || 0) + 10);
-        state.packs.gold = Math.min(999, (state.packs.gold || 0) + 10);
-        state.packs.mystery = Math.min(99, (state.packs.mystery || 0) + 10);
+        state.collection = {};
+        state.dupPoints = 0;
         saveState();
         renderPackInventory();
-        showToast("🛡️ [ADMIN] เติมซองทุกแบบอย่างละ +10 ใบแล้ว!");
+        renderCollection();
+        showToast("🛡️ [ADMIN] รีการ์ดทั้งหมดเรียบร้อย (สมุดสะสม 0 ใบ พร้อมสุ่มใหม่!)");
+      });
+    }
+
+    const adminRemoveCardBtn = document.getElementById("btn-admin-remove-card");
+    if (adminRemoveCardBtn) {
+      adminRemoveCardBtn.addEventListener("click", () => {
+        if (!isAdminSession() || !currentInspectCardId) return;
+        const card = CARD_POOL.find((c) => c.id === currentInspectCardId);
+        delete state.collection[currentInspectCardId];
+        currentInspectCardId = null;
+        saveState();
+        renderCollection();
+        document.getElementById("inspect-modal").classList.add("hidden");
+        showToast(`🛡️ [ADMIN] รีการ์ด ${card ? card.name : ""} ออกจากสมุดสะสมแล้ว`);
       });
     }
 
@@ -1959,7 +1983,7 @@
           welcomeGranted: true,
           dailyClaimedDate: "",
           dupPoints: 0,
-          packs: { daily: 10, silver: 10, platinum: 10, gold: 10, mystery: 10 },
+          packs: { daily: 20, silver: 20, platinum: 20, gold: 20, mystery: 20 },
           collection: {},
           predictions: {},
           cityWinClaimed: {},
@@ -1968,7 +1992,7 @@
         renderPackInventory();
         renderCollection();
         renderPredictorMatches();
-        showToast("🛡️ [ADMIN] รีเซ็ตข้อมูลทดสอบเรียบร้อย (ซองอย่างละ 10 ใบ + สมุดสะสมว่าง)");
+        showToast("🛡️ [ADMIN] รีเซ็ตข้อมูลทดสอบทั้งหมดเรียบร้อย (ซอง ∞ ไม่จำกัด)");
       });
     }
   }
