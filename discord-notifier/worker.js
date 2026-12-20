@@ -263,6 +263,70 @@ function buildFullTimeEmbed(club, { homeName, homeScore, awayName, awayScore, co
   };
 }
 
+function classifyKeyEvent(ke) {
+  const typeText = String(ke?.type?.text || "").toLowerCase();
+  const typeSlug = String(ke?.type?.type || "").toLowerCase();
+  const typeId = String(ke?.type?.id || "");
+  const fullText = String(ke?.text || "").toLowerCase();
+
+  // ตัดเหตุการณ์ที่ถูก VAR ยกเลิก/ริบคืนออกทั้งหมด
+  if (
+    /\b(overturn|cancel|rescind|disallow|no goal)\b/i.test(typeText) ||
+    /\b(overturn|cancel|rescind|disallow)\b/i.test(typeSlug)
+  ) {
+    return { kind: "ignore" };
+  }
+
+  // 1) ประตู (รวม Penalty - Scored, Own Goal, Header, Free Kick ฯลฯ)
+  const isGoal =
+    Boolean(ke?.scoringPlay) ||
+    typeId === "70" ||
+    typeId === "98" ||
+    typeId === "137" ||
+    typeSlug === "penalty---scored" ||
+    typeSlug === "own-goal" ||
+    /\bgoal\b/.test(typeText) ||
+    typeText.includes("penalty - scored");
+  if (isGoal) {
+    const isOwnGoal =
+      typeSlug === "own-goal" ||
+      /\bown goal\b/i.test(typeText) ||
+      /\bown goal\b/i.test(fullText);
+    const isPenalty =
+      typeId === "98" ||
+      typeSlug === "penalty---scored" ||
+      /\bpenalty\b/i.test(typeText);
+    return { kind: "goal", isOwnGoal, isPenalty };
+  }
+
+  // 2) ใบแดง (ใช้ word-boundary / type.id เท่านั้น ป้องกันคำว่า "scored" / "injured" / "cleared" ที่มี "red")
+  const isRed =
+    Boolean(ke?.redCard) ||
+    typeId === "93" ||
+    typeSlug === "red-card" ||
+    typeSlug === "second-yellow-card" ||
+    /\bred\s*card\b/.test(typeText) ||
+    /\bsecond\s*yellow\b/.test(typeText);
+  if (isRed) return { kind: "red" };
+
+  // 3) ใบเหลือง
+  const isYellow =
+    Boolean(ke?.yellowCard) ||
+    typeId === "94" ||
+    typeSlug === "yellow-card" ||
+    /\byellow\s*card\b/.test(typeText);
+  if (isYellow) return { kind: "yellow" };
+
+  // 4) เปลี่ยนตัวผู้เล่น
+  const isSub =
+    typeId === "76" ||
+    typeSlug === "substitution" ||
+    /\bsubstitution\b/.test(typeText);
+  if (isSub) return { kind: "sub" };
+
+  return { kind: "ignore" };
+}
+
 function getStatVal(statsArr, name, fallback = 0) {
   if (!Array.isArray(statsArr)) return fallback;
   const found = statsArr.find((s) => s.name === name);
@@ -281,8 +345,8 @@ function computeClubMotmFromSummary(sum, clubEspnId) {
 
   const evGoals = new Map();
   for (const ke of sum?.keyEvents || []) {
-    const t = (ke.type?.text || "").toLowerCase();
-    if (!t.includes("goal") || t.includes("own goal") || /own goal/i.test(ke.text || "")) continue;
+    const cls = classifyKeyEvent(ke);
+    if (cls.kind !== "goal" || cls.isOwnGoal) continue;
     const tid = ke.team?.id ? String(ke.team.id) : "";
     if (tid && tid !== String(clubEspnId)) continue;
     const aid = ke.participants?.[0]?.athlete?.id ? String(ke.participants[0].athlete.id) : "";
@@ -374,6 +438,17 @@ function formatUtcDate(dateObj) {
   return `${y}${m}${d}`;
 }
 
+async function fetchFreshJson(url) {
+  const sep = url.includes("?") ? "&" : "?";
+  const freshUrl = `${url}${sep}_t=${Date.now()}`;
+  const res = await fetch(freshUrl, {
+    headers: { "Cache-Control": "no-cache" },
+    cf: { cacheTtl: 0, cacheEverything: false }
+  });
+  if (!res.ok) return null;
+  return res.json();
+}
+
 async function fetchCentralScoreboards() {
   const todayUtc = formatUtcDate(new Date());
 
@@ -391,9 +466,8 @@ async function fetchCentralScoreboards() {
   const results = await Promise.all(
     urls.map(async ({ lg, url }) => {
       try {
-        const res = await fetch(url);
-        if (!res.ok) return [];
-        const json = await res.json();
+        const json = await fetchFreshJson(url);
+        if (!json) return [];
         const leagueName = json?.leagues?.[0]?.name || lg.fallbackName;
         return (json?.events || []).map((ev) => ({
           event: ev,
@@ -419,17 +493,70 @@ async function fetchCentralScoreboards() {
 async function getEventSummaryCached(summaryCache, leagueSlug, eventId) {
   const key = `${leagueSlug}:${eventId}`;
   if (summaryCache.has(key)) return summaryCache.get(key);
-  try {
-    const res = await fetch(
-      `https://site.api.espn.com/apis/site/v2/sports/soccer/${leagueSlug}/summary?event=${eventId}`
-    );
-    const data = res.ok ? await res.json() : null;
-    summaryCache.set(key, data);
-    return data;
-  } catch {
-    summaryCache.set(key, null);
-    return null;
+  const promise = (async () => {
+    try {
+      return await fetchFreshJson(
+        `https://site.api.espn.com/apis/site/v2/sports/soccer/${leagueSlug}/summary?event=${eventId}`
+      );
+    } catch {
+      return null;
+    }
+  })();
+  summaryCache.set(key, promise);
+  return promise;
+}
+
+async function loadClubMatchState(env, clubSlug, eventId, isPostMatch) {
+  const matchKey = `${clubSlug}:match_${eventId}`;
+  const raw = await env.STATE_KV.get(matchKey);
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      return {
+        matchKey,
+        state: {
+          pre: Boolean(parsed.pre),
+          lineup: Boolean(parsed.lineup),
+          ko: Boolean(parsed.ko),
+          ht: Boolean(parsed.ht),
+          ft: Boolean(parsed.ft),
+          sent: parsed.sent && typeof parsed.sent === "object" ? parsed.sent : {}
+        }
+      };
+    } catch {
+      // fall through to fresh state
+    }
   }
+
+  // ป้องกันการส่งซ้ำสำหรับแมตช์ที่เพิ่งจบไปก่อนอัปเกรดโครงสร้างคีย์ KV
+  if (isPostMatch) {
+    const legacyFt = await env.STATE_KV.get(`${clubSlug}:ft_${eventId}`);
+    if (legacyFt) {
+      return {
+        matchKey,
+        state: { pre: true, lineup: true, ko: true, ht: true, ft: true, sent: {}, legacySkipped: true }
+      };
+    }
+  }
+
+  return {
+    matchKey,
+    state: { pre: false, lineup: false, ko: false, ht: false, ft: false, sent: {} }
+  };
+}
+
+function buildGoalLines(sum, home, away) {
+  return (sum?.keyEvents || [])
+    .filter((ke) => classifyKeyEvent(ke).kind === "goal")
+    .map((ke) => {
+      const cls = classifyKeyEvent(ke);
+      const p = ke.participants?.[0]?.athlete?.displayName || ke.shortText || "Player";
+      const tName = resolveEventTeamName(ke, home, away);
+      const tag = formatScorerTag(tName, cls.isOwnGoal);
+      const penTag = cls.isPenalty ? " (Pen)" : "";
+      const m = ke.clock?.displayValue || "";
+      return `• ${m} **${p}**${tag}${penTag}`;
+    });
 }
 
 async function processClub(club, allItems, env, summaryCache) {
@@ -441,7 +568,6 @@ async function processClub(club, allItems, env, summaryCache) {
     return { club: club.slug, status: "missing_kv" };
   }
 
-  const kvKey = (suffix) => `${club.slug}:${suffix}`;
   const clubItems = allItems.filter(({ event }) => {
     const competitors = event.competitions?.[0]?.competitors || [];
     return competitors.some((c) => String(c.team?.id) === club.espnId);
@@ -452,6 +578,15 @@ async function processClub(club, allItems, env, summaryCache) {
   }
 
   const nowMs = Date.now();
+  const matchStates = new Map();
+
+  async function getMatchCtx(eventId, isPostMatch) {
+    if (!matchStates.has(eventId)) {
+      const loaded = await loadClubMatchState(env, club.slug, eventId, isPostMatch);
+      matchStates.set(eventId, { ...loaded, dirty: false });
+    }
+    return matchStates.get(eventId);
+  }
 
   // 1) Pre-match (60 นาที) + Starting XI (ตั้งแต่ 90 นาทีก่อนแข่ง)
   const upcomingItem = clubItems.find(({ event }) => {
@@ -466,10 +601,10 @@ async function processClub(club, allItems, env, summaryCache) {
     const opp = comp.competitors.find((c) => String(c.team?.id) !== club.espnId);
     const kickoffThai = new Date(upEv.date).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" });
     const diffMin = (new Date(upEv.date).getTime() - nowMs) / 60000;
+    const ctx = await getMatchCtx(upEv.id, false);
 
     // 1a) ก่อนแข่ง 60 นาที
-    const preKey = kvKey(`pre_${upEv.id}`);
-    if (diffMin > 0 && diffMin <= 60 && !(await env.STATE_KV.get(preKey))) {
+    if (diffMin > 0 && diffMin <= 60 && !ctx.state.pre) {
       const sent = await sendDiscordEmbed(
         webhookUrl,
         club,
@@ -480,12 +615,14 @@ async function processClub(club, allItems, env, summaryCache) {
           kickoffThai
         })
       );
-      if (sent) await env.STATE_KV.put(preKey, "1", { expirationTtl: 86400 });
+      if (sent) {
+        ctx.state.pre = true;
+        ctx.dirty = true;
+      }
     }
 
     // 1b) รายชื่อ 11 ตัวจริง (แบบข้อความ)
-    const lineupKey = kvKey(`lineup_${upEv.id}`);
-    if (!(await env.STATE_KV.get(lineupKey))) {
+    if (!ctx.state.lineup) {
       const sum = await getEventSummaryCached(summaryCache, leagueSlug, upEv.id);
       const lineup = sum ? extractClubLineupFromSummary(sum, club.espnId) : null;
       if (lineup) {
@@ -501,7 +638,10 @@ async function processClub(club, allItems, env, summaryCache) {
             subs: lineup.subs
           })
         );
-        if (sent) await env.STATE_KV.put(lineupKey, "1", { expirationTtl: 86400 });
+        if (sent) {
+          ctx.state.lineup = true;
+          ctx.dirty = true;
+        }
       }
     }
   }
@@ -513,196 +653,200 @@ async function processClub(club, allItems, env, summaryCache) {
     return st === "in" || (st === "post" && ageHours >= 0 && ageHours <= 4);
   });
 
+  if (liveOrRecentItem) {
+    const { event: liveEv, leagueSlug, leagueName } = liveOrRecentItem;
+    const comp = liveEv.competitions[0];
+    const isPost = comp.status?.type?.state === "post";
+    const isMatchLive = comp.status?.type?.state === "in";
+    const ctx = await getMatchCtx(liveEv.id, isPost);
+
+    if (!ctx.state.legacySkipped) {
+      const home = comp.competitors.find((c) => c.homeAway === "home");
+      const away = comp.competitors.find((c) => c.homeAway === "away");
+      const homeName = home?.team?.shortDisplayName || "HOME";
+      const awayName = away?.team?.shortDisplayName || "AWAY";
+      const homeScore = home?.score ?? "0";
+      const awayScore = away?.score ?? "0";
+
+      // 2a) Kick-off
+      if (isMatchLive && !ctx.state.ko) {
+        const sent = await sendDiscordEmbed(
+          webhookUrl,
+          club,
+          buildKickoffEmbed(club, {
+            homeName,
+            awayName,
+            competition: leagueName,
+            stadium: comp.venue?.fullName || club.defaultStadium
+          })
+        );
+        if (sent) {
+          ctx.state.ko = true;
+          ctx.dirty = true;
+        }
+      }
+
+      const sum = await getEventSummaryCached(summaryCache, leagueSlug, liveEv.id);
+      if (sum) {
+        // 2b) ประตู (รวมจุดโทษ + OG), ใบเหลือง/ใบแดง และเปลี่ยนตัวผู้เล่น (เฉพาะระหว่างแข่งสด)
+        for (const ke of sum?.keyEvents || []) {
+          const cls = classifyKeyEvent(ke);
+          if (cls.kind === "ignore") continue;
+          if (cls.kind === "sub" && !isMatchLive) continue;
+
+          const evId = `${ke.id || ke.clock?.displayValue || ""}_${cls.kind}`;
+          if (ctx.state.sent[evId]) continue;
+
+          const player = ke.participants?.[0]?.athlete?.displayName || ke.shortText || "Player";
+          const team = resolveEventTeamName(ke, home, away);
+          const minute = ke.clock?.displayValue || "";
+
+          let sent = false;
+          if (cls.kind === "goal") {
+            const penaltyNote = cls.isPenalty ? "ยิงจุดโทษเข้าประตู! (Penalty)" : "";
+            sent = await sendDiscordEmbed(
+              webhookUrl,
+              club,
+              buildGoalEmbed(club, {
+                scorer: player,
+                team,
+                minute,
+                homeName,
+                homeScore,
+                awayName,
+                awayScore,
+                detail: ke.text || penaltyNote,
+                isOwnGoal: cls.isOwnGoal
+              })
+            );
+          } else if (cls.kind === "sub") {
+            const playerIn = ke.participants?.[0]?.athlete?.displayName || "";
+            const playerOut = ke.participants?.[1]?.athlete?.displayName || "";
+            sent = await sendDiscordEmbed(
+              webhookUrl,
+              club,
+              buildSubEmbed(club, {
+                playerIn,
+                playerOut,
+                team,
+                minute,
+                detail: ke.text
+              })
+            );
+          } else if (cls.kind === "red" || cls.kind === "yellow") {
+            sent = await sendDiscordEmbed(
+              webhookUrl,
+              club,
+              buildCardEmbed(club, {
+                cardType: cls.kind,
+                player,
+                team,
+                minute
+              })
+            );
+          }
+
+          if (sent) {
+            ctx.state.sent[evId] = 1;
+            ctx.dirty = true;
+          }
+        }
+
+        // 2c) พักครึ่ง (Half-Time)
+        const stTypeName = String(comp.status?.type?.name || "").toUpperCase();
+        const stShort = String(comp.status?.type?.shortDetail || "").toUpperCase();
+        const stDesc = String(comp.status?.type?.description || "").toLowerCase();
+        const isHalfTime =
+          stTypeName === "STATUS_HALFTIME" ||
+          stShort === "HT" ||
+          stDesc.includes("halftime") ||
+          stDesc.includes("half time");
+
+        if (isHalfTime && !ctx.state.ht) {
+          const goalLines = buildGoalLines(sum, home, away);
+          const sent = await sendDiscordEmbed(
+            webhookUrl,
+            club,
+            buildHalfTimeEmbed(club, {
+              homeName,
+              homeScore,
+              awayName,
+              awayScore,
+              competition: leagueName,
+              scorersText: goalLines.join("\n")
+            })
+          );
+          if (sent) {
+            ctx.state.ht = true;
+            ctx.dirty = true;
+          }
+        }
+
+        // 3) จบเกม (Full-Time + ผู้ทำประตู + MOTM คำนวณจากสถิติจริง)
+        if (isPost && !ctx.state.ft) {
+          const goalLines = buildGoalLines(sum, home, away);
+          const motm = computeClubMotmFromSummary(sum, club.espnId);
+          const sent = await sendDiscordEmbed(
+            webhookUrl,
+            club,
+            buildFullTimeEmbed(club, {
+              homeName,
+              homeScore,
+              awayName,
+              awayScore,
+              competition: leagueName,
+              scorersText: goalLines.join("\n"),
+              motmName: motm?.name || "",
+              motmRating: motm?.rating || "",
+              motmSummary: motm?.summary || ""
+            })
+          );
+          if (sent) {
+            ctx.state.ft = true;
+            ctx.dirty = true;
+          }
+        }
+      }
+    }
+  }
+
+  // บันทึกสถานะแมตช์ลง KV เพียง 1 ครั้งต่อแมตช์ที่อัปเดต (ลด subrequests จาก 40+ เหลือ 1)
+  for (const ctx of matchStates.values()) {
+    if (ctx.dirty) {
+      const toSave = {
+        pre: ctx.state.pre,
+        lineup: ctx.state.lineup,
+        ko: ctx.state.ko,
+        ht: ctx.state.ht,
+        ft: ctx.state.ft,
+        sent: ctx.state.sent
+      };
+      await env.STATE_KV.put(ctx.matchKey, JSON.stringify(toSave), { expirationTtl: 86400 });
+    }
+  }
+
   if (!liveOrRecentItem) {
     return { club: club.slug, status: "idle" };
   }
-
-  const { event: liveEv, leagueSlug, leagueName } = liveOrRecentItem;
-  const comp = liveEv.competitions[0];
-  const home = comp.competitors.find((c) => c.homeAway === "home");
-  const away = comp.competitors.find((c) => c.homeAway === "away");
-  const homeName = home?.team?.shortDisplayName || "HOME";
-  const awayName = away?.team?.shortDisplayName || "AWAY";
-  const homeScore = home?.score ?? "0";
-  const awayScore = away?.score ?? "0";
-
-  // 2a) Kick-off
-  if (comp.status?.type?.state === "in") {
-    const koKey = kvKey(`ko_${liveEv.id}`);
-    if (!(await env.STATE_KV.get(koKey))) {
-      const sent = await sendDiscordEmbed(
-        webhookUrl,
-        club,
-        buildKickoffEmbed(club, {
-          homeName,
-          awayName,
-          competition: leagueName,
-          stadium: comp.venue?.fullName || club.defaultStadium
-        })
-      );
-      if (sent) await env.STATE_KV.put(koKey, "1", { expirationTtl: 86400 });
-    }
-  }
-
-  const sum = await getEventSummaryCached(summaryCache, leagueSlug, liveEv.id);
-  if (!sum) {
-    return { club: club.slug, status: "summary_unavailable" };
-  }
-
-  // 2b) ประตู (OG แสดง (OG) ชัดเจน ไม่มีวงเล็บว่าง), ใบเหลือง/ใบแดง และเปลี่ยนตัวผู้เล่น (เฉพาะระหว่างแข่งสด)
-  const isMatchLive = comp.status?.type?.state === "in";
-  for (const ke of sum?.keyEvents || []) {
-    const t = (ke.type?.text || "").toLowerCase();
-    const isGoal = t.includes("goal");
-    const isYellow = t.includes("yellow");
-    const isRed = t.includes("red");
-    const isSub = t.includes("substitution") || String(ke.type?.type || "").toLowerCase() === "substitution";
-    if (!isGoal && !isYellow && !isRed && !(isSub && isMatchLive)) continue;
-
-    const evKey = kvKey(`ev_${liveEv.id}_${ke.id || ke.clock?.displayValue}_${t}`);
-    if (await env.STATE_KV.get(evKey)) continue;
-
-    const player = ke.participants?.[0]?.athlete?.displayName || ke.shortText || "Player";
-    const team = resolveEventTeamName(ke, home, away);
-    const minute = ke.clock?.displayValue || "";
-    const isOwnGoal = t.includes("own goal") || /own goal/i.test(ke.text || "");
-
-    let sent = false;
-    if (isGoal) {
-      sent = await sendDiscordEmbed(
-        webhookUrl,
-        club,
-        buildGoalEmbed(club, {
-          scorer: player,
-          team,
-          minute,
-          homeName,
-          homeScore,
-          awayName,
-          awayScore,
-          detail: ke.text,
-          isOwnGoal
-        })
-      );
-    } else if (isSub) {
-      const playerIn = ke.participants?.[0]?.athlete?.displayName || "";
-      const playerOut = ke.participants?.[1]?.athlete?.displayName || "";
-      sent = await sendDiscordEmbed(
-        webhookUrl,
-        club,
-        buildSubEmbed(club, {
-          playerIn,
-          playerOut,
-          team,
-          minute,
-          detail: ke.text
-        })
-      );
-    } else {
-      sent = await sendDiscordEmbed(
-        webhookUrl,
-        club,
-        buildCardEmbed(club, {
-          cardType: isRed ? "red" : "yellow",
-          player,
-          team,
-          minute
-        })
-      );
-    }
-    if (sent) await env.STATE_KV.put(evKey, "1", { expirationTtl: 86400 });
-  }
-
-  // 2c) พักครึ่ง (Half-Time)
-  const stTypeName = String(comp.status?.type?.name || "").toUpperCase();
-  const stShort = String(comp.status?.type?.shortDetail || "").toUpperCase();
-  const stDesc = String(comp.status?.type?.description || "").toLowerCase();
-  const isHalfTime =
-    stTypeName === "STATUS_HALFTIME" ||
-    stShort === "HT" ||
-    stDesc.includes("halftime") ||
-    stDesc.includes("half time");
-
-  if (isHalfTime) {
-    const htKey = kvKey(`ht_${liveEv.id}`);
-    if (!(await env.STATE_KV.get(htKey))) {
-      const goalLines = (sum?.keyEvents || [])
-        .filter((ke) => (ke.type?.text || "").toLowerCase().includes("goal"))
-        .map((ke) => {
-          const p = ke.participants?.[0]?.athlete?.displayName || ke.shortText || "Player";
-          const tName = resolveEventTeamName(ke, home, away);
-          const isOG = (ke.type?.text || "").toLowerCase().includes("own goal") || /own goal/i.test(ke.text || "");
-          const tag = formatScorerTag(tName, isOG);
-          const m = ke.clock?.displayValue || "";
-          return `• ${m} **${p}**${tag}`;
-        });
-      const sent = await sendDiscordEmbed(
-        webhookUrl,
-        club,
-        buildHalfTimeEmbed(club, {
-          homeName,
-          homeScore,
-          awayName,
-          awayScore,
-          competition: leagueName,
-          scorersText: goalLines.join("\n")
-        })
-      );
-      if (sent) await env.STATE_KV.put(htKey, "1", { expirationTtl: 86400 });
-    }
-  }
-
-  // 3) จบเกม (Full-Time + ผู้ทำประตู + MOTM คำนวณจากสถิติจริง)
-  if (comp.status?.type?.state === "post") {
-    const ftKey = kvKey(`ft_${liveEv.id}`);
-    if (!(await env.STATE_KV.get(ftKey))) {
-      const goalLines = (sum?.keyEvents || [])
-        .filter((ke) => (ke.type?.text || "").toLowerCase().includes("goal"))
-        .map((ke) => {
-          const p = ke.participants?.[0]?.athlete?.displayName || ke.shortText || "Player";
-          const tName = resolveEventTeamName(ke, home, away);
-          const isOG = (ke.type?.text || "").toLowerCase().includes("own goal") || /own goal/i.test(ke.text || "");
-          const tag = formatScorerTag(tName, isOG);
-          const m = ke.clock?.displayValue || "";
-          return `• ${m} **${p}**${tag}`;
-        });
-      const motm = computeClubMotmFromSummary(sum, club.espnId);
-      const sent = await sendDiscordEmbed(
-        webhookUrl,
-        club,
-        buildFullTimeEmbed(club, {
-          homeName,
-          homeScore,
-          awayName,
-          awayScore,
-          competition: leagueName,
-          scorersText: goalLines.join("\n"),
-          motmName: motm?.name || "",
-          motmRating: motm?.rating || "",
-          motmSummary: motm?.summary || ""
-        })
-      );
-      if (sent) await env.STATE_KV.put(ftKey, "1", { expirationTtl: 86400 });
-    }
-  }
-
-  return { club: club.slug, status: comp.status?.type?.state || "checked", eventId: liveEv.id };
+  const st = liveOrRecentItem.event.competitions?.[0]?.status?.type?.state || "checked";
+  return { club: club.slug, status: st, eventId: liveOrRecentItem.event.id };
 }
 
 async function runAllClubsCheck(env) {
   const allItems = await fetchCentralScoreboards();
   const summaryCache = new Map();
-  const results = [];
 
-  for (const club of CLUBS) {
-    const r = await processClub(club, allItems, env, summaryCache);
-    results.push(r);
-  }
+  // รันทั้ง 6 สโมสรแบบขนาน ลดเวลาหน่วงรวมให้เหลือไม่ถึง 1 วินาที
+  const results = await Promise.all(
+    CLUBS.map((club) => processClub(club, allItems, env, summaryCache))
+  );
 
+  const hasLiveMatch = results.some((r) => r.status === "in");
   return {
     ok: true,
     checkedAt: new Date().toISOString(),
     totalScoreboardEvents: allItems.length,
+    hasLiveMatch,
     clubs: results
   };
 }
@@ -980,7 +1124,16 @@ async function handlePacksApi(request, env, url) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(runAllClubsCheck(env));
+    ctx.waitUntil(
+      (async () => {
+        const firstPass = await runAllClubsCheck(env);
+        if (firstPass?.hasLiveMatch) {
+          // ช่วงแข่งสดเช็กซ้ำรอบที่ 2 ที่วินาทีที่ 25 ทำให้แจ้งเตือนไวขึ้น 2 เท่า (~ทุก 25-30 วิ)
+          await new Promise((resolve) => setTimeout(resolve, 25000));
+          await runAllClubsCheck(env);
+        }
+      })()
+    );
   },
 
   async fetch(request, env, ctx) {

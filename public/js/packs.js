@@ -1354,14 +1354,18 @@
     const card = CARD_POOL.find((c) => c.id === cardId);
     if (!card) return;
     const count = state.collection[card.id] || 0;
-    if (count <= 0) return;
+    const adminMode = isAdminSession();
+    if (count <= 0 && !adminMode) return;
     currentInspectCardId = card.id;
     document.getElementById("inspect-card-mount").innerHTML = buildHexCardHTML(card, { ownedCount: count });
+    const countNote = count > 0 ? `สะสมแล้ว x${count}` : "โหมดแอดมิน • ยังไม่ได้สุ่ม";
     document.getElementById("inspect-meta").textContent = card.fullArt
-      ? "SPECIAL EDITION • คอลเลกชันพิเศษ"
-      : `${card.name} • ${card.club} • OVR ${card.ovr} (สะสมแล้ว x${count})`;
+      ? count > 0
+        ? "SPECIAL EDITION • คอลเลกชันพิเศษ"
+        : "SPECIAL EDITION • คอลเลกชันพิเศษ (โหมดแอดมิน • ยังไม่ได้สุ่ม)"
+      : `${card.name} • ${card.club} • OVR ${card.ovr} (${countNote})`;
     const removeBtn = document.getElementById("btn-admin-remove-card");
-    if (removeBtn) removeBtn.classList.toggle("hidden", !isAdminSession());
+    if (removeBtn) removeBtn.classList.toggle("hidden", !(adminMode && count > 0));
     document.getElementById("inspect-modal").classList.remove("hidden");
   }
 
@@ -1402,12 +1406,14 @@
       return;
     }
 
+    const adminMode = isAdminSession();
     grid.innerHTML = filtered
       .map((card) => {
         const count = state.collection[card.id] || 0;
         return buildHexCardHTML(card, {
           ownedCount: count,
-          locked: count === 0,
+          locked: !adminMode && count === 0,
+          extraClass: adminMode && count === 0 ? "is-admin-preview" : "",
           allowInspect: true,
         });
       })
