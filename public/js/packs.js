@@ -1208,6 +1208,7 @@
         LIGUE_1: "LIGUE 1 CLUB",
         BUNDESLIGA: "BUNDESLIGA CLUB",
         SERIE_A: "SERIE A CLUB",
+        REST_OF_WORLD: "WORLD CLUB",
       };
       clubKicker.textContent = LEAGUE_KICKERS[card.league] || "PREMIER LEAGUE CLUB";
       clubEmblem.innerHTML = `<img src="${clubLogoUrl(card)}" alt="${card.club}" />`;

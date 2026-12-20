@@ -9,12 +9,13 @@
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
 - **เพิ่มการ์ดนักเตะใหม่รวม 151 คนเข้าสู่ระบบสุ่มการ์ด (`public/js/extra-cards.js`, `public/packs.html`, `public/js/packs.js`):**
-  - แยกข้อมูลการ์ดใหม่ 151 คนไว้ใน `public/js/extra-cards.js` (รวมเข้า `CARD_POOL` ใน `public/js/packs.js` เป็น **340 ใบ** โดยไม่แก้หน้าสโมสร Big Six และไม่รีเซ็ตข้อมูลผู้เล่นเดิม `pl_hub_packs_predictor_2627_v4`):
-    - **Premier League (14 ทีมนอก Big Six):** 70 คน (Newcastle, Aston Villa, Brighton, West Ham, Crystal Palace, Fulham, Brentford, Bournemouth, Nottingham Forest, Everton, Wolves, Leeds, Sunderland, Ipswich)
-    - **La Liga (8 สโมสรชั้นนำ):** 30 คน (Real Madrid, Barcelona, Atlético Madrid, Athletic Club, Villarreal, Real Sociedad, Real Betis, Valencia)
-    - **Ligue 1 (6 สโมสรชั้นนำ):** 17 คน (PSG, Marseille, Monaco, Lyon, Lille, Nice)
-    - **Bundesliga (6 สโมสรชั้นนำ):** 17 คน (Bayern Munich, Borussia Dortmund, Bayer Leverkusen, RB Leipzig, VfB Stuttgart, Eintracht Frankfurt)
-    - **Serie A (6 สโมสรชั้นนำ):** 17 คน (Inter Milan, AC Milan, Juventus, Napoli, Atalanta, AS Roma)
+  - แยกข้อมูลการ์ดใหม่ 151 คนไว้ใน `public/js/extra-cards.js` (ซิงค์สโมสรล่าสุด 2026/27 จาก FotMob Live API ครบ 100%, รวมเข้า `CARD_POOL` ใน `public/js/packs.js` เป็น **340 ใบ** โดยไม่แก้หน้าสโมสร Big Six และไม่รีเซ็ตข้อมูลผู้เล่นเดิม `pl_hub_packs_predictor_2627_v4`):
+    - **Premier League (ทีมนอก Big Six):** 64 คน
+    - **La Liga:** 30 คน
+    - **Ligue 1:** 13 คน
+    - **Bundesliga:** 15 คน
+    - **Serie A:** 19 คน
+    - **ลีกอื่นๆ ทั่วโลก (Rest of World):** 10 คน (นักเตะชื่อดังที่ย้ายไปลีกซาอุฯ, ตุรกี, กรีซ, บราซิล, MLS, 2. Bundesliga)
   - แบ่งเกรดสมดุล (รวมทั้งหมดในเกมเป็น **340 ใบ**: Special Edition 5 + Phantom Icon 3 + World Star 8 + Gold 21 + Platinum 114 + Silver 121 + Bronze 68)
   - โลโก้สโมสรจาก ESPN CDN (`https://a.espncdn.com/i/teamlogos/soccer/500/{espnTeamId}.png`) และรูปนักเตะจริงจาก FotMob CDN (`playerimages/{imgId}.png`) ตรวจสอบ HTTP 200 ครบ 151/151 รูป + โลโก้ 40/40 พร้อม fallback โลโก้สโมสรหากโหลดไม่สำเร็จ และแสดง Kicker แยกลีก (`LA LIGA CLUB`, `LIGUE 1 CLUB`, `BUNDESLIGA CLUB`, `SERIE A CLUB`) ใน Walkout
   - เพิ่มตัวเลือกกรองลีก (`Premier League (อื่นๆ) (70)`, `La Liga (30)`, `Ligue 1 (17)`, `Bundesliga (17)`, `Serie A (17)`) ใน `#club-filter-select` สมุดสะสม และอัปเดตตัวนับรวมเป็น 340 ใบอัตโนมัติ
