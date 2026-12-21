@@ -8,6 +8,11 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มเกม "ทายนักเตะจากเงา" (WHO'S THAT CARD?) ในหน้า `public/packs.html` (`public/js/guess-player.js`, `public/js/packs.js`, `public/css/packs.css`):**
+  - ใช้ฐานข้อมูลนักเตะฟุตบอลจริงทั้ง 335 คน (ไม่รวม Special Edition) เชื่อมผ่าน `window.PLHubPacks` bridge
+  - ช่องพิมพ์ชื่อพร้อม **Autocomplete** (รองรับค้นหาแบบตัด accent/diacritics และปุ่มลูกศรขึ้น-ลง + Enter), โอกาสทาย 5 ครั้ง, และระบบ **ขอคำใบ้ 5 ขั้น** (`1. ลีก` → `2. สัญชาติ` → `3. ตำแหน่ง & OVR` → `4. สโมสร` → `5. คลายเงาเป็นภาพเบลอ`) พร้อมแอนิเมชันเฉลยการ์ดหกเหลี่ยมเต็มใบ
+  - **รอบประจำวันรับซองฟรี** (นักเตะประจำวันเหมือนกันทุกคนตามวันที่ไทย): ไม่ใช้คำใบ้รับ **Gold Pack +1**, ใช้ 1–2 คำใบ้รับ **Platinum Pack +1**, ใช้ 3+ คำใบ้รับ **Silver Pack +1** ซิงค์สถานะและ Streak/สถิติสูงสุดผ่าน Cloud KV อัตโนมัติ (Admin รีเซ็ตสิทธิ์ประจำวันได้จากแผงทดสอบ) และเล่นต่อโหมด **Endless Streak** ได้ไม่จำกัด
+- **แก้ขอบแถบสลับสโมสรด้านบนโดนตัดเวลา hover (`public/css/club-switcher.css`):** เพิ่ม `height: 100%`, `box-sizing: border-box` และ padding บน-ล่างใน `.pl-global-inner` มีผลทุกหน้า
 - **เพิ่มบัญชีผู้ดูแลระบบ (`ADMIN`, Slot 0) พร้อมแผงเครื่องมือทดสอบ (`discord-notifier/worker.js`, `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`):**
   - รองรับฟิลด์ `isAdmin` ใน Cloudflare Worker (`/api/packs/login`, `/api/packs/state`) และเก็บรหัสผ่านแบบ SHA-256 hash ใน `STATE_KV` (ไม่เก็บรหัสจริงในโค้ด/Git)
   - บัญชี `ADMIN` แสดงป้าย `🛡️ ADMIN`, เปิด `🕳️ กล่องปริศนา ???` ได้ และมีแผง **🛡️ เครื่องมือทดสอบระบบ (ADMIN ONLY)** ใน Modal บัญชีคลาวด์ (ซ่อนจากผู้เยี่ยมชมและ VIP #01–#10): `+10 ซองทุกแบบ`, `รีเซ็ตสิทธิ์รับฟรีวันนี้`, `ปลดล็อกครบ 340 ใบ` และ `รีเซ็ตข้อมูลทดสอบ` (มีผลเฉพาะบัญชี Admin เท่านั้น)
@@ -53,7 +58,7 @@
 - `public/css/club-switcher.css` — แถบสลับสโมสรด้านบนสุด (ใช้ร่วมกันทุกหน้า)
 - `public/js/hub.js` — ดึงข้อมูล ESPN Standings / Scoreboard / Big Six Form + จัดการคลิกการ์ดแมตช์
 - `public/match.html`, `public/css/match.css`, `public/js/match.js` — หน้า Matchday Center รายคู่ (ครบ 20 ทีม)
-- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/js/extra-cards.js`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (340 ใบ: SPECIAL EDITION 5 ใบภาพเต็มใบไร้สแตด + PHANTOM ICON 3 + WORLD STAR 8 รวม Haaland 96 + Big Six 173 ซิงค์ตรงจาก `data.js` ทั้ง 6 สโมสร + Premier League อื่นๆ 70 + La Liga 30 + Ligue 1 17 + Bundesliga 17 + Serie A 17 จาก `extra-cards.js`, ปุ่มเล็ก `⚖️ แพ็คพิเศษ` สุ่มไม่ซ้ำจนครบ 5 ใบ, ปุ่ม `🕳️ กล่องปริศนา ???` เฉพาะ VIP #01/#02, แพ็คฟรีประจำวัน 3 Daily + 2 Silver + 1 Platinum + 1 Gold, สมุดสะสม localStorage + Cloud Sync 10 รหัส VIP) & ทายผลพรีเมียร์ลีกจาก ESPN API
+- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/js/extra-cards.js`, `public/js/guess-player.js`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (340 ใบ), เกมทายนักเตะจากเงา (WHO'S THAT CARD? พร้อม Autocomplete & รางวัลซองฟรีประจำวัน), สมุดสะสม localStorage + Cloud Sync (VIP 10 รหัส + ADMIN) & ทายผลพรีเมียร์ลีกจาก ESPN API
 - `public/{mancity,chelsea,liverpool,arsenal,manutd,spurs}/` — หน้าฮับเฉพาะของแต่ละสโมสร Big Six
 - `discord-notifier/worker.js`, `discord-notifier/wrangler.toml` — Worker แจ้งเตือน Discord
 

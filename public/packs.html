@@ -74,6 +74,7 @@
         <a href="index.html" class="nav-link">หน้าแรก Hub</a>
         <a href="#packs-vault" class="nav-link active">ตู้สุ่มการ์ด</a>
         <a href="#predictor-section" class="nav-link">ทายผลบอล</a>
+        <a href="#guess-section" class="nav-link">ทายนักเตะ</a>
         <a href="#collection-section" class="nav-link">สมุดสะสม</a>
       </nav>
 
@@ -337,7 +338,113 @@
       </div>
     </section>
 
-    <!-- Section 3: สมุดสะสมการ์ด (Card Collection Binder) -->
+    <!-- Section 3: ทายนักเตะจากเงา (WHO'S THAT CARD?) -->
+    <section class="section-block" id="guess-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">WHO'S THAT CARD? • SHADOW CHALLENGE</span>
+            <h2 class="section-title">ทายนักเตะจากเงา</h2>
+            <p class="section-desc">
+              ทายชื่อนักเตะจากเงาการ์ดทั้ง 335 คน • ทายถูกรอบประจำวันรับซองฟรีทันที (ไม่ใช้คำใบ้รับ Gold Pack!)
+            </p>
+          </div>
+          <div class="guess-stats-strip">
+            <div class="guess-stat-chip">
+              <span class="guess-stat-label">🔥 Streak</span>
+              <strong id="guess-stat-streak">0</strong>
+            </div>
+            <div class="guess-stat-chip">
+              <span class="guess-stat-label">🏆 สูงสุด</span>
+              <strong id="guess-stat-best">0</strong>
+            </div>
+            <div class="guess-stat-chip">
+              <span class="guess-stat-label">✅ ทายถูก</span>
+              <strong id="guess-stat-total">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="guess-arena">
+          <!-- ซ้าย: การ์ดเงา / เฉลย Walkout -->
+          <div class="guess-stage-col">
+            <div class="guess-mode-bar">
+              <span class="guess-mode-badge is-daily" id="guess-mode-badge">🎁 รอบประจำวัน • รับซองฟรี</span>
+              <div class="guess-lives" id="guess-lives" aria-label="โอกาสที่เหลือ"></div>
+            </div>
+
+            <div class="guess-card-frame" id="guess-card-stage">
+              <!-- แสดงการ์ดเงาหรือการ์ดเฉลยผ่าน JS -->
+            </div>
+
+            <div class="guess-reward-preview" id="guess-reward-preview">
+              <span class="guess-reward-pill is-gold">0 คำใบ้ = Gold Pack</span>
+              <span class="guess-reward-pill is-platinum">1–2 คำใบ้ = Platinum Pack</span>
+              <span class="guess-reward-pill is-silver">3+ คำใบ้ = Silver Pack</span>
+            </div>
+          </div>
+
+          <!-- ขวา: คำใบ้ทีละขั้น + ช่องพิมพ์ Autocomplete -->
+          <div class="guess-control-col">
+            <div class="guess-hints-header">
+              <span class="guess-hints-title">เบาะแสที่ปลดล็อก (<span id="guess-hint-count">0</span> / 5)</span>
+              <button type="button" class="guess-hint-btn" id="btn-guess-hint">💡 ขอคำใบ้เพิ่ม</button>
+            </div>
+
+            <div class="guess-hints-grid" id="guess-hints-grid">
+              <div class="guess-hint-slot is-locked" data-hint-step="1">
+                <span class="hint-step-label">1. ลีก</span>
+                <strong class="hint-step-val">ล็อกอยู่</strong>
+              </div>
+              <div class="guess-hint-slot is-locked" data-hint-step="2">
+                <span class="hint-step-label">2. สัญชาติ</span>
+                <strong class="hint-step-val">ล็อกอยู่</strong>
+              </div>
+              <div class="guess-hint-slot is-locked" data-hint-step="3">
+                <span class="hint-step-label">3. ตำแหน่ง &amp; OVR</span>
+                <strong class="hint-step-val">ล็อกอยู่</strong>
+              </div>
+              <div class="guess-hint-slot is-locked" data-hint-step="4">
+                <span class="hint-step-label">4. สโมสร</span>
+                <strong class="hint-step-val">ล็อกอยู่</strong>
+              </div>
+              <div class="guess-hint-slot is-locked" data-hint-step="5">
+                <span class="hint-step-label">5. คลายเงา</span>
+                <strong class="hint-step-val">ล็อกอยู่</strong>
+              </div>
+            </div>
+
+            <!-- ฟอร์มพิมพ์ทาย + Autocomplete -->
+            <form class="guess-input-form" id="guess-form" autocomplete="off">
+              <div class="guess-input-wrap">
+                <input
+                  type="text"
+                  id="guess-player-input"
+                  class="guess-player-input"
+                  placeholder="พิมพ์ชื่อนักเตะ เช่น Haaland, Saka, Yamal, Henry..."
+                  spellcheck="false"
+                  autocomplete="off"
+                />
+                <div class="guess-autocomplete hidden" id="guess-autocomplete" role="listbox"></div>
+              </div>
+              <button type="submit" class="guess-submit-btn" id="btn-guess-submit">ส่งคำตอบ</button>
+            </form>
+
+            <!-- ฟีดแบ็ก / รายการที่ทายผิด -->
+            <div class="guess-feedback hidden" id="guess-feedback"></div>
+            <div class="guess-wrong-list hidden" id="guess-wrong-list"></div>
+
+            <!-- ปุ่มควบคุมท้ายกล่อง -->
+            <div class="guess-footer-actions">
+              <button type="button" class="guess-secondary-btn" id="btn-guess-giveup">🏳️ ยอมแพ้ &amp; เฉลย</button>
+              <button type="button" class="guess-next-btn hidden" id="btn-guess-next">▶ เล่นข้อถัดไป (โหมดไม่จำกัด)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: สมุดสะสมการ์ด (Card Collection Binder) -->
     <section class="section-block" id="collection-section">
       <div class="container">
         <div class="section-header">
@@ -606,5 +713,6 @@
   <script src="spurs/js/data.js"></script>
   <script src="js/extra-cards.js"></script>
   <script src="js/packs.js"></script>
+  <script src="js/guess-player.js"></script>
 </body>
 </html>

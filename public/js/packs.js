@@ -363,6 +363,14 @@
       collection: {},
       predictions: {},
       cityWinClaimed: {},
+      guess: {
+        dailyDate: "",
+        dailyWon: false,
+        dailyReward: "",
+        streak: 0,
+        bestStreak: 0,
+        totalSolved: 0,
+      },
     };
   }
 
@@ -414,6 +422,10 @@
       collection: cleanedCollection,
       predictions: { ...(parsed.predictions || {}) },
       cityWinClaimed: { ...(parsed.cityWinClaimed || {}) },
+      guess: {
+        ...base.guess,
+        ...(parsed.guess && typeof parsed.guess === "object" ? parsed.guess : {}),
+      },
     };
   }
 
@@ -628,6 +640,7 @@
         renderCollection();
         evaluateFinishedPredictions();
         renderPredictorMatches();
+        window.dispatchEvent(new CustomEvent("plhub:state-changed"));
       }
     } catch {
       // keep cached cloud state when offline
@@ -692,6 +705,7 @@
       renderCollection();
       evaluateFinishedPredictions();
       renderPredictorMatches();
+      window.dispatchEvent(new CustomEvent("plhub:state-changed"));
       closeAccountModal();
 
       showToast(
@@ -760,6 +774,7 @@
     renderPackInventory();
     renderCollection();
     renderPredictorMatches();
+    window.dispatchEvent(new CustomEvent("plhub:state-changed"));
     closeAccountModal();
     showToast("ออกจากระบบแล้ว กลับสู่โหมดผู้เยี่ยมชม (ข้อมูลคลาวด์ยังอยู่ครบ 100%)");
   }
@@ -1962,9 +1977,15 @@
       adminResetDailyBtn.addEventListener("click", () => {
         if (!isAdminSession()) return;
         state.dailyClaimedDate = "";
+        if (state.guess) {
+          state.guess.dailyDate = "";
+          state.guess.dailyWon = false;
+          state.guess.dailyReward = "";
+        }
         saveState();
         renderPackInventory();
-        showToast("🛡️ [ADMIN] รีเซ็ตสิทธิ์รับแพ็คฟรีวันนี้แล้ว สามารถกดทดสอบใหม่ได้ทันที");
+        window.dispatchEvent(new CustomEvent("plhub:state-changed"));
+        showToast("🛡️ [ADMIN] รีเซ็ตสิทธิ์รับแพ็คฟรี & ทายนักเตะประจำวันแล้ว!");
       });
     }
 
@@ -1993,11 +2014,20 @@
           collection: {},
           predictions: {},
           cityWinClaimed: {},
+          guess: {
+            dailyDate: "",
+            dailyWon: false,
+            dailyReward: "",
+            streak: 0,
+            bestStreak: 0,
+            totalSolved: 0,
+          },
         };
         saveState();
         renderPackInventory();
         renderCollection();
         renderPredictorMatches();
+        window.dispatchEvent(new CustomEvent("plhub:state-changed"));
         showToast("🛡️ [ADMIN] รีเซ็ตข้อมูลทดสอบทั้งหมดเรียบร้อย (ซอง ∞ ไม่จำกัด)");
       });
     }
@@ -2024,6 +2054,41 @@
       showToast("🎉 ยินดีต้อนรับสมาชิกใหม่! รับฟรี 1 Gold Pack ทันที + อย่าลืมกดรับแพ็คฟรีประจำวัน 7 ใบ!");
     }
   }
+
+  // Public bridge สำหรับโมดูลเสริมในหน้า packs.html (เช่น เกมทายนักเตะจากเงา)
+  window.PLHubPacks = {
+    getCardPool: () => CARD_POOL,
+    buildHexCardHTML: (card, opts) => buildHexCardHTML(card, opts),
+    clubLogoUrl: (card) => clubLogoUrl(card),
+    flagUrl: (iso, size) => flagUrl(iso, size),
+    playerImgUrl: (card) => playerImgUrl(card),
+    getPosThai: (pos) => POS_THAI[pos] || pos,
+    getThaiDateKey: () => getThaiDateKey(),
+    isAdmin: () => isAdminSession(),
+    showToast: (msg) => showToast(msg),
+    getGuessState: () => ({
+      dailyDate: "",
+      dailyWon: false,
+      dailyReward: "",
+      streak: 0,
+      bestStreak: 0,
+      totalSolved: 0,
+      ...(state.guess || {}),
+    }),
+    updateGuessState: (patch) => {
+      state.guess = {
+        ...window.PLHubPacks.getGuessState(),
+        ...(patch || {}),
+      };
+      saveState();
+    },
+    grantPack: (packType, qty = 1) => {
+      if (!state.packs || typeof state.packs[packType] !== "number") return;
+      state.packs[packType] += qty;
+      saveState();
+      renderPackInventory();
+    },
+  };
 
   document.addEventListener("DOMContentLoaded", init);
 })();
