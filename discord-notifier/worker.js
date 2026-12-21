@@ -16,6 +16,8 @@ const YELLOW_HEX = 0xf59e0b;
 const RED_HEX = 0xef4444;
 const SUB_HEX = 0x10b981;
 const VAR_HEX = 0xf97316;
+const SMART_CLEAN_DELAY_MS = 24 * 60 * 60 * 1000; // ลบข้อความระหว่างแข่งหลังจบเกม 24 ชม. (เหลือไว้เฉพาะสรุปผล FT)
+const SMART_CLEAN_MAX_DELETES_PER_RUN = 15; // จำกัดลบไม่เกิน 15 ข้อความต่อรอบ Cron (ปลอดภัยจาก limit 50 subrequests)
 
 const LEAGUES = [
   { slug: "eng.1", fallbackName: "Premier League" },
@@ -587,7 +589,8 @@ async function loadClubMatchState(env, clubSlug, eventId, isPostMatch) {
           ht: Boolean(parsed.ht),
           ft: Boolean(parsed.ft),
           sent: parsed.sent && typeof parsed.sent === "object" ? parsed.sent : {},
-          goalMsgs: parsed.goalMsgs && typeof parsed.goalMsgs === "object" ? parsed.goalMsgs : {}
+          goalMsgs: parsed.goalMsgs && typeof parsed.goalMsgs === "object" ? parsed.goalMsgs : {},
+          cleanMsgs: Array.isArray(parsed.cleanMsgs) ? parsed.cleanMsgs : []
         }
       };
     } catch {
@@ -601,14 +604,14 @@ async function loadClubMatchState(env, clubSlug, eventId, isPostMatch) {
     if (legacyFt) {
       return {
         matchKey,
-        state: { pre: true, lineup: true, ko: true, ht: true, ft: true, sent: {}, goalMsgs: {}, legacySkipped: true }
+        state: { pre: true, lineup: true, ko: true, ht: true, ft: true, sent: {}, goalMsgs: {}, cleanMsgs: [], legacySkipped: true }
       };
     }
   }
 
   return {
     matchKey,
-    state: { pre: false, lineup: false, ko: false, ht: false, ft: false, sent: {}, goalMsgs: {} }
+    state: { pre: false, lineup: false, ko: false, ht: false, ft: false, sent: {}, goalMsgs: {}, cleanMsgs: [] }
   };
 }
 
@@ -672,7 +675,7 @@ async function processClub(club, allItems, env, summaryCache) {
 
     // 1a) ก่อนแข่ง 60 นาที
     if (diffMin > 0 && diffMin <= 60 && !ctx.state.pre) {
-      const sent = await sendDiscordEmbed(
+      const resPre = await sendDiscordEmbedWithId(
         webhookUrl,
         club,
         buildPreMatchEmbed(club, {
@@ -682,8 +685,9 @@ async function processClub(club, allItems, env, summaryCache) {
           kickoffThai
         })
       );
-      if (sent) {
+      if (resPre.ok) {
         ctx.state.pre = true;
+        if (resPre.messageId) ctx.state.cleanMsgs.push(resPre.messageId);
         ctx.dirty = true;
       }
     }
@@ -693,7 +697,7 @@ async function processClub(club, allItems, env, summaryCache) {
       const sum = await getEventSummaryCached(summaryCache, leagueSlug, upEv.id);
       const lineup = sum ? extractClubLineupFromSummary(sum, club.espnId) : null;
       if (lineup) {
-        const sent = await sendDiscordEmbed(
+        const resLineup = await sendDiscordEmbedWithId(
           webhookUrl,
           club,
           buildLineupEmbed(club, {
@@ -705,8 +709,9 @@ async function processClub(club, allItems, env, summaryCache) {
             subs: lineup.subs
           })
         );
-        if (sent) {
+        if (resLineup.ok) {
           ctx.state.lineup = true;
+          if (resLineup.messageId) ctx.state.cleanMsgs.push(resLineup.messageId);
           ctx.dirty = true;
         }
       }
@@ -737,7 +742,7 @@ async function processClub(club, allItems, env, summaryCache) {
 
       // 2a) Kick-off
       if (isMatchLive && !ctx.state.ko) {
-        const sent = await sendDiscordEmbed(
+        const resKo = await sendDiscordEmbedWithId(
           webhookUrl,
           club,
           buildKickoffEmbed(club, {
@@ -747,8 +752,9 @@ async function processClub(club, allItems, env, summaryCache) {
             stadium: comp.venue?.fullName || club.defaultStadium
           })
         );
-        if (sent) {
+        if (resKo.ok) {
           ctx.state.ko = true;
+          if (resKo.messageId) ctx.state.cleanMsgs.push(resKo.messageId);
           ctx.dirty = true;
         }
       }
@@ -795,10 +801,11 @@ async function processClub(club, allItems, env, summaryCache) {
           // 1) ลบข้อความ GOAL เดิมออกจากห้อง Discord
           if (info.msgId) {
             await deleteDiscordMessage(webhookUrl, info.msgId);
+            ctx.state.cleanMsgs = ctx.state.cleanMsgs.filter((id) => id !== info.msgId);
           }
 
           // 2) ส่งข้อความใหม่แจ้งว่าเข้าแต่ล้ำหน้า / ถูกยกเลิกประตู พร้อมสกอร์ล่าสุดที่ปรับกลับแล้ว
-          const sentVar = await sendDiscordEmbed(
+          const resVar = await sendDiscordEmbedWithId(
             webhookUrl,
             club,
             buildDisallowedGoalEmbed(club, {
@@ -814,8 +821,9 @@ async function processClub(club, allItems, env, summaryCache) {
             })
           );
 
-          if (sentVar) {
+          if (resVar.ok) {
             ctx.state.sent[varFlagKey] = 1;
+            if (resVar.messageId) ctx.state.cleanMsgs.push(resVar.messageId);
             delete ctx.state.goalMsgs[evId];
             ctx.dirty = true;
           }
@@ -854,6 +862,7 @@ async function processClub(club, allItems, env, summaryCache) {
             );
             sent = resGoal.ok;
             if (sent) {
+              if (resGoal.messageId) ctx.state.cleanMsgs.push(resGoal.messageId);
               ctx.state.goalMsgs[evId] = {
                 msgId: resGoal.messageId || "",
                 keId: String(ke.id || ""),
@@ -866,7 +875,7 @@ async function processClub(club, allItems, env, summaryCache) {
           } else if (cls.kind === "sub") {
             const playerIn = ke.participants?.[0]?.athlete?.displayName || "";
             const playerOut = ke.participants?.[1]?.athlete?.displayName || "";
-            sent = await sendDiscordEmbed(
+            const resSub = await sendDiscordEmbedWithId(
               webhookUrl,
               club,
               buildSubEmbed(club, {
@@ -877,8 +886,10 @@ async function processClub(club, allItems, env, summaryCache) {
                 detail: ke.text
               })
             );
+            sent = resSub.ok;
+            if (sent && resSub.messageId) ctx.state.cleanMsgs.push(resSub.messageId);
           } else if (cls.kind === "red" || cls.kind === "yellow") {
-            sent = await sendDiscordEmbed(
+            const resCard = await sendDiscordEmbedWithId(
               webhookUrl,
               club,
               buildCardEmbed(club, {
@@ -888,6 +899,8 @@ async function processClub(club, allItems, env, summaryCache) {
                 minute
               })
             );
+            sent = resCard.ok;
+            if (sent && resCard.messageId) ctx.state.cleanMsgs.push(resCard.messageId);
           }
 
           if (sent) {
@@ -908,7 +921,7 @@ async function processClub(club, allItems, env, summaryCache) {
 
         if (isHalfTime && !ctx.state.ht) {
           const goalLines = buildGoalLines(sum, home, away);
-          const sent = await sendDiscordEmbed(
+          const resHt = await sendDiscordEmbedWithId(
             webhookUrl,
             club,
             buildHalfTimeEmbed(club, {
@@ -920,13 +933,14 @@ async function processClub(club, allItems, env, summaryCache) {
               scorersText: goalLines.join("\n")
             })
           );
-          if (sent) {
+          if (resHt.ok) {
             ctx.state.ht = true;
+            if (resHt.messageId) ctx.state.cleanMsgs.push(resHt.messageId);
             ctx.dirty = true;
           }
         }
 
-        // 3) จบเกม (Full-Time + ผู้ทำประตู + MOTM คำนวณจากสถิติจริง)
+        // 3) จบเกม (Full-Time + ผู้ทำประตู + MOTM คำนวณจากสถิติจริง — เก็บการ์ดนี้ไว้ไม่ลบตอน Smart Clean)
         if (isPost && !ctx.state.ft) {
           const goalLines = buildGoalLines(sum, home, away);
           const motm = computeClubMotmFromSummary(sum, club.espnId);
@@ -947,6 +961,10 @@ async function processClub(club, allItems, env, summaryCache) {
           );
           if (sent) {
             ctx.state.ft = true;
+            if (ctx.state.cleanMsgs.length > 0) {
+              await enqueueSmartCleanup(env, club.slug, liveEv.id, ctx.state.cleanMsgs);
+              ctx.state.cleanMsgs = [];
+            }
             ctx.dirty = true;
           }
         }
@@ -964,7 +982,8 @@ async function processClub(club, allItems, env, summaryCache) {
         ht: ctx.state.ht,
         ft: ctx.state.ft,
         sent: ctx.state.sent,
-        goalMsgs: ctx.state.goalMsgs
+        goalMsgs: ctx.state.goalMsgs,
+        cleanMsgs: ctx.state.cleanMsgs
       };
       await env.STATE_KV.put(ctx.matchKey, JSON.stringify(toSave), { expirationTtl: 86400 });
     }
@@ -977,6 +996,89 @@ async function processClub(club, allItems, env, summaryCache) {
   return { club: club.slug, status: st, eventId: liveOrRecentItem.event.id };
 }
 
+async function enqueueSmartCleanup(env, clubSlug, eventId, msgIds) {
+  const uniqueIds = [...new Set((msgIds || []).filter(Boolean))];
+  if (!uniqueIds.length || !env.STATE_KV) return;
+  const queueKey = `${clubSlug}:cleanup_queue`;
+  let queue = [];
+  try {
+    const raw = await env.STATE_KV.get(queueKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) queue = parsed;
+    }
+  } catch {
+    queue = [];
+  }
+  queue.push({
+    eventId: String(eventId || ""),
+    cleanAfterMs: Date.now() + SMART_CLEAN_DELAY_MS,
+    msgIds: uniqueIds
+  });
+  await env.STATE_KV.put(queueKey, JSON.stringify(queue), { expirationTtl: 60 * 60 * 24 * 7 });
+}
+
+async function runSmartCleanupPass(env) {
+  if (!env.STATE_KV) return { deleted: 0 };
+  const nowMs = Date.now();
+  let remainingBudget = SMART_CLEAN_MAX_DELETES_PER_RUN;
+  let totalDeleted = 0;
+
+  for (const club of CLUBS) {
+    if (remainingBudget <= 0) break;
+    const webhookUrl = env[club.secretKey];
+    if (!webhookUrl) continue;
+
+    const queueKey = `${club.slug}:cleanup_queue`;
+    let queue = null;
+    try {
+      const raw = await env.STATE_KV.get(queueKey);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed) || !parsed.length) continue;
+      queue = parsed;
+    } catch {
+      continue;
+    }
+
+    let changed = false;
+    const nextQueue = [];
+    for (const job of queue) {
+      const ids = Array.isArray(job?.msgIds) ? job.msgIds.filter(Boolean) : [];
+      if (!ids.length) {
+        changed = true;
+        continue;
+      }
+      if (nowMs < Number(job.cleanAfterMs || 0) || remainingBudget <= 0) {
+        nextQueue.push({ ...job, msgIds: ids });
+        continue;
+      }
+
+      const toDelete = ids.slice(0, remainingBudget);
+      const leftover = ids.slice(remainingBudget);
+      for (const msgId of toDelete) {
+        await deleteDiscordMessage(webhookUrl, msgId);
+        remainingBudget -= 1;
+        totalDeleted += 1;
+      }
+      changed = true;
+      if (leftover.length > 0) {
+        nextQueue.push({ ...job, msgIds: leftover });
+      }
+    }
+
+    if (changed) {
+      if (nextQueue.length > 0) {
+        await env.STATE_KV.put(queueKey, JSON.stringify(nextQueue), { expirationTtl: 60 * 60 * 24 * 7 });
+      } else {
+        await env.STATE_KV.delete(queueKey);
+      }
+    }
+  }
+
+  return { deleted: totalDeleted };
+}
+
 async function runAllClubsCheck(env) {
   const allItems = await fetchCentralScoreboards();
   const summaryCache = new Map();
@@ -987,11 +1089,19 @@ async function runAllClubsCheck(env) {
   );
 
   const hasLiveMatch = results.some((r) => r.status === "in");
+
+  // รัน Smart Clean เฉพาะช่วงไม่มีแมตช์สด (ลบข้อความระหว่างแข่งหลังจบเกม 24 ชม. เหลือไว้เฉพาะการ์ด FT)
+  let cleanup = { deleted: 0 };
+  if (!hasLiveMatch) {
+    cleanup = await runSmartCleanupPass(env);
+  }
+
   return {
     ok: true,
     checkedAt: new Date().toISOString(),
     totalScoreboardEvents: allItems.length,
     hasLiveMatch,
+    smartCleaned: cleanup.deleted,
     clubs: results
   };
 }

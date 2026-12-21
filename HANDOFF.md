@@ -8,6 +8,9 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มระบบ Smart Clean อัตโนมัติทั้ง 6 ห้อง Discord (`discord-notifier/worker.js`):**
+  - เก็บ `messageId` ของข้อความระหว่างแข่งทั้งหมด (ก่อนแข่ง 60 นาที, 11 ตัวจริง, Kick-off, ประตู, VAR ริบประตู, ใบเหลือง/ใบแดง, เปลี่ยนตัว, พักครึ่ง) ลง KV (`cleanMsgs`) แล้วส่งเข้าคิว `{club}:cleanup_queue` ทันทีเมื่อส่งการ์ดจบเกม (Full-Time)
+  - หลังจบเกมครบ **24 ชม.** (และไม่มีแมตช์สดกำลังแข่ง) Worker จะทยอยลบข้อความระหว่างแข่งทั้งหมดทิ้งอัตโนมัติ (จำกัด 15 DELETE/รอบ Cron เพื่อไม่ชน limit 50 subrequests) **คงเหลือเฉพาะการ์ด `🏁 จบเกม (FT + MOTM)` 1 ใบต่อแมตช์** ไว้เป็นประวัติทั้ง 6 สโมสร Big Six
 - **แก้ Discord Notifier รองรับลบข้อความประตูเดิม + ส่งแจ้งเตือนใหม่เมื่อล้ำหน้า / VAR ริบประตู (`discord-notifier/worker.js`):**
   - ส่งแจ้งเตือนประตูผ่าน `?wait=true` (`sendDiscordEmbedWithId`) แล้วเก็บ `messageId` ไว้ใน KV (`goalMsgs`) ของแมตช์นั้น
   - เมื่อรอบถัดไปตรวจพบว่าประตูเดิมถูกยกเลิก/หายไปจากรายการประตูที่นับจริง → เรียก `DELETE /messages/{messageId}` ลบข้อความ `GOAL!!` เดิมทิ้ง แล้วส่ง Embed สีส้มใหม่ (`🚫 ยกเลิกประตู! (ล้ำหน้า / VAR)`) พร้อมสกอร์ล่าสุดที่ปรับกลับแล้วทันที
