@@ -15,6 +15,7 @@ const GOLD_HEX = 0xe5b84b;
 const YELLOW_HEX = 0xf59e0b;
 const RED_HEX = 0xef4444;
 const SUB_HEX = 0x10b981;
+const VAR_HEX = 0xf97316;
 
 const LEAGUES = [
   { slug: "eng.1", fallbackName: "Premier League" },
@@ -122,6 +123,55 @@ async function sendDiscordEmbed(webhookUrl, club, embed) {
   }
 }
 
+async function sendDiscordEmbedWithId(webhookUrl, club, embed) {
+  if (!webhookUrl) return { ok: false, messageId: null };
+  try {
+    const sep = webhookUrl.includes("?") ? "&" : "?";
+    const res = await fetch(`${webhookUrl}${sep}wait=true`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: `${club.shortName} MATCHDAY`,
+        avatar_url: club.avatarUrl,
+        embeds: [embed]
+      })
+    });
+    if (!res.ok) {
+      console.error(`[Discord] ${club.slug} webhook(wait) HTTP ${res.status}`);
+      return { ok: false, messageId: null };
+    }
+    let messageId = null;
+    try {
+      const data = await res.json();
+      if (data && data.id) messageId = String(data.id);
+    } catch {
+      // ignore json parse error
+    }
+    return { ok: true, messageId };
+  } catch (err) {
+    console.error(`[Discord] ${club.slug} fetch(wait) error:`, err?.message || err);
+    return { ok: false, messageId: null };
+  }
+}
+
+async function deleteDiscordMessage(webhookUrl, messageId) {
+  if (!webhookUrl || !messageId) return false;
+  try {
+    const base = String(webhookUrl).split("?")[0].replace(/\/+$/, "");
+    const res = await fetch(`${base}/messages/${encodeURIComponent(messageId)}`, {
+      method: "DELETE"
+    });
+    if (!res.ok && res.status !== 404) {
+      console.error(`[Discord] delete message ${messageId} HTTP ${res.status}`);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error(`[Discord] delete message ${messageId} error:`, err?.message || err);
+    return false;
+  }
+}
+
 function formatScorerTag(team, isOwnGoal) {
   if (isOwnGoal) return " (OG)";
   const cleanTeam = String(team || "").trim();
@@ -189,6 +239,22 @@ function buildGoalEmbed(club, { scorer, team, minute, homeName, homeScore, awayN
       { name: "สกอร์ล่าสุด", value: `**${homeName} ${homeScore} - ${awayScore} ${awayName}**`, inline: false }
     ],
     footer: { text: `${club.shortName} • Live Goal Alert` },
+    timestamp: new Date().toISOString()
+  };
+}
+
+function buildDisallowedGoalEmbed(club, { scorer, team, minute, homeName, homeScore, awayName, awayScore, reason, isOwnGoal }) {
+  const tag = formatScorerTag(team, isOwnGoal);
+  const minText = minute ? `นาทีที่ ${minute} — ` : "";
+  const reasonLine = reason || "เข้าแต่ล้ำหน้า / ถูก VAR ริบประตู (ไม่นับเป็นประตู)";
+  return {
+    title: `🚫 ยกเลิกประตู! (ล้ำหน้า / VAR) ${minText}${scorer}${tag}`,
+    description: `ลูกยิงของ **${scorer}**${tag} ${reasonLine}`,
+    color: VAR_HEX,
+    fields: [
+      { name: "สกอร์ล่าสุด (ปรับกลับแล้ว)", value: `**${homeName} ${homeScore} - ${awayScore} ${awayName}**`, inline: false }
+    ],
+    footer: { text: `${club.shortName} • VAR Disallowed Goal` },
     timestamp: new Date().toISOString()
   };
 }
@@ -520,7 +586,8 @@ async function loadClubMatchState(env, clubSlug, eventId, isPostMatch) {
           ko: Boolean(parsed.ko),
           ht: Boolean(parsed.ht),
           ft: Boolean(parsed.ft),
-          sent: parsed.sent && typeof parsed.sent === "object" ? parsed.sent : {}
+          sent: parsed.sent && typeof parsed.sent === "object" ? parsed.sent : {},
+          goalMsgs: parsed.goalMsgs && typeof parsed.goalMsgs === "object" ? parsed.goalMsgs : {}
         }
       };
     } catch {
@@ -534,14 +601,14 @@ async function loadClubMatchState(env, clubSlug, eventId, isPostMatch) {
     if (legacyFt) {
       return {
         matchKey,
-        state: { pre: true, lineup: true, ko: true, ht: true, ft: true, sent: {}, legacySkipped: true }
+        state: { pre: true, lineup: true, ko: true, ht: true, ft: true, sent: {}, goalMsgs: {}, legacySkipped: true }
       };
     }
   }
 
   return {
     matchKey,
-    state: { pre: false, lineup: false, ko: false, ht: false, ft: false, sent: {} }
+    state: { pre: false, lineup: false, ko: false, ht: false, ft: false, sent: {}, goalMsgs: {} }
   };
 }
 
@@ -688,8 +755,74 @@ async function processClub(club, allItems, env, summaryCache) {
 
       const sum = await getEventSummaryCached(summaryCache, leagueSlug, liveEv.id);
       if (sum) {
+        const keyEvents = Array.isArray(sum?.keyEvents) ? sum.keyEvents : [];
+
+        // 2b-0) ตรวจสอบประตูที่เคยส่งไปแล้วว่าถูก VAR ริบ / ล้ำหน้ายกเลิกหรือไม่
+        const activeGoalEvIds = new Set();
+        for (const ke of keyEvents) {
+          const cls = classifyKeyEvent(ke);
+          if (cls.kind === "goal") {
+            activeGoalEvIds.add(`${ke.id || ke.clock?.displayValue || ""}_goal`);
+          }
+        }
+
+        const trackedGoalEntries = Object.entries(ctx.state.goalMsgs || {});
+        for (const [evId, info] of trackedGoalEntries) {
+          if (activeGoalEvIds.has(evId)) continue;
+          const varFlagKey = `${evId}_var`;
+          if (ctx.state.sent[varFlagKey]) {
+            delete ctx.state.goalMsgs[evId];
+            ctx.dirty = true;
+            continue;
+          }
+
+          // หาเหตุผลจาก keyEvent เดิม (ถ้ายังอยู่ในรายการแต่ถูกเปลี่ยนเป็น disallowed/overturned) หรือข้อความ VAR/offside
+          const matchingKe = keyEvents.find(
+            (ke) =>
+              (info.keId && String(ke.id || "") === String(info.keId)) ||
+              (info.minute && String(ke.clock?.displayValue || "") === String(info.minute) &&
+                /\b(offside|overturn|disallow|cancel|rescind|no goal|var)\b/i.test(`${ke.type?.text || ""} ${ke.text || ""}`))
+          );
+          const rawReasonText = `${matchingKe?.type?.text || ""} ${matchingKe?.text || ""}`.toLowerCase();
+          const reason = rawReasonText.includes("offside")
+            ? "ยิงเข้าแต่**ล้ำหน้า (Offside)** — ถูกยกเลิกประตู!"
+            : rawReasonText.includes("handball")
+              ? "ยิงเข้าแต่**แฮนด์บอล (Handball)** — ถูก VAR ยกเลิกประตู!"
+              : rawReasonText.includes("foul")
+                ? "ยิงเข้าแต่**ฟาวล์ก่อนหน้า (Foul)** — ถูก VAR ยกเลิกประตู!"
+                : "ยิงเข้าแต่**ล้ำหน้า / ถูก VAR ริบประตู** (ไม่นับเป็นประตู)";
+
+          // 1) ลบข้อความ GOAL เดิมออกจากห้อง Discord
+          if (info.msgId) {
+            await deleteDiscordMessage(webhookUrl, info.msgId);
+          }
+
+          // 2) ส่งข้อความใหม่แจ้งว่าเข้าแต่ล้ำหน้า / ถูกยกเลิกประตู พร้อมสกอร์ล่าสุดที่ปรับกลับแล้ว
+          const sentVar = await sendDiscordEmbed(
+            webhookUrl,
+            club,
+            buildDisallowedGoalEmbed(club, {
+              scorer: info.scorer || "Player",
+              team: info.team || "",
+              minute: info.minute || "",
+              homeName,
+              homeScore,
+              awayName,
+              awayScore,
+              reason,
+              isOwnGoal: Boolean(info.isOwnGoal)
+            })
+          );
+
+          if (sentVar) {
+            ctx.state.sent[varFlagKey] = 1;
+            delete ctx.state.goalMsgs[evId];
+            ctx.dirty = true;
+          }
+        }
+
         // 2b) ประตู (รวมจุดโทษ + OG), ใบเหลือง/ใบแดง และเปลี่ยนตัวผู้เล่น (เฉพาะระหว่างแข่งสด)
-        for (const ke of sum?.keyEvents || []) {
+        for (const ke of keyEvents) {
           const cls = classifyKeyEvent(ke);
           if (cls.kind === "ignore") continue;
           if (cls.kind === "sub" && !isMatchLive) continue;
@@ -704,7 +837,7 @@ async function processClub(club, allItems, env, summaryCache) {
           let sent = false;
           if (cls.kind === "goal") {
             const penaltyNote = cls.isPenalty ? "ยิงจุดโทษเข้าประตู! (Penalty)" : "";
-            sent = await sendDiscordEmbed(
+            const resGoal = await sendDiscordEmbedWithId(
               webhookUrl,
               club,
               buildGoalEmbed(club, {
@@ -719,6 +852,17 @@ async function processClub(club, allItems, env, summaryCache) {
                 isOwnGoal: cls.isOwnGoal
               })
             );
+            sent = resGoal.ok;
+            if (sent) {
+              ctx.state.goalMsgs[evId] = {
+                msgId: resGoal.messageId || "",
+                keId: String(ke.id || ""),
+                scorer: player,
+                team,
+                minute,
+                isOwnGoal: Boolean(cls.isOwnGoal)
+              };
+            }
           } else if (cls.kind === "sub") {
             const playerIn = ke.participants?.[0]?.athlete?.displayName || "";
             const playerOut = ke.participants?.[1]?.athlete?.displayName || "";
@@ -819,7 +963,8 @@ async function processClub(club, allItems, env, summaryCache) {
         ko: ctx.state.ko,
         ht: ctx.state.ht,
         ft: ctx.state.ft,
-        sent: ctx.state.sent
+        sent: ctx.state.sent,
+        goalMsgs: ctx.state.goalMsgs
       };
       await env.STATE_KV.put(ctx.matchKey, JSON.stringify(toSave), { expirationTtl: 86400 });
     }
@@ -935,7 +1080,17 @@ function sanitizePacksState(raw) {
     },
     collection: raw.collection && typeof raw.collection === "object" && !Array.isArray(raw.collection) ? raw.collection : {},
     predictions: raw.predictions && typeof raw.predictions === "object" && !Array.isArray(raw.predictions) ? raw.predictions : {},
-    cityWinClaimed: raw.cityWinClaimed && typeof raw.cityWinClaimed === "object" && !Array.isArray(raw.cityWinClaimed) ? raw.cityWinClaimed : {}
+    cityWinClaimed: raw.cityWinClaimed && typeof raw.cityWinClaimed === "object" && !Array.isArray(raw.cityWinClaimed) ? raw.cityWinClaimed : {},
+    guess: raw.guess && typeof raw.guess === "object" && !Array.isArray(raw.guess)
+      ? {
+          dailyDate: typeof raw.guess.dailyDate === "string" ? raw.guess.dailyDate.slice(0, 16) : "",
+          dailyWon: Boolean(raw.guess.dailyWon),
+          dailyReward: typeof raw.guess.dailyReward === "string" ? raw.guess.dailyReward.slice(0, 16) : "",
+          streak: Math.max(0, Math.min(9999, Math.floor(Number(raw.guess.streak) || 0))),
+          bestStreak: Math.max(0, Math.min(9999, Math.floor(Number(raw.guess.bestStreak) || 0))),
+          totalSolved: Math.max(0, Math.min(99999, Math.floor(Number(raw.guess.totalSolved) || 0)))
+        }
+      : { dailyDate: "", dailyWon: false, dailyReward: "", streak: 0, bestStreak: 0, totalSolved: 0 }
   };
   const serialized = JSON.stringify(cleaned);
   if (serialized.length > PACKS_MAX_STATE_BYTES) return null;

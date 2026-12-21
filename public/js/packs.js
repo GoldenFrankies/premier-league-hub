@@ -946,7 +946,7 @@
     } else if (card.tier === "worldstar") {
       emblemHtml = `<span class="hex-club-badge ws-badge" title="WORLD STAR">★</span>`;
     } else {
-      emblemHtml = `<img class="hex-club-logo" src="${clubLogoUrl(card)}" alt="${card.club}" loading="lazy" />`;
+      emblemHtml = `<img class="hex-club-logo" src="${clubLogoUrl(card)}" alt="${card.club}" loading="lazy" referrerpolicy="no-referrer" />`;
     }
 
     const dupBadge = ownedCount > 1 ? `<span class="hex-dup-badge">x${ownedCount}</span>` : "";
@@ -989,7 +989,7 @@
             ${emblemHtml}
           </div>
           <div class="hex-photo-wrap">
-            <img src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" onerror="this.onerror=null;this.src='${clubLogoUrl(card)}';" />
+            <img src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${clubLogoUrl(card)}';" />
           </div>
           <div class="hex-name-bar">
             <span class="hex-player-name">${card.short}</span>

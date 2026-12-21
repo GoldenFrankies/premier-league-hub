@@ -203,6 +203,7 @@
                 src="${imgSrc}"
                 alt="นักเตะปริศนา"
                 draggable="false"
+                referrerpolicy="no-referrer"
                 onerror="this.onerror=null;this.src='${fallbackSrc}';"
               />
               <div class="guess-shadow-label">${round.hintsUsed >= 5 ? "BLUR REVEAL" : "WHO'S THAT CARD?"}</div>

@@ -8,6 +8,13 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **แก้ Discord Notifier รองรับลบข้อความประตูเดิม + ส่งแจ้งเตือนใหม่เมื่อล้ำหน้า / VAR ริบประตู (`discord-notifier/worker.js`):**
+  - ส่งแจ้งเตือนประตูผ่าน `?wait=true` (`sendDiscordEmbedWithId`) แล้วเก็บ `messageId` ไว้ใน KV (`goalMsgs`) ของแมตช์นั้น
+  - เมื่อรอบถัดไปตรวจพบว่าประตูเดิมถูกยกเลิก/หายไปจากรายการประตูที่นับจริง → เรียก `DELETE /messages/{messageId}` ลบข้อความ `GOAL!!` เดิมทิ้ง แล้วส่ง Embed สีส้มใหม่ (`🚫 ยกเลิกประตู! (ล้ำหน้า / VAR)`) พร้อมสกอร์ล่าสุดที่ปรับกลับแล้วทันที
+  - เพิ่ม `guess` เข้า `sanitizePacksState()` เพื่อให้สถิติและรางวัลเกมทายนักเตะจากเงาซิงค์ขึ้น Cloud KV ครบถ้วน
+- **ตรวจสอบรูปนักเตะครบทั้ง 340 การ์ด & ปรับปรุงการโหลดรูป (`public/js/packs.js`, `public/js/guess-player.js`, `public/match.html`, `public/js/match.js`):**
+  - ตรวจสอบครบ 202 ไฟล์ Local ของ Big Six และ 161 ไฟล์ FotMob (151 Extra + 10 Icon/World Star) + 5 Special Edition: HTTP 200 และเป็นภาพคนจริงครบ 100%
+  - เพิ่ม `referrerpolicy="no-referrer"` กัน CDN บล็อกบนทุกเบราว์เซอร์ และเชื่อมฐานข้อมูลรูป FotMob 151 คนเข้า `public/js/match.js` เพื่อให้หน้า Matchday Center (MOTM) มีรูปคมชัดครบขึ้น
 - **เพิ่มเกม "ทายนักเตะจากเงา" (WHO'S THAT CARD?) ในหน้า `public/packs.html` (`public/js/guess-player.js`, `public/js/packs.js`, `public/css/packs.css`):**
   - ใช้ฐานข้อมูลนักเตะฟุตบอลจริงทั้ง 335 คน (ไม่รวม Special Edition) เชื่อมผ่าน `window.PLHubPacks` bridge
   - ช่องพิมพ์ชื่อพร้อม **Autocomplete** (รองรับค้นหาแบบตัด accent/diacritics และปุ่มลูกศรขึ้น-ลง + Enter), โอกาสทาย 5 ครั้ง, และระบบ **ขอคำใบ้ 5 ขั้น** (`1. ลีก` → `2. สัญชาติ` → `3. ตำแหน่ง & OVR` → `4. สโมสร` → `5. คลายเงาเป็นภาพเบลอ`) พร้อมแอนิเมชันเฉลยการ์ดหกเหลี่ยมเต็มใบ

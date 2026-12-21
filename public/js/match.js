@@ -631,6 +631,28 @@
       }
     }
 
+    // 1.5) Extra Cards FotMob Cutout (151 players across PL Other & Top 5 Leagues)
+    const targetNorm = normalizePlayerName(player.name);
+    if (targetNorm && typeof EXTRA_CARDS_DATA !== "undefined" && Array.isArray(EXTRA_CARDS_DATA)) {
+      const targetParts = targetNorm.split(" ").filter(Boolean);
+      const targetLast = targetParts[targetParts.length - 1] || "";
+      let extraFound = EXTRA_CARDS_DATA.find((p) => normalizePlayerName(p.name) === targetNorm);
+      if (!extraFound && targetLast.length >= 3) {
+        extraFound = EXTRA_CARDS_DATA.find((p) => {
+          const pNorm = normalizePlayerName(p.name);
+          const pParts = pNorm.split(" ").filter(Boolean);
+          const pLast = pParts[pParts.length - 1] || "";
+          return pLast === targetLast && (!targetParts[0] || !pParts[0] || pParts[0][0] === targetParts[0][0]);
+        });
+      }
+      if (extraFound) {
+        if (extraFound.photo) return extraFound.photo;
+        if (extraFound.imgId) {
+          return `https://images.fotmob.com/image_resources/playerimages/${extraFound.imgId}.png`;
+        }
+      }
+    }
+
     // 2) Wikipedia REST API thumbnail (CORS *, works for all 20 PL clubs)
     const cacheKey = normalizePlayerName(player.name);
     if (!cacheKey) return null;
