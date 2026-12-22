@@ -8,6 +8,9 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มการ์ดตำนานร่างทองทีมชาติ `🌟 NATIONAL PRIME` (ดีที่สุดในร่างทีมชาติ) เสื้อทีมชาติล้วน 8 ใบ (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/js/guess-player.js`, `public/images/national-prime/*.png`):**
+  - เพิ่มเกรดใหม่ `natprime` (OVR **97–99**) ดีไซน์ **Imperial Sapphire & Molten Gold** พร้อมกรอบโฮโลแกรมเคลื่อนไหวและป้ายปีทีมชาติ: Messi (`ARG '22` 99), Ronaldo (`POR '16` 99), Ronaldo R9 (`BRA '02` 99), Zidane (`FRA '98` 98), Ronaldinho (`BRA '02` 98), Mbappé (`FRA '22` 98), Neymar Jr (`BRA '14` 97), Modrić (`CRO '18` 97) รวมสมุดสะสมทั้งหมดเป็น **390 ใบ**
+  - เพิ่มเรทสุ่มในทุกแพ็ค (Daily 0.15%, Silver 0.4%, Platinum 1.5%, Gold 5%), แสง Walkout โทน Imperial Sapphire & Gold, ปุ่มกรอง `🌟 NATIONAL PRIME` ในสมุดสะสม และตัดชื่อซ้ำออกจากเกม `guess-player.js`
 - **เพิ่มการ์ดตำนานสามประสาน `🔥 MSN '15 PRIME` & `👑 BBC '17 PRIME` เสื้อเหย้าสโมสรยุคพีค 6 ใบ (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/js/guess-player.js`, `public/images/prime-trio/*.png`):**
   - เพิ่มเกรดใหม่ `primetrio` (OVR **97–99**) พร้อม 2 ธีมโฮโลแกรมแอนิเมชันแยกกัน: **MSN '15** (Blaugrana Royal Flame: Messi 99, Suárez 98, Neymar 98 เสื้อเหย้า Barcelona) และ **BBC '17** (Galácticos Imperial Diamond-Gold: Ronaldo 99, Bale 97, Benzema 97 เสื้อเหย้า Real Madrid) รวมสมุดสะสมทั้งหมดเป็น **382 ใบ**
   - เพิ่มเรทสุ่มในทุกแพ็ค (Daily 0.15%, Silver 0.4%, Platinum 1.5%, Gold 5%), แสง Walkout แยกโทน MSN / BBC, ป้ายปีบนการ์ด (`MSN '15`, `BBC '17`, `BBC '16`), ปุ่มกรอง `🔥 MSN & BBC PRIME` และตัดชื่อซ้ำออกจากเกม `guess-player.js`
