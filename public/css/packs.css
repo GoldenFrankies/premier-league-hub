@@ -670,7 +670,7 @@ img { display: block; max-width: 100%; }
 .tier-primetrio.theme-msn .hex-ovr { background: linear-gradient(180deg, #fffbeb 0%, #fde047 58%, #fb7185 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-primetrio.theme-bbc .hex-ovr { background: linear-gradient(180deg, #ffffff 0%, #fef08a 60%, #e5b84b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-natprime .hex-ovr { background: linear-gradient(180deg, #ffffff 0%, #fef08a 52%, #38bdf8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.tier-icon .hex-ovr { background: linear-gradient(180deg, #fffbeb 0%, #e5b84b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tier-icon .hex-ovr { font-size: 1.72rem; letter-spacing: -0.04em; background: linear-gradient(180deg, #fffbeb 0%, #e5b84b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-special .hex-ovr { background: linear-gradient(180deg, #ffffff 0%, #fbcfe8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .hex-pos { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; }

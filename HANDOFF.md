@@ -9,7 +9,7 @@
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
 - **จัดสมดุลลำดับชั้น OVR, สแตดรายสไตล์ และเรทความแรร์ครบทุกปีการ์ด (`public/js/packs.js`, `public/packs.html`):**
-  - เรียงลำดับขั้นชัดเจนไม่ทับซ้อนทั้ง OVR, สแตด 6 ช่อง, เรทสุ่ม และลำดับในสมุดสะสม: `#1 ♛ PHANTOM ICON (98–99, Gold Pack 2.5%)` > `#2 🌟 NATIONAL PRIME (97–99, 4.5%)` > `#3 🔥 MSN & BBC PRIME (96–98, 5.5%)` > `#4 🏆 26 WC PRIME (94–96, 7.5%)` > `#5 ★ WORLD STAR (93–94, 13%)` > `Gold (90–92)` > `Platinum (84–89)` > `Silver (78–83)` > `Bronze (≤77)`
+  - เรียงลำดับขั้นชัดเจนไม่ทับซ้อนทั้ง OVR, สแตด 6 ช่อง, เรทสุ่ม และลำดับในสมุดสะสม: `#1 ♛ PHANTOM ICON (103, Gold Pack 2.5%)` > `#2 🌟 NATIONAL PRIME (96–99, 4.5%)` > `#3 🔥 MSN & BBC PRIME (96–98, 5.5%)` > `#4 🏆 26 WC PRIME (94–96, 7.5%)` > `#5 ★ WORLD STAR (93–94, 13%)` > `Gold (90–92)` > `Platinum (84–89)` > `Silver (78–83)` > `Bronze (≤77)`
 - **เพิ่มการ์ดตำนานร่างทองทีมชาติ `🌟 NATIONAL PRIME` (ดีที่สุดในร่างทีมชาติ) เสื้อทีมชาติล้วน 8 ใบ (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/js/guess-player.js`, `public/images/national-prime/*.png`):**
   - เพิ่มเกรดใหม่ `natprime` (OVR **97–99**) ดีไซน์ **Imperial Sapphire & Molten Gold** พร้อมกรอบโฮโลแกรมเคลื่อนไหวและป้ายปีทีมชาติ: Messi (`ARG '22` 99), Ronaldo (`POR '16` 99), Ronaldo R9 (`BRA '02` 99), Zidane (`FRA '98` 98), Ronaldinho (`BRA '02` 98), Mbappé (`FRA '22` 98), Neymar Jr (`BRA '14` 97), Modrić (`CRO '18` 97) รวมสมุดสะสมทั้งหมดเป็น **390 ใบ**
   - เพิ่มเรทสุ่มในทุกแพ็ค (Daily 0.15%, Silver 0.4%, Platinum 1.5%, Gold 5%), แสง Walkout โทน Imperial Sapphire & Gold, ปุ่มกรอง `🌟 NATIONAL PRIME` ในสมุดสะสม และตัดชื่อซ้ำออกจากเกม `guess-player.js`

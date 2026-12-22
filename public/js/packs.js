@@ -138,8 +138,8 @@
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 0.5, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 0.25, color: "#10b981" },
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.15, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 0.12, color: "#38bdf8" },
-        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.08, color: "#fef08a" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 0.12, color: "#38bdf8" },
+        { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 0.08, color: "#fef08a" },
       ],
     },
     silver: {
@@ -153,8 +153,8 @@
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 1, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 0.6, color: "#10b981" },
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.45, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 0.35, color: "#38bdf8" },
-        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.2, color: "#fef08a" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 0.35, color: "#38bdf8" },
+        { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 0.2, color: "#fef08a" },
       ],
     },
     platinum: {
@@ -167,8 +167,8 @@
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 4, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 2.2, color: "#10b981" },
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 1.6, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 1.3, color: "#38bdf8" },
-        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.9, color: "#fef08a" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 1.3, color: "#38bdf8" },
+        { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 0.9, color: "#fef08a" },
       ],
     },
     gold: {
@@ -180,8 +180,8 @@
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 13, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 7.5, color: "#10b981" },
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 5.5, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 4.5, color: "#38bdf8" },
-        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 2.5, color: "#fef08a" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 4.5, color: "#38bdf8" },
+        { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 2.5, color: "#fef08a" },
       ],
     },
     mystery: {
@@ -205,20 +205,20 @@
     { id: "sp-kid-4", name: "Special Collection #4", short: "SPECIAL #4", ovr: 0, pos: "", tier: "special", theme: "amethyst", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-4.jpg", stats: [] },
     { id: "sp-kid-5", name: "Special Collection #5", short: "SPECIAL #5", ovr: 0, pos: "", tier: "special", theme: "pink", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-5.jpg", stats: [] },
 
-    // --- #1 PHANTOM ICON (3 ตำนานอมตะตลอดกาล — สูงสุด OVR 98-99) ---
-    { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 99, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [95, 98, 94, 99, 60, 78] },
-    { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 99, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [92, 94, 97, 99, 42, 76] },
-    { id: "ic-henry", name: "Thierry Henry", short: "HENRY", ovr: 98, pos: "ST", tier: "icon", club: "PHANTOM ICON", iso: "fr", country: "FRANCE", imgId: 30626, stats: [99, 97, 87, 94, 48, 82] },
+    // --- #1 PHANTOM ICON (3 ตำนานอมตะตลอดกาล — สูงสุด OVR 103) ---
+    { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 103, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [101, 103, 98, 103, 64, 84] },
+    { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 103, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [97, 99, 102, 103, 46, 81] },
+    { id: "ic-henry", name: "Thierry Henry", short: "HENRY", ovr: 103, pos: "ST", tier: "icon", club: "PHANTOM ICON", iso: "fr", country: "FRANCE", imgId: 30626, stats: [103, 102, 92, 99, 52, 87] },
 
-    // --- #2 NATIONAL PRIME (8 ตำนานร่างทองทีมชาติ — อันดับ 2 OVR 97-99) ---
+    // --- #2 NATIONAL PRIME (8 ตำนานร่างทองทีมชาติ — อันดับ 2 OVR 96-99) ---
     { id: "nat-messi", name: "Lionel Messi (ARG '22)", short: "MESSI", ovr: 99, pos: "RW", tier: "natprime", primeYear: "ARG '22", primeTag: "NATIONAL PRIME • WC '22", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/national-prime/nat-messi.png", stats: [85, 96, 99, 99, 38, 74] },
     { id: "nat-ronaldo", name: "Cristiano Ronaldo (POR '16)", short: "RONALDO", ovr: 98, pos: "LW", tier: "natprime", primeYear: "POR '16", primeTag: "NATIONAL PRIME • EURO '16", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "pt", country: "PORTUGAL", photo: "images/national-prime/nat-ronaldo.png", stats: [94, 99, 84, 91, 39, 95] },
     { id: "nat-r9", name: "Ronaldo Nazário (BRA '02)", short: "RONALDO R9", ovr: 98, pos: "ST", tier: "natprime", primeYear: "BRA '02", primeTag: "NATIONAL PRIME • WC '02", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "br", country: "BRAZIL", photo: "images/national-prime/nat-r9.png", stats: [97, 98, 81, 96, 36, 86] },
     { id: "nat-zidane", name: "Zinedine Zidane (FRA '98)", short: "ZIDANE", ovr: 98, pos: "CAM", tier: "natprime", primeYear: "FRA '98", primeTag: "NATIONAL PRIME • WC '98", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "fr", country: "FRANCE", photo: "images/national-prime/nat-zidane.png", stats: [79, 88, 97, 98, 72, 89] },
     { id: "nat-ronaldinho", name: "Ronaldinho (BRA '02)", short: "RONALDINHO", ovr: 97, pos: "CAM", tier: "natprime", primeYear: "BRA '02", primeTag: "NATIONAL PRIME • WC '02", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "br", country: "BRAZIL", photo: "images/national-prime/nat-ronaldinho.png", stats: [91, 89, 93, 99, 41, 77] },
     { id: "nat-mbappe", name: "Kylian Mbappé (FRA '22)", short: "MBAPPÉ", ovr: 97, pos: "ST", tier: "natprime", primeYear: "FRA '22", primeTag: "NATIONAL PRIME • WC '22", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "fr", country: "FRANCE", photo: "images/national-prime/nat-mbappe.png", stats: [99, 95, 83, 94, 37, 79] },
-    { id: "nat-neymar", name: "Neymar Jr (BRA '14)", short: "NEYMAR JR", ovr: 97, pos: "LW", tier: "natprime", primeYear: "BRA '14", primeTag: "NATIONAL PRIME • BRAZIL", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "br", country: "BRAZIL", photo: "images/national-prime/nat-neymar.png", stats: [93, 88, 89, 98, 35, 64] },
-    { id: "nat-modric", name: "Luka Modrić (CRO '18)", short: "MODRIĆ", ovr: 97, pos: "CM", tier: "natprime", primeYear: "CRO '18", primeTag: "NATIONAL PRIME • WC '18", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "hr", country: "CROATIA", photo: "images/national-prime/nat-modric.png", stats: [78, 82, 98, 94, 83, 71] },
+    { id: "nat-neymar", name: "Neymar Jr (BRA '14)", short: "NEYMAR JR", ovr: 96, pos: "LW", tier: "natprime", primeYear: "BRA '14", primeTag: "NATIONAL PRIME • BRAZIL", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "br", country: "BRAZIL", photo: "images/national-prime/nat-neymar.png", stats: [92, 87, 88, 97, 35, 64] },
+    { id: "nat-modric", name: "Luka Modrić (CRO '18)", short: "MODRIĆ", ovr: 96, pos: "CM", tier: "natprime", primeYear: "CRO '18", primeTag: "NATIONAL PRIME • WC '18", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "hr", country: "CROATIA", photo: "images/national-prime/nat-modric.png", stats: [77, 81, 97, 93, 83, 71] },
 
     // --- #3 MSN '15 & BBC '17 PRIME TRIO (6 ตำนานสามประสานสโมสร — อันดับ 3 OVR 96-98) ---
     { id: "prime-msn-messi", name: "Lionel Messi (MSN '15)", short: "MESSI", ovr: 98, pos: "RW", tier: "primetrio", theme: "msn", primeYear: "MSN '15", primeTag: "MSN '15 PRIME", club: "MSN '15 PRIME", league: "PRIME_TRIO", iso: "ar", country: "ARGENTINA", photo: "images/prime-trio/prime-msn-messi.png", stats: [93, 96, 95, 99, 38, 68] },
