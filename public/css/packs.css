@@ -355,6 +355,7 @@ img { display: block; max-width: 100%; }
 .seg-platinum { background: #38bdf8; }
 .seg-gold { background: #facc15; }
 .seg-ws { background: #c084fc; }
+.seg-wc26 { background: linear-gradient(90deg, #10b981, #fde047); }
 .seg-icon { background: #fef08a; }
 
 .pack-open-btn {
@@ -384,6 +385,8 @@ img { display: block; max-width: 100%; }
 }
 .filter-pill { padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); transition: all 0.2s ease; }
 .filter-pill.active { background: linear-gradient(135deg, var(--city-blue), var(--city-blue-electric)); color: #04101f; font-weight: 700; }
+.filter-pill-wc26 { color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
+.filter-pill-wc26.active { background: linear-gradient(135deg, #10b981, #fde047); color: #031710; border-color: transparent; box-shadow: 0 0 16px rgba(16, 185, 129, 0.4); }
 .predictor-filters { margin-bottom: 18px; }
 
 .predictor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 16px; }
@@ -479,6 +482,11 @@ img { display: block; max-width: 100%; }
 .hex-card-shell.tier-platinum { background: linear-gradient(160deg, #bae6fd, #0284c7, #38bdf8); filter: drop-shadow(0 12px 22px rgba(62, 166, 255, 0.38)); }
 .hex-card-shell.tier-gold { background: linear-gradient(160deg, #fef08a, #a16207, #e5b84b); filter: drop-shadow(0 12px 24px rgba(229, 184, 75, 0.42)); }
 .hex-card-shell.tier-worldstar { background: linear-gradient(145deg, #c084fc, #38bdf8, #facc15, #c084fc); filter: drop-shadow(0 14px 28px rgba(192, 132, 252, 0.52)); }
+.hex-card-shell.tier-wc26prime {
+  padding: 3px;
+  background: linear-gradient(145deg, #fef08a 0%, #10b981 28%, #064e3b 52%, #34d399 78%, #fde047 100%);
+  filter: drop-shadow(0 15px 30px rgba(16, 185, 129, 0.52)) drop-shadow(0 0 18px rgba(250, 204, 21, 0.32));
+}
 .hex-card-shell.tier-icon {
   padding: 3px;
   background: linear-gradient(145deg, #fef08a 0%, #785513 24%, #18181b 50%, #e5b84b 78%, #fef9c3 100%);
@@ -535,6 +543,13 @@ img { display: block; max-width: 100%; }
 .tier-platinum .hex-card { background: radial-gradient(circle at 65% 26%, rgba(62, 166, 255, 0.42), transparent 62%), linear-gradient(175deg, #0d2747, #061020); }
 .tier-gold .hex-card { background: radial-gradient(circle at 65% 26%, rgba(229, 184, 75, 0.45), transparent 62%), linear-gradient(175deg, #352708, #120d04); }
 .tier-worldstar .hex-card { background: radial-gradient(circle at 50% 22%, rgba(192, 132, 252, 0.46), transparent 55%), radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.35), transparent 55%), linear-gradient(170deg, #1d1038, #090d1f 60%, #1c1326); }
+.tier-wc26prime .hex-card {
+  background:
+    radial-gradient(circle at 52% 24%, rgba(16, 185, 129, 0.48), transparent 56%),
+    radial-gradient(circle at 82% 76%, rgba(250, 204, 21, 0.28), transparent 54%),
+    repeating-linear-gradient(135deg, rgba(167, 243, 208, 0.03) 0px, rgba(167, 243, 208, 0.03) 2px, transparent 2px, transparent 10px),
+    linear-gradient(172deg, #052e22 0%, #041312 56%, #0b241c 100%);
+}
 .tier-icon .hex-card {
   background:
     radial-gradient(circle at 60% 30%, rgba(229, 184, 75, 0.24), transparent 52%),
@@ -566,11 +581,13 @@ img { display: block; max-width: 100%; }
 .tier-gold .hex-ovr { color: #fde68a; }
 .tier-platinum .hex-ovr { color: #bae6fd; }
 .tier-worldstar .hex-ovr { background: linear-gradient(180deg, #fff, #facc15); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tier-wc26prime .hex-ovr { background: linear-gradient(180deg, #fef9c3 0%, #34d399 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-icon .hex-ovr { background: linear-gradient(180deg, #fffbeb 0%, #e5b84b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-special .hex-ovr { background: linear-gradient(180deg, #ffffff 0%, #fbcfe8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .hex-pos { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; }
 .tier-icon .hex-pos { color: #f5d88a; }
+.tier-wc26prime .hex-pos { color: #6ee7b7; }
 .tier-special .hex-pos { color: #fbcfe8; }
 
 .hex-flag-img { width: 22px; height: 15px; object-fit: cover; border-radius: 2px; border: 1px solid rgba(255, 255, 255, 0.35); }
@@ -578,6 +595,11 @@ img { display: block; max-width: 100%; }
 .hex-club-badge.ws-badge {
   width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, #c084fc, #facc15); color: #090d1a; font-size: 0.78rem; font-weight: 700;
+}
+.hex-club-badge.wc26-badge {
+  width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #10b981, #fde047); border: 1px solid #fef9c3; color: #021c14; font-size: 0.72rem; font-weight: 700;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
 }
 .hex-club-badge.icon-badge {
   width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
@@ -611,6 +633,7 @@ img { display: block; max-width: 100%; }
   border-top: 1px solid rgba(255, 255, 255, 0.22); border-bottom: 1px solid rgba(255, 255, 255, 0.14); background: rgba(5, 10, 20, 0.65);
 }
 .tier-icon .hex-name-bar { border-top-color: rgba(229, 184, 75, 0.45); border-bottom-color: rgba(229, 184, 75, 0.25); background: rgba(5, 5, 8, 0.78); }
+.tier-wc26prime .hex-name-bar { border-top-color: rgba(52, 211, 153, 0.62); border-bottom-color: rgba(250, 204, 21, 0.34); background: rgba(3, 22, 17, 0.82); }
 .tier-special .hex-name-bar { border-top-color: rgba(244, 114, 182, 0.62); border-bottom-color: rgba(244, 114, 182, 0.34); background: rgba(26, 5, 20, 0.8); }
 
 .hex-player-name { display: block; font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -619,6 +642,8 @@ img { display: block; max-width: 100%; }
 .hex-tier-tag { display: block; font-family: var(--font-display); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; color: var(--city-blue-bright); }
 .tier-gold .hex-tier-tag { color: var(--gold); }
 .tier-worldstar .hex-tier-tag { color: #e9d5ff; }
+.tier-wc26prime .hex-player-name { color: #ecfdf5; text-shadow: 0 0 12px rgba(52, 211, 153, 0.5); }
+.tier-wc26prime .hex-tier-tag { color: #fde047; letter-spacing: 0.2em; }
 .tier-bronze .hex-tier-tag { color: #f3b57d; }
 .tier-silver .hex-tier-tag { color: #e2e8f0; }
 .tier-icon .hex-tier-tag { color: #e5b84b; letter-spacing: 0.2em; }
@@ -628,9 +653,11 @@ img { display: block; max-width: 100%; }
 .hex-stats-grid div { display: flex; align-items: baseline; justify-content: center; gap: 3px; line-height: 1.18; }
 .hex-stats-grid b { font-family: var(--font-display); font-size: 0.84rem; font-weight: 700; color: #fff; }
 .tier-icon .hex-stats-grid b { color: #fef9c3; }
+.tier-wc26prime .hex-stats-grid b { color: #ecfdf5; }
 .tier-special .hex-stats-grid b { color: #fff5fa; }
 .hex-stats-grid span { font-family: var(--font-display); font-size: 0.62rem; color: var(--text-secondary); }
 .tier-icon .hex-stats-grid span { color: #a89f8d; }
+.tier-wc26prime .hex-stats-grid span { color: #6ee7b7; }
 .tier-special .hex-stats-grid span { color: #f9a8d4; }
 
 /* เงามืดลึกลับสำหรับการ์ดที่ยังไม่มีในสมุดสะสม (ซ่อนข้อมูลทั้งหมด) */
@@ -680,6 +707,7 @@ img { display: block; max-width: 100%; }
 .walkout-backdrop.bg-platinum { background: radial-gradient(circle at 50% 45%, #0b3461 0%, #030814 74%); }
 .walkout-backdrop.bg-gold { background: radial-gradient(circle at 50% 45%, #4a3504 0%, #090702 74%); }
 .walkout-backdrop.bg-worldstar { background: radial-gradient(circle at 50% 42%, #3b1764 0%, #0d2240 42%, #04030c 78%); }
+.walkout-backdrop.bg-wc26prime { background: radial-gradient(circle at 50% 44%, #065f46 0%, #042f2e 42%, #020b09 80%); }
 .walkout-backdrop.bg-icon { background: radial-gradient(circle at 50% 45%, #1c1507 0%, #020203 74%); }
 .walkout-backdrop.bg-special,
 .walkout-backdrop.bg-special-pink { background: radial-gradient(circle at 50% 44%, #69144a 0%, #2a071d 46%, #080208 82%); }
@@ -719,6 +747,24 @@ img { display: block; max-width: 100%; }
 .walkout-stage.glow-worldstar { border-color: #e9d5ff; box-shadow: 0 0 130px rgba(192, 132, 252, 0.85), 0 0 60px rgba(56, 189, 248, 0.55); }
 .walkout-stage.glow-worldstar .walkout-beams { background: conic-gradient(from 0deg, rgba(192, 132, 252, 0.5) 0deg, transparent 36deg, rgba(56, 189, 248, 0.5) 90deg, transparent 126deg, rgba(250, 204, 21, 0.52) 180deg, transparent 216deg, rgba(244, 114, 182, 0.48) 270deg, transparent 310deg); }
 .walkout-stage.glow-worldstar .walkout-beams-2 { display: block; background: conic-gradient(from 45deg, transparent 0deg, rgba(255, 255, 255, 0.25) 14deg, transparent 34deg, rgba(192, 132, 252, 0.4) 140deg, transparent 175deg, rgba(56, 189, 248, 0.4) 260deg, transparent 295deg); }
+
+/* 26 WC PRIME — ออร่ามรกต-ทอง ฟุตบอลโลก 2026 */
+.walkout-stage.glow-wc26prime {
+  background: #031712;
+  border-color: #34d399;
+  box-shadow: 0 0 135px rgba(16, 185, 129, 0.78), 0 0 60px rgba(250, 204, 21, 0.42), inset 0 0 85px rgba(0, 0, 0, 0.88);
+}
+.walkout-stage.glow-wc26prime .walkout-beams {
+  background: conic-gradient(from 0deg, rgba(16, 185, 129, 0.5) 0deg, transparent 34deg, rgba(250, 204, 21, 0.45) 95deg, transparent 130deg, rgba(52, 211, 153, 0.52) 195deg, transparent 230deg, rgba(253, 224, 71, 0.44) 290deg, transparent 325deg);
+}
+.walkout-stage.glow-wc26prime .walkout-beams-2 {
+  display: block;
+  background: conic-gradient(from 40deg, transparent 0deg, rgba(254, 249, 195, 0.28) 16deg, transparent 38deg, rgba(16, 185, 129, 0.38) 150deg, transparent 185deg, rgba(250, 204, 21, 0.34) 270deg, transparent 305deg);
+}
+.walkout-stage.glow-wc26prime .obsidian-aura {
+  display: block;
+  background: radial-gradient(ellipse 56% 50% at 50% 50%, rgba(16, 185, 129, 0.38) 0%, rgba(6, 78, 59, 0.2) 48%, transparent 76%);
+}
 
 /* PHANTOM ICON — ออร่าสีดำ-ทองนุ่มๆ ไม่มีเส้นขีดแนวนอน */
 .walkout-stage.glow-icon {
@@ -862,6 +908,10 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(150deg, #1c1917 0%, #09090b 50%, #b45309 100%);
   border-color: #fef08a; box-shadow: 0 0 60px rgba(254, 240, 138, 0.5);
 }
+.glow-wc26prime .walkout-pack-box {
+  background: linear-gradient(150deg, #10b981 0%, #064e3b 48%, #d97706 100%);
+  border-color: #fde047; box-shadow: 0 0 65px rgba(16, 185, 129, 0.72);
+}
 .glow-special .walkout-pack-box,
 .glow-special-pink .walkout-pack-box {
   background: linear-gradient(150deg, #f472b6 0%, #831843 48%, #db2777 100%);
@@ -894,6 +944,7 @@ img { display: block; max-width: 100%; }
 
 .walkout-kicker { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: 0.28em; color: var(--city-blue-bright); }
 .glow-icon .walkout-kicker, .glow-special-gold .walkout-kicker { color: #fde047; }
+.glow-wc26prime .walkout-kicker { color: #6ee7b7; }
 .glow-special .walkout-kicker, .glow-special-pink .walkout-kicker { color: #f9a8d4; }
 .glow-special-crimson .walkout-kicker { color: #fda4af; }
 .glow-special-sapphire .walkout-kicker { color: #7dd3fc; }
@@ -905,6 +956,7 @@ img { display: block; max-width: 100%; }
 .walkout-club-emblem img { width: 126px; height: 126px; object-fit: contain; filter: drop-shadow(0 0 28px rgba(144, 206, 255, 0.55)); }
 .walkout-ws-star { width: 122px; height: 122px; border-radius: 50%; background: linear-gradient(135deg, #c084fc, #38bdf8, #facc15); display: flex; align-items: center; justify-content: center; font-size: 3.8rem; color: #090d1a; box-shadow: 0 0 52px rgba(192, 132, 252, 0.85); }
 .walkout-icon-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #292524, #09090b); border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fef08a; box-shadow: 0 0 55px rgba(250, 204, 21, 0.7); }
+.walkout-wc26-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #059669, #022c22); border: 3px solid #fde047; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fef9c3; box-shadow: 0 0 58px rgba(16, 185, 129, 0.85), 0 0 28px rgba(250, 204, 21, 0.55); }
 .walkout-special-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #be185d, #3b0724); border: 3px solid #fbcfe8; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fdf2f8; box-shadow: 0 0 58px rgba(236, 72, 153, 0.82); }
 .glow-special-gold .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #b45309, #2b1603); border-color: #fef08a; color: #fef9c3; box-shadow: 0 0 58px rgba(245, 158, 11, 0.82); }
 .glow-special-crimson .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #be123c, #3b0512); border-color: #fecdd3; color: #fff1f2; box-shadow: 0 0 58px rgba(225, 29, 72, 0.85); }
@@ -919,6 +971,7 @@ img { display: block; max-width: 100%; }
 }
 .walkout-status-badge.is-dup { background: rgba(229, 184, 75, 0.2); border-color: var(--gold); color: var(--gold); }
 .walkout-status-badge.is-icon { background: rgba(229, 184, 75, 0.2); border: 1.5px solid #fef08a; color: #fef08a; }
+.walkout-status-badge.is-wc26prime { background: rgba(16, 185, 129, 0.24); border: 1.5px solid #fde047; color: #ecfdf5; box-shadow: 0 0 24px rgba(16, 185, 129, 0.55); }
 .walkout-status-badge.is-special,
 .walkout-status-badge.is-special-pink { background: rgba(236, 72, 153, 0.24); border: 1.5px solid #fbcfe8; color: #fdf2f8; box-shadow: 0 0 22px rgba(236, 72, 153, 0.45); }
 .walkout-status-badge.is-special-gold { background: rgba(245, 158, 11, 0.24); border: 1.5px solid #fef08a; color: #fef9c3; box-shadow: 0 0 22px rgba(245, 158, 11, 0.48); }

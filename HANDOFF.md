@@ -8,6 +8,9 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มการ์ดปีพิเศษ `🏆 26 WC PRIME` กองหน้าฟุตบอลโลก 2026 จำนวน 12 ใบ (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/js/guess-player.js`):**
+  - เพิ่มเกรดใหม่ `wc26prime` (`26 WC PRIME`, OVR **95–98**) ครบ 12 กองหน้าตัวท็อป: Kylian Mbappé (98), Lamine Yamal (97), Erling Haaland (97), Lionel Messi (97), Vinícius Júnior (97), Harry Kane (96), Lautaro Martínez (96), Bukayo Saka (96), Julián Álvarez (96), Raphinha (96), Cristiano Ronaldo (96), Nico Williams (95) รวมสมุดสะสมทั้งหมดเป็น **352 ใบ** (ไม่กระทบการ์ดเดิม 340 ใบ และไม่รีเซ็ต `STORAGE_KEY`)
+  - เพิ่มเรทสุ่ม `26 WC PRIME` เข้าในแพ็คเดิมทุกแบบ (Daily 0.2%, Silver 0.5%, Platinum 2%, Gold 6%) พร้อมกรอบการ์ดและเอฟเฟกต์ Walkout โทน **มรกต–ทอง (Emerald & Gold)** + ปุ่มกรองเกรด `🏆 26 WC PRIME` และตัวเลือกในสมุดสะสม + ตัดชื่อซ้ำออกจากเกม `guess-player.js` อัตโนมัติ
 - **เพิ่มระบบ Smart Clean อัตโนมัติทั้ง 6 ห้อง Discord (`discord-notifier/worker.js`):**
   - เก็บ `messageId` ของข้อความระหว่างแข่งทั้งหมด (ก่อนแข่ง 60 นาที, 11 ตัวจริง, Kick-off, ประตู, VAR ริบประตู, ใบเหลือง/ใบแดง, เปลี่ยนตัว, พักครึ่ง) ลง KV (`cleanMsgs`) แล้วส่งเข้าคิว `{club}:cleanup_queue` ทันทีเมื่อส่งการ์ดจบเกม (Full-Time)
   - หลังจบเกมครบ **24 ชม.** (และไม่มีแมตช์สดกำลังแข่ง) Worker จะทยอยลบข้อความระหว่างแข่งทั้งหมดทิ้งอัตโนมัติ (จำกัด 15 DELETE/รอบ Cron เพื่อไม่ชน limit 50 subrequests) **คงเหลือเฉพาะการ์ด `🏁 จบเกม (FT + MOTM)` 1 ใบต่อแมตช์** ไว้เป็นประวัติทั้ง 6 สโมสร Big Six
@@ -68,7 +71,7 @@
 - `public/css/club-switcher.css` — แถบสลับสโมสรด้านบนสุด (ใช้ร่วมกันทุกหน้า)
 - `public/js/hub.js` — ดึงข้อมูล ESPN Standings / Scoreboard / Big Six Form + จัดการคลิกการ์ดแมตช์
 - `public/match.html`, `public/css/match.css`, `public/js/match.js` — หน้า Matchday Center รายคู่ (ครบ 20 ทีม)
-- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/js/extra-cards.js`, `public/js/guess-player.js`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (340 ใบ), เกมทายนักเตะจากเงา (WHO'S THAT CARD? พร้อม Autocomplete & รางวัลซองฟรีประจำวัน), สมุดสะสม localStorage + Cloud Sync (VIP 10 รหัส + ADMIN) & ทายผลพรีเมียร์ลีกจาก ESPN API
+- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/js/extra-cards.js`, `public/js/guess-player.js`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (352 ใบ รวม `26 WC PRIME` 12 กองหน้า), เกมทายนักเตะจากเงา (WHO'S THAT CARD? พร้อม Autocomplete & รางวัลซองฟรีประจำวัน), สมุดสะสม localStorage + Cloud Sync (VIP 10 รหัส + ADMIN) & ทายผลพรีเมียร์ลีกจาก ESPN API
 - `public/{mancity,chelsea,liverpool,arsenal,manutd,spurs}/` — หน้าฮับเฉพาะของแต่ละสโมสร Big Six
 - `discord-notifier/worker.js`, `discord-notifier/wrangler.toml` — Worker แจ้งเตือน Discord
 

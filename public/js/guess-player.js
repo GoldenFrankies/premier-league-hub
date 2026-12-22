@@ -80,7 +80,7 @@
     const sectionEl = document.getElementById("guess-section");
     if (!sectionEl) return;
 
-    const allCards = api.getCardPool().filter((c) => c.tier !== "special");
+    const allCards = api.getCardPool().filter((c) => c.tier !== "special" && c.tier !== "wc26prime");
     if (!allCards.length) return;
 
     // สำหรับรอบประจำวัน เลือกจากนักเตะที่รู้จักกว้างขวาง (OVR >= 82)

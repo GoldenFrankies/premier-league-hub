@@ -3,7 +3,7 @@
    Season 2026/27 Roster • 0 THB Free Stack • ESPN Public API
    Synced 100% from all 6 Big Six data.js (173 players + Local Photos)
    + 70 PL (Other) + 30 La Liga + 17 Ligue 1 + 17 Bundesliga + 17 Serie A (extra-cards.js)
-   + 8 World Star + 3 Phantom Icon + 5 Special Edition = 340 Cards Total
+   + 8 World Star + 12 26 WC PRIME (Forwards) + 3 Phantom Icon + 5 Special Edition = 352 Cards Total
    ========================================================= */
 
 (function () {
@@ -104,6 +104,7 @@
     platinum: "PLATINUM",
     gold: "GOLD",
     worldstar: "WORLD STAR",
+    wc26prime: "26 WC PRIME",
     icon: "PHANTOM ICON",
     special: "SPECIAL EDITION",
   };
@@ -114,11 +115,12 @@
     platinum: 2,
     gold: 3,
     worldstar: 5,
+    wc26prime: 5,
     icon: 5,
     special: 0,
   };
 
-  /* อัตราออกจริง 100% (WORLD STAR ออกยาก • Gold Pack: WS 14% / Phantom Icon 3%) */
+  /* อัตราออกจริง 100% (Gold Pack: WS 14% / 26 WC PRIME 6% / Phantom Icon 3%) */
   const PACK_RATES = {
     daily: {
       name: "Daily Free Pack",
@@ -127,9 +129,10 @@
       odds: [
         { tier: "bronze", label: "Bronze (68-77)", pct: 50, color: "#d98a4e" },
         { tier: "silver", label: "Silver (78-83)", pct: 38, color: "#cbd5e1" },
-        { tier: "platinum", label: "Platinum (84-89)", pct: 9.4, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 9.2, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 2, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 0.5, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 0.2, color: "#10b981" },
         { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.1, color: "#fef08a" },
       ],
     },
@@ -139,9 +142,10 @@
       title: "Silver Pack (แจกฟรีวันละ 2 ใบ + ทายถูกคู่ทั่วไป)",
       odds: [
         { tier: "silver", label: "Silver (78-83)", pct: 70, color: "#cbd5e1" },
-        { tier: "platinum", label: "Platinum (84-89)", pct: 21.7, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 21.2, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 7, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 1, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 0.5, color: "#10b981" },
         { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.3, color: "#fef08a" },
       ],
     },
@@ -150,9 +154,10 @@
       tag: "PLATINUM BIG SIX",
       title: "Platinum Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่มี Big Six)",
       odds: [
-        { tier: "platinum", label: "Platinum (84-89)", pct: 71, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 69, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 24, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 4, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 2, color: "#10b981" },
         { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 1, color: "#fef08a" },
       ],
     },
@@ -161,8 +166,9 @@
       tag: "GOLD BIG MATCH",
       title: "Gold Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ Big Six ชนกัน + แมนซิชนะทุกนัด)",
       odds: [
-        { tier: "gold", label: "Gold (90-92)", pct: 83, color: "#facc15" },
+        { tier: "gold", label: "Gold (90-92)", pct: 77, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 14, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 6, color: "#10b981" },
         { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 3, color: "#fef08a" },
       ],
     },
@@ -175,8 +181,8 @@
   };
 
   /* =========================================================
-     ฐานข้อมูลการ์ด 340 ใบ:
-     - SPECIAL EDITION (5) + PHANTOM ICON (3) + WORLD STAR (8)
+     ฐานข้อมูลการ์ด 352 ใบ:
+     - SPECIAL EDITION (5) + PHANTOM ICON (3) + 26 WC PRIME (12) + WORLD STAR (8)
      - Big Six 173 คน ดึงสดจาก js/data.js ทั้ง 6 สโมสร + Extra 5 ลีก 151 คนจาก extra-cards.js
      ========================================================= */
   const SPECIAL_CARDS = [
@@ -191,6 +197,20 @@
     { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 99, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [96, 98, 95, 99, 62, 79] },
     { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 98, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [93, 95, 96, 99, 45, 78] },
     { id: "ic-henry", name: "Thierry Henry", short: "HENRY", ovr: 98, pos: "ST", tier: "icon", club: "PHANTOM ICON", iso: "fr", country: "FRANCE", imgId: 30626, stats: [98, 97, 89, 95, 53, 84] },
+
+    // --- 26 WC PRIME (12 กองหน้าชุดพิเศษ ฟุตบอลโลก 2026) ---
+    { id: "wc26-mbappe", name: "Kylian Mbappé", short: "MBAPPÉ", ovr: 98, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "fr", country: "FRANCE", imgId: 701154, stats: [99, 97, 89, 98, 43, 85] },
+    { id: "wc26-yamal", name: "Lamine Yamal", short: "LAMINE YAMAL", ovr: 97, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", imgId: 1467236, stats: [96, 92, 95, 99, 47, 74] },
+    { id: "wc26-haaland", name: "Erling Haaland", short: "HAALAND", ovr: 97, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "no", country: "NORWAY", photo: "mancity/images/players/haaland.png", stats: [93, 99, 79, 88, 50, 96] },
+    { id: "wc26-messi", name: "Lionel Messi", short: "MESSI", ovr: 97, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", imgId: 30981, stats: [90, 96, 98, 99, 42, 70] },
+    { id: "wc26-vinicius", name: "Vinícius Júnior", short: "VINÍCIUS JR", ovr: 97, pos: "LW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "br", country: "BRAZIL", imgId: 846033, stats: [99, 93, 88, 99, 40, 77] },
+    { id: "wc26-kane", name: "Harry Kane", short: "HARRY KANE", ovr: 96, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", imgId: 194165, stats: [82, 98, 92, 90, 56, 91] },
+    { id: "wc26-lautaro", name: "Lautaro Martínez", short: "LAUTARO", ovr: 96, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", imgId: 690230, stats: [91, 96, 84, 93, 55, 90] },
+    { id: "wc26-saka", name: "Bukayo Saka", short: "BUKAYO SAKA", ovr: 96, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "arsenal/images/players/saka.png", stats: [93, 92, 93, 96, 65, 82] },
+    { id: "wc26-alvarez", name: "Julián Álvarez", short: "J. ÁLVAREZ", ovr: 96, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", imgId: 974753, stats: [92, 95, 88, 94, 60, 86] },
+    { id: "wc26-raphinha", name: "Raphinha", short: "RAPHINHA", ovr: 96, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "br", country: "BRAZIL", imgId: 696679, stats: [96, 93, 91, 95, 58, 81] },
+    { id: "wc26-ronaldo", name: "Cristiano Ronaldo", short: "RONALDO", ovr: 96, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "pt", country: "PORTUGAL", imgId: 30893, stats: [91, 98, 87, 92, 42, 90] },
+    { id: "wc26-nwilliams", name: "Nico Williams", short: "NICO WILLIAMS", ovr: 95, pos: "LW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", imgId: 1202110, stats: [98, 88, 88, 96, 46, 76] },
 
     // --- WORLD STAR (8 คน ยุคปัจจุบัน) ---
     { id: "ws-messi", name: "Lionel Messi", short: "MESSI", ovr: 97, pos: "RW", tier: "worldstar", club: "WORLD STAR", iso: "ar", country: "ARGENTINA", imgId: 30981, stats: [89, 95, 96, 98, 42, 68] },
@@ -324,7 +344,7 @@
       });
     }
 
-    const tierRank = { special: 0, icon: 1, worldstar: 2, gold: 3, platinum: 4, silver: 5, bronze: 6 };
+    const tierRank = { special: 0, icon: 1, wc26prime: 2, worldstar: 3, gold: 4, platinum: 5, silver: 6, bronze: 7 };
     return [...SPECIAL_CARDS, ...cards].sort((a, b) => {
       const tr = (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9);
       if (tr !== 0) return tr;
@@ -943,6 +963,8 @@
       emblemHtml = `<span class="hex-club-badge special-badge" title="SPECIAL EDITION">♥</span>`;
     } else if (card.tier === "icon") {
       emblemHtml = `<span class="hex-club-badge icon-badge" title="PHANTOM ICON">♛</span>`;
+    } else if (card.tier === "wc26prime") {
+      emblemHtml = `<span class="hex-club-badge wc26-badge" title="26 WC PRIME">🏆</span>`;
     } else if (card.tier === "worldstar") {
       emblemHtml = `<span class="hex-club-badge ws-badge" title="WORLD STAR">★</span>`;
     } else {
@@ -1039,13 +1061,20 @@
         ? specialPalettes[theme] || specialPalettes.pink
         : tier === "icon"
           ? ["#fef08a", "#e5b84b", "#f59e0b", "#ffffff"]
-          : tier === "worldstar"
-            ? ["#c084fc", "#38bdf8", "#facc15", "#f472b6", "#ffffff"]
-            : tier === "gold"
-              ? ["#facc15", "#fde68a", "#f59e0b", "#ffffff"]
-              : ["#38bdf8", "#bae6fd", "#60a5fa"];
+          : tier === "wc26prime"
+            ? ["#10b981", "#34d399", "#fde047", "#facc15", "#ffffff"]
+            : tier === "worldstar"
+              ? ["#c084fc", "#38bdf8", "#facc15", "#f472b6", "#ffffff"]
+              : tier === "gold"
+                ? ["#facc15", "#fde68a", "#f59e0b", "#ffffff"]
+                : ["#38bdf8", "#bae6fd", "#60a5fa"];
 
-    const count = tier === "special" || tier === "worldstar" || tier === "icon" ? 38 : tier === "gold" ? 24 : 14;
+    const count =
+      tier === "special" || tier === "worldstar" || tier === "wc26prime" || tier === "icon"
+        ? 38
+        : tier === "gold"
+          ? 24
+          : 14;
     for (let i = 0; i < count; i++) {
       const s = document.createElement("span");
       s.className = "w-spark";
@@ -1073,11 +1102,13 @@
         ? specialFlashes[theme] || specialFlashes.pink
         : tier === "icon"
           ? "radial-gradient(circle, #ffffff, #fef08a 45%, #000000 95%)"
-          : tier === "worldstar"
-            ? "radial-gradient(circle, #ffffff, #c084fc 60%, #38bdf8)"
-            : tier === "gold"
-              ? "radial-gradient(circle, #ffffff, #facc15 70%)"
-              : "radial-gradient(circle, #ffffff, #38bdf8 70%)";
+          : tier === "wc26prime"
+            ? "radial-gradient(circle, #ffffff, #34d399 52%, #facc15 88%)"
+            : tier === "worldstar"
+              ? "radial-gradient(circle, #ffffff, #c084fc 60%, #38bdf8)"
+              : tier === "gold"
+                ? "radial-gradient(circle, #ffffff, #facc15 70%)"
+                : "radial-gradient(circle, #ffffff, #38bdf8 70%)";
     flash.classList.remove("trigger");
     void flash.offsetWidth;
     flash.classList.add("trigger");
@@ -1098,6 +1129,7 @@
       badge.classList.remove(
         "is-dup",
         "is-icon",
+        "is-wc26prime",
         "is-special",
         "is-special-gold",
         "is-special-crimson",
@@ -1111,6 +1143,9 @@
       } else if (card.tier === "icon" && currentWalkoutIsNew) {
         badge.textContent = "♛ PHANTOM ICON UNLOCKED!";
         badge.classList.add("is-icon");
+      } else if (card.tier === "wc26prime" && currentWalkoutIsNew) {
+        badge.textContent = "🏆 26 WC PRIME UNLOCKED!";
+        badge.classList.add("is-wc26prime");
       } else if (currentWalkoutIsNew) {
         badge.textContent = "✨ NEW CARD!";
       } else {
@@ -1207,9 +1242,20 @@
     if (skipBtn) skipBtn.classList.remove("hidden");
 
     if (ring) {
-      if (card.tier === "worldstar" || card.tier === "gold" || card.tier === "platinum") {
+      if (
+        card.tier === "wc26prime" ||
+        card.tier === "worldstar" ||
+        card.tier === "gold" ||
+        card.tier === "platinum"
+      ) {
         ring.style.borderColor =
-          card.tier === "worldstar" ? "#c084fc" : card.tier === "gold" ? "#facc15" : "#38bdf8";
+          card.tier === "wc26prime"
+            ? "#34d399"
+            : card.tier === "worldstar"
+              ? "#c084fc"
+              : card.tier === "gold"
+                ? "#facc15"
+                : "#38bdf8";
         ring.classList.add("pulse");
       } else {
         ring.classList.remove("pulse");
@@ -1235,6 +1281,10 @@
       clubKicker.textContent = "LEGENDARY TIER";
       clubEmblem.innerHTML = `<div class="walkout-icon-crest">♛</div>`;
       clubName.textContent = "PHANTOM ICON";
+    } else if (card.tier === "wc26prime") {
+      clubKicker.textContent = "WORLD CUP 2026 • PRIME";
+      clubEmblem.innerHTML = `<div class="walkout-wc26-crest">🏆</div>`;
+      clubName.textContent = "26 WC PRIME";
     } else if (card.tier === "worldstar") {
       clubKicker.textContent = "SPECIAL EDITION";
       clubEmblem.innerHTML = `<div class="walkout-ws-star">★</div>`;
