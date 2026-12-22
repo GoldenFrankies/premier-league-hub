@@ -124,7 +124,7 @@
     special: 0,
   };
 
-  /* อัตราออกจริง 100% (Gold Pack: WS 14% / 26 WC PRIME 6% / MSN & BBC PRIME 5% / NATIONAL PRIME 5% / Phantom Icon 3%) */
+  /* อัตราออกจริง 100% เรียงตามระดับความแรร์: World Star > 26 WC PRIME > MSN & BBC PRIME > NATIONAL PRIME > PHANTOM ICON */
   const PACK_RATES = {
     daily: {
       name: "Daily Free Pack",
@@ -135,11 +135,11 @@
         { tier: "silver", label: "Silver (78-83)", pct: 38, color: "#cbd5e1" },
         { tier: "platinum", label: "Platinum (84-89)", pct: 8.9, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 2, color: "#facc15" },
-        { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 0.5, color: "#c084fc" },
-        { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 0.2, color: "#10b981" },
-        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (97-99)", pct: 0.15, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 0.15, color: "#38bdf8" },
-        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.1, color: "#fef08a" },
+        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 0.5, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 0.25, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.15, color: "#fb7185" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 0.12, color: "#38bdf8" },
+        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.08, color: "#fef08a" },
       ],
     },
     silver: {
@@ -150,11 +150,11 @@
         { tier: "silver", label: "Silver (78-83)", pct: 70, color: "#cbd5e1" },
         { tier: "platinum", label: "Platinum (84-89)", pct: 20.4, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 7, color: "#facc15" },
-        { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 1, color: "#c084fc" },
-        { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 0.5, color: "#10b981" },
-        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (97-99)", pct: 0.4, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 0.4, color: "#38bdf8" },
-        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.3, color: "#fef08a" },
+        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 1, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 0.6, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.45, color: "#fb7185" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 0.35, color: "#38bdf8" },
+        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.2, color: "#fef08a" },
       ],
     },
     platinum: {
@@ -164,11 +164,11 @@
       odds: [
         { tier: "platinum", label: "Platinum (84-89)", pct: 66, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 24, color: "#facc15" },
-        { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 4, color: "#c084fc" },
-        { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 2, color: "#10b981" },
-        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (97-99)", pct: 1.5, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 1.5, color: "#38bdf8" },
-        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 1, color: "#fef08a" },
+        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 4, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 2.2, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 1.6, color: "#fb7185" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 1.3, color: "#38bdf8" },
+        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.9, color: "#fef08a" },
       ],
     },
     gold: {
@@ -177,11 +177,11 @@
       title: "Gold Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ Big Six ชนกัน + แมนซิชนะทุกนัด)",
       odds: [
         { tier: "gold", label: "Gold (90-92)", pct: 67, color: "#facc15" },
-        { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 14, color: "#c084fc" },
-        { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 6, color: "#10b981" },
-        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (97-99)", pct: 5, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 5, color: "#38bdf8" },
-        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 3, color: "#fef08a" },
+        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 13, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 7.5, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 5.5, color: "#fb7185" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (97-99)", pct: 4.5, color: "#38bdf8" },
+        { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 2.5, color: "#fef08a" },
       ],
     },
     mystery: {
@@ -205,81 +205,81 @@
     { id: "sp-kid-4", name: "Special Collection #4", short: "SPECIAL #4", ovr: 0, pos: "", tier: "special", theme: "amethyst", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-4.jpg", stats: [] },
     { id: "sp-kid-5", name: "Special Collection #5", short: "SPECIAL #5", ovr: 0, pos: "", tier: "special", theme: "pink", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-5.jpg", stats: [] },
 
-    // --- NATIONAL PRIME (8 ตำนานร่างทองทีมชาติที่เก่งที่สุดตลอดกาล — เสื้อทีมชาติล้วน) ---
+    // --- #1 PHANTOM ICON (3 ตำนานอมตะตลอดกาล — สูงสุด OVR 98-99) ---
+    { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 99, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [95, 98, 94, 99, 60, 78] },
+    { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 99, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [92, 94, 97, 99, 42, 76] },
+    { id: "ic-henry", name: "Thierry Henry", short: "HENRY", ovr: 98, pos: "ST", tier: "icon", club: "PHANTOM ICON", iso: "fr", country: "FRANCE", imgId: 30626, stats: [99, 97, 87, 94, 48, 82] },
+
+    // --- #2 NATIONAL PRIME (8 ตำนานร่างทองทีมชาติ — อันดับ 2 OVR 97-99) ---
     { id: "nat-messi", name: "Lionel Messi (ARG '22)", short: "MESSI", ovr: 99, pos: "RW", tier: "natprime", primeYear: "ARG '22", primeTag: "NATIONAL PRIME • WC '22", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/national-prime/nat-messi.png", stats: [85, 96, 99, 99, 38, 74] },
-    { id: "nat-ronaldo", name: "Cristiano Ronaldo (POR '16)", short: "RONALDO", ovr: 99, pos: "LW", tier: "natprime", primeYear: "POR '16", primeTag: "NATIONAL PRIME • EURO '16", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "pt", country: "PORTUGAL", photo: "images/national-prime/nat-ronaldo.png", stats: [94, 99, 84, 91, 39, 95] },
-    { id: "nat-r9", name: "Ronaldo Nazário (BRA '02)", short: "RONALDO R9", ovr: 99, pos: "ST", tier: "natprime", primeYear: "BRA '02", primeTag: "NATIONAL PRIME • WC '02", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "br", country: "BRAZIL", photo: "images/national-prime/nat-r9.png", stats: [97, 98, 81, 96, 36, 86] },
+    { id: "nat-ronaldo", name: "Cristiano Ronaldo (POR '16)", short: "RONALDO", ovr: 98, pos: "LW", tier: "natprime", primeYear: "POR '16", primeTag: "NATIONAL PRIME • EURO '16", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "pt", country: "PORTUGAL", photo: "images/national-prime/nat-ronaldo.png", stats: [94, 99, 84, 91, 39, 95] },
+    { id: "nat-r9", name: "Ronaldo Nazário (BRA '02)", short: "RONALDO R9", ovr: 98, pos: "ST", tier: "natprime", primeYear: "BRA '02", primeTag: "NATIONAL PRIME • WC '02", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "br", country: "BRAZIL", photo: "images/national-prime/nat-r9.png", stats: [97, 98, 81, 96, 36, 86] },
     { id: "nat-zidane", name: "Zinedine Zidane (FRA '98)", short: "ZIDANE", ovr: 98, pos: "CAM", tier: "natprime", primeYear: "FRA '98", primeTag: "NATIONAL PRIME • WC '98", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "fr", country: "FRANCE", photo: "images/national-prime/nat-zidane.png", stats: [79, 88, 97, 98, 72, 89] },
-    { id: "nat-ronaldinho", name: "Ronaldinho (BRA '02)", short: "RONALDINHO", ovr: 98, pos: "CAM", tier: "natprime", primeYear: "BRA '02", primeTag: "NATIONAL PRIME • WC '02", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "br", country: "BRAZIL", photo: "images/national-prime/nat-ronaldinho.png", stats: [91, 89, 93, 99, 41, 77] },
-    { id: "nat-mbappe", name: "Kylian Mbappé (FRA '22)", short: "MBAPPÉ", ovr: 98, pos: "ST", tier: "natprime", primeYear: "FRA '22", primeTag: "NATIONAL PRIME • WC '22", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "fr", country: "FRANCE", photo: "images/national-prime/nat-mbappe.png", stats: [99, 95, 83, 94, 37, 79] },
+    { id: "nat-ronaldinho", name: "Ronaldinho (BRA '02)", short: "RONALDINHO", ovr: 97, pos: "CAM", tier: "natprime", primeYear: "BRA '02", primeTag: "NATIONAL PRIME • WC '02", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "br", country: "BRAZIL", photo: "images/national-prime/nat-ronaldinho.png", stats: [91, 89, 93, 99, 41, 77] },
+    { id: "nat-mbappe", name: "Kylian Mbappé (FRA '22)", short: "MBAPPÉ", ovr: 97, pos: "ST", tier: "natprime", primeYear: "FRA '22", primeTag: "NATIONAL PRIME • WC '22", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "fr", country: "FRANCE", photo: "images/national-prime/nat-mbappe.png", stats: [99, 95, 83, 94, 37, 79] },
     { id: "nat-neymar", name: "Neymar Jr (BRA '14)", short: "NEYMAR JR", ovr: 97, pos: "LW", tier: "natprime", primeYear: "BRA '14", primeTag: "NATIONAL PRIME • BRAZIL", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "br", country: "BRAZIL", photo: "images/national-prime/nat-neymar.png", stats: [93, 88, 89, 98, 35, 64] },
     { id: "nat-modric", name: "Luka Modrić (CRO '18)", short: "MODRIĆ", ovr: 97, pos: "CM", tier: "natprime", primeYear: "CRO '18", primeTag: "NATIONAL PRIME • WC '18", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "hr", country: "CROATIA", photo: "images/national-prime/nat-modric.png", stats: [78, 82, 98, 94, 83, 71] },
 
-    // --- MSN '15 & BBC '17 PRIME TRIO (6 การ์ดตำนานสามประสานเสื้อเหย้าสโมสรยุคพีค) ---
-    { id: "prime-msn-messi", name: "Lionel Messi (MSN '15)", short: "MESSI", ovr: 99, pos: "RW", tier: "primetrio", theme: "msn", primeYear: "MSN '15", primeTag: "MSN '15 PRIME", club: "MSN '15 PRIME", league: "PRIME_TRIO", iso: "ar", country: "ARGENTINA", photo: "images/prime-trio/prime-msn-messi.png", stats: [96, 98, 97, 99, 44, 72] },
-    { id: "prime-msn-suarez", name: "Luis Suárez (MSN '15)", short: "LUIS SUÁREZ", ovr: 98, pos: "ST", tier: "primetrio", theme: "msn", primeYear: "MSN '15", primeTag: "MSN '15 PRIME", club: "MSN '15 PRIME", league: "PRIME_TRIO", iso: "uy", country: "URUGUAY", photo: "images/prime-trio/prime-msn-suarez.png", stats: [91, 99, 89, 95, 56, 92] },
-    { id: "prime-msn-neymar", name: "Neymar Jr (MSN '15)", short: "NEYMAR JR", ovr: 98, pos: "LW", tier: "primetrio", theme: "msn", primeYear: "MSN '15", primeTag: "MSN '15 PRIME", club: "MSN '15 PRIME", league: "PRIME_TRIO", iso: "br", country: "BRAZIL", photo: "images/prime-trio/prime-msn-neymar.png", stats: [97, 94, 93, 99, 42, 70] },
-    { id: "prime-bbc-ronaldo", name: "Cristiano Ronaldo (BBC '17)", short: "RONALDO", ovr: 99, pos: "LW", tier: "primetrio", theme: "bbc", primeYear: "BBC '17", primeTag: "BBC '17 PRIME", club: "BBC '17 PRIME", league: "PRIME_TRIO", iso: "pt", country: "PORTUGAL", photo: "images/prime-trio/prime-bbc-ronaldo.png", stats: [97, 99, 90, 96, 44, 93] },
-    { id: "prime-bbc-bale", name: "Gareth Bale (BBC '16)", short: "GARETH BALE", ovr: 97, pos: "RW", tier: "primetrio", theme: "bbc", primeYear: "BBC '16", primeTag: "BBC '16 PRIME", club: "BBC '17 PRIME", league: "PRIME_TRIO", iso: "gb-wls", country: "WALES", photo: "images/prime-trio/prime-bbc-bale.png", stats: [99, 96, 91, 94, 64, 90] },
-    { id: "prime-bbc-benzema", name: "Karim Benzema (BBC '17)", short: "BENZEMA", ovr: 97, pos: "ST", tier: "primetrio", theme: "bbc", primeYear: "BBC '17", primeTag: "BBC '17 PRIME", club: "BBC '17 PRIME", league: "PRIME_TRIO", iso: "fr", country: "FRANCE", photo: "images/prime-trio/prime-bbc-benzema.png", stats: [90, 97, 92, 95, 48, 88] },
+    // --- #3 MSN '15 & BBC '17 PRIME TRIO (6 ตำนานสามประสานสโมสร — อันดับ 3 OVR 96-98) ---
+    { id: "prime-msn-messi", name: "Lionel Messi (MSN '15)", short: "MESSI", ovr: 98, pos: "RW", tier: "primetrio", theme: "msn", primeYear: "MSN '15", primeTag: "MSN '15 PRIME", club: "MSN '15 PRIME", league: "PRIME_TRIO", iso: "ar", country: "ARGENTINA", photo: "images/prime-trio/prime-msn-messi.png", stats: [93, 96, 95, 99, 38, 68] },
+    { id: "prime-msn-suarez", name: "Luis Suárez (MSN '15)", short: "LUIS SUÁREZ", ovr: 97, pos: "ST", tier: "primetrio", theme: "msn", primeYear: "MSN '15", primeTag: "MSN '15 PRIME", club: "MSN '15 PRIME", league: "PRIME_TRIO", iso: "uy", country: "URUGUAY", photo: "images/prime-trio/prime-msn-suarez.png", stats: [87, 98, 86, 92, 52, 91] },
+    { id: "prime-msn-neymar", name: "Neymar Jr (MSN '15)", short: "NEYMAR JR", ovr: 97, pos: "LW", tier: "primetrio", theme: "msn", primeYear: "MSN '15", primeTag: "MSN '15 PRIME", club: "MSN '15 PRIME", league: "PRIME_TRIO", iso: "br", country: "BRAZIL", photo: "images/prime-trio/prime-msn-neymar.png", stats: [95, 90, 88, 98, 36, 63] },
+    { id: "prime-bbc-ronaldo", name: "Cristiano Ronaldo (BBC '17)", short: "RONALDO", ovr: 98, pos: "LW", tier: "primetrio", theme: "bbc", primeYear: "BBC '17", primeTag: "BBC '17 PRIME", club: "BBC '17 PRIME", league: "PRIME_TRIO", iso: "pt", country: "PORTUGAL", photo: "images/prime-trio/prime-bbc-ronaldo.png", stats: [94, 98, 84, 91, 38, 93] },
+    { id: "prime-bbc-bale", name: "Gareth Bale (BBC '16)", short: "GARETH BALE", ovr: 96, pos: "RW", tier: "primetrio", theme: "bbc", primeYear: "BBC '16", primeTag: "BBC '16 PRIME", club: "BBC '17 PRIME", league: "PRIME_TRIO", iso: "gb-wls", country: "WALES", photo: "images/prime-trio/prime-bbc-bale.png", stats: [98, 93, 86, 89, 58, 88] },
+    { id: "prime-bbc-benzema", name: "Karim Benzema (BBC '17)", short: "BENZEMA", ovr: 96, pos: "ST", tier: "primetrio", theme: "bbc", primeYear: "BBC '17", primeTag: "BBC '17 PRIME", club: "BBC '17 PRIME", league: "PRIME_TRIO", iso: "fr", country: "FRANCE", photo: "images/prime-trio/prime-bbc-benzema.png", stats: [85, 93, 89, 91, 44, 84] },
 
-    // --- PHANTOM ICON (3 ตำนานการ์ดดำ-ทอง) ---
-    { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 99, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [96, 98, 95, 99, 62, 79] },
-    { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 98, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [93, 95, 96, 99, 45, 78] },
-    { id: "ic-henry", name: "Thierry Henry", short: "HENRY", ovr: 98, pos: "ST", tier: "icon", club: "PHANTOM ICON", iso: "fr", country: "FRANCE", imgId: 30626, stats: [98, 97, 89, 95, 53, 84] },
-
-    // --- 26 WC PRIME (36 นักเตะชุดพิเศษ ฟุตบอลโลก 2026 เสื้อทีมชาติ: กองหน้า 12 / กองกลาง 12 / กองหลัง 12) ---
+    // --- #4 26 WC PRIME (36 นักเตะฟุตบอลโลก 2026 เสื้อทีมชาติ — อันดับ 4 OVR 94-96) ---
     // กองหน้า (12 คน)
-    { id: "wc26-mbappe", name: "Kylian Mbappé", short: "MBAPPÉ", ovr: 98, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "fr", country: "FRANCE", photo: "images/wc26/wc26-mbappe.png", stats: [99, 97, 89, 98, 43, 85] },
-    { id: "wc26-yamal", name: "Lamine Yamal", short: "LAMINE YAMAL", ovr: 97, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-yamal.png", stats: [96, 92, 95, 99, 47, 74] },
-    { id: "wc26-haaland", name: "Erling Haaland", short: "HAALAND", ovr: 97, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "no", country: "NORWAY", photo: "images/wc26/wc26-haaland.png", stats: [93, 99, 79, 88, 50, 96] },
-    { id: "wc26-messi", name: "Lionel Messi", short: "MESSI", ovr: 97, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/wc26/wc26-messi.png", stats: [90, 96, 98, 99, 42, 70] },
-    { id: "wc26-vinicius", name: "Vinícius Júnior", short: "VINÍCIUS JR", ovr: 97, pos: "LW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "br", country: "BRAZIL", photo: "images/wc26/wc26-vinicius.png", stats: [99, 93, 88, 99, 40, 77] },
-    { id: "wc26-kane", name: "Harry Kane", short: "HARRY KANE", ovr: 96, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-kane.png", stats: [82, 98, 92, 90, 56, 91] },
-    { id: "wc26-lautaro", name: "Lautaro Martínez", short: "LAUTARO", ovr: 96, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/wc26/wc26-lautaro.png", stats: [91, 96, 84, 93, 55, 90] },
-    { id: "wc26-saka", name: "Bukayo Saka", short: "BUKAYO SAKA", ovr: 96, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-saka.png", stats: [93, 92, 93, 96, 65, 82] },
-    { id: "wc26-alvarez", name: "Julián Álvarez", short: "J. ÁLVAREZ", ovr: 96, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/wc26/wc26-alvarez.png", stats: [92, 95, 88, 94, 60, 86] },
-    { id: "wc26-raphinha", name: "Raphinha", short: "RAPHINHA", ovr: 96, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "br", country: "BRAZIL", photo: "images/wc26/wc26-raphinha.png", stats: [96, 93, 91, 95, 58, 81] },
-    { id: "wc26-ronaldo", name: "Cristiano Ronaldo", short: "RONALDO", ovr: 96, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "pt", country: "PORTUGAL", photo: "images/wc26/wc26-ronaldo.png", stats: [91, 98, 87, 92, 42, 90] },
-    { id: "wc26-nwilliams", name: "Nico Williams", short: "NICO WILLIAMS", ovr: 95, pos: "LW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-nwilliams.png", stats: [98, 88, 88, 96, 46, 76] },
+    { id: "wc26-mbappe", name: "Kylian Mbappé", short: "MBAPPÉ", ovr: 96, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "fr", country: "FRANCE", photo: "images/wc26/wc26-mbappe.png", stats: [98, 93, 82, 93, 37, 79] },
+    { id: "wc26-haaland", name: "Erling Haaland", short: "HAALAND", ovr: 96, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "no", country: "NORWAY", photo: "images/wc26/wc26-haaland.png", stats: [91, 97, 72, 83, 46, 94] },
+    { id: "wc26-yamal", name: "Lamine Yamal", short: "LAMINE YAMAL", ovr: 96, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-yamal.png", stats: [93, 86, 91, 97, 42, 66] },
+    { id: "wc26-messi", name: "Lionel Messi", short: "MESSI", ovr: 95, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/wc26/wc26-messi.png", stats: [78, 92, 96, 96, 35, 65] },
+    { id: "wc26-vinicius", name: "Vinícius Júnior", short: "VINÍCIUS JR", ovr: 95, pos: "LW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "br", country: "BRAZIL", photo: "images/wc26/wc26-vinicius.png", stats: [97, 88, 83, 96, 34, 72] },
+    { id: "wc26-kane", name: "Harry Kane", short: "HARRY KANE", ovr: 95, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-kane.png", stats: [74, 96, 89, 86, 52, 87] },
+    { id: "wc26-lautaro", name: "Lautaro Martínez", short: "LAUTARO", ovr: 95, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/wc26/wc26-lautaro.png", stats: [87, 93, 79, 89, 53, 87] },
+    { id: "wc26-saka", name: "Bukayo Saka", short: "BUKAYO SAKA", ovr: 95, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-saka.png", stats: [90, 88, 90, 93, 62, 78] },
+    { id: "wc26-raphinha", name: "Raphinha", short: "RAPHINHA", ovr: 95, pos: "RW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "br", country: "BRAZIL", photo: "images/wc26/wc26-raphinha.png", stats: [94, 89, 87, 92, 56, 77] },
+    { id: "wc26-ronaldo", name: "Cristiano Ronaldo", short: "RONALDO", ovr: 95, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "pt", country: "PORTUGAL", photo: "images/wc26/wc26-ronaldo.png", stats: [82, 95, 81, 86, 36, 84] },
+    { id: "wc26-alvarez", name: "Julián Álvarez", short: "J. ÁLVAREZ", ovr: 94, pos: "ST", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/wc26/wc26-alvarez.png", stats: [89, 91, 84, 90, 58, 82] },
+    { id: "wc26-nwilliams", name: "Nico Williams", short: "NICO WILLIAMS", ovr: 94, pos: "LW", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-nwilliams.png", stats: [96, 83, 84, 93, 42, 71] },
 
     // กองกลาง (12 คน)
-    { id: "wc26-rodri", name: "Rodri", short: "RODRI", ovr: 98, pos: "CDM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-rodri.png", stats: [80, 89, 96, 92, 96, 95] },
-    { id: "wc26-bellingham", name: "Jude Bellingham", short: "BELLINGHAM", ovr: 97, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-bellingham.png", stats: [90, 93, 93, 96, 85, 92] },
-    { id: "wc26-pedri", name: "Pedri", short: "PEDRI", ovr: 97, pos: "CM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-pedri.png", stats: [87, 84, 97, 98, 79, 78] },
-    { id: "wc26-valverde", name: "Federico Valverde", short: "VALVERDE", ovr: 97, pos: "CM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "uy", country: "URUGUAY", photo: "images/wc26/wc26-valverde.png", stats: [94, 92, 92, 91, 88, 93] },
-    { id: "wc26-wirtz", name: "Florian Wirtz", short: "FLORIAN WIRTZ", ovr: 97, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "de", country: "GERMANY", photo: "images/wc26/wc26-wirtz.png", stats: [91, 90, 95, 98, 64, 75] },
-    { id: "wc26-palmer", name: "Cole Palmer", short: "COLE PALMER", ovr: 96, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-palmer.png", stats: [88, 94, 95, 96, 58, 76] },
-    { id: "wc26-rice", name: "Declan Rice", short: "DECLAN RICE", ovr: 96, pos: "CDM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-rice.png", stats: [85, 83, 91, 89, 95, 95] },
-    { id: "wc26-kimmich", name: "Joshua Kimmich", short: "KIMMICH", ovr: 96, pos: "CDM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "de", country: "GERMANY", photo: "images/wc26/wc26-kimmich.png", stats: [82, 83, 96, 91, 92, 87] },
-    { id: "wc26-olmo", name: "Dani Olmo", short: "DANI OLMO", ovr: 96, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-olmo.png", stats: [88, 91, 94, 96, 65, 77] },
-    { id: "wc26-odegaard", name: "Martin Ødegaard", short: "ØDEGAARD", ovr: 95, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "no", country: "NORWAY", photo: "images/wc26/wc26-odegaard.png", stats: [84, 88, 97, 96, 70, 76] },
-    { id: "wc26-barella", name: "Nicolò Barella", short: "BARELLA", ovr: 95, pos: "CM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "it", country: "ITALY", photo: "images/wc26/wc26-barella.png", stats: [89, 85, 93, 94, 86, 87] },
-    { id: "wc26-bruno", name: "Bruno Fernandes", short: "BRUNO", ovr: 95, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "pt", country: "PORTUGAL", photo: "images/wc26/wc26-bruno.png", stats: [83, 92, 97, 92, 74, 82] },
+    { id: "wc26-rodri", name: "Rodri", short: "RODRI", ovr: 96, pos: "CDM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-rodri.png", stats: [74, 85, 94, 88, 94, 93] },
+    { id: "wc26-bellingham", name: "Jude Bellingham", short: "BELLINGHAM", ovr: 96, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-bellingham.png", stats: [86, 90, 89, 93, 82, 90] },
+    { id: "wc26-pedri", name: "Pedri", short: "PEDRI", ovr: 95, pos: "CM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-pedri.png", stats: [83, 79, 95, 96, 75, 72] },
+    { id: "wc26-valverde", name: "Federico Valverde", short: "VALVERDE", ovr: 95, pos: "CM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "uy", country: "URUGUAY", photo: "images/wc26/wc26-valverde.png", stats: [92, 89, 89, 87, 85, 91] },
+    { id: "wc26-wirtz", name: "Florian Wirtz", short: "FLORIAN WIRTZ", ovr: 95, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "de", country: "GERMANY", photo: "images/wc26/wc26-wirtz.png", stats: [88, 86, 92, 96, 58, 69] },
+    { id: "wc26-palmer", name: "Cole Palmer", short: "COLE PALMER", ovr: 95, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-palmer.png", stats: [84, 91, 92, 93, 52, 70] },
+    { id: "wc26-rice", name: "Declan Rice", short: "DECLAN RICE", ovr: 95, pos: "CDM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-rice.png", stats: [81, 78, 87, 84, 93, 93] },
+    { id: "wc26-kimmich", name: "Joshua Kimmich", short: "KIMMICH", ovr: 94, pos: "CDM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "de", country: "GERMANY", photo: "images/wc26/wc26-kimmich.png", stats: [76, 78, 93, 87, 89, 83] },
+    { id: "wc26-olmo", name: "Dani Olmo", short: "DANI OLMO", ovr: 94, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-olmo.png", stats: [84, 87, 90, 93, 59, 71] },
+    { id: "wc26-odegaard", name: "Martin Ødegaard", short: "ØDEGAARD", ovr: 94, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "no", country: "NORWAY", photo: "images/wc26/wc26-odegaard.png", stats: [80, 84, 95, 93, 66, 71] },
+    { id: "wc26-barella", name: "Nicolò Barella", short: "BARELLA", ovr: 94, pos: "CM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "it", country: "ITALY", photo: "images/wc26/wc26-barella.png", stats: [85, 81, 90, 91, 84, 83] },
+    { id: "wc26-bruno", name: "Bruno Fernandes", short: "BRUNO", ovr: 94, pos: "CAM", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "pt", country: "PORTUGAL", photo: "images/wc26/wc26-bruno.png", stats: [77, 89, 95, 88, 70, 77] },
 
     // กองหลัง (12 คน)
-    { id: "wc26-vandijk", name: "Virgil van Dijk", short: "VAN DIJK", ovr: 98, pos: "CB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "nl", country: "NETHERLANDS", photo: "images/wc26/wc26-vandijk.png", stats: [88, 68, 84, 82, 99, 98] },
-    { id: "wc26-hakimi", name: "Achraf Hakimi", short: "HAKIMI", ovr: 97, pos: "RB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ma", country: "MOROCCO", photo: "images/wc26/wc26-hakimi.png", stats: [99, 84, 90, 93, 90, 88] },
-    { id: "wc26-carvajal", name: "Dani Carvajal", short: "CARVAJAL", ovr: 97, pos: "RB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-carvajal.png", stats: [91, 76, 90, 89, 95, 91] },
-    { id: "wc26-gvardiol", name: "Joško Gvardiol", short: "GVARDIOL", ovr: 96, pos: "LB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "hr", country: "CROATIA", photo: "images/wc26/wc26-gvardiol.png", stats: [90, 76, 86, 89, 95, 94] },
-    { id: "wc26-dias", name: "Rúben Dias", short: "RÚBEN DIAS", ovr: 96, pos: "CB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "pt", country: "PORTUGAL", photo: "images/wc26/wc26-dias.png", stats: [82, 58, 82, 80, 97, 96] },
-    { id: "wc26-rudiger", name: "Antonio Rüdiger", short: "RÜDIGER", ovr: 96, pos: "CB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "de", country: "GERMANY", photo: "images/wc26/wc26-rudiger.png", stats: [93, 62, 79, 80, 96, 97] },
-    { id: "wc26-romero", name: "Cristian Romero", short: "C. ROMERO", ovr: 96, pos: "CB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/wc26/wc26-romero.png", stats: [86, 60, 80, 81, 97, 96] },
-    { id: "wc26-marquinhos", name: "Marquinhos", short: "MARQUINHOS", ovr: 96, pos: "CB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "br", country: "BRAZIL", photo: "images/wc26/wc26-marquinhos.png", stats: [87, 62, 85, 84, 97, 92] },
-    { id: "wc26-trent", name: "Trent Alexander-Arnold", short: "ALEXANDER-ARNOLD", ovr: 96, pos: "RB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-trent.png", stats: [88, 84, 99, 90, 88, 84] },
-    { id: "wc26-kounde", name: "Jules Koundé", short: "KOUNDÉ", ovr: 95, pos: "RB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "fr", country: "FRANCE", photo: "images/wc26/wc26-kounde.png", stats: [92, 66, 84, 87, 95, 91] },
-    { id: "wc26-dimarco", name: "Federico Dimarco", short: "DIMARCO", ovr: 95, pos: "LWB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "it", country: "ITALY", photo: "images/wc26/wc26-dimarco.png", stats: [91, 86, 95, 90, 88, 84] },
-    { id: "wc26-davies", name: "Alphonso Davies", short: "DAVIES", ovr: 95, pos: "LB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ca", country: "CANADA", photo: "images/wc26/wc26-davies.png", stats: [99, 76, 86, 93, 88, 86] },
+    { id: "wc26-vandijk", name: "Virgil van Dijk", short: "VAN DIJK", ovr: 96, pos: "CB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "nl", country: "NETHERLANDS", photo: "images/wc26/wc26-vandijk.png", stats: [84, 62, 79, 77, 97, 96] },
+    { id: "wc26-hakimi", name: "Achraf Hakimi", short: "HAKIMI", ovr: 95, pos: "RB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ma", country: "MOROCCO", photo: "images/wc26/wc26-hakimi.png", stats: [97, 79, 86, 89, 86, 84] },
+    { id: "wc26-carvajal", name: "Dani Carvajal", short: "CARVAJAL", ovr: 95, pos: "RB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "es", country: "SPAIN", photo: "images/wc26/wc26-carvajal.png", stats: [87, 70, 86, 85, 92, 88] },
+    { id: "wc26-gvardiol", name: "Joško Gvardiol", short: "GVARDIOL", ovr: 95, pos: "LB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "hr", country: "CROATIA", photo: "images/wc26/wc26-gvardiol.png", stats: [87, 72, 82, 85, 92, 91] },
+    { id: "wc26-dias", name: "Rúben Dias", short: "RÚBEN DIAS", ovr: 95, pos: "CB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "pt", country: "PORTUGAL", photo: "images/wc26/wc26-dias.png", stats: [77, 52, 78, 75, 95, 94] },
+    { id: "wc26-rudiger", name: "Antonio Rüdiger", short: "RÜDIGER", ovr: 95, pos: "CB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "de", country: "GERMANY", photo: "images/wc26/wc26-rudiger.png", stats: [90, 56, 74, 74, 94, 95] },
+    { id: "wc26-romero", name: "Cristian Romero", short: "C. ROMERO", ovr: 95, pos: "CB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/wc26/wc26-romero.png", stats: [82, 54, 75, 76, 95, 93] },
+    { id: "wc26-marquinhos", name: "Marquinhos", short: "MARQUINHOS", ovr: 94, pos: "CB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "br", country: "BRAZIL", photo: "images/wc26/wc26-marquinhos.png", stats: [83, 56, 81, 80, 94, 88] },
+    { id: "wc26-trent", name: "Trent Alexander-Arnold", short: "ALEXANDER-ARNOLD", ovr: 94, pos: "RB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "gb-eng", country: "ENGLAND", photo: "images/wc26/wc26-trent.png", stats: [83, 80, 97, 86, 83, 79] },
+    { id: "wc26-kounde", name: "Jules Koundé", short: "KOUNDÉ", ovr: 94, pos: "RB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "fr", country: "FRANCE", photo: "images/wc26/wc26-kounde.png", stats: [89, 60, 80, 83, 93, 88] },
+    { id: "wc26-dimarco", name: "Federico Dimarco", short: "DIMARCO", ovr: 94, pos: "LWB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "it", country: "ITALY", photo: "images/wc26/wc26-dimarco.png", stats: [87, 82, 93, 86, 84, 79] },
+    { id: "wc26-davies", name: "Alphonso Davies", short: "DAVIES", ovr: 94, pos: "LB", tier: "wc26prime", season: "26 WC", club: "26 WC PRIME", league: "WC26_PRIME", iso: "ca", country: "CANADA", photo: "images/wc26/wc26-davies.png", stats: [98, 70, 82, 90, 84, 82] },
 
-    // --- WORLD STAR (8 คน ยุคปัจจุบัน) ---
-    { id: "ws-messi", name: "Lionel Messi", short: "MESSI", ovr: 97, pos: "RW", tier: "worldstar", club: "WORLD STAR", iso: "ar", country: "ARGENTINA", imgId: 30981, stats: [89, 95, 96, 98, 42, 68] },
-    { id: "ws-ronaldo", name: "Cristiano Ronaldo", short: "RONALDO", ovr: 96, pos: "ST", tier: "worldstar", club: "WORLD STAR", iso: "pt", country: "PORTUGAL", imgId: 30893, stats: [91, 97, 86, 92, 40, 88] },
-    { id: "ws-mbappe", name: "Kylian Mbappé", short: "MBAPPÉ", ovr: 96, pos: "ST", tier: "worldstar", club: "WORLD STAR", iso: "fr", country: "FRANCE", imgId: 701154, stats: [99, 94, 86, 96, 41, 82] },
-    { id: "ws-haaland", name: "Erling Haaland", short: "HAALAND", ovr: 96, pos: "ST", tier: "worldstar", club: "WORLD STAR", iso: "no", country: "NORWAY", photo: "mancity/images/players/haaland.png", stats: [91, 97, 76, 86, 48, 94] },
-    { id: "ws-neymar", name: "Neymar Jr", short: "NEYMAR JR", ovr: 95, pos: "LW", tier: "worldstar", club: "WORLD STAR", iso: "br", country: "BRAZIL", imgId: 19533, stats: [92, 90, 92, 98, 38, 66] },
-    { id: "ws-yamal", name: "Lamine Yamal", short: "LAMINE YAMAL", ovr: 95, pos: "RW", tier: "worldstar", club: "WORLD STAR", iso: "es", country: "SPAIN", imgId: 1467236, stats: [94, 88, 91, 97, 45, 70] },
-    { id: "ws-bellingham", name: "Jude Bellingham", short: "BELLINGHAM", ovr: 95, pos: "CAM", tier: "worldstar", club: "WORLD STAR", iso: "gb-eng", country: "ENGLAND", imgId: 1077894, stats: [88, 91, 90, 93, 82, 90] },
-    { id: "ws-son", name: "Son Heung-min", short: "SON HEUNG-MIN", ovr: 94, pos: "LW", tier: "worldstar", club: "WORLD STAR", iso: "kr", country: "SOUTH KOREA", imgId: 212867, stats: [93, 94, 86, 91, 48, 76] },
+    // --- #5 WORLD STAR (8 ซูเปอร์สตาร์ยุคปัจจุบัน — อันดับ 5 OVR 93-94) ---
+    { id: "ws-messi", name: "Lionel Messi", short: "MESSI", ovr: 94, pos: "RW", tier: "worldstar", club: "WORLD STAR", iso: "ar", country: "ARGENTINA", imgId: 30981, stats: [76, 90, 94, 95, 34, 64] },
+    { id: "ws-mbappe", name: "Kylian Mbappé", short: "MBAPPÉ", ovr: 94, pos: "ST", tier: "worldstar", club: "WORLD STAR", iso: "fr", country: "FRANCE", imgId: 701154, stats: [97, 91, 80, 92, 36, 77] },
+    { id: "ws-haaland", name: "Erling Haaland", short: "HAALAND", ovr: 94, pos: "ST", tier: "worldstar", club: "WORLD STAR", iso: "no", country: "NORWAY", photo: "mancity/images/players/haaland.png", stats: [89, 95, 70, 81, 45, 92] },
+    { id: "ws-yamal", name: "Lamine Yamal", short: "LAMINE YAMAL", ovr: 94, pos: "RW", tier: "worldstar", club: "WORLD STAR", iso: "es", country: "SPAIN", imgId: 1467236, stats: [91, 84, 89, 95, 41, 64] },
+    { id: "ws-ronaldo", name: "Cristiano Ronaldo", short: "RONALDO", ovr: 93, pos: "ST", tier: "worldstar", club: "WORLD STAR", iso: "pt", country: "PORTUGAL", imgId: 30893, stats: [79, 93, 78, 84, 34, 82] },
+    { id: "ws-bellingham", name: "Jude Bellingham", short: "BELLINGHAM", ovr: 93, pos: "CAM", tier: "worldstar", club: "WORLD STAR", iso: "gb-eng", country: "ENGLAND", imgId: 1077894, stats: [83, 87, 86, 90, 79, 87] },
+    { id: "ws-neymar", name: "Neymar Jr", short: "NEYMAR JR", ovr: 93, pos: "LW", tier: "worldstar", club: "WORLD STAR", iso: "br", country: "BRAZIL", imgId: 19533, stats: [86, 85, 88, 94, 34, 60] },
+    { id: "ws-son", name: "Son Heung-min", short: "SON HEUNG-MIN", ovr: 93, pos: "LW", tier: "worldstar", club: "WORLD STAR", iso: "kr", country: "SOUTH KOREA", imgId: 212867, stats: [89, 91, 83, 88, 44, 72] },
   ];
 
   function hashSeed(str) {
@@ -403,7 +403,7 @@
       });
     }
 
-    const tierRank = { special: 0, natprime: 1, primetrio: 2, icon: 3, wc26prime: 4, worldstar: 5, gold: 6, platinum: 7, silver: 8, bronze: 9 };
+    const tierRank = { special: 0, icon: 1, natprime: 2, primetrio: 3, wc26prime: 4, worldstar: 5, gold: 6, platinum: 7, silver: 8, bronze: 9 };
     return [...SPECIAL_CARDS, ...cards].sort((a, b) => {
       const tr = (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9);
       if (tr !== 0) return tr;
