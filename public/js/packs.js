@@ -3,7 +3,7 @@
    Season 2026/27 Roster • 0 THB Free Stack • ESPN Public API
    Synced 100% from all 6 Big Six data.js (173 players + Local Photos)
    + 70 PL (Other) + 30 La Liga + 17 Ligue 1 + 17 Bundesliga + 17 Serie A (extra-cards.js)
-   + 8 World Star + 36 26 WC PRIME (FWD/MID/DEF) + 3 Phantom Icon + 5 Special Edition = 376 Cards Total
+   + 8 World Star + 6 MSN & BBC PRIME + 36 26 WC PRIME (FWD/MID/DEF) + 3 Phantom Icon + 5 Special Edition = 382 Cards Total
    ========================================================= */
 
 (function () {
@@ -105,6 +105,7 @@
     gold: "GOLD",
     worldstar: "WORLD STAR",
     wc26prime: "26 WC PRIME",
+    primetrio: "PRIME TRIO",
     icon: "PHANTOM ICON",
     special: "SPECIAL EDITION",
   };
@@ -116,11 +117,12 @@
     gold: 3,
     worldstar: 5,
     wc26prime: 5,
+    primetrio: 5,
     icon: 5,
     special: 0,
   };
 
-  /* อัตราออกจริง 100% (Gold Pack: WS 14% / 26 WC PRIME 6% / Phantom Icon 3%) */
+  /* อัตราออกจริง 100% (Gold Pack: WS 14% / 26 WC PRIME 6% / MSN & BBC PRIME 5% / Phantom Icon 3%) */
   const PACK_RATES = {
     daily: {
       name: "Daily Free Pack",
@@ -129,10 +131,11 @@
       odds: [
         { tier: "bronze", label: "Bronze (68-77)", pct: 50, color: "#d98a4e" },
         { tier: "silver", label: "Silver (78-83)", pct: 38, color: "#cbd5e1" },
-        { tier: "platinum", label: "Platinum (84-89)", pct: 9.2, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 9.05, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 2, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 0.5, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 0.2, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (97-99)", pct: 0.15, color: "#fb7185" },
         { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.1, color: "#fef08a" },
       ],
     },
@@ -142,10 +145,11 @@
       title: "Silver Pack (แจกฟรีวันละ 2 ใบ + ทายถูกคู่ทั่วไป)",
       odds: [
         { tier: "silver", label: "Silver (78-83)", pct: 70, color: "#cbd5e1" },
-        { tier: "platinum", label: "Platinum (84-89)", pct: 21.2, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 20.8, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 7, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 1, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 0.5, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (97-99)", pct: 0.4, color: "#fb7185" },
         { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 0.3, color: "#fef08a" },
       ],
     },
@@ -154,10 +158,11 @@
       tag: "PLATINUM BIG SIX",
       title: "Platinum Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่มี Big Six)",
       odds: [
-        { tier: "platinum", label: "Platinum (84-89)", pct: 69, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 67.5, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 24, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 4, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 2, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (97-99)", pct: 1.5, color: "#fb7185" },
         { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 1, color: "#fef08a" },
       ],
     },
@@ -166,9 +171,10 @@
       tag: "GOLD BIG MATCH",
       title: "Gold Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ Big Six ชนกัน + แมนซิชนะทุกนัด)",
       odds: [
-        { tier: "gold", label: "Gold (90-92)", pct: 77, color: "#facc15" },
+        { tier: "gold", label: "Gold (90-92)", pct: 72, color: "#facc15" },
         { tier: "worldstar", label: "WORLD STAR (94-97)", pct: 14, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (95-98)", pct: 6, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (97-99)", pct: 5, color: "#fb7185" },
         { tier: "icon", label: "♛ PHANTOM ICON (98-99)", pct: 3, color: "#fef08a" },
       ],
     },
@@ -181,8 +187,8 @@
   };
 
   /* =========================================================
-     ฐานข้อมูลการ์ด 376 ใบ:
-     - SPECIAL EDITION (5) + PHANTOM ICON (3) + 26 WC PRIME (36: เสื้อทีมชาติ FWD 12 / MID 12 / DEF 12) + WORLD STAR (8)
+     ฐานข้อมูลการ์ด 382 ใบ:
+     - SPECIAL EDITION (5) + MSN & BBC PRIME (6) + PHANTOM ICON (3) + 26 WC PRIME (36) + WORLD STAR (8)
      - Big Six 173 คน ดึงสดจาก js/data.js ทั้ง 6 สโมสร + Extra 5 ลีก 151 คนจาก extra-cards.js
      ========================================================= */
   const SPECIAL_CARDS = [
@@ -192,6 +198,14 @@
     { id: "sp-kid-3", name: "Special Collection #3", short: "SPECIAL #3", ovr: 0, pos: "", tier: "special", theme: "sapphire", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-3.jpg", stats: [] },
     { id: "sp-kid-4", name: "Special Collection #4", short: "SPECIAL #4", ovr: 0, pos: "", tier: "special", theme: "amethyst", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-4.jpg", stats: [] },
     { id: "sp-kid-5", name: "Special Collection #5", short: "SPECIAL #5", ovr: 0, pos: "", tier: "special", theme: "pink", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-5.jpg", stats: [] },
+
+    // --- MSN '15 & BBC '17 PRIME TRIO (6 การ์ดตำนานสามประสานเสื้อเหย้าสโมสรยุคพีค) ---
+    { id: "prime-msn-messi", name: "Lionel Messi (MSN '15)", short: "MESSI", ovr: 99, pos: "RW", tier: "primetrio", theme: "msn", primeYear: "MSN '15", primeTag: "MSN '15 PRIME", club: "MSN '15 PRIME", league: "PRIME_TRIO", iso: "ar", country: "ARGENTINA", photo: "images/prime-trio/prime-msn-messi.png", stats: [96, 98, 97, 99, 44, 72] },
+    { id: "prime-msn-suarez", name: "Luis Suárez (MSN '15)", short: "LUIS SUÁREZ", ovr: 98, pos: "ST", tier: "primetrio", theme: "msn", primeYear: "MSN '15", primeTag: "MSN '15 PRIME", club: "MSN '15 PRIME", league: "PRIME_TRIO", iso: "uy", country: "URUGUAY", photo: "images/prime-trio/prime-msn-suarez.png", stats: [91, 99, 89, 95, 56, 92] },
+    { id: "prime-msn-neymar", name: "Neymar Jr (MSN '15)", short: "NEYMAR JR", ovr: 98, pos: "LW", tier: "primetrio", theme: "msn", primeYear: "MSN '15", primeTag: "MSN '15 PRIME", club: "MSN '15 PRIME", league: "PRIME_TRIO", iso: "br", country: "BRAZIL", photo: "images/prime-trio/prime-msn-neymar.png", stats: [97, 94, 93, 99, 42, 70] },
+    { id: "prime-bbc-ronaldo", name: "Cristiano Ronaldo (BBC '17)", short: "RONALDO", ovr: 99, pos: "LW", tier: "primetrio", theme: "bbc", primeYear: "BBC '17", primeTag: "BBC '17 PRIME", club: "BBC '17 PRIME", league: "PRIME_TRIO", iso: "pt", country: "PORTUGAL", photo: "images/prime-trio/prime-bbc-ronaldo.png", stats: [97, 99, 90, 96, 44, 93] },
+    { id: "prime-bbc-bale", name: "Gareth Bale (BBC '16)", short: "GARETH BALE", ovr: 97, pos: "RW", tier: "primetrio", theme: "bbc", primeYear: "BBC '16", primeTag: "BBC '16 PRIME", club: "BBC '17 PRIME", league: "PRIME_TRIO", iso: "gb-wls", country: "WALES", photo: "images/prime-trio/prime-bbc-bale.png", stats: [99, 96, 91, 94, 64, 90] },
+    { id: "prime-bbc-benzema", name: "Karim Benzema (BBC '17)", short: "BENZEMA", ovr: 97, pos: "ST", tier: "primetrio", theme: "bbc", primeYear: "BBC '17", primeTag: "BBC '17 PRIME", club: "BBC '17 PRIME", league: "PRIME_TRIO", iso: "fr", country: "FRANCE", photo: "images/prime-trio/prime-bbc-benzema.png", stats: [90, 97, 92, 95, 48, 88] },
 
     // --- PHANTOM ICON (3 ตำนานการ์ดดำ-ทอง) ---
     { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 99, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [96, 98, 95, 99, 62, 79] },
@@ -373,7 +387,7 @@
       });
     }
 
-    const tierRank = { special: 0, icon: 1, wc26prime: 2, worldstar: 3, gold: 4, platinum: 5, silver: 6, bronze: 7 };
+    const tierRank = { special: 0, primetrio: 1, icon: 2, wc26prime: 3, worldstar: 4, gold: 5, platinum: 6, silver: 7, bronze: 8 };
     return [...SPECIAL_CARDS, ...cards].sort((a, b) => {
       const tr = (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9);
       if (tr !== 0) return tr;
@@ -990,6 +1004,11 @@
     let emblemHtml = "";
     if (card.tier === "special") {
       emblemHtml = `<span class="hex-club-badge special-badge" title="SPECIAL EDITION">♥</span>`;
+    } else if (card.tier === "primetrio") {
+      emblemHtml =
+        card.theme === "bbc"
+          ? `<span class="hex-club-badge bbc-badge" title="BBC '17 PRIME">👑</span>`
+          : `<span class="hex-club-badge msn-badge" title="MSN '15 PRIME">🔥</span>`;
     } else if (card.tier === "icon") {
       emblemHtml = `<span class="hex-club-badge icon-badge" title="PHANTOM ICON">♛</span>`;
     } else if (card.tier === "wc26prime") {
@@ -1028,10 +1047,14 @@
       `;
     }
 
+    const themeClass = card.theme ? `theme-${card.theme}` : "";
+    const primeRibbonHtml = card.primeYear ? `<span class="prime-year-ribbon">${card.primeYear}</span>` : "";
+
     return `
-      <div class="hex-card-shell tier-${card.tier} ${extraClass}" ${inspectAttr}>
+      <div class="hex-card-shell tier-${card.tier} ${themeClass} ${extraClass}" ${inspectAttr}>
         <div class="hex-card">
           <div class="hex-card-glare"></div>
+          ${primeRibbonHtml}
           ${dupBadge}
           <div class="hex-top-left">
             <span class="hex-ovr">${card.ovr}</span>
@@ -1044,7 +1067,7 @@
           </div>
           <div class="hex-name-bar">
             <span class="hex-player-name">${card.short}</span>
-            <span class="hex-tier-tag">${TIER_LABELS[card.tier]}</span>
+            <span class="hex-tier-tag">${card.primeTag || TIER_LABELS[card.tier]}</span>
           </div>
           <div class="hex-stats-grid">
             <div><b>${card.stats[0]}</b><span>PAC</span></div><div><b>${card.stats[3]}</b><span>DRI</span></div>
@@ -1088,22 +1111,28 @@
     const palette =
       tier === "special"
         ? specialPalettes[theme] || specialPalettes.pink
-        : tier === "icon"
-          ? ["#fef08a", "#e5b84b", "#f59e0b", "#ffffff"]
-          : tier === "wc26prime"
-            ? ["#10b981", "#34d399", "#fde047", "#facc15", "#ffffff"]
-            : tier === "worldstar"
-              ? ["#c084fc", "#38bdf8", "#facc15", "#f472b6", "#ffffff"]
-              : tier === "gold"
-                ? ["#facc15", "#fde68a", "#f59e0b", "#ffffff"]
-                : ["#38bdf8", "#bae6fd", "#60a5fa"];
+        : tier === "primetrio"
+          ? theme === "bbc"
+            ? ["#ffffff", "#fef08a", "#c084fc", "#f59e0b", "#fef9c3"]
+            : ["#fb7185", "#e11d48", "#3b82f6", "#fde047", "#ffffff"]
+          : tier === "icon"
+            ? ["#fef08a", "#e5b84b", "#f59e0b", "#ffffff"]
+            : tier === "wc26prime"
+              ? ["#10b981", "#34d399", "#fde047", "#facc15", "#ffffff"]
+              : tier === "worldstar"
+                ? ["#c084fc", "#38bdf8", "#facc15", "#f472b6", "#ffffff"]
+                : tier === "gold"
+                  ? ["#facc15", "#fde68a", "#f59e0b", "#ffffff"]
+                  : ["#38bdf8", "#bae6fd", "#60a5fa"];
 
     const count =
-      tier === "special" || tier === "worldstar" || tier === "wc26prime" || tier === "icon"
-        ? 38
-        : tier === "gold"
-          ? 24
-          : 14;
+      tier === "primetrio"
+        ? 46
+        : tier === "special" || tier === "worldstar" || tier === "wc26prime" || tier === "icon"
+          ? 38
+          : tier === "gold"
+            ? 24
+            : 14;
     for (let i = 0; i < count; i++) {
       const s = document.createElement("span");
       s.className = "w-spark";
@@ -1129,15 +1158,19 @@
     flash.style.background =
       tier === "special"
         ? specialFlashes[theme] || specialFlashes.pink
-        : tier === "icon"
-          ? "radial-gradient(circle, #ffffff, #fef08a 45%, #000000 95%)"
-          : tier === "wc26prime"
-            ? "radial-gradient(circle, #ffffff, #34d399 52%, #facc15 88%)"
-            : tier === "worldstar"
-              ? "radial-gradient(circle, #ffffff, #c084fc 60%, #38bdf8)"
-              : tier === "gold"
-                ? "radial-gradient(circle, #ffffff, #facc15 70%)"
-                : "radial-gradient(circle, #ffffff, #38bdf8 70%)";
+        : tier === "primetrio"
+          ? theme === "bbc"
+            ? "radial-gradient(circle, #ffffff, #fef08a 46%, #9333ea 88%)"
+            : "radial-gradient(circle, #ffffff, #fde047 44%, #e11d48 86%)"
+          : tier === "icon"
+            ? "radial-gradient(circle, #ffffff, #fef08a 45%, #000000 95%)"
+            : tier === "wc26prime"
+              ? "radial-gradient(circle, #ffffff, #34d399 52%, #facc15 88%)"
+              : tier === "worldstar"
+                ? "radial-gradient(circle, #ffffff, #c084fc 60%, #38bdf8)"
+                : tier === "gold"
+                  ? "radial-gradient(circle, #ffffff, #facc15 70%)"
+                  : "radial-gradient(circle, #ffffff, #38bdf8 70%)";
     flash.classList.remove("trigger");
     void flash.offsetWidth;
     flash.classList.add("trigger");
@@ -1159,6 +1192,8 @@
         "is-dup",
         "is-icon",
         "is-wc26prime",
+        "is-primetrio-msn",
+        "is-primetrio-bbc",
         "is-special",
         "is-special-gold",
         "is-special-crimson",
@@ -1169,6 +1204,9 @@
       if (card.tier === "special") {
         badge.textContent = currentWalkoutIsNew ? "✨ SPECIAL EDITION UNLOCKED!" : "✨ SPECIAL EDITION";
         badge.classList.add(card.theme ? `is-special-${card.theme}` : "is-special");
+      } else if (card.tier === "primetrio" && currentWalkoutIsNew) {
+        badge.textContent = card.theme === "bbc" ? "👑 BBC PRIME LEGEND UNLOCKED!" : "🔥 MSN PRIME LEGEND UNLOCKED!";
+        badge.classList.add(card.theme === "bbc" ? "is-primetrio-bbc" : "is-primetrio-msn");
       } else if (card.tier === "icon" && currentWalkoutIsNew) {
         badge.textContent = "♛ PHANTOM ICON UNLOCKED!";
         badge.classList.add("is-icon");
@@ -1266,32 +1304,38 @@
     const ring = document.getElementById("walkout-ring");
     const skipBtn = document.getElementById("btn-walkout-skip");
 
-    if (modal) modal.className = `walkout-backdrop bg-${card.tier}`;
-    if (stage) stage.className = `walkout-stage glow-${card.tier}`;
+    const stageTierKey = card.tier === "primetrio" ? `primetrio-${card.theme || "msn"}` : card.tier;
+    if (modal) modal.className = `walkout-backdrop bg-${stageTierKey}`;
+    if (stage) stage.className = `walkout-stage glow-${stageTierKey}`;
     if (skipBtn) skipBtn.classList.remove("hidden");
 
     if (ring) {
       if (
+        card.tier === "primetrio" ||
         card.tier === "wc26prime" ||
         card.tier === "worldstar" ||
         card.tier === "gold" ||
         card.tier === "platinum"
       ) {
         ring.style.borderColor =
-          card.tier === "wc26prime"
-            ? "#34d399"
-            : card.tier === "worldstar"
-              ? "#c084fc"
-              : card.tier === "gold"
-                ? "#facc15"
-                : "#38bdf8";
+          card.tier === "primetrio"
+            ? card.theme === "bbc"
+              ? "#fef08a"
+              : "#fb7185"
+            : card.tier === "wc26prime"
+              ? "#34d399"
+              : card.tier === "worldstar"
+                ? "#c084fc"
+                : card.tier === "gold"
+                  ? "#facc15"
+                  : "#38bdf8";
         ring.classList.add("pulse");
       } else {
         ring.classList.remove("pulse");
       }
     }
 
-    spawnParticles(card.tier);
+    spawnParticles(card.tier, card.theme);
 
     const packBox = document.getElementById("walkout-pack-box");
     if (packBox) packBox.classList.toggle("is-mystery-glitch", packType === "mystery");
@@ -1310,6 +1354,13 @@
       clubKicker.textContent = "LEGENDARY TIER";
       clubEmblem.innerHTML = `<div class="walkout-icon-crest">♛</div>`;
       clubName.textContent = "PHANTOM ICON";
+    } else if (card.tier === "primetrio") {
+      const isBbc = card.theme === "bbc";
+      clubKicker.textContent = isBbc ? "REAL MADRID • UCL THREE-PEAT" : "FC BARCELONA • TREBLE 2014/15";
+      clubEmblem.innerHTML = isBbc
+        ? `<div class="walkout-bbc-crest">👑</div>`
+        : `<div class="walkout-msn-crest">🔥</div>`;
+      clubName.textContent = card.primeTag || (isBbc ? "BBC '17 PRIME" : "MSN '15 PRIME");
     } else if (card.tier === "wc26prime") {
       clubKicker.textContent = "WORLD CUP 2026 • PRIME";
       clubEmblem.innerHTML = `<div class="walkout-wc26-crest">🏆</div>`;

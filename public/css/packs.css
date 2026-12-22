@@ -356,6 +356,7 @@ img { display: block; max-width: 100%; }
 .seg-gold { background: #facc15; }
 .seg-ws { background: #c084fc; }
 .seg-wc26 { background: linear-gradient(90deg, #10b981, #fde047); }
+.seg-primetrio { background: linear-gradient(90deg, #e11d48, #fde047, #a855f7); }
 .seg-icon { background: #fef08a; }
 
 .pack-open-btn {
@@ -387,6 +388,8 @@ img { display: block; max-width: 100%; }
 .filter-pill.active { background: linear-gradient(135deg, var(--city-blue), var(--city-blue-electric)); color: #04101f; font-weight: 700; }
 .filter-pill-wc26 { color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
 .filter-pill-wc26.active { background: linear-gradient(135deg, #10b981, #fde047); color: #031710; border-color: transparent; box-shadow: 0 0 16px rgba(16, 185, 129, 0.4); }
+.filter-pill-primetrio { color: #fef08a; border: 1px solid rgba(251, 113, 133, 0.48); background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), rgba(147, 51, 234, 0.16)); }
+.filter-pill-primetrio.active { background: linear-gradient(135deg, #e11d48, #f59e0b, #9333ea); color: #ffffff; border-color: transparent; box-shadow: 0 0 18px rgba(244, 63, 94, 0.48); }
 .predictor-filters { margin-bottom: 18px; }
 
 .predictor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 16px; }
@@ -487,6 +490,25 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(145deg, #fef08a 0%, #10b981 28%, #064e3b 52%, #34d399 78%, #fde047 100%);
   filter: drop-shadow(0 15px 30px rgba(16, 185, 129, 0.52)) drop-shadow(0 0 18px rgba(250, 204, 21, 0.32));
 }
+@keyframes primeHoloShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hex-card-shell.tier-primetrio.theme-msn {
+  padding: 3.5px;
+  background: linear-gradient(142deg, #fef9c3 0%, #f59e0b 18%, #e11d48 42%, #1d4ed8 65%, #fde047 86%, #fffbeb 100%);
+  background-size: 200% 200%;
+  animation: primeHoloShift 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 16px 30px rgba(225, 29, 72, 0.58)) drop-shadow(0 0 20px rgba(250, 204, 21, 0.44));
+}
+.hex-card-shell.tier-primetrio.theme-bbc {
+  padding: 3.5px;
+  background: linear-gradient(142deg, #ffffff 0%, #fef08a 20%, #d97706 42%, #9333ea 64%, #fef9c3 84%, #ffffff 100%);
+  background-size: 200% 200%;
+  animation: primeHoloShift 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 16px 30px rgba(250, 204, 21, 0.52)) drop-shadow(0 0 20px rgba(192, 132, 252, 0.45));
+}
 .hex-card-shell.tier-icon {
   padding: 3px;
   background: linear-gradient(145deg, #fef08a 0%, #785513 24%, #18181b 50%, #e5b84b 78%, #fef9c3 100%);
@@ -550,6 +572,41 @@ img { display: block; max-width: 100%; }
     repeating-linear-gradient(135deg, rgba(167, 243, 208, 0.03) 0px, rgba(167, 243, 208, 0.03) 2px, transparent 2px, transparent 10px),
     linear-gradient(172deg, #052e22 0%, #041312 56%, #0b241c 100%);
 }
+.tier-primetrio.theme-msn .hex-card {
+  background:
+    radial-gradient(circle at 52% 20%, rgba(250, 204, 21, 0.34), transparent 50%),
+    radial-gradient(circle at 22% 46%, rgba(225, 29, 72, 0.52), transparent 56%),
+    radial-gradient(circle at 82% 52%, rgba(37, 99, 235, 0.52), transparent 56%),
+    repeating-linear-gradient(125deg, rgba(254, 240, 138, 0.055) 0px, rgba(254, 240, 138, 0.055) 2px, transparent 2px, transparent 9px),
+    linear-gradient(175deg, #2b0718 0%, #0d1333 52%, #240715 100%);
+}
+.tier-primetrio.theme-bbc .hex-card {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.32), transparent 46%),
+    radial-gradient(circle at 78% 42%, rgba(250, 204, 21, 0.36), transparent 54%),
+    radial-gradient(circle at 20% 62%, rgba(147, 51, 234, 0.44), transparent 56%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 2px, transparent 2px, transparent 9px),
+    linear-gradient(175deg, #1b172c 0%, #090912 52%, #1d1509 100%);
+}
+.tier-primetrio .hex-card-glare {
+  background:
+    linear-gradient(118deg, transparent 20%, rgba(255, 255, 255, 0.22) 34%, rgba(254, 240, 138, 0.16) 40%, transparent 54%),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.24), transparent 42%);
+}
+.prime-year-ribbon {
+  position: absolute; top: 10%; right: 7.5%; z-index: 6;
+  font-family: var(--font-display); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em;
+  padding: 2px 8px; border-radius: 999px;
+}
+.theme-msn .prime-year-ribbon {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.92), rgba(30, 58, 138, 0.94));
+  border: 1px solid #fde047; color: #fef9c3; box-shadow: 0 0 12px rgba(225, 29, 72, 0.65);
+}
+.theme-bbc .prime-year-ribbon {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(254, 240, 138, 0.96));
+  border: 1px solid #ffffff; color: #1e1b4b; box-shadow: 0 0 14px rgba(254, 240, 138, 0.72);
+}
+.tier-primetrio .hex-dup-badge { top: 21%; }
 .tier-icon .hex-card {
   background:
     radial-gradient(circle at 60% 30%, rgba(229, 184, 75, 0.24), transparent 52%),
@@ -582,12 +639,16 @@ img { display: block; max-width: 100%; }
 .tier-platinum .hex-ovr { color: #bae6fd; }
 .tier-worldstar .hex-ovr { background: linear-gradient(180deg, #fff, #facc15); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-wc26prime .hex-ovr { background: linear-gradient(180deg, #fef9c3 0%, #34d399 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tier-primetrio.theme-msn .hex-ovr { background: linear-gradient(180deg, #fffbeb 0%, #fde047 58%, #fb7185 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tier-primetrio.theme-bbc .hex-ovr { background: linear-gradient(180deg, #ffffff 0%, #fef08a 60%, #e5b84b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-icon .hex-ovr { background: linear-gradient(180deg, #fffbeb 0%, #e5b84b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-special .hex-ovr { background: linear-gradient(180deg, #ffffff 0%, #fbcfe8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .hex-pos { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; }
 .tier-icon .hex-pos { color: #f5d88a; }
 .tier-wc26prime .hex-pos { color: #6ee7b7; }
+.tier-primetrio.theme-msn .hex-pos { color: #fecdd3; }
+.tier-primetrio.theme-bbc .hex-pos { color: #fef08a; }
 .tier-special .hex-pos { color: #fbcfe8; }
 
 .hex-flag-img { width: 22px; height: 15px; object-fit: cover; border-radius: 2px; border: 1px solid rgba(255, 255, 255, 0.35); }
@@ -600,6 +661,16 @@ img { display: block; max-width: 100%; }
   width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, #10b981, #fde047); border: 1px solid #fef9c3; color: #021c14; font-size: 0.72rem; font-weight: 700;
   box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+}
+.hex-club-badge.msn-badge {
+  width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #e11d48, #1d4ed8, #fde047); border: 1.5px solid #fef08a; font-size: 0.72rem; font-weight: 700;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.8);
+}
+.hex-club-badge.bbc-badge {
+  width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #ffffff, #fef08a, #9333ea); border: 1.5px solid #ffffff; color: #1e1b4b; font-size: 0.72rem; font-weight: 700;
+  box-shadow: 0 0 14px rgba(254, 240, 138, 0.85);
 }
 .hex-club-badge.icon-badge {
   width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
@@ -634,6 +705,14 @@ img { display: block; max-width: 100%; }
 }
 .tier-icon .hex-name-bar { border-top-color: rgba(229, 184, 75, 0.45); border-bottom-color: rgba(229, 184, 75, 0.25); background: rgba(5, 5, 8, 0.78); }
 .tier-wc26prime .hex-name-bar { border-top-color: rgba(52, 211, 153, 0.62); border-bottom-color: rgba(250, 204, 21, 0.34); background: rgba(3, 22, 17, 0.82); }
+.tier-primetrio.theme-msn .hex-name-bar {
+  background: linear-gradient(90deg, rgba(159, 18, 57, 0.58), rgba(7, 10, 24, 0.88), rgba(30, 58, 138, 0.58));
+  border-top: 1.5px solid rgba(253, 224, 71, 0.75); border-bottom: 1px solid rgba(244, 63, 94, 0.52);
+}
+.tier-primetrio.theme-bbc .hex-name-bar {
+  background: linear-gradient(90deg, rgba(147, 51, 234, 0.38), rgba(8, 8, 16, 0.9), rgba(217, 119, 6, 0.44));
+  border-top: 1.5px solid rgba(255, 255, 255, 0.8); border-bottom: 1px solid rgba(254, 240, 138, 0.55);
+}
 .tier-special .hex-name-bar { border-top-color: rgba(244, 114, 182, 0.62); border-bottom-color: rgba(244, 114, 182, 0.34); background: rgba(26, 5, 20, 0.8); }
 
 .hex-player-name { display: block; font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -644,6 +723,9 @@ img { display: block; max-width: 100%; }
 .tier-worldstar .hex-tier-tag { color: #e9d5ff; }
 .tier-wc26prime .hex-player-name { color: #ecfdf5; text-shadow: 0 0 12px rgba(52, 211, 153, 0.5); }
 .tier-wc26prime .hex-tier-tag { color: #fde047; letter-spacing: 0.2em; }
+.tier-primetrio.theme-msn .hex-player-name { color: #ffffff; text-shadow: 0 0 12px rgba(253, 224, 71, 0.55); }
+.tier-primetrio.theme-bbc .hex-player-name { color: #ffffff; text-shadow: 0 0 14px rgba(255, 255, 255, 0.6); }
+.tier-primetrio .hex-tier-tag { color: #fde047; letter-spacing: 0.22em; }
 .tier-bronze .hex-tier-tag { color: #f3b57d; }
 .tier-silver .hex-tier-tag { color: #e2e8f0; }
 .tier-icon .hex-tier-tag { color: #e5b84b; letter-spacing: 0.2em; }
@@ -654,10 +736,13 @@ img { display: block; max-width: 100%; }
 .hex-stats-grid b { font-family: var(--font-display); font-size: 0.84rem; font-weight: 700; color: #fff; }
 .tier-icon .hex-stats-grid b { color: #fef9c3; }
 .tier-wc26prime .hex-stats-grid b { color: #ecfdf5; }
+.tier-primetrio .hex-stats-grid b { color: #fffbeb; }
 .tier-special .hex-stats-grid b { color: #fff5fa; }
 .hex-stats-grid span { font-family: var(--font-display); font-size: 0.62rem; color: var(--text-secondary); }
 .tier-icon .hex-stats-grid span { color: #a89f8d; }
 .tier-wc26prime .hex-stats-grid span { color: #6ee7b7; }
+.tier-primetrio.theme-msn .hex-stats-grid span { color: #fda4af; }
+.tier-primetrio.theme-bbc .hex-stats-grid span { color: #d8b4fe; }
 .tier-special .hex-stats-grid span { color: #f9a8d4; }
 
 /* เงามืดลึกลับสำหรับการ์ดที่ยังไม่มีในสมุดสะสม (ซ่อนข้อมูลทั้งหมด) */
@@ -708,6 +793,8 @@ img { display: block; max-width: 100%; }
 .walkout-backdrop.bg-gold { background: radial-gradient(circle at 50% 45%, #4a3504 0%, #090702 74%); }
 .walkout-backdrop.bg-worldstar { background: radial-gradient(circle at 50% 42%, #3b1764 0%, #0d2240 42%, #04030c 78%); }
 .walkout-backdrop.bg-wc26prime { background: radial-gradient(circle at 50% 44%, #065f46 0%, #042f2e 42%, #020b09 80%); }
+.walkout-backdrop.bg-primetrio-msn { background: radial-gradient(circle at 38% 42%, #881337 0%, #1e3a8a 44%, #06040d 82%); }
+.walkout-backdrop.bg-primetrio-bbc { background: radial-gradient(circle at 50% 42%, #581c87 0%, #451a03 44%, #05040a 82%); }
 .walkout-backdrop.bg-icon { background: radial-gradient(circle at 50% 45%, #1c1507 0%, #020203 74%); }
 .walkout-backdrop.bg-special,
 .walkout-backdrop.bg-special-pink { background: radial-gradient(circle at 50% 44%, #69144a 0%, #2a071d 46%, #080208 82%); }
@@ -764,6 +851,41 @@ img { display: block; max-width: 100%; }
 .walkout-stage.glow-wc26prime .obsidian-aura {
   display: block;
   background: radial-gradient(ellipse 56% 50% at 50% 50%, rgba(16, 185, 129, 0.38) 0%, rgba(6, 78, 59, 0.2) 48%, transparent 76%);
+}
+
+/* MSN '15 & BBC '17 PRIME — ออร่า Walkout แยก 2 โทนสุดหรู */
+.walkout-stage.glow-primetrio-msn {
+  background: #140511;
+  border-color: #fde047;
+  box-shadow: 0 0 140px rgba(225, 29, 72, 0.8), 0 0 70px rgba(37, 99, 235, 0.55), inset 0 0 85px rgba(0, 0, 0, 0.88);
+}
+.walkout-stage.glow-primetrio-msn .walkout-beams {
+  background: conic-gradient(from 0deg, rgba(225, 29, 72, 0.55) 0deg, transparent 34deg, rgba(253, 224, 71, 0.5) 90deg, transparent 126deg, rgba(37, 99, 235, 0.55) 185deg, transparent 225deg, rgba(244, 63, 94, 0.5) 280deg, transparent 320deg);
+}
+.walkout-stage.glow-primetrio-msn .walkout-beams-2 {
+  display: block;
+  background: conic-gradient(from 40deg, transparent 0deg, rgba(254, 249, 195, 0.3) 16deg, transparent 38deg, rgba(225, 29, 72, 0.42) 150deg, transparent 185deg, rgba(37, 99, 235, 0.42) 270deg, transparent 305deg);
+}
+.walkout-stage.glow-primetrio-msn .obsidian-aura {
+  display: block;
+  background: radial-gradient(ellipse 58% 52% at 50% 50%, rgba(225, 29, 72, 0.38) 0%, rgba(30, 58, 138, 0.24) 48%, transparent 78%);
+}
+
+.walkout-stage.glow-primetrio-bbc {
+  background: #0d0816;
+  border-color: #ffffff;
+  box-shadow: 0 0 140px rgba(250, 204, 21, 0.72), 0 0 70px rgba(147, 51, 234, 0.62), inset 0 0 85px rgba(0, 0, 0, 0.88);
+}
+.walkout-stage.glow-primetrio-bbc .walkout-beams {
+  background: conic-gradient(from 0deg, rgba(255, 255, 255, 0.52) 0deg, transparent 34deg, rgba(254, 240, 138, 0.54) 90deg, transparent 126deg, rgba(168, 85, 247, 0.54) 185deg, transparent 225deg, rgba(245, 158, 11, 0.48) 280deg, transparent 320deg);
+}
+.walkout-stage.glow-primetrio-bbc .walkout-beams-2 {
+  display: block;
+  background: conic-gradient(from 40deg, transparent 0deg, rgba(255, 255, 255, 0.34) 16deg, transparent 38deg, rgba(254, 240, 138, 0.42) 150deg, transparent 185deg, rgba(147, 51, 234, 0.42) 270deg, transparent 305deg);
+}
+.walkout-stage.glow-primetrio-bbc .obsidian-aura {
+  display: block;
+  background: radial-gradient(ellipse 58% 52% at 50% 50%, rgba(254, 240, 138, 0.34) 0%, rgba(126, 34, 206, 0.24) 48%, transparent 78%);
 }
 
 /* PHANTOM ICON — ออร่าสีดำ-ทองนุ่มๆ ไม่มีเส้นขีดแนวนอน */
@@ -912,6 +1034,14 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(150deg, #10b981 0%, #064e3b 48%, #d97706 100%);
   border-color: #fde047; box-shadow: 0 0 65px rgba(16, 185, 129, 0.72);
 }
+.glow-primetrio-msn .walkout-pack-box {
+  background: linear-gradient(150deg, #e11d48 0%, #1e3a8a 52%, #f59e0b 100%);
+  border-color: #fef08a; box-shadow: 0 0 70px rgba(225, 29, 72, 0.78);
+}
+.glow-primetrio-bbc .walkout-pack-box {
+  background: linear-gradient(150deg, #ffffff 0%, #581c87 48%, #d97706 100%);
+  border-color: #ffffff; box-shadow: 0 0 70px rgba(254, 240, 138, 0.78);
+}
 .glow-special .walkout-pack-box,
 .glow-special-pink .walkout-pack-box {
   background: linear-gradient(150deg, #f472b6 0%, #831843 48%, #db2777 100%);
@@ -945,6 +1075,8 @@ img { display: block; max-width: 100%; }
 .walkout-kicker { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: 0.28em; color: var(--city-blue-bright); }
 .glow-icon .walkout-kicker, .glow-special-gold .walkout-kicker { color: #fde047; }
 .glow-wc26prime .walkout-kicker { color: #6ee7b7; }
+.glow-primetrio-msn .walkout-kicker { color: #fde047; }
+.glow-primetrio-bbc .walkout-kicker { color: #fef9c3; }
 .glow-special .walkout-kicker, .glow-special-pink .walkout-kicker { color: #f9a8d4; }
 .glow-special-crimson .walkout-kicker { color: #fda4af; }
 .glow-special-sapphire .walkout-kicker { color: #7dd3fc; }
@@ -957,6 +1089,8 @@ img { display: block; max-width: 100%; }
 .walkout-ws-star { width: 122px; height: 122px; border-radius: 50%; background: linear-gradient(135deg, #c084fc, #38bdf8, #facc15); display: flex; align-items: center; justify-content: center; font-size: 3.8rem; color: #090d1a; box-shadow: 0 0 52px rgba(192, 132, 252, 0.85); }
 .walkout-icon-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #292524, #09090b); border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fef08a; box-shadow: 0 0 55px rgba(250, 204, 21, 0.7); }
 .walkout-wc26-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #059669, #022c22); border: 3px solid #fde047; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fef9c3; box-shadow: 0 0 58px rgba(16, 185, 129, 0.85), 0 0 28px rgba(250, 204, 21, 0.55); }
+.walkout-msn-crest { width: 126px; height: 126px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e11d48, #1e3a8a); border: 3px solid #fde047; display: flex; align-items: center; justify-content: center; font-size: 3.7rem; box-shadow: 0 0 65px rgba(225, 29, 72, 0.88), 0 0 32px rgba(253, 224, 71, 0.65); }
+.walkout-bbc-crest { width: 126px; height: 126px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fef9c3, #581c87); border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 3.7rem; box-shadow: 0 0 65px rgba(254, 240, 138, 0.9), 0 0 32px rgba(168, 85, 247, 0.65); }
 .walkout-special-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #be185d, #3b0724); border: 3px solid #fbcfe8; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fdf2f8; box-shadow: 0 0 58px rgba(236, 72, 153, 0.82); }
 .glow-special-gold .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #b45309, #2b1603); border-color: #fef08a; color: #fef9c3; box-shadow: 0 0 58px rgba(245, 158, 11, 0.82); }
 .glow-special-crimson .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #be123c, #3b0512); border-color: #fecdd3; color: #fff1f2; box-shadow: 0 0 58px rgba(225, 29, 72, 0.85); }
@@ -972,6 +1106,8 @@ img { display: block; max-width: 100%; }
 .walkout-status-badge.is-dup { background: rgba(229, 184, 75, 0.2); border-color: var(--gold); color: var(--gold); }
 .walkout-status-badge.is-icon { background: rgba(229, 184, 75, 0.2); border: 1.5px solid #fef08a; color: #fef08a; }
 .walkout-status-badge.is-wc26prime { background: rgba(16, 185, 129, 0.24); border: 1.5px solid #fde047; color: #ecfdf5; box-shadow: 0 0 24px rgba(16, 185, 129, 0.55); }
+.walkout-status-badge.is-primetrio-msn { background: linear-gradient(135deg, rgba(225, 29, 72, 0.35), rgba(30, 58, 138, 0.38)); border: 1.5px solid #fde047; color: #fef9c3; box-shadow: 0 0 26px rgba(225, 29, 72, 0.65); }
+.walkout-status-badge.is-primetrio-bbc { background: linear-gradient(135deg, rgba(254, 240, 138, 0.28), rgba(147, 51, 234, 0.35)); border: 1.5px solid #ffffff; color: #ffffff; box-shadow: 0 0 26px rgba(254, 240, 138, 0.65); }
 .walkout-status-badge.is-special,
 .walkout-status-badge.is-special-pink { background: rgba(236, 72, 153, 0.24); border: 1.5px solid #fbcfe8; color: #fdf2f8; box-shadow: 0 0 22px rgba(236, 72, 153, 0.45); }
 .walkout-status-badge.is-special-gold { background: rgba(245, 158, 11, 0.24); border: 1.5px solid #fef08a; color: #fef9c3; box-shadow: 0 0 22px rgba(245, 158, 11, 0.48); }

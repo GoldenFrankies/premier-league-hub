@@ -8,6 +8,9 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มการ์ดตำนานสามประสาน `🔥 MSN '15 PRIME` & `👑 BBC '17 PRIME` เสื้อเหย้าสโมสรยุคพีค 6 ใบ (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/js/guess-player.js`, `public/images/prime-trio/*.png`):**
+  - เพิ่มเกรดใหม่ `primetrio` (OVR **97–99**) พร้อม 2 ธีมโฮโลแกรมแอนิเมชันแยกกัน: **MSN '15** (Blaugrana Royal Flame: Messi 99, Suárez 98, Neymar 98 เสื้อเหย้า Barcelona) และ **BBC '17** (Galácticos Imperial Diamond-Gold: Ronaldo 99, Bale 97, Benzema 97 เสื้อเหย้า Real Madrid) รวมสมุดสะสมทั้งหมดเป็น **382 ใบ**
+  - เพิ่มเรทสุ่มในทุกแพ็ค (Daily 0.15%, Silver 0.4%, Platinum 1.5%, Gold 5%), แสง Walkout แยกโทน MSN / BBC, ป้ายปีบนการ์ด (`MSN '15`, `BBC '17`, `BBC '16`), ปุ่มกรอง `🔥 MSN & BBC PRIME` และตัดชื่อซ้ำออกจากเกม `guess-player.js`
 - **เพิ่มการ์ดปีพิเศษ `🏆 26 WC PRIME` ชุดทีมชาติฟุตบอลโลก 2026 จำนวน 36 ใบ (กองหน้า 12 + กองกลาง 12 + กองหลัง 12) (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/js/guess-player.js`, `public/images/wc26/*.png`):**
   - เพิ่มเกรดใหม่ `wc26prime` (`26 WC PRIME`, OVR **95–98**) ใช้รูปตัดพื้นหลัง PNG เสื้อทีมชาติจริงทั้ง 36 ใบเก็บ Local ใน `public/images/wc26/` รวมสมุดสะสมทั้งหมดเป็น **376 ใบ** (ไม่กระทบการ์ดเดิม 340 ใบ และไม่รีเซ็ต `STORAGE_KEY`)
   - เพิ่มเรทสุ่ม `26 WC PRIME` เข้าในแพ็คเดิมทุกแบบ (Daily 0.2%, Silver 0.5%, Platinum 2%, Gold 6%) พร้อมกรอบการ์ดและเอฟเฟกต์ Walkout โทน **มรกต–ทอง (Emerald & Gold)** + ปุ่มกรองเกรด `🏆 26 WC PRIME` และตัวเลือกในสมุดสะสม + ตัดชื่อซ้ำออกจากเกม `guess-player.js` อัตโนมัติ
@@ -71,7 +74,7 @@
 - `public/css/club-switcher.css` — แถบสลับสโมสรด้านบนสุด (ใช้ร่วมกันทุกหน้า)
 - `public/js/hub.js` — ดึงข้อมูล ESPN Standings / Scoreboard / Big Six Form + จัดการคลิกการ์ดแมตช์
 - `public/match.html`, `public/css/match.css`, `public/js/match.js` — หน้า Matchday Center รายคู่ (ครบ 20 ทีม)
-- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/js/extra-cards.js`, `public/js/guess-player.js`, `public/images/wc26/*.png`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (376 ใบ รวม `26 WC PRIME` เสื้อทีมชาติ 36 ใบ), เกมทายนักเตะจากเงา (WHO'S THAT CARD? พร้อม Autocomplete & รางวัลซองฟรีประจำวัน), สมุดสะสม localStorage + Cloud Sync (VIP 10 รหัส + ADMIN) & ทายผลพรีเมียร์ลีกจาก ESPN API
+- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/js/extra-cards.js`, `public/js/guess-player.js`, `public/images/prime-trio/*.png`, `public/images/wc26/*.png`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (382 ใบ รวม `MSN & BBC PRIME` 6 ใบ + `26 WC PRIME` เสื้อทีมชาติ 36 ใบ), เกมทายนักเตะจากเงา (WHO'S THAT CARD? พร้อม Autocomplete & รางวัลซองฟรีประจำวัน), สมุดสะสม localStorage + Cloud Sync (VIP 10 รหัส + ADMIN) & ทายผลพรีเมียร์ลีกจาก ESPN API
 - `public/{mancity,chelsea,liverpool,arsenal,manutd,spurs}/` — หน้าฮับเฉพาะของแต่ละสโมสร Big Six
 - `discord-notifier/worker.js`, `discord-notifier/wrangler.toml` — Worker แจ้งเตือน Discord
 
