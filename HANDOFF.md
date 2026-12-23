@@ -8,6 +8,8 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **ปรับจูนความลื่นไหล 60fps หน้าเปิดซอง & สมุดสะสม 405 ใบ โดยคงแสงและสีสวยเหมือนเดิม 100% (`public/css/packs.css`, `public/js/packs.js`):**
+  - เพิ่ม `content-visibility: auto` + `contain: layout style` ใน `.collection-grid .hex-card-shell` ข้ามการวาดการ์ดนอกจอ, หยุด CPU repaint ของแอนิเมชันโฮโลแกรม/สุริยุปราคาในกริดตอนยังไม่ชี้เมาส์ (เล่นเต็มที่ตอน hover / Walkout / ดูใบใหญ่), ลดการซ้อน `drop-shadow` ซ้ำซ้อนเฉพาะในกริด, เพิ่ม `will-change: transform` ให้แสง Walkout และ `decoding="async"` ให้รูปการ์ดทุกใบ
 - **อัปเกรด `♛ PHANTOM ICON` เป็น OVR `105–107` พร้อมเพิ่มตำนานอมตะอีก 3 คน รวม 6 ใบ (`public/js/packs.js`, `public/packs.html`, `public/images/phantom-icon/*.png`):**
   - เพิ่ม **Johan Cruyff (`106` CAM)**, **Paolo Maldini (`106` CB)** และ **Gianluigi Buffon (`105` GK — จูบถ้วยบอลโลก 2006)** พร้อมอัปเกรด **Pelé (`107`)**, **Maradona (`107`)**, **Henry (`105`)** และปรับสแตด 6 ช่องระดับตำนาน (102–107) รวมสมุดสะสมทั้งหมดเป็น **405 ใบ**
 - **เพิ่มการ์ดร่างเทพ `👑 GOD MODE • ECLIPSE` (CARBON ECLIPSE ULTRA) 12 ใบ (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/js/guess-player.js`, `public/images/god-mode/*.png`):**

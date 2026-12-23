@@ -1059,7 +1059,7 @@
     } else if (card.tier === "worldstar") {
       emblemHtml = `<span class="hex-club-badge ws-badge" title="WORLD STAR">★</span>`;
     } else {
-      emblemHtml = `<img class="hex-club-logo" src="${clubLogoUrl(card)}" alt="${card.club}" loading="lazy" referrerpolicy="no-referrer" />`;
+      emblemHtml = `<img class="hex-club-logo" src="${clubLogoUrl(card)}" alt="${card.club}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`;
     }
 
     const dupBadge = ownedCount > 1 ? `<span class="hex-dup-badge">x${ownedCount}</span>` : "";
@@ -1084,7 +1084,7 @@
         <div class="hex-card-shell tier-${card.tier} ${themeClass} ${extraClass}" ${inspectAttr}>
           <div class="hex-card hex-card-fullart">
             <div class="hex-card-glare"></div>
-            <img class="hex-fullart-img" src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" />
+            <img class="hex-fullart-img" src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" decoding="async" />
           </div>
         </div>
       `;
@@ -1107,11 +1107,11 @@
           <div class="hex-top-left">
             <span class="hex-ovr">${card.ovr}</span>
             <span class="hex-pos">${card.pos}</span>
-            <img class="hex-flag-img" src="${flagUrl(card.iso, 80)}" alt="${card.country}" loading="lazy" />
+            <img class="hex-flag-img" src="${flagUrl(card.iso, 80)}" alt="${card.country}" loading="lazy" decoding="async" />
             ${emblemHtml}
           </div>
           <div class="hex-photo-wrap">
-            <img src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${clubLogoUrl(card)}';" />
+            <img src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${clubLogoUrl(card)}';" />
           </div>
           <div class="hex-name-bar">
             <span class="hex-player-name">${card.short}</span>

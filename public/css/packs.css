@@ -910,6 +910,41 @@ img { display: block; max-width: 100%; }
 .collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
 
 /* =========================================================
+   Performance Mode (ลื่น 60fps แต่แสงและสีสวยคมเหมือนเดิม 100%)
+   - content-visibility: auto ข้ามการวาดการ์ดที่อยู่นอกจอ
+   - หยุด CPU repaint (primeHoloShift / eclipseRaysSpin) ในกริดตอนยังไม่ชี้เมาส์ และเล่นเต็มที่ตอน hover / Walkout / ดูใบใหญ่
+   - ลดการซ้อน drop-shadow เฉพาะในกริด 405 ใบ (คงแสงครบทุกสี)
+   ========================================================= */
+.collection-grid .hex-card-shell {
+  content-visibility: auto;
+  contain-intrinsic-size: 190px 290px;
+  contain: layout style;
+}
+.collection-grid .hex-card-shell.tier-primetrio,
+.collection-grid .hex-card-shell.tier-natprime,
+.collection-grid .hex-card-shell.tier-godmode,
+.collection-grid .tier-godmode .gm-eclipse-rays {
+  animation-play-state: paused;
+}
+.collection-grid .hex-card-shell.tier-primetrio:hover,
+.collection-grid .hex-card-shell.tier-natprime:hover,
+.collection-grid .hex-card-shell.tier-godmode:hover,
+.collection-grid .hex-card-shell.tier-godmode:hover .gm-eclipse-rays {
+  animation-play-state: running;
+}
+.collection-grid .hex-card-shell.tier-wc26prime { filter: drop-shadow(0 10px 18px rgba(16, 185, 129, 0.48)); }
+.collection-grid .hex-card-shell.tier-primetrio.theme-msn { filter: drop-shadow(0 12px 20px rgba(225, 29, 72, 0.52)); }
+.collection-grid .hex-card-shell.tier-primetrio.theme-bbc { filter: drop-shadow(0 12px 20px rgba(250, 204, 21, 0.48)); }
+.collection-grid .hex-card-shell.tier-natprime { filter: drop-shadow(0 12px 20px rgba(14, 165, 233, 0.52)); }
+.collection-grid .hex-card-shell.tier-godmode { filter: drop-shadow(0 12px 22px rgba(229, 184, 75, 0.42)); }
+.collection-grid .hex-card-shell.tier-icon { filter: drop-shadow(0 12px 20px rgba(229, 184, 75, 0.45)); }
+.collection-grid .hex-card-shell.tier-special { filter: drop-shadow(0 12px 20px rgba(236, 72, 153, 0.48)); }
+.collection-grid .tier-godmode .hex-photo-wrap img { filter: contrast(1.06) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85)); }
+.collection-grid .hex-photo-wrap img { filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6)); }
+
+.walkout-beams, .walkout-beams-2, .w-spark { will-change: transform; }
+
+/* =========================================================
    Walkout Modal — พื้นหลังทึบสนิท + แสงแยกชัดเจนทั้ง 6 เกรด (ไม่มีเส้นขีดแนวนอน)
    ========================================================= */
 .walkout-backdrop {
