@@ -640,6 +640,7 @@ img { display: block; max-width: 100%; }
 .tier-godmode .gm-eclipse-rays {
   position: absolute; inset: -32%; z-index: 1; pointer-events: none; opacity: 0.34;
   animation: eclipseRaysSpin 28s linear infinite;
+  will-change: transform;
   background: conic-gradient(from 15deg at 50% 42%,
     transparent 0deg, rgba(254, 240, 138, 0.55) 6deg, transparent 14deg,
     transparent 48deg, rgba(255, 255, 255, 0.45) 54deg, transparent 64deg,
@@ -922,14 +923,12 @@ img { display: block; max-width: 100%; }
 }
 .collection-grid .hex-card-shell.tier-primetrio,
 .collection-grid .hex-card-shell.tier-natprime,
-.collection-grid .hex-card-shell.tier-godmode,
-.collection-grid .tier-godmode .gm-eclipse-rays {
+.collection-grid .hex-card-shell.tier-godmode {
   animation-play-state: paused;
 }
 .collection-grid .hex-card-shell.tier-primetrio:hover,
 .collection-grid .hex-card-shell.tier-natprime:hover,
-.collection-grid .hex-card-shell.tier-godmode:hover,
-.collection-grid .hex-card-shell.tier-godmode:hover .gm-eclipse-rays {
+.collection-grid .hex-card-shell.tier-godmode:hover {
   animation-play-state: running;
 }
 .collection-grid .hex-card-shell.tier-wc26prime { filter: drop-shadow(0 10px 18px rgba(16, 185, 129, 0.48)); }
