@@ -765,10 +765,16 @@
 
     try {
       const guestSnapshot = loadGuestState();
+      const hasGuestProgress =
+        Object.keys(guestSnapshot.collection || {}).length > 0 ||
+        Object.keys(guestSnapshot.predictions || {}).length > 0;
+      const initialForNewAccount = hasGuestProgress
+        ? { ...guestSnapshot, dailyClaimedDate: "" }
+        : null;
       const res = await fetch(`${CLOUD_API_BASE}/api/packs/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, initialState: guestSnapshot }),
+        body: JSON.stringify({ code, initialState: initialForNewAccount }),
       });
       const data = await res.json();
       if (!res.ok || !data?.ok) {
@@ -793,12 +799,6 @@
         await pushStateToCloud(false);
       }
       localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
-
-      // กันปั๊มซอง: ถ้ารหัสนี้รับสิทธิ์วันนี้ไปแล้ว ให้จำวันรับสิทธิ์ไว้ใน Guest ของเครื่องนี้ด้วย
-      if (state.dailyClaimedDate === getThaiDateKey()) {
-        guestSnapshot.dailyClaimedDate = state.dailyClaimedDate;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(guestSnapshot));
-      }
 
       lastCloudSyncLabel = formatSyncTime(data.updatedAt);
       if (input) input.value = "";
