@@ -82,7 +82,7 @@
 
     const allCards = api
       .getCardPool()
-      .filter((c) => c.tier !== "special" && c.tier !== "wc26prime" && c.tier !== "primetrio" && c.tier !== "natprime");
+      .filter((c) => c.tier !== "special" && c.tier !== "wc26prime" && c.tier !== "primetrio" && c.tier !== "natprime" && c.tier !== "godmode");
     if (!allCards.length) return;
 
     // สำหรับรอบประจำวัน เลือกจากนักเตะที่รู้จักกว้างขวาง (OVR >= 82)

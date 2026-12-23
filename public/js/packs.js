@@ -3,7 +3,7 @@
    Season 2026/27 Roster • 0 THB Free Stack • ESPN Public API
    Synced 100% from all 6 Big Six data.js (173 players + Local Photos)
    + 70 PL (Other) + 30 La Liga + 17 Ligue 1 + 17 Bundesliga + 17 Serie A (extra-cards.js)
-   + 8 World Star + 6 MSN & BBC PRIME + 8 NATIONAL PRIME + 36 26 WC PRIME (FWD/MID/DEF) + 3 Phantom Icon + 5 Special Edition = 390 Cards Total
+   + 8 World Star + 6 MSN & BBC PRIME + 8 NATIONAL PRIME + 12 GOD MODE ECLIPSE + 36 26 WC PRIME (FWD/MID/DEF) + 3 Phantom Icon + 5 Special Edition = 402 Cards Total
    ========================================================= */
 
 (function () {
@@ -107,6 +107,7 @@
     wc26prime: "26 WC PRIME",
     primetrio: "PRIME TRIO",
     natprime: "NATIONAL PRIME",
+    godmode: "GOD MODE • ECLIPSE",
     icon: "PHANTOM ICON",
     special: "SPECIAL EDITION",
   };
@@ -120,11 +121,12 @@
     wc26prime: 5,
     primetrio: 5,
     natprime: 5,
+    godmode: 5,
     icon: 5,
     special: 0,
   };
 
-  /* อัตราออกจริง 100% เรียงตามระดับความแรร์: World Star > 26 WC PRIME > MSN & BBC PRIME > NATIONAL PRIME > PHANTOM ICON */
+  /* อัตราออกจริง 100% เรียงตามระดับความแรร์: World Star > 26 WC PRIME > MSN & BBC > NATIONAL PRIME > GOD MODE > PHANTOM ICON */
   const PACK_RATES = {
     daily: {
       name: "Daily Free Pack",
@@ -133,12 +135,13 @@
       odds: [
         { tier: "bronze", label: "Bronze (68-77)", pct: 50, color: "#d98a4e" },
         { tier: "silver", label: "Silver (78-83)", pct: 38, color: "#cbd5e1" },
-        { tier: "platinum", label: "Platinum (84-89)", pct: 8.9, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 8.8, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 2, color: "#facc15" },
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 0.5, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 0.25, color: "#10b981" },
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.15, color: "#fb7185" },
         { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 0.12, color: "#38bdf8" },
+        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 0.1, color: "#e2e8f0" },
         { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 0.08, color: "#fef08a" },
       ],
     },
@@ -148,12 +151,13 @@
       title: "Silver Pack (แจกฟรีวันละ 2 ใบ + ทายถูกคู่ทั่วไป)",
       odds: [
         { tier: "silver", label: "Silver (78-83)", pct: 70, color: "#cbd5e1" },
-        { tier: "platinum", label: "Platinum (84-89)", pct: 20.4, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 20.15, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 7, color: "#facc15" },
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 1, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 0.6, color: "#10b981" },
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.45, color: "#fb7185" },
         { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 0.35, color: "#38bdf8" },
+        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 0.25, color: "#e2e8f0" },
         { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 0.2, color: "#fef08a" },
       ],
     },
@@ -162,12 +166,13 @@
       tag: "PLATINUM BIG SIX",
       title: "Platinum Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่มี Big Six)",
       odds: [
-        { tier: "platinum", label: "Platinum (84-89)", pct: 66, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 65, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 24, color: "#facc15" },
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 4, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 2.2, color: "#10b981" },
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 1.6, color: "#fb7185" },
         { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 1.3, color: "#38bdf8" },
+        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 1, color: "#e2e8f0" },
         { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 0.9, color: "#fef08a" },
       ],
     },
@@ -176,12 +181,13 @@
       tag: "GOLD BIG MATCH",
       title: "Gold Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ Big Six ชนกัน + แมนซิชนะทุกนัด)",
       odds: [
-        { tier: "gold", label: "Gold (90-92)", pct: 67, color: "#facc15" },
+        { tier: "gold", label: "Gold (90-92)", pct: 64, color: "#facc15" },
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 13, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 7.5, color: "#10b981" },
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 5.5, color: "#fb7185" },
         { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 4.5, color: "#38bdf8" },
-        { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 2.5, color: "#fef08a" },
+        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 3.5, color: "#e2e8f0" },
+        { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 2, color: "#fef08a" },
       ],
     },
     mystery: {
@@ -193,8 +199,8 @@
   };
 
   /* =========================================================
-     ฐานข้อมูลการ์ด 390 ใบ:
-     - SPECIAL EDITION (5) + NATIONAL PRIME (8) + MSN & BBC PRIME (6) + PHANTOM ICON (3) + 26 WC PRIME (36) + WORLD STAR (8)
+     ฐานข้อมูลการ์ด 402 ใบ:
+     - SPECIAL EDITION (5) + PHANTOM ICON (3) + GOD MODE ECLIPSE (12) + NATIONAL PRIME (8) + MSN & BBC PRIME (6) + 26 WC PRIME (36) + WORLD STAR (8)
      - Big Six 173 คน ดึงสดจาก js/data.js ทั้ง 6 สโมสร + Extra 5 ลีก 151 คนจาก extra-cards.js
      ========================================================= */
   const SPECIAL_CARDS = [
@@ -210,7 +216,21 @@
     { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 103, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [97, 99, 102, 103, 46, 81] },
     { id: "ic-henry", name: "Thierry Henry", short: "HENRY", ovr: 103, pos: "ST", tier: "icon", club: "PHANTOM ICON", iso: "fr", country: "FRANCE", imgId: 30626, stats: [103, 102, 92, 99, 52, 87] },
 
-    // --- #2 NATIONAL PRIME (8 ตำนานร่างทองทีมชาติ — อันดับ 2 OVR 96-99) ---
+    // --- #2 GOD MODE • ECLIPSE (12 การ์ดร่างเทพ CARBON ECLIPSE ULTRA — อันดับ 2 OVR 100-102) ---
+    { id: "gm-ronaldo", name: "Cristiano Ronaldo (ECLIPSE)", short: "RONALDO", ovr: 102, pos: "LW", tier: "godmode", primeYear: "UCL x5", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "pt", country: "PORTUGAL", photo: "images/god-mode/gm-ronaldo.png", stats: [95, 102, 86, 94, 41, 98] },
+    { id: "gm-messi", name: "Lionel Messi (ECLIPSE)", short: "MESSI", ovr: 102, pos: "RW", tier: "godmode", primeYear: "ROME '09", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "ar", country: "ARGENTINA", photo: "images/god-mode/gm-messi.png", stats: [96, 100, 101, 102, 39, 76] },
+    { id: "gm-dembele", name: "Ousmane Dembélé (ECLIPSE)", short: "DEMBÉLÉ", ovr: 101, pos: "RW", tier: "godmode", primeYear: "BALLON D'OR", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "fr", country: "FRANCE", photo: "images/god-mode/gm-dembele.png", stats: [101, 93, 95, 101, 44, 72] },
+    { id: "gm-mbappe", name: "Kylian Mbappé (ECLIPSE)", short: "MBAPPÉ", ovr: 101, pos: "ST", tier: "godmode", primeYear: "BACK #10", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "fr", country: "FRANCE", photo: "images/god-mode/gm-mbappe.png", stats: [102, 98, 86, 97, 39, 83] },
+    { id: "gm-neymar", name: "Neymar Jr (ECLIPSE)", short: "NEYMAR JR", ovr: 101, pos: "LW", tier: "godmode", primeYear: "BACK #10", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "br", country: "BRAZIL", photo: "images/god-mode/gm-neymar.png", stats: [97, 93, 94, 102, 38, 69] },
+    { id: "gm-kdb", name: "Kevin De Bruyne (ECLIPSE)", short: "DE BRUYNE", ovr: 101, pos: "CAM", tier: "godmode", primeYear: "TREBLE '23", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "be", country: "BELGIUM", photo: "images/god-mode/gm-kdb.png", stats: [84, 95, 102, 93, 72, 87] },
+    { id: "gm-haaland", name: "Erling Haaland (ECLIPSE)", short: "HAALAND", ovr: 101, pos: "ST", tier: "godmode", primeYear: "VIKING #9", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "no", country: "NORWAY", photo: "images/god-mode/gm-haaland.png", stats: [94, 102, 76, 86, 48, 99] },
+    { id: "gm-zlatan", name: "Zlatan Ibrahimović (ECLIPSE)", short: "IBRAHIMOVIĆ", ovr: 101, pos: "ST", tier: "godmode", primeYear: "GOD MODE", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "se", country: "SWEDEN", photo: "images/god-mode/gm-zlatan.png", stats: [85, 101, 88, 95, 44, 99] },
+    { id: "gm-salah", name: "Mohamed Salah (ECLIPSE)", short: "MO SALAH", ovr: 100, pos: "RW", tier: "godmode", primeYear: "KING #11", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "eg", country: "EGYPT", photo: "images/god-mode/gm-salah.png", stats: [96, 98, 89, 96, 52, 83] },
+    { id: "gm-aguero", name: "Sergio Agüero (ECLIPSE)", short: "AGÜERO", ovr: 100, pos: "ST", tier: "godmode", primeYear: "93:20 ICON", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "ar", country: "ARGENTINA", photo: "images/god-mode/gm-aguero.png", stats: [94, 100, 84, 95, 40, 84] },
+    { id: "gm-bellingham", name: "Jude Bellingham (ECLIPSE)", short: "BELLINGHAM", ovr: 100, pos: "CAM", tier: "godmode", primeYear: "ECLIPSE #10", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "gb-eng", country: "ENGLAND", photo: "images/god-mode/gm-bellingham.png", stats: [89, 94, 93, 96, 84, 94] },
+    { id: "gm-vinicius", name: "Vinícius Júnior (ECLIPSE)", short: "VINÍCIUS JR", ovr: 100, pos: "LW", tier: "godmode", primeYear: "UCL KING", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "br", country: "BRAZIL", photo: "images/god-mode/gm-vinicius.png", stats: [101, 92, 87, 100, 38, 76] },
+
+    // --- #3 NATIONAL PRIME (8 ตำนานร่างทองทีมชาติ — อันดับ 3 OVR 96-99) ---
     { id: "nat-messi", name: "Lionel Messi (ARG '22)", short: "MESSI", ovr: 99, pos: "RW", tier: "natprime", primeYear: "ARG '22", primeTag: "NATIONAL PRIME • WC '22", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "ar", country: "ARGENTINA", photo: "images/national-prime/nat-messi.png", stats: [85, 96, 99, 99, 38, 74] },
     { id: "nat-ronaldo", name: "Cristiano Ronaldo (POR '16)", short: "RONALDO", ovr: 98, pos: "LW", tier: "natprime", primeYear: "POR '16", primeTag: "NATIONAL PRIME • EURO '16", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "pt", country: "PORTUGAL", photo: "images/national-prime/nat-ronaldo.png", stats: [94, 99, 84, 91, 39, 95] },
     { id: "nat-r9", name: "Ronaldo Nazário (BRA '02)", short: "RONALDO R9", ovr: 98, pos: "ST", tier: "natprime", primeYear: "BRA '02", primeTag: "NATIONAL PRIME • WC '02", club: "NATIONAL PRIME", league: "NATIONAL_PRIME", iso: "br", country: "BRAZIL", photo: "images/national-prime/nat-r9.png", stats: [97, 98, 81, 96, 36, 86] },
@@ -403,7 +423,7 @@
       });
     }
 
-    const tierRank = { special: 0, icon: 1, natprime: 2, primetrio: 3, wc26prime: 4, worldstar: 5, gold: 6, platinum: 7, silver: 8, bronze: 9 };
+    const tierRank = { special: 0, icon: 1, godmode: 2, natprime: 3, primetrio: 4, wc26prime: 5, worldstar: 6, gold: 7, platinum: 8, silver: 9, bronze: 10 };
     return [...SPECIAL_CARDS, ...cards].sort((a, b) => {
       const tr = (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9);
       if (tr !== 0) return tr;
@@ -1020,6 +1040,8 @@
     let emblemHtml = "";
     if (card.tier === "special") {
       emblemHtml = `<span class="hex-club-badge special-badge" title="SPECIAL EDITION">♥</span>`;
+    } else if (card.tier === "godmode") {
+      emblemHtml = `<span class="hex-club-badge godmode-badge" title="GOD MODE • ECLIPSE">👑</span>`;
     } else if (card.tier === "natprime") {
       emblemHtml = `<span class="hex-club-badge natprime-badge" title="NATIONAL PRIME">🌟</span>`;
     } else if (card.tier === "primetrio") {
@@ -1067,10 +1089,15 @@
 
     const themeClass = card.theme ? `theme-${card.theme}` : "";
     const primeRibbonHtml = card.primeYear ? `<span class="prime-year-ribbon">${card.primeYear}</span>` : "";
+    const godmodeFxHtml =
+      card.tier === "godmode"
+        ? `<div class="gm-eclipse-rays"></div><div class="gm-eclipse-ring"></div><div class="gm-stardust"></div><div class="gm-inner-frame"></div>`
+        : "";
 
     return `
       <div class="hex-card-shell tier-${card.tier} ${themeClass} ${extraClass}" ${inspectAttr}>
         <div class="hex-card">
+          ${godmodeFxHtml}
           <div class="hex-card-glare"></div>
           ${primeRibbonHtml}
           ${dupBadge}
@@ -1129,25 +1156,27 @@
     const palette =
       tier === "special"
         ? specialPalettes[theme] || specialPalettes.pink
-        : tier === "natprime"
-          ? ["#fef08a", "#38bdf8", "#f59e0b", "#7dd3fc", "#ffffff"]
-          : tier === "primetrio"
-            ? theme === "bbc"
-              ? ["#ffffff", "#fef08a", "#c084fc", "#f59e0b", "#fef9c3"]
-              : ["#fb7185", "#e11d48", "#3b82f6", "#fde047", "#ffffff"]
-            : tier === "icon"
-              ? ["#fef08a", "#e5b84b", "#f59e0b", "#ffffff"]
-              : tier === "wc26prime"
-                ? ["#10b981", "#34d399", "#fde047", "#facc15", "#ffffff"]
-                : tier === "worldstar"
-                  ? ["#c084fc", "#38bdf8", "#facc15", "#f472b6", "#ffffff"]
-                  : tier === "gold"
-                    ? ["#facc15", "#fde68a", "#f59e0b", "#ffffff"]
-                    : ["#38bdf8", "#bae6fd", "#60a5fa"];
+        : tier === "godmode"
+          ? ["#ffffff", "#fef08a", "#e2e8f0", "#d4af37", "#94a3b8"]
+          : tier === "natprime"
+            ? ["#fef08a", "#38bdf8", "#f59e0b", "#7dd3fc", "#ffffff"]
+            : tier === "primetrio"
+              ? theme === "bbc"
+                ? ["#ffffff", "#fef08a", "#c084fc", "#f59e0b", "#fef9c3"]
+                : ["#fb7185", "#e11d48", "#3b82f6", "#fde047", "#ffffff"]
+              : tier === "icon"
+                ? ["#fef08a", "#e5b84b", "#f59e0b", "#ffffff"]
+                : tier === "wc26prime"
+                  ? ["#10b981", "#34d399", "#fde047", "#facc15", "#ffffff"]
+                  : tier === "worldstar"
+                    ? ["#c084fc", "#38bdf8", "#facc15", "#f472b6", "#ffffff"]
+                    : tier === "gold"
+                      ? ["#facc15", "#fde68a", "#f59e0b", "#ffffff"]
+                      : ["#38bdf8", "#bae6fd", "#60a5fa"];
 
     const count =
-      tier === "primetrio" || tier === "natprime"
-        ? 46
+      tier === "godmode" || tier === "primetrio" || tier === "natprime"
+        ? 48
         : tier === "special" || tier === "worldstar" || tier === "wc26prime" || tier === "icon"
           ? 38
           : tier === "gold"
@@ -1178,21 +1207,23 @@
     flash.style.background =
       tier === "special"
         ? specialFlashes[theme] || specialFlashes.pink
-        : tier === "natprime"
-          ? "radial-gradient(circle, #ffffff, #fef08a 42%, #0284c7 86%)"
-          : tier === "primetrio"
-            ? theme === "bbc"
-              ? "radial-gradient(circle, #ffffff, #fef08a 46%, #9333ea 88%)"
-              : "radial-gradient(circle, #ffffff, #fde047 44%, #e11d48 86%)"
-            : tier === "icon"
-              ? "radial-gradient(circle, #ffffff, #fef08a 45%, #000000 95%)"
-              : tier === "wc26prime"
-                ? "radial-gradient(circle, #ffffff, #34d399 52%, #facc15 88%)"
-                : tier === "worldstar"
-                  ? "radial-gradient(circle, #ffffff, #c084fc 60%, #38bdf8)"
-                  : tier === "gold"
-                    ? "radial-gradient(circle, #ffffff, #facc15 70%)"
-                    : "radial-gradient(circle, #ffffff, #38bdf8 70%)";
+        : tier === "godmode"
+          ? "radial-gradient(circle, #ffffff, #fef08a 42%, #09090b 92%)"
+          : tier === "natprime"
+            ? "radial-gradient(circle, #ffffff, #fef08a 42%, #0284c7 86%)"
+            : tier === "primetrio"
+              ? theme === "bbc"
+                ? "radial-gradient(circle, #ffffff, #fef08a 46%, #9333ea 88%)"
+                : "radial-gradient(circle, #ffffff, #fde047 44%, #e11d48 86%)"
+              : tier === "icon"
+                ? "radial-gradient(circle, #ffffff, #fef08a 45%, #000000 95%)"
+                : tier === "wc26prime"
+                  ? "radial-gradient(circle, #ffffff, #34d399 52%, #facc15 88%)"
+                  : tier === "worldstar"
+                    ? "radial-gradient(circle, #ffffff, #c084fc 60%, #38bdf8)"
+                    : tier === "gold"
+                      ? "radial-gradient(circle, #ffffff, #facc15 70%)"
+                      : "radial-gradient(circle, #ffffff, #38bdf8 70%)";
     flash.classList.remove("trigger");
     void flash.offsetWidth;
     flash.classList.add("trigger");
@@ -1213,6 +1244,7 @@
       badge.classList.remove(
         "is-dup",
         "is-icon",
+        "is-godmode",
         "is-wc26prime",
         "is-natprime",
         "is-primetrio-msn",
@@ -1227,6 +1259,9 @@
       if (card.tier === "special") {
         badge.textContent = currentWalkoutIsNew ? "✨ SPECIAL EDITION UNLOCKED!" : "✨ SPECIAL EDITION";
         badge.classList.add(card.theme ? `is-special-${card.theme}` : "is-special");
+      } else if (card.tier === "godmode" && currentWalkoutIsNew) {
+        badge.textContent = "👑 GOD MODE • ECLIPSE UNLOCKED!";
+        badge.classList.add("is-godmode");
       } else if (card.tier === "natprime" && currentWalkoutIsNew) {
         badge.textContent = "🌟 NATIONAL PRIME LEGEND UNLOCKED!";
         badge.classList.add("is-natprime");
@@ -1337,6 +1372,7 @@
 
     if (ring) {
       if (
+        card.tier === "godmode" ||
         card.tier === "natprime" ||
         card.tier === "primetrio" ||
         card.tier === "wc26prime" ||
@@ -1345,19 +1381,21 @@
         card.tier === "platinum"
       ) {
         ring.style.borderColor =
-          card.tier === "natprime"
-            ? "#38bdf8"
-            : card.tier === "primetrio"
-              ? card.theme === "bbc"
-                ? "#fef08a"
-                : "#fb7185"
-              : card.tier === "wc26prime"
-                ? "#34d399"
-                : card.tier === "worldstar"
-                  ? "#c084fc"
-                  : card.tier === "gold"
-                    ? "#facc15"
-                    : "#38bdf8";
+          card.tier === "godmode"
+            ? "#fef08a"
+            : card.tier === "natprime"
+              ? "#38bdf8"
+              : card.tier === "primetrio"
+                ? card.theme === "bbc"
+                  ? "#fef08a"
+                  : "#fb7185"
+                : card.tier === "wc26prime"
+                  ? "#34d399"
+                  : card.tier === "worldstar"
+                    ? "#c084fc"
+                    : card.tier === "gold"
+                      ? "#facc15"
+                      : "#38bdf8";
         ring.classList.add("pulse");
       } else {
         ring.classList.remove("pulse");
@@ -1383,6 +1421,10 @@
       clubKicker.textContent = "LEGENDARY TIER";
       clubEmblem.innerHTML = `<div class="walkout-icon-crest">♛</div>`;
       clubName.textContent = "PHANTOM ICON";
+    } else if (card.tier === "godmode") {
+      clubKicker.textContent = "CARBON ECLIPSE ULTRA • GOD MODE";
+      clubEmblem.innerHTML = `<div class="walkout-godmode-crest">👑</div>`;
+      clubName.textContent = "GOD MODE • ECLIPSE";
     } else if (card.tier === "natprime") {
       clubKicker.textContent = `${card.country} • NATIONAL TEAM PRIME`;
       clubEmblem.innerHTML = `<div class="walkout-natprime-crest">🌟</div>`;
