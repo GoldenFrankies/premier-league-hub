@@ -8,6 +8,8 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **อัปเกรด `♛ PHANTOM ICON` เป็น OVR `105–107` พร้อมเพิ่มตำนานอมตะอีก 3 คน รวม 6 ใบ (`public/js/packs.js`, `public/packs.html`, `public/images/phantom-icon/*.png`):**
+  - เพิ่ม **Johan Cruyff (`106` CAM)**, **Paolo Maldini (`106` CB)** และ **Gianluigi Buffon (`105` GK — จูบถ้วยบอลโลก 2006)** พร้อมอัปเกรด **Pelé (`107`)**, **Maradona (`107`)**, **Henry (`105`)** และปรับสแตด 6 ช่องระดับตำนาน (102–107) รวมสมุดสะสมทั้งหมดเป็น **405 ใบ**
 - **เพิ่มการ์ดร่างเทพ `👑 GOD MODE • ECLIPSE` (CARBON ECLIPSE ULTRA) 12 ใบ (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/js/guess-player.js`, `public/images/god-mode/*.png`):**
   - เพิ่มเกรดใหม่ `godmode` (OVR **100–102**, อันดับ 2 รองจาก `♛ PHANTOM ICON 103`) ดีไซน์ **CARBON ECLIPSE ULTRA** (ลายคาร์บอนไฟเบอร์ดำด้าน + วงแหวนสุริยุปราคา 2 ชั้น + แสงรัศมีหมุนช้าๆ + ละอองดาว-ทองคำเปลว + กรอบโลหะแกะสลัก 2 ชั้น + Walkout ออร่าสุริยุปราคา) รวมสมุดสะสมทั้งหมดเป็น **402 ใบ**
   - คัดรูปจริงใส่เสื้อ/สูทมุมด้านหลัง-ด้านข้าง-กอดถ้วยครบ 12 คน: Ronaldo 102 (กอดถ้วย UCL ชู 5 นิ้ว), Messi 102 (จูบสตั๊ดชิง UCL '09 ไม่ซ้ำบัลลงดอร์), Dembélé 101 (ถือบัลลงดอร์ 2025), Mbappé 101 (ด้านหลัง #10), Neymar Jr 101 (ด้านหลัง #10 ชี้ฟ้า), De Bruyne 101 (เสื้อดำ-แดงกางแขน), Haaland 101, Zlatan 101, Salah 100, Agüero 100, Bellingham 100 (เหลียวหลัง #10), Vinícius Jr 100

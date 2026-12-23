@@ -3,7 +3,7 @@
    Season 2026/27 Roster • 0 THB Free Stack • ESPN Public API
    Synced 100% from all 6 Big Six data.js (173 players + Local Photos)
    + 70 PL (Other) + 30 La Liga + 17 Ligue 1 + 17 Bundesliga + 17 Serie A (extra-cards.js)
-   + 8 World Star + 6 MSN & BBC PRIME + 8 NATIONAL PRIME + 12 GOD MODE ECLIPSE + 36 26 WC PRIME (FWD/MID/DEF) + 3 Phantom Icon + 5 Special Edition = 402 Cards Total
+   + 8 World Star + 6 MSN & BBC PRIME + 8 NATIONAL PRIME + 12 GOD MODE ECLIPSE + 36 26 WC PRIME (FWD/MID/DEF) + 6 Phantom Icon + 5 Special Edition = 405 Cards Total
    ========================================================= */
 
 (function () {
@@ -142,7 +142,7 @@
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.15, color: "#fb7185" },
         { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 0.12, color: "#38bdf8" },
         { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 0.1, color: "#e2e8f0" },
-        { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 0.08, color: "#fef08a" },
+        { tier: "icon", label: "♛ PHANTOM ICON (105-107)", pct: 0.08, color: "#fef08a" },
       ],
     },
     silver: {
@@ -158,7 +158,7 @@
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.45, color: "#fb7185" },
         { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 0.35, color: "#38bdf8" },
         { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 0.25, color: "#e2e8f0" },
-        { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 0.2, color: "#fef08a" },
+        { tier: "icon", label: "♛ PHANTOM ICON (105-107)", pct: 0.2, color: "#fef08a" },
       ],
     },
     platinum: {
@@ -173,7 +173,7 @@
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 1.6, color: "#fb7185" },
         { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 1.3, color: "#38bdf8" },
         { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 1, color: "#e2e8f0" },
-        { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 0.9, color: "#fef08a" },
+        { tier: "icon", label: "♛ PHANTOM ICON (105-107)", pct: 0.9, color: "#fef08a" },
       ],
     },
     gold: {
@@ -187,7 +187,7 @@
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 5.5, color: "#fb7185" },
         { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 4.5, color: "#38bdf8" },
         { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 3.5, color: "#e2e8f0" },
-        { tier: "icon", label: "♛ PHANTOM ICON (103)", pct: 2, color: "#fef08a" },
+        { tier: "icon", label: "♛ PHANTOM ICON (105-107)", pct: 2, color: "#fef08a" },
       ],
     },
     mystery: {
@@ -199,8 +199,8 @@
   };
 
   /* =========================================================
-     ฐานข้อมูลการ์ด 402 ใบ:
-     - SPECIAL EDITION (5) + PHANTOM ICON (3) + GOD MODE ECLIPSE (12) + NATIONAL PRIME (8) + MSN & BBC PRIME (6) + 26 WC PRIME (36) + WORLD STAR (8)
+     ฐานข้อมูลการ์ด 405 ใบ:
+     - SPECIAL EDITION (5) + PHANTOM ICON (6) + GOD MODE ECLIPSE (12) + NATIONAL PRIME (8) + MSN & BBC PRIME (6) + 26 WC PRIME (36) + WORLD STAR (8)
      - Big Six 173 คน ดึงสดจาก js/data.js ทั้ง 6 สโมสร + Extra 5 ลีก 151 คนจาก extra-cards.js
      ========================================================= */
   const SPECIAL_CARDS = [
@@ -211,10 +211,13 @@
     { id: "sp-kid-4", name: "Special Collection #4", short: "SPECIAL #4", ovr: 0, pos: "", tier: "special", theme: "amethyst", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-4.jpg", stats: [] },
     { id: "sp-kid-5", name: "Special Collection #5", short: "SPECIAL #5", ovr: 0, pos: "", tier: "special", theme: "pink", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-5.jpg", stats: [] },
 
-    // --- #1 PHANTOM ICON (3 ตำนานอมตะตลอดกาล — สูงสุด OVR 103) ---
-    { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 103, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [101, 103, 98, 103, 64, 84] },
-    { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 103, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [97, 99, 102, 103, 46, 81] },
-    { id: "ic-henry", name: "Thierry Henry", short: "HENRY", ovr: 103, pos: "ST", tier: "icon", club: "PHANTOM ICON", iso: "fr", country: "FRANCE", imgId: 30626, stats: [103, 102, 92, 99, 52, 87] },
+    // --- #1 PHANTOM ICON (6 ตำนานอมตะตลอดกาล — สูงสุด OVR 105-107) ---
+    { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 107, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [103, 107, 102, 107, 68, 88] },
+    { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 107, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [101, 103, 106, 107, 48, 84] },
+    { id: "ic-cruyff", name: "Johan Cruyff", short: "CRUYFF", ovr: 106, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "nl", country: "NETHERLANDS", photo: "images/phantom-icon/ic-cruyff.png", stats: [102, 102, 105, 107, 56, 82] },
+    { id: "ic-maldini", name: "Paolo Maldini", short: "MALDINI", ovr: 106, pos: "CB", tier: "icon", club: "PHANTOM ICON", iso: "it", country: "ITALY", photo: "images/phantom-icon/ic-maldini.png", stats: [96, 68, 88, 86, 107, 104] },
+    { id: "ic-henry", name: "Thierry Henry", short: "HENRY", ovr: 105, pos: "ST", tier: "icon", club: "PHANTOM ICON", iso: "fr", country: "FRANCE", imgId: 30626, stats: [107, 105, 95, 102, 54, 90] },
+    { id: "ic-buffon", name: "Gianluigi Buffon", short: "BUFFON", ovr: 105, pos: "GK", tier: "icon", club: "PHANTOM ICON", iso: "it", country: "ITALY", photo: "images/phantom-icon/ic-buffon.png", stats: [105, 103, 94, 106, 72, 105] },
 
     // --- #2 GOD MODE • ECLIPSE (12 การ์ดร่างเทพ CARBON ECLIPSE ULTRA — อันดับ 2 OVR 100-102) ---
     { id: "gm-ronaldo", name: "Cristiano Ronaldo (ECLIPSE)", short: "RONALDO", ovr: 102, pos: "LW", tier: "godmode", primeYear: "UCL x5", primeTag: "✦ GOD MODE • ECLIPSE ✦", club: "GOD MODE ECLIPSE", league: "GOD_MODE", iso: "pt", country: "PORTUGAL", photo: "images/god-mode/gm-ronaldo.png", stats: [95, 102, 86, 94, 41, 98] },
