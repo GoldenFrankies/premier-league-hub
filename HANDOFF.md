@@ -8,6 +8,10 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มการ์ดคู่หูพิเศษ `⚡ PHANTOM DUO • ROYAL RELIC` 6 ใบ พร้อมดัน `♛ PHANTOM ICON` เป็น OVR `107–109` และแจกโบนัส VIP #01/#02 (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/js/guess-player.js`, `public/images/phantom-duo/*`):**
+  - เพิ่มเกรดใหม่ `phantomduo` (OVR **104–105**, อันดับ 2 รองจาก `♛ PHANTOM ICON 107–109`) ดีไซน์ **ROYAL RELIC** (พื้นหลังออบซิเดียนคริสตัล 8K + กรอบทองปัดลาย + ธงชาติคู่ + ตรา `∞` + ฉาก Walkout ทองคำ-คริสตัล + คงสูตร 60fps) รวมสมุดสะสมทั้งหมดเป็น **411 ใบ**
+  - ภาพถ่ายจริงครบทั้ง 6 คู่: **Messi × Neymar (`105`)**, **Ronaldo × Marcelo (`105`)**, **De Bruyne × Haaland (`105`)**, **Kroos × Modrić (`105`)**, **Son × Kane (`104`)**, **Salah × Mané (`104`)**
+  - อัปเกรด `♛ PHANTOM ICON` 6 ใบเป็น OVR `107–109`, ปรับเรทสุ่มทุกซองรวม 100% (`PHANTOM DUO`: Daily 0.08%, Silver 0.2%, Platinum 0.9%, Gold 2.5%), เพิ่มปุ่มกรอง `⚡ PHANTOM DUO`, ตัดออกจากเกมทายนักเตะเดี่ยว `guess-player.js`, และเพิ่มโบนัสอัตโนมัติ **+5 Gold Pack** ครั้งเดียว (ซิงค์ผ่าน `STATE_KV`) สำหรับ **VIP #01 และ VIP #02**
 - **ปรับจูนความลื่นไหล 60fps หน้าเปิดซอง & สมุดสะสม 405 ใบ โดยคงแสงและสีสวยเหมือนเดิม 100% (`public/css/packs.css`, `public/js/packs.js`):**
   - เพิ่ม `content-visibility: auto` + `contain: layout style` ใน `.collection-grid .hex-card-shell` ข้ามการวาดการ์ดนอกจอ, หยุด CPU repaint ของแอนิเมชันโฮโลแกรม/สุริยุปราคาในกริดตอนยังไม่ชี้เมาส์ (เล่นเต็มที่ตอน hover / Walkout / ดูใบใหญ่), ลดการซ้อน `drop-shadow` ซ้ำซ้อนเฉพาะในกริด, เพิ่ม `will-change: transform` ให้แสง Walkout และ `decoding="async"` ให้รูปการ์ดทุกใบ
 - **อัปเกรด `♛ PHANTOM ICON` เป็น OVR `105–107` พร้อมเพิ่มตำนานอมตะอีก 3 คน รวม 6 ใบ (`public/js/packs.js`, `public/packs.html`, `public/images/phantom-icon/*.png`):**

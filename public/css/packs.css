@@ -359,6 +359,7 @@ img { display: block; max-width: 100%; }
 .seg-primetrio { background: linear-gradient(90deg, #e11d48, #fde047, #a855f7); }
 .seg-natprime { background: linear-gradient(90deg, #0284c7, #38bdf8, #fef08a); }
 .seg-godmode { background: linear-gradient(90deg, #e2e8f0, #18181b, #fde047); }
+.seg-phantomduo { background: linear-gradient(90deg, #fffbeb, #eab308, #b45309, #fde047); }
 .seg-icon { background: #fef08a; }
 
 .pack-open-btn {
@@ -396,6 +397,8 @@ img { display: block; max-width: 100%; }
 .filter-pill-natprime.active { background: linear-gradient(135deg, #0284c7, #38bdf8, #facc15); color: #041022; border-color: transparent; box-shadow: 0 0 18px rgba(56, 189, 248, 0.55); }
 .filter-pill-godmode { color: #fef9c3; border: 1px solid rgba(254, 240, 138, 0.58); background: linear-gradient(135deg, rgba(24, 24, 27, 0.92), rgba(51, 65, 85, 0.42)); }
 .filter-pill-godmode.active { background: linear-gradient(135deg, #ffffff, #fef08a, #d4af37); color: #09090b; border-color: transparent; box-shadow: 0 0 20px rgba(254, 240, 138, 0.6); }
+.filter-pill-phantomduo { color: #fef3c7; border: 1px solid rgba(245, 208, 122, 0.65); background: linear-gradient(135deg, rgba(24, 16, 6, 0.92), rgba(180, 83, 9, 0.35)); }
+.filter-pill-phantomduo.active { background: linear-gradient(135deg, #fffbeb, #f5d07a, #d97706); color: #090603; border-color: transparent; box-shadow: 0 0 22px rgba(245, 208, 122, 0.68); }
 .predictor-filters { margin-bottom: 18px; }
 
 .predictor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 16px; }
@@ -529,6 +532,13 @@ img { display: block; max-width: 100%; }
   animation: primeHoloShift 5.5s ease-in-out infinite;
   filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 22px rgba(229, 184, 75, 0.42));
 }
+.hex-card-shell.tier-phantomduo {
+  padding: 4px;
+  background: linear-gradient(145deg, #fffbeb 0%, #f5d07a 20%, #452908 48%, #eab308 74%, #fff7d6 100%);
+  background-size: 200% 200%;
+  animation: primeHoloShift 5s ease-in-out infinite;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 26px rgba(234, 179, 8, 0.48));
+}
 .hex-card-shell.tier-icon {
   padding: 3px;
   background: linear-gradient(145deg, #fef08a 0%, #785513 24%, #18181b 50%, #e5b84b 78%, #fef9c3 100%);
@@ -628,7 +638,8 @@ img { display: block; max-width: 100%; }
 }
 .tier-primetrio .hex-dup-badge,
 .tier-natprime .hex-dup-badge,
-.tier-godmode .hex-dup-badge { top: 21%; }
+.tier-godmode .hex-dup-badge,
+.tier-phantomduo .hex-dup-badge { top: 21%; }
 @keyframes eclipseRaysSpin { to { transform: rotate(360deg); } }
 .tier-godmode .hex-card {
   background:
@@ -689,6 +700,85 @@ img { display: block; max-width: 100%; }
   max-width: 94%;
   filter: contrast(1.08) saturate(0.95) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.98)) drop-shadow(0 0 14px rgba(254, 240, 138, 0.28));
 }
+/* PHANTOM DUO • ROYAL RELIC (8K Luxury Card Art + Real Single-Shot Photos) */
+.tier-phantomduo .hex-card {
+  background:
+    radial-gradient(ellipse 36% 36% at 18% 30%, rgba(5, 6, 12, 0.68), transparent 80%),
+    linear-gradient(180deg, rgba(5, 6, 12, 0.22) 0%, transparent 18%, transparent 56%, rgba(5, 6, 12, 0.86) 68%, #05060c 78%, #05060c 100%),
+    url("../images/phantom-duo/duo-bg-relic.jpg") center / cover no-repeat,
+    #06070c;
+}
+.tier-phantomduo .duo-inner-frame {
+  position: absolute; inset: 5px; z-index: 3; pointer-events: none;
+  clip-path: var(--hex-clip);
+  box-shadow: inset 0 0 0 1px rgba(254, 240, 138, 0.42);
+}
+.tier-phantomduo .prime-year-ribbon {
+  top: 6.2%;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(7, 8, 15, 0.92);
+  border: 1px solid rgba(245, 208, 122, 0.88);
+  color: #fef3c7;
+  font-size: 0.48rem;
+  letter-spacing: 0.11em;
+  padding: 2px 8px;
+  box-shadow: 0 0 14px rgba(234, 179, 8, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.tier-phantomduo .hex-card-glare {
+  background:
+    linear-gradient(118deg, transparent 18%, rgba(255, 255, 255, 0.16) 30%, rgba(245, 208, 122, 0.14) 36%, transparent 48%),
+    radial-gradient(circle at 50% 0%, rgba(254, 243, 199, 0.22), transparent 40%);
+}
+.tier-phantomduo .hex-photo-wrap {
+  height: 51%;
+  margin: 0 12% 2px 23%;
+  padding: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+.tier-phantomduo .hex-photo-wrap img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: contrast(1.06) saturate(1.06) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.94)) drop-shadow(0 0 12px rgba(245, 208, 122, 0.28));
+}
+.tier-phantomduo.duo-scene .hex-photo-wrap {
+  margin: 0 13% 2px 21%;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 76%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 18%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 76%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 18%, #000 86%, transparent 100%);
+  mask-composite: intersect;
+}
+.tier-phantomduo.duo-scene .hex-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: contrast(1.08) saturate(1.06);
+}
+.tier-phantomduo.duo-scene-low .hex-photo-wrap img {
+  object-position: center 62%;
+}
+.hex-dual-flags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.hex-dual-flags .hex-flag-img {
+  width: 16px;
+  height: 11px;
+}
 .tier-natprime .hex-card {
   background:
     radial-gradient(circle at 52% 22%, rgba(254, 240, 138, 0.36), transparent 46%),
@@ -742,12 +832,14 @@ img { display: block; max-width: 100%; }
 .tier-primetrio.theme-bbc .hex-ovr { background: linear-gradient(180deg, #ffffff 0%, #fef08a 60%, #e5b84b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-natprime .hex-ovr { background: linear-gradient(180deg, #ffffff 0%, #fef08a 52%, #38bdf8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-godmode .hex-ovr { font-size: 1.72rem; letter-spacing: -0.04em; background: linear-gradient(180deg, #ffffff 0%, #fef9c3 48%, #d4af37 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.48)); }
+.tier-phantomduo .hex-ovr { font-size: 1.72rem; letter-spacing: -0.04em; background: linear-gradient(180deg, #ffffff 0%, #fef3c7 50%, #d4a03a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 12px rgba(245, 208, 122, 0.56)); }
 .tier-icon .hex-ovr { font-size: 1.72rem; letter-spacing: -0.04em; background: linear-gradient(180deg, #fffbeb 0%, #e5b84b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tier-special .hex-ovr { background: linear-gradient(180deg, #ffffff 0%, #fbcfe8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .hex-pos { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; }
 .tier-icon .hex-pos { color: #f5d88a; }
 .tier-godmode .hex-pos { color: #e2e8f0; }
+.tier-phantomduo .hex-pos { color: #fde68a; font-size: 0.68rem; letter-spacing: 0.04em; }
 .tier-wc26prime .hex-pos { color: #6ee7b7; }
 .tier-primetrio.theme-msn .hex-pos { color: #fecdd3; }
 .tier-primetrio.theme-bbc .hex-pos { color: #fef08a; }
@@ -784,6 +876,11 @@ img { display: block; max-width: 100%; }
   width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
   background: radial-gradient(circle at 35% 30%, #27272a, #050507); border: 1.5px solid #fef08a; color: #fef08a; font-size: 0.72rem; font-weight: 700;
   box-shadow: 0 0 14px rgba(254, 240, 138, 0.68);
+}
+.hex-club-badge.phantomduo-badge {
+  width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #1e1b18, #060609); border: 1.5px solid #f5d07a; color: #fef08a; font-size: 0.86rem; font-weight: 700;
+  box-shadow: 0 0 14px rgba(234, 179, 8, 0.65);
 }
 .hex-club-badge.icon-badge {
   width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
@@ -835,6 +932,11 @@ img { display: block; max-width: 100%; }
   border-top: 1.5px solid #fef08a; border-bottom: 1px solid rgba(226, 232, 240, 0.42);
   box-shadow: 0 0 16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
+.tier-phantomduo .hex-name-bar {
+  background: linear-gradient(90deg, rgba(8, 9, 16, 0.72), rgba(10, 11, 20, 0.96) 22%, rgba(10, 11, 20, 0.96) 78%, rgba(8, 9, 16, 0.72));
+  border-top: 1.5px solid #f5d07a; border-bottom: 1px solid rgba(245, 208, 122, 0.45);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(254, 243, 199, 0.25);
+}
 .tier-special .hex-name-bar { border-top-color: rgba(244, 114, 182, 0.62); border-bottom-color: rgba(244, 114, 182, 0.34); background: rgba(26, 5, 20, 0.8); }
 
 .hex-player-name { display: block; font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -852,6 +954,8 @@ img { display: block; max-width: 100%; }
 .tier-natprime .hex-tier-tag { color: #7dd3fc; letter-spacing: 0.16em; }
 .tier-godmode .hex-player-name { color: #ffffff; letter-spacing: 0.09em; text-shadow: 0 0 14px rgba(254, 240, 138, 0.55); }
 .tier-godmode .hex-tier-tag { color: #fde68a; letter-spacing: 0.16em; font-size: 0.56rem; }
+.tier-phantomduo .hex-player-name { font-size: 0.82rem; color: #fffbeb; letter-spacing: 0.04em; text-shadow: 0 0 14px rgba(245, 208, 122, 0.62); }
+.tier-phantomduo .hex-tier-tag { color: #f5d07a; letter-spacing: 0.1em; font-size: 0.48rem; white-space: nowrap; }
 .tier-bronze .hex-tier-tag { color: #f3b57d; }
 .tier-silver .hex-tier-tag { color: #e2e8f0; }
 .tier-icon .hex-tier-tag { color: #e5b84b; letter-spacing: 0.2em; }
@@ -865,10 +969,12 @@ img { display: block; max-width: 100%; }
 .tier-primetrio .hex-stats-grid b { color: #fffbeb; }
 .tier-natprime .hex-stats-grid b { color: #fef9c3; }
 .tier-godmode .hex-stats-grid b { color: #ffffff; }
+.tier-phantomduo .hex-stats-grid b { color: #fffbeb; }
 .tier-special .hex-stats-grid b { color: #fff5fa; }
 .hex-stats-grid span { font-family: var(--font-display); font-size: 0.62rem; color: var(--text-secondary); }
 .tier-icon .hex-stats-grid span { color: #a89f8d; }
 .tier-godmode .hex-stats-grid span { color: #cbd5e1; }
+.tier-phantomduo .hex-stats-grid span { color: #d4a03a; }
 .tier-wc26prime .hex-stats-grid span { color: #6ee7b7; }
 .tier-primetrio.theme-msn .hex-stats-grid span { color: #fda4af; }
 .tier-primetrio.theme-bbc .hex-stats-grid span { color: #d8b4fe; }
@@ -923,12 +1029,14 @@ img { display: block; max-width: 100%; }
 }
 .collection-grid .hex-card-shell.tier-primetrio,
 .collection-grid .hex-card-shell.tier-natprime,
-.collection-grid .hex-card-shell.tier-godmode {
+.collection-grid .hex-card-shell.tier-godmode,
+.collection-grid .hex-card-shell.tier-phantomduo {
   animation-play-state: paused;
 }
 .collection-grid .hex-card-shell.tier-primetrio:hover,
 .collection-grid .hex-card-shell.tier-natprime:hover,
-.collection-grid .hex-card-shell.tier-godmode:hover {
+.collection-grid .hex-card-shell.tier-godmode:hover,
+.collection-grid .hex-card-shell.tier-phantomduo:hover {
   animation-play-state: running;
 }
 .collection-grid .hex-card-shell.tier-wc26prime { filter: drop-shadow(0 10px 18px rgba(16, 185, 129, 0.48)); }
@@ -936,6 +1044,7 @@ img { display: block; max-width: 100%; }
 .collection-grid .hex-card-shell.tier-primetrio.theme-bbc { filter: drop-shadow(0 12px 20px rgba(250, 204, 21, 0.48)); }
 .collection-grid .hex-card-shell.tier-natprime { filter: drop-shadow(0 12px 20px rgba(14, 165, 233, 0.52)); }
 .collection-grid .hex-card-shell.tier-godmode { filter: drop-shadow(0 12px 22px rgba(229, 184, 75, 0.42)); }
+.collection-grid .hex-card-shell.tier-phantomduo { filter: drop-shadow(0 12px 24px rgba(234, 179, 8, 0.52)); }
 .collection-grid .hex-card-shell.tier-icon { filter: drop-shadow(0 12px 20px rgba(229, 184, 75, 0.45)); }
 .collection-grid .hex-card-shell.tier-special { filter: drop-shadow(0 12px 20px rgba(236, 72, 153, 0.48)); }
 .collection-grid .tier-godmode .hex-photo-wrap img { filter: contrast(1.06) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85)); }
@@ -960,6 +1069,7 @@ img { display: block; max-width: 100%; }
 .walkout-backdrop.bg-primetrio-bbc { background: radial-gradient(circle at 50% 42%, #581c87 0%, #451a03 44%, #05040a 82%); }
 .walkout-backdrop.bg-natprime { background: radial-gradient(circle at 50% 42%, #075985 0%, #1e3a8a 42%, #030714 82%); }
 .walkout-backdrop.bg-godmode { background: radial-gradient(circle at 50% 44%, #27272a 0%, #0b0b0f 46%, #020203 84%); }
+.walkout-backdrop.bg-phantomduo { background: radial-gradient(circle at 50% 42%, #452908 0%, #160c05 42%, #040508 82%); }
 .walkout-backdrop.bg-icon { background: radial-gradient(circle at 50% 45%, #1c1507 0%, #020203 74%); }
 .walkout-backdrop.bg-special,
 .walkout-backdrop.bg-special-pink { background: radial-gradient(circle at 50% 44%, #69144a 0%, #2a071d 46%, #080208 82%); }
@@ -1087,6 +1197,24 @@ img { display: block; max-width: 100%; }
 .walkout-stage.glow-godmode .obsidian-aura {
   display: block;
   background: radial-gradient(circle at 50% 50%, #030305 26%, rgba(254, 240, 138, 0.46) 36%, rgba(255, 255, 255, 0.22) 44%, transparent 66%);
+}
+
+/* PHANTOM DUO • ROYAL RELIC — ออร่าทองคำ-คริสตัลออบซิเดียน */
+.walkout-stage.glow-phantomduo {
+  background: #06060b;
+  border-color: #f5d07a;
+  box-shadow: 0 0 160px rgba(245, 208, 122, 0.62), 0 0 80px rgba(56, 189, 248, 0.24), inset 0 0 95px rgba(0, 0, 0, 0.94);
+}
+.walkout-stage.glow-phantomduo .walkout-beams {
+  background: conic-gradient(from 0deg, rgba(245, 208, 122, 0.56) 0deg, transparent 28deg, rgba(56, 189, 248, 0.36) 90deg, transparent 122deg, rgba(234, 179, 8, 0.56) 185deg, transparent 218deg, rgba(225, 29, 72, 0.32) 280deg, transparent 316deg);
+}
+.walkout-stage.glow-phantomduo .walkout-beams-2 {
+  display: block;
+  background: conic-gradient(from 45deg, transparent 0deg, rgba(255, 251, 235, 0.42) 16deg, transparent 36deg, rgba(245, 208, 122, 0.48) 150deg, transparent 185deg, rgba(255, 251, 235, 0.36) 270deg, transparent 305deg);
+}
+.walkout-stage.glow-phantomduo .obsidian-aura {
+  display: block;
+  background: radial-gradient(circle at 50% 50%, rgba(245, 208, 122, 0.32) 0%, rgba(56, 189, 248, 0.18) 38%, transparent 70%);
 }
 
 /* PHANTOM ICON — ออร่าสีดำ-ทองนุ่มๆ ไม่มีเส้นขีดแนวนอน */
@@ -1280,6 +1408,7 @@ img { display: block; max-width: 100%; }
 .glow-primetrio-bbc .walkout-kicker { color: #fef9c3; }
 .glow-natprime .walkout-kicker { color: #fef08a; }
 .glow-godmode .walkout-kicker { color: #fef9c3; }
+.glow-phantomduo .walkout-kicker { color: #f5d07a; }
 .glow-special .walkout-kicker, .glow-special-pink .walkout-kicker { color: #f9a8d4; }
 .glow-special-crimson .walkout-kicker { color: #fda4af; }
 .glow-special-sapphire .walkout-kicker { color: #7dd3fc; }
@@ -1296,6 +1425,7 @@ img { display: block; max-width: 100%; }
 .walkout-bbc-crest { width: 126px; height: 126px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fef9c3, #581c87); border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 3.7rem; box-shadow: 0 0 65px rgba(254, 240, 138, 0.9), 0 0 32px rgba(168, 85, 247, 0.65); }
 .walkout-natprime-crest { width: 126px; height: 126px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #38bdf8, #071b42); border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center; font-size: 3.7rem; box-shadow: 0 0 65px rgba(56, 189, 248, 0.9), 0 0 34px rgba(250, 204, 21, 0.68); }
 .walkout-godmode-crest { width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #27272a, #040406); border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center; font-size: 3.8rem; box-shadow: 0 0 70px rgba(254, 240, 138, 0.82), 0 0 36px rgba(255, 255, 255, 0.45); }
+.walkout-phantomduo-crest { width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #2c1e0c, #05060a); border: 3px solid #f5d07a; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #fef3c7; box-shadow: 0 0 78px rgba(245, 208, 122, 0.88), 0 0 38px rgba(56, 189, 248, 0.35); }
 .walkout-special-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #be185d, #3b0724); border: 3px solid #fbcfe8; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fdf2f8; box-shadow: 0 0 58px rgba(236, 72, 153, 0.82); }
 .glow-special-gold .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #b45309, #2b1603); border-color: #fef08a; color: #fef9c3; box-shadow: 0 0 58px rgba(245, 158, 11, 0.82); }
 .glow-special-crimson .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #be123c, #3b0512); border-color: #fecdd3; color: #fff1f2; box-shadow: 0 0 58px rgba(225, 29, 72, 0.85); }
@@ -1315,6 +1445,7 @@ img { display: block; max-width: 100%; }
 .walkout-status-badge.is-primetrio-bbc { background: linear-gradient(135deg, rgba(254, 240, 138, 0.28), rgba(147, 51, 234, 0.35)); border: 1.5px solid #ffffff; color: #ffffff; box-shadow: 0 0 26px rgba(254, 240, 138, 0.65); }
 .walkout-status-badge.is-natprime { background: linear-gradient(135deg, rgba(2, 132, 199, 0.42), rgba(245, 158, 11, 0.34)); border: 1.5px solid #fef08a; color: #fef9c3; box-shadow: 0 0 28px rgba(56, 189, 248, 0.72); }
 .walkout-status-badge.is-godmode { background: linear-gradient(135deg, rgba(24, 24, 27, 0.92), rgba(212, 175, 55, 0.35)); border: 1.5px solid #fef08a; color: #ffffff; box-shadow: 0 0 30px rgba(254, 240, 138, 0.72); }
+.walkout-status-badge.is-phantomduo { background: linear-gradient(135deg, rgba(45, 28, 8, 0.92), rgba(234, 179, 8, 0.42)); border: 1.5px solid #f5d07a; color: #fffbeb; box-shadow: 0 0 34px rgba(245, 208, 122, 0.78); }
 .walkout-status-badge.is-special,
 .walkout-status-badge.is-special-pink { background: rgba(236, 72, 153, 0.24); border: 1.5px solid #fbcfe8; color: #fdf2f8; box-shadow: 0 0 22px rgba(236, 72, 153, 0.45); }
 .walkout-status-badge.is-special-gold { background: rgba(245, 158, 11, 0.24); border: 1.5px solid #fef08a; color: #fef9c3; box-shadow: 0 0 22px rgba(245, 158, 11, 0.48); }
