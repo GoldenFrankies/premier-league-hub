@@ -1166,7 +1166,7 @@
       : `<img class="hex-flag-img" src="${flagUrl(card.iso, 80)}" alt="${card.country}" loading="lazy" decoding="async" />`;
 
     return `
-      <div class="hex-card-shell tier-${card.tier} ${themeClass} ${duoSceneClass} ${extraClass}" ${inspectAttr}>
+      <div class="hex-card-shell tier-${card.tier} ${themeClass} ${duoSceneClass} ${extraClass}" data-card-id="${card.id}" ${inspectAttr}>
         <div class="hex-card">
           ${godmodeFxHtml}
           <div class="hex-card-glare"></div>

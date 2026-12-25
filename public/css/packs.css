@@ -897,6 +897,40 @@ img { display: block; max-width: 100%; }
   display: flex; align-items: flex-end; justify-content: center; padding: 0 6px; margin-bottom: 2px;
 }
 .hex-photo-wrap img { height: 100%; width: auto; max-width: 86%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7)); }
+
+/* Per-card portrait framing fixes: keep raised hands, arms, and trophies clear of the top-left OVR/flag/badge column */
+.hex-card-shell[data-card-id="gm-zlatan"] .hex-photo-wrap img {
+  transform-origin: bottom center;
+  transform: translateX(12%) scale(0.82);
+}
+.hex-card-shell[data-card-id="gm-bellingham"] .hex-photo-wrap img {
+  transform-origin: bottom center;
+  transform: translateX(9%) scale(0.72);
+}
+.hex-card-shell[data-card-id="gm-vinicius"] .hex-photo-wrap img {
+  transform-origin: bottom center;
+  transform: translateX(12%) scale(0.76);
+}
+.hex-card-shell[data-card-id="gm-ronaldo"] .hex-photo-wrap img {
+  transform-origin: bottom center;
+  transform: translateX(11%) scale(0.89);
+}
+.hex-card-shell[data-card-id="gm-dembele"] .hex-photo-wrap img {
+  transform-origin: bottom center;
+  transform: translateX(10%) scale(0.86);
+}
+.hex-card-shell[data-card-id="wc26-vandijk"] .hex-photo-wrap img {
+  transform-origin: bottom center;
+  transform: translateX(13%) scale(0.84);
+}
+.hex-card-shell[data-card-id="wc26-mbappe"] .hex-photo-wrap img {
+  transform-origin: bottom center;
+  transform: translateX(9%) scale(0.88);
+}
+.hex-card-shell[data-card-id="wc26-lautaro"] .hex-photo-wrap img {
+  transform-origin: bottom center;
+  transform: translateX(11%) scale(0.90);
+}
 .tier-special .hex-photo-wrap { height: 53%; padding: 0; }
 .tier-special .hex-photo-wrap img {
   height: 100%;
