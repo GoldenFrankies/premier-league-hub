@@ -1070,10 +1070,20 @@
       state.packs.mystery = (state.packs.mystery || 0) + 5;
       changed = true;
     }
+    const bonusKeyV3 = "vip_allpacks_gift_6_v3";
+    if (!state.cityWinClaimed[bonusKeyV3]) {
+      state.cityWinClaimed[bonusKeyV3] = true;
+      state.packs.daily = (state.packs.daily || 0) + 6;
+      state.packs.silver = (state.packs.silver || 0) + 6;
+      state.packs.platinum = (state.packs.platinum || 0) + 6;
+      state.packs.gold = (state.packs.gold || 0) + 6;
+      state.packs.mystery = (state.packs.mystery || 0) + 6;
+      changed = true;
+    }
     if (!changed) return;
     localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
     await pushStateToCloud(false);
-    showToast(`🎁 โบนัสพิเศษ ${cloudSession.displayName || "VIP"}! รับฟรี +5 ซองทุกแบบ (Daily/Silver/Platinum/Gold/กล่องปริศนา)!`);
+    showToast(`🎁 โบนัสพิเศษ ${cloudSession.displayName || "VIP"}! รับฟรี +6 ซองทุกแบบ (Daily/Silver/Platinum/Gold/กล่องปริศนา)!`);
   }
 
   /* =========================================================
