@@ -598,6 +598,7 @@
   let currentWalkoutIsNew = false;
   let currentWalkoutSerial = null;
   let currentDupMsg = "";
+  let adminLockedCardId = "";
 
   function formatSyncTime(iso) {
     try {
@@ -1038,6 +1039,11 @@
   }
 
   function rollCardFromPack(packType) {
+    if (isAdminSession() && adminLockedCardId) {
+      const forced = CARD_POOL.find((c) => c.id === adminLockedCardId);
+      if (forced) return forced;
+    }
+
     if (packType === "mystery") {
       // เรทเท่ากันหมดทุกคน 100% (รวม Phantom Icon + World Star + Big Six + Extra 5 ลีก ทุกเกรด)
       const equalPool = CARD_POOL.filter((c) => c.tier !== "special");
@@ -1402,6 +1408,17 @@
     const skipBtn = document.getElementById("btn-walkout-skip");
     if (skipBtn) skipBtn.classList.add("hidden");
 
+    const doorsEl = document.getElementById("walkout-doors");
+    if (doorsEl) {
+      if (card.tier === "immortal") {
+        doorsEl.classList.remove("hidden", "is-rumble");
+        doorsEl.classList.add("is-open");
+      } else {
+        doorsEl.classList.add("hidden");
+        doorsEl.classList.remove("is-rumble", "is-open");
+      }
+    }
+
     const badge = document.getElementById("walkout-new-badge");
     if (badge) {
       badge.classList.remove(
@@ -1673,12 +1690,44 @@
 
     document.body.style.overflow = "hidden";
     clearWalkoutTimers();
-    showWalkoutScene("scene-pack");
 
-    walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-nation"), 850));
-    walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-position"), 1850));
-    walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-club"), 2850));
-    walkoutTimers.push(setTimeout(() => revealFinalWalkoutCard(), 3950));
+    const doorsEl = document.getElementById("walkout-doors");
+    if (card.tier === "immortal" && doorsEl) {
+      ["scene-pack", "scene-nation", "scene-position", "scene-club", "scene-reveal"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+      doorsEl.classList.remove("hidden", "is-rumble", "is-open");
+      void doorsEl.offsetWidth;
+
+      walkoutTimers.push(
+        setTimeout(() => {
+          doorsEl.classList.add("is-rumble");
+        }, 120)
+      );
+      walkoutTimers.push(
+        setTimeout(() => {
+          doorsEl.classList.remove("is-rumble");
+          doorsEl.classList.add("is-open");
+          triggerFlash("immortal");
+          showWalkoutScene("scene-nation");
+        }, 1200)
+      );
+      walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-position"), 2400));
+      walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-club"), 3500));
+      walkoutTimers.push(setTimeout(() => revealFinalWalkoutCard(), 4700));
+    } else {
+      if (doorsEl) {
+        doorsEl.classList.add("hidden");
+        doorsEl.classList.remove("is-rumble", "is-open");
+      }
+      showWalkoutScene("scene-pack");
+
+      walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-nation"), 850));
+      walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-position"), 1850));
+      walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-club"), 2850));
+      walkoutTimers.push(setTimeout(() => revealFinalWalkoutCard(), 3950));
+    }
   }
 
   let lastSpecialId = null;
@@ -1759,6 +1808,11 @@
 
   function closeWalkoutModal() {
     clearWalkoutTimers();
+    const doorsEl = document.getElementById("walkout-doors");
+    if (doorsEl) {
+      doorsEl.classList.add("hidden");
+      doorsEl.classList.remove("is-rumble", "is-open");
+    }
     const modal = document.getElementById("walkout-modal");
     if (modal) modal.classList.add("hidden");
     document.body.style.overflow = "";
@@ -1818,6 +1872,15 @@
       } else {
         serialTray.innerHTML = "";
         serialTray.classList.add("hidden");
+      }
+    }
+    const lockThisBtn = document.getElementById("btn-admin-lock-this");
+    if (lockThisBtn) {
+      const showLock = adminMode && card.tier !== "special";
+      lockThisBtn.classList.toggle("hidden", !showLock);
+      if (showLock) {
+        const isLockedHere = adminLockedCardId === card.id;
+        lockThisBtn.textContent = isLockedHere ? "🔓 ปลดล็อคใบนี้" : "🎯 ล็อคเปิดใบนี้";
       }
     }
     const removeBtn = document.getElementById("btn-admin-remove-card");
@@ -2431,6 +2494,96 @@
         renderPackInventory();
         window.dispatchEvent(new CustomEvent("plhub:state-changed"));
         showToast("🛡️ [ADMIN] รีเซ็ตสิทธิ์รับแพ็คฟรี & ทายนักเตะประจำวันแล้ว!");
+      });
+    }
+
+    const adminLockThisBtn = document.getElementById("btn-admin-lock-this");
+    if (adminLockThisBtn) {
+      adminLockThisBtn.addEventListener("click", () => {
+        if (!isAdminSession() || !currentInspectCardId) return;
+        const card = CARD_POOL.find((c) => c.id === currentInspectCardId);
+        if (!card) return;
+        const lockSelect = document.getElementById("admin-lock-card-select");
+        if (adminLockedCardId === card.id) {
+          adminLockedCardId = "";
+          if (lockSelect) lockSelect.value = "";
+          adminLockThisBtn.textContent = "🎯 ล็อคเปิดใบนี้";
+          showToast("🔓 [ADMIN] ปลดล็อคแล้ว กลับไปสุ่มตามเรทปกติ");
+        } else {
+          adminLockedCardId = card.id;
+          if (lockSelect) lockSelect.value = card.id;
+          adminLockThisBtn.textContent = "🔓 ปลดล็อคใบนี้";
+          document.getElementById("inspect-modal").classList.add("hidden");
+          showToast(`🎯 [ADMIN] ล็อคการ์ด ${card.name} แล้ว! กดสุ่มซองไหนก็จะออกใบนี้ทันที`);
+        }
+      });
+    }
+
+    const adminLockSelect = document.getElementById("admin-lock-card-select");
+    if (adminLockSelect) {
+      const tierGroups = [
+        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110)" },
+        { tier: "icon", label: "♛ PHANTOM ICON (107-109)" },
+        { tier: "phantomduo", label: "⚡ PHANTOM DUO (104-105)" },
+        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)" },
+        { tier: "worldstar", label: "★ WORLD STAR (93-94)" },
+        { tier: "gold", label: "Gold (90-92)" },
+        { tier: "platinum", label: "Platinum (84-89)" },
+        { tier: "silver", label: "Silver (78-83)" },
+        { tier: "bronze", label: "Bronze (68-77)" },
+      ];
+      tierGroups.forEach((grp) => {
+        const list = CARD_POOL.filter((c) => c.tier === grp.tier);
+        if (!list.length) return;
+        const og = document.createElement("optgroup");
+        og.label = grp.label;
+        list.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = `${c.ovr} ${c.pos} • ${c.name}`;
+          og.appendChild(opt);
+        });
+        adminLockSelect.appendChild(og);
+      });
+      adminLockSelect.addEventListener("change", () => {
+        if (!isAdminSession()) {
+          adminLockedCardId = "";
+          adminLockSelect.value = "";
+          return;
+        }
+        adminLockedCardId = adminLockSelect.value || "";
+        if (adminLockedCardId) {
+          const c = CARD_POOL.find((x) => x.id === adminLockedCardId);
+          showToast(`🎯 [ADMIN] ล็อคเปิดการ์ด: ${c ? c.name : adminLockedCardId}`);
+        } else {
+          showToast("🔓 [ADMIN] ปลดล็อคแล้ว กลับไปสุ่มตามเรทปกติ");
+        }
+      });
+    }
+
+    const adminTestLockedBtn = document.getElementById("btn-admin-test-locked");
+    if (adminTestLockedBtn) {
+      adminTestLockedBtn.addEventListener("click", () => {
+        if (!isAdminSession()) return;
+        if (!adminLockedCardId) {
+          showToast("เลือกการ์ดที่ต้องการล็อคจากรายการด้านบนก่อนนะ!");
+          return;
+        }
+        document.getElementById("account-modal")?.classList.add("hidden");
+        openPack("gold");
+      });
+    }
+
+    const adminClearLockBtn = document.getElementById("btn-admin-clear-lock");
+    if (adminClearLockBtn) {
+      adminClearLockBtn.addEventListener("click", () => {
+        if (!isAdminSession()) return;
+        adminLockedCardId = "";
+        if (adminLockSelect) adminLockSelect.value = "";
+        showToast("🔓 [ADMIN] ปลดล็อคแล้ว กลับไปสุ่มตามเรทปกติ");
       });
     }
 

@@ -1555,6 +1555,155 @@ img { display: block; max-width: 100%; }
   100% { opacity: 0; }
 }
 
+/* =========================================================
+   IMMORTAL ICON • 8K Hall of Fame Double Doors Walkout
+   Replaces normal Pack Shake with sliding + subtle 3D open doors
+   ========================================================= */
+.walkout-stage { perspective: 1100px; }
+.walkout-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+.walkout-doors.is-rumble {
+  animation: immortalDoorRumble 0.42s ease-in-out infinite;
+}
+@keyframes immortalDoorRumble {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1.2px, -0.6px); }
+}
+.walkout-door-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-image: url("../images/immortal-icon/imm-doors.jpg");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+  will-change: transform;
+}
+.walkout-door-panel.door-left {
+  left: 0;
+  background-position: left center;
+  transform-origin: left center;
+  border-right: 1px solid rgba(254, 240, 138, 0.48);
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.78);
+}
+.walkout-door-panel.door-right {
+  right: 0;
+  background-position: right center;
+  transform-origin: right center;
+  border-left: 1px solid rgba(254, 240, 138, 0.48);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.78);
+}
+.walkout-doors.is-open .door-left {
+  transform: translateX(-86%) rotateY(32deg);
+  filter: brightness(0.75);
+}
+.walkout-doors.is-open .door-right {
+  transform: translateX(86%) rotateY(-32deg);
+  filter: brightness(0.75);
+}
+.walkout-door-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 7px;
+  transform: translateX(-50%) scaleY(0.15);
+  background: linear-gradient(180deg, rgba(254, 240, 138, 0.2), #fffbeb 48%, rgba(254, 240, 138, 0.2));
+  box-shadow: 0 0 24px 7px rgba(250, 204, 21, 0.78), 0 0 58px 16px rgba(255, 252, 235, 0.45);
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), width 0.5s ease;
+}
+.walkout-doors.is-rumble .walkout-door-seam {
+  opacity: 1;
+  transform: translateX(-50%) scaleY(1);
+}
+.walkout-doors.is-open .walkout-door-seam {
+  opacity: 0;
+  width: 140px;
+  transform: translateX(-50%) scaleY(1.1);
+}
+.walkout-door-seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 150px;
+  transform: translate(-50%, -50%) scale(0.7);
+  border-radius: 50%;
+  border: 2px solid rgba(254, 240, 138, 0.85);
+  box-shadow: 0 0 34px rgba(250, 204, 21, 0.75), inset 0 0 24px rgba(255, 252, 235, 0.5);
+  opacity: 0;
+  z-index: 4;
+  transition: opacity 0.45s ease, transform 0.7s ease;
+}
+.walkout-doors.is-rumble .walkout-door-seal {
+  opacity: 0.95;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.walkout-doors.is-open .walkout-door-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.55);
+}
+/* Keep Walkout scenes above open doors during reveal, and settle card STILL */
+.walkout-stage.glow-immortal #scene-reveal {
+  z-index: 16;
+}
+.walkout-stage.glow-immortal #walkout-card-mount .hex-card-shell.tier-immortal {
+  animation: none;
+}
+.walkout-stage.glow-immortal .walkout-skip-btn {
+  background: rgba(12, 10, 6, 0.76);
+  border-color: rgba(245, 208, 122, 0.58);
+  color: #fef3c7;
+}
+
+/* Admin Force-Pull Card Lock Box */
+.admin-lock-box {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(254, 243, 199, 0.05);
+  border: 1px solid rgba(245, 208, 122, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin-lock-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #fde68a;
+}
+.admin-lock-select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(8, 12, 24, 0.94);
+  border: 1px solid rgba(245, 208, 122, 0.45);
+  color: #fffdf5;
+  font-family: inherit;
+  font-size: 0.8rem;
+}
+.admin-lock-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.admin-tool-btn.is-gold {
+  background: linear-gradient(135deg, rgba(212, 166, 68, 0.28), rgba(245, 208, 122, 0.16));
+  border-color: rgba(245, 208, 122, 0.72);
+  color: #fef3c7;
+}
+
 .walkout-skip-btn {
   position: absolute; top: 18px; right: 18px; z-index: 20;
   padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.12);

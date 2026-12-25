@@ -597,6 +597,14 @@
       <div class="walkout-particles" id="walkout-particles"></div>
       <div class="walkout-flash" id="walkout-flash"></div>
 
+      <!-- IMMORTAL ICON Exclusive 8K Hall of Fame Double Doors -->
+      <div class="walkout-doors hidden" id="walkout-doors" aria-hidden="true">
+        <div class="walkout-door-panel door-left"></div>
+        <div class="walkout-door-panel door-right"></div>
+        <div class="walkout-door-seam"></div>
+        <div class="walkout-door-seal"></div>
+      </div>
+
       <button type="button" class="walkout-skip-btn" id="btn-walkout-skip">ข้ามอนิเมชัน ⏭</button>
 
       <!-- Step 0: Pack Shake -->
@@ -658,6 +666,7 @@
       <div class="inspect-meta" id="inspect-meta"></div>
       <div class="inspect-serial-tray hidden" id="inspect-serial-tray"></div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="admin-tool-btn hidden" id="btn-admin-lock-this">🎯 ล็อคเปิดใบนี้</button>
         <button type="button" class="admin-tool-btn is-danger hidden" id="btn-admin-remove-card">🗑️ รีการ์ดใบนี้</button>
         <button type="button" class="walkout-close-btn" id="btn-close-inspect">ปิดหน้าต่าง</button>
       </div>
@@ -728,8 +737,18 @@
         <!-- Admin Test Panel (แสดงเฉพาะบัญชี ADMIN เท่านั้น) -->
         <div class="admin-tools-box hidden" id="admin-tools-box">
           <div class="admin-tools-title">🛡️ เครื่องมือทดสอบระบบ (ADMIN • ซอง ∞ ไม่จำกัด)</div>
+          <div class="admin-lock-box">
+            <label class="admin-lock-label" for="admin-lock-card-select">🎯 ล็อคการ์ดที่จะเปิด (ไว้เทสต์ Walkout &amp; เลขรัน)</label>
+            <select id="admin-lock-card-select" class="admin-lock-select">
+              <option value="">🎲 สุ่มตามเรทปกติ (ไม่ล็อค)</option>
+            </select>
+            <div class="admin-lock-actions">
+              <button type="button" class="admin-tool-btn is-gold" id="btn-admin-test-locked">🎬 เปิดเทสต์ใบที่ล็อคทันที</button>
+              <button type="button" class="admin-tool-btn" id="btn-admin-clear-lock">🔓 ปลดล็อคสุ่มปกติ</button>
+            </div>
+          </div>
           <div class="admin-tools-grid">
-            <button type="button" class="admin-tool-btn" id="btn-admin-unlock-all">🔓 ปลดล็อกครบ 340 ใบ</button>
+            <button type="button" class="admin-tool-btn" id="btn-admin-unlock-all">🔓 ปลดล็อกครบ 415 ใบ</button>
             <button type="button" class="admin-tool-btn" id="btn-admin-reset-daily">🎁 รีเซ็ตสิทธิ์รับฟรีวันนี้</button>
             <button type="button" class="admin-tool-btn is-danger" id="btn-admin-clear-cards">🗑️ รีการ์ดทั้งหมด</button>
             <button type="button" class="admin-tool-btn is-danger" id="btn-admin-reset-all">🔄 รีเซ็ตทุกอย่าง</button>
