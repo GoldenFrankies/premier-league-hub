@@ -903,13 +903,19 @@ img { display: block; max-width: 100%; }
   transform-origin: bottom center;
   transform: translateX(12%) scale(0.82);
 }
+.hex-card-shell[data-card-id="gm-bellingham"] .hex-photo-wrap {
+  overflow: hidden;
+}
 .hex-card-shell[data-card-id="gm-bellingham"] .hex-photo-wrap img {
   transform-origin: bottom center;
-  transform: translateX(9%) scale(0.72);
+  transform: translate(7%, 15%) scale(0.89);
+}
+.hex-card-shell[data-card-id="gm-vinicius"] .hex-photo-wrap {
+  overflow: hidden;
 }
 .hex-card-shell[data-card-id="gm-vinicius"] .hex-photo-wrap img {
   transform-origin: bottom center;
-  transform: translateX(12%) scale(0.76);
+  transform: translate(16%, 9%) scale(0.85);
 }
 .hex-card-shell[data-card-id="gm-ronaldo"] .hex-photo-wrap img {
   transform-origin: bottom center;
@@ -918,6 +924,13 @@ img { display: block; max-width: 100%; }
 .hex-card-shell[data-card-id="gm-dembele"] .hex-photo-wrap img {
   transform-origin: bottom center;
   transform: translateX(10%) scale(0.86);
+}
+.hex-card-shell[data-card-id="nat-messi"] .hex-photo-wrap {
+  overflow: hidden;
+}
+.hex-card-shell[data-card-id="nat-messi"] .hex-photo-wrap img {
+  transform-origin: bottom center;
+  transform: translateX(13%) scale(0.86);
 }
 .hex-card-shell[data-card-id="wc26-vandijk"] .hex-photo-wrap img {
   transform-origin: bottom center;
