@@ -3,7 +3,7 @@
    Season 2026/27 Roster • 0 THB Free Stack • ESPN Public API
    Synced 100% from all 6 Big Six data.js (173 players + Local Photos)
    + 70 PL (Other) + 30 La Liga + 17 Ligue 1 + 17 Bundesliga + 17 Serie A (extra-cards.js)
-   + 8 World Star + 6 MSN & BBC PRIME + 8 NATIONAL PRIME + 12 GOD MODE ECLIPSE + 6 PHANTOM DUO + 36 26 WC PRIME (FWD/MID/DEF) + 6 Phantom Icon + 5 Special Edition = 411 Cards Total
+   + 8 World Star + 6 MSN & BBC PRIME + 8 NATIONAL PRIME + 12 GOD MODE ECLIPSE + 6 PHANTOM DUO + 36 26 WC PRIME (FWD/MID/DEF) + 6 Phantom Icon + 4 Immortal Icon + 5 Special Edition = 415 Cards Total
    ========================================================= */
 
 (function () {
@@ -110,6 +110,7 @@
     godmode: "GOD MODE • ECLIPSE",
     phantomduo: "PHANTOM DUO • ROYAL RELIC",
     icon: "PHANTOM ICON",
+    immortal: "IMMORTAL ICON • HALL OF FAME",
     special: "SPECIAL EDITION",
   };
 
@@ -125,10 +126,11 @@
     godmode: 5,
     phantomduo: 5,
     icon: 5,
+    immortal: 10,
     special: 0,
   };
 
-  /* อัตราออกจริง 100% เรียงตามระดับความแรร์: World Star > 26 WC PRIME > MSN & BBC > NATIONAL PRIME > GOD MODE > PHANTOM DUO > PHANTOM ICON */
+  /* อัตราออกจริง 100% เรียงตามระดับความแรร์: World Star > 26 WC PRIME > MSN & BBC > NATIONAL PRIME > GOD MODE > PHANTOM DUO > PHANTOM ICON > IMMORTAL ICON */
   const PACK_RATES = {
     daily: {
       name: "Daily Free Pack",
@@ -137,7 +139,7 @@
       odds: [
         { tier: "bronze", label: "Bronze (68-77)", pct: 50, color: "#d98a4e" },
         { tier: "silver", label: "Silver (78-83)", pct: 38, color: "#cbd5e1" },
-        { tier: "platinum", label: "Platinum (84-89)", pct: 8.74, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 8.71, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 2, color: "#facc15" },
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 0.5, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 0.25, color: "#10b981" },
@@ -146,6 +148,7 @@
         { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 0.1, color: "#e2e8f0" },
         { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 0.08, color: "#f5d07a" },
         { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 0.06, color: "#fef08a" },
+        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.03, color: "#fffbeb" },
       ],
     },
     silver: {
@@ -153,7 +156,7 @@
       tag: "SILVER REWARD",
       title: "Silver Pack (แจกฟรีวันละ 2 ใบ + ทายถูกคู่ทั่วไป)",
       odds: [
-        { tier: "silver", label: "Silver (78-83)", pct: 70, color: "#cbd5e1" },
+        { tier: "silver", label: "Silver (78-83)", pct: 69.92, color: "#cbd5e1" },
         { tier: "platinum", label: "Platinum (84-89)", pct: 20, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 7, color: "#facc15" },
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 1, color: "#c084fc" },
@@ -163,6 +166,7 @@
         { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 0.25, color: "#e2e8f0" },
         { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 0.2, color: "#f5d07a" },
         { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 0.15, color: "#fef08a" },
+        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.08, color: "#fffbeb" },
       ],
     },
     platinum: {
@@ -170,7 +174,7 @@
       tag: "PLATINUM BIG SIX",
       title: "Platinum Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่มี Big Six)",
       odds: [
-        { tier: "platinum", label: "Platinum (84-89)", pct: 64.3, color: "#38bdf8" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 63.95, color: "#38bdf8" },
         { tier: "gold", label: "Gold (90-92)", pct: 24, color: "#facc15" },
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 4, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 2.2, color: "#10b981" },
@@ -179,6 +183,7 @@
         { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 1, color: "#e2e8f0" },
         { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 0.9, color: "#f5d07a" },
         { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 0.7, color: "#fef08a" },
+        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.35, color: "#fffbeb" },
       ],
     },
     gold: {
@@ -186,7 +191,7 @@
       tag: "GOLD BIG MATCH",
       title: "Gold Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ Big Six ชนกัน + แมนซิชนะทุกนัด)",
       odds: [
-        { tier: "gold", label: "Gold (90-92)", pct: 62, color: "#facc15" },
+        { tier: "gold", label: "Gold (90-92)", pct: 61.2, color: "#facc15" },
         { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 13, color: "#c084fc" },
         { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 7.5, color: "#10b981" },
         { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 5.5, color: "#fb7185" },
@@ -194,6 +199,7 @@
         { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 3.5, color: "#e2e8f0" },
         { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 2.5, color: "#f5d07a" },
         { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 1.5, color: "#fef08a" },
+        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.8, color: "#fffbeb" },
       ],
     },
     mystery: {
@@ -217,7 +223,13 @@
     { id: "sp-kid-4", name: "Special Collection #4", short: "SPECIAL #4", ovr: 0, pos: "", tier: "special", theme: "amethyst", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-4.jpg", stats: [] },
     { id: "sp-kid-5", name: "Special Collection #5", short: "SPECIAL #5", ovr: 0, pos: "", tier: "special", theme: "pink", club: "SPECIAL EDITION", fullArt: true, photo: "images/special/kid-5.jpg", stats: [] },
 
-    // --- #1 PHANTOM ICON (6 ตำนานอมตะตลอดกาล — สูงสุด OVR 107-109) ---
+    // --- #1 IMMORTAL ICON • HALL OF FAME (4 สุดยอดตำนานตลอดกาล พื้นหินอ่อนขาว-ทอง 24K — ALL OVR 110 • เลขรัน /7 + แจ็กพอต 1/1) ---
+    { id: "imm-zidane", name: "Zinedine Zidane (IMMORTAL)", short: "ZIDANE", ovr: 110, pos: "CAM", tier: "immortal", primeTag: "✦ IMMORTAL ICON • HALL OF FAME ✦", club: "IMMORTAL ICON", league: "IMMORTAL_ICON", iso: "fr", country: "FRANCE", photo: "images/immortal-icon/imm-zidane.jpg", stats: [97, 104, 110, 109, 84, 99] },
+    { id: "imm-r9", name: "Ronaldo Nazário R9 (IMMORTAL)", short: "RONALDO R9", ovr: 110, pos: "ST", tier: "immortal", primeTag: "✦ IMMORTAL ICON • HALL OF FAME ✦", club: "IMMORTAL ICON", league: "IMMORTAL_ICON", iso: "br", country: "BRAZIL", photo: "images/immortal-icon/imm-r9.jpg", stats: [110, 110, 96, 109, 54, 101] },
+    { id: "imm-ronaldinho", name: "Ronaldinho (IMMORTAL)", short: "RONALDINHO", ovr: 110, pos: "LW", tier: "immortal", primeTag: "✦ IMMORTAL ICON • HALL OF FAME ✦", club: "IMMORTAL ICON", league: "IMMORTAL_ICON", iso: "br", country: "BRAZIL", photo: "images/immortal-icon/imm-ronaldinho.jpg", stats: [106, 105, 107, 110, 58, 91] },
+    { id: "imm-beckenbauer", name: "Franz Beckenbauer (IMMORTAL)", short: "BECKENBAUER", ovr: 110, pos: "CB", tier: "immortal", primeTag: "✦ IMMORTAL ICON • HALL OF FAME ✦", club: "IMMORTAL ICON", league: "IMMORTAL_ICON", iso: "de", country: "GERMANY", photo: "images/immortal-icon/imm-beckenbauer.jpg", stats: [98, 88, 106, 99, 110, 106] },
+
+    // --- #2 PHANTOM ICON (6 ตำนานอมตะตลอดกาล — OVR 107-109) ---
     { id: "ic-pele", name: "Pelé", short: "PELÉ", ovr: 109, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "br", country: "BRAZIL", imgId: 1758797, stats: [105, 109, 104, 109, 70, 90] },
     { id: "ic-maradona", name: "Diego Maradona", short: "MARADONA", ovr: 109, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "ar", country: "ARGENTINA", imgId: 158546, stats: [103, 105, 108, 109, 50, 86] },
     { id: "ic-cruyff", name: "Johan Cruyff", short: "CRUYFF", ovr: 108, pos: "CAM", tier: "icon", club: "PHANTOM ICON", iso: "nl", country: "NETHERLANDS", photo: "images/phantom-icon/ic-cruyff.png", stats: [104, 104, 107, 109, 58, 84] },
@@ -440,7 +452,7 @@
       });
     }
 
-    const tierRank = { special: 0, icon: 1, phantomduo: 2, godmode: 3, natprime: 4, primetrio: 5, wc26prime: 6, worldstar: 7, gold: 8, platinum: 9, silver: 10, bronze: 11 };
+    const tierRank = { special: 0, immortal: 1, icon: 2, phantomduo: 3, godmode: 4, natprime: 5, primetrio: 6, wc26prime: 7, worldstar: 8, gold: 9, platinum: 10, silver: 11, bronze: 12 };
     return [...SPECIAL_CARDS, ...cards].sort((a, b) => {
       const tr = (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9);
       if (tr !== 0) return tr;
@@ -584,6 +596,7 @@
   let currentWalkoutCard = null;
   let currentWalkoutPackType = null;
   let currentWalkoutIsNew = false;
+  let currentWalkoutSerial = null;
   let currentDupMsg = "";
 
   function formatSyncTime(iso) {
@@ -1087,6 +1100,75 @@
   }
 
   /* =========================================================
+     IMMORTAL ICON • Smart Pool / 7 + Secret 1/1 Serial System
+     Stored in state.cityWinClaimed (auto-synced to Cloud KV • 0 THB)
+     ========================================================= */
+  const IMMORTAL_MAX_SERIAL = 7;
+  const IMMORTAL_ONE_OF_ONE_CHANCE = 0.1;
+
+  function getImmortalSerialState(cardId) {
+    const store = (state && state.cityWinClaimed) || {};
+    const raw = store[`imm_s_${cardId}`];
+    const nums =
+      typeof raw === "string" && raw
+        ? raw
+            .split(",")
+            .map((x) => parseInt(x, 10))
+            .filter((n) => n >= 1 && n <= IMMORTAL_MAX_SERIAL)
+        : [];
+    const uniqueSorted = [...new Set(nums)].sort((a, b) => a - b);
+    const oneOfOne = Boolean(store[`imm_1of1_${cardId}`]);
+    return { nums: uniqueSorted, oneOfOne };
+  }
+
+  function formatImmortalBestSerial(cardId) {
+    const { nums, oneOfOne } = getImmortalSerialState(cardId);
+    if (oneOfOne) return { text: "1/1", isOneOfOne: true };
+    if (nums.length > 0) return { text: `${nums[0]}/${IMMORTAL_MAX_SERIAL}`, isOneOfOne: false };
+    return { text: `?/${IMMORTAL_MAX_SERIAL}`, isOneOfOne: false };
+  }
+
+  function claimImmortalSerial(cardId) {
+    if (!state.cityWinClaimed || typeof state.cityWinClaimed !== "object") {
+      state.cityWinClaimed = {};
+    }
+    const cur = getImmortalSerialState(cardId);
+    if (!cur.oneOfOne && Math.random() < IMMORTAL_ONE_OF_ONE_CHANCE) {
+      state.cityWinClaimed[`imm_1of1_${cardId}`] = true;
+      return {
+        serialText: "1/1",
+        isOneOfOne: true,
+        isNewSerial: true,
+        ownedTotal: cur.nums.length,
+        completedAll: cur.nums.length >= IMMORTAL_MAX_SERIAL,
+      };
+    }
+    const remaining = [];
+    for (let n = 1; n <= IMMORTAL_MAX_SERIAL; n++) {
+      if (!cur.nums.includes(n)) remaining.push(n);
+    }
+    if (remaining.length > 0) {
+      const picked = remaining[Math.floor(Math.random() * remaining.length)];
+      const nextNums = [...cur.nums, picked].sort((a, b) => a - b);
+      state.cityWinClaimed[`imm_s_${cardId}`] = nextNums.join(",");
+      return {
+        serialText: `${picked}/${IMMORTAL_MAX_SERIAL}`,
+        isOneOfOne: false,
+        isNewSerial: true,
+        ownedTotal: nextNums.length,
+        completedAll: nextNums.length >= IMMORTAL_MAX_SERIAL,
+      };
+    }
+    return {
+      serialText: cur.oneOfOne ? "1/1" : `1/${IMMORTAL_MAX_SERIAL}`,
+      isOneOfOne: cur.oneOfOne,
+      isNewSerial: false,
+      ownedTotal: cur.nums.length,
+      completedAll: true,
+    };
+  }
+
+  /* =========================================================
      Hexagonal EA FC Card Builder
      ========================================================= */
   function buildHexCardHTML(card, options = {}) {
@@ -1098,6 +1180,8 @@
     let emblemHtml = "";
     if (card.tier === "special") {
       emblemHtml = `<span class="hex-club-badge special-badge" title="SPECIAL EDITION">♥</span>`;
+    } else if (card.tier === "immortal") {
+      emblemHtml = `<span class="hex-club-badge immortal-badge" title="IMMORTAL ICON • HALL OF FAME">✦</span>`;
     } else if (card.tier === "phantomduo") {
       emblemHtml = `<span class="hex-club-badge phantomduo-badge" title="PHANTOM DUO • ROYAL RELIC">∞</span>`;
     } else if (card.tier === "godmode") {
@@ -1154,7 +1238,15 @@
         : card.duoScene
           ? "duo-scene"
           : "";
-    const primeRibbonHtml = card.primeYear ? `<span class="prime-year-ribbon">${card.primeYear}</span>` : "";
+    let primeRibbonHtml = card.primeYear ? `<span class="prime-year-ribbon">${card.primeYear}</span>` : "";
+    let oneOfOneClass = "";
+    if (card.tier === "immortal") {
+      const serialInfo = options.forceSerial
+        ? { text: options.forceSerial, isOneOfOne: Boolean(options.forceOneOfOne) }
+        : formatImmortalBestSerial(card.id);
+      primeRibbonHtml = `<span class="prime-year-ribbon">${serialInfo.text}</span>`;
+      if (serialInfo.isOneOfOne) oneOfOneClass = "is-one-of-one";
+    }
     const godmodeFxHtml =
       card.tier === "godmode"
         ? `<div class="gm-eclipse-rays"></div><div class="gm-eclipse-ring"></div><div class="gm-stardust"></div><div class="gm-inner-frame"></div>`
@@ -1165,8 +1257,13 @@
       ? `<div class="hex-dual-flags"><img class="hex-flag-img" src="${flagUrl(card.iso, 80)}" alt="${card.country}" loading="lazy" decoding="async" /><img class="hex-flag-img" src="${flagUrl(card.iso2, 80)}" alt="${card.country}" loading="lazy" decoding="async" /></div>`
       : `<img class="hex-flag-img" src="${flagUrl(card.iso, 80)}" alt="${card.country}" loading="lazy" decoding="async" />`;
 
+    const photoInnerHtml =
+      card.tier === "immortal"
+        ? `<div class="imm-medallion"><img src="${playerImgUrl(card)}" alt="${card.name}" /></div>`
+        : `<img src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${clubLogoUrl(card)}';" />`;
+
     return `
-      <div class="hex-card-shell tier-${card.tier} ${themeClass} ${duoSceneClass} ${extraClass}" data-card-id="${card.id}" ${inspectAttr}>
+      <div class="hex-card-shell tier-${card.tier} ${themeClass} ${duoSceneClass} ${oneOfOneClass} ${extraClass}" data-card-id="${card.id}" ${inspectAttr}>
         <div class="hex-card">
           ${godmodeFxHtml}
           <div class="hex-card-glare"></div>
@@ -1179,7 +1276,7 @@
             ${emblemHtml}
           </div>
           <div class="hex-photo-wrap">
-            <img src="${playerImgUrl(card)}" alt="${card.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${clubLogoUrl(card)}';" />
+            ${photoInnerHtml}
           </div>
           <div class="hex-name-bar">
             <span class="hex-player-name">${card.short}</span>
@@ -1227,7 +1324,9 @@
     const palette =
       tier === "special"
         ? specialPalettes[theme] || specialPalettes.pink
-        : tier === "phantomduo"
+        : tier === "immortal"
+          ? ["#fffdf5", "#fef08a", "#e5b84b", "#f5d07a", "#ffffff"]
+          : tier === "phantomduo"
           ? ["#fffbeb", "#f5d07a", "#eab308", "#38bdf8", "#fb7185"]
           : tier === "godmode"
           ? ["#ffffff", "#fef08a", "#e2e8f0", "#d4af37", "#94a3b8"]
@@ -1248,7 +1347,7 @@
                       : ["#38bdf8", "#bae6fd", "#60a5fa"];
 
     const count =
-      tier === "phantomduo" || tier === "godmode" || tier === "primetrio" || tier === "natprime"
+      tier === "immortal" || tier === "phantomduo" || tier === "godmode" || tier === "primetrio" || tier === "natprime"
         ? 48
         : tier === "special" || tier === "worldstar" || tier === "wc26prime" || tier === "icon"
           ? 38
@@ -1269,7 +1368,7 @@
 
   function triggerFlash(tier, theme) {
     const flash = document.getElementById("walkout-flash");
-    const topTiers = ["icon", "phantomduo", "godmode", "special"];
+    const topTiers = ["immortal", "icon", "phantomduo", "godmode", "special"];
     if (!flash || !topTiers.includes(tier)) return;
     const specialFlashes = {
       gold: "radial-gradient(circle, rgba(254, 240, 138, 0.68) 0%, rgba(245, 158, 11, 0.30) 44%, transparent 74%)",
@@ -1281,7 +1380,9 @@
     flash.style.background =
       tier === "special"
         ? specialFlashes[theme] || specialFlashes.pink
-        : tier === "phantomduo"
+        : tier === "immortal"
+          ? "radial-gradient(circle, rgba(255, 252, 240, 0.72) 0%, rgba(245, 208, 122, 0.34) 44%, transparent 74%)"
+          : tier === "phantomduo"
           ? "radial-gradient(circle, rgba(245, 208, 122, 0.72) 0%, rgba(180, 130, 40, 0.32) 44%, transparent 74%)"
           : tier === "godmode"
             ? "radial-gradient(circle, rgba(254, 240, 138, 0.68) 0%, rgba(212, 175, 55, 0.28) 44%, transparent 74%)"
@@ -1305,6 +1406,7 @@
     if (badge) {
       badge.classList.remove(
         "is-dup",
+        "is-immortal",
         "is-icon",
         "is-phantomduo",
         "is-godmode",
@@ -1322,6 +1424,13 @@
       if (card.tier === "special") {
         badge.textContent = currentWalkoutIsNew ? "✨ SPECIAL EDITION UNLOCKED!" : "✨ SPECIAL EDITION";
         badge.classList.add(card.theme ? `is-special-${card.theme}` : "is-special");
+      } else if (card.tier === "immortal" && currentWalkoutSerial && currentWalkoutSerial.isOneOfOne && currentWalkoutSerial.isNewSerial) {
+        badge.textContent = "✦ IMMORTAL ICON • 1/1 ONE OF ONE JACKPOT! ✦";
+        badge.classList.add("is-immortal");
+      } else if (card.tier === "immortal" && (currentWalkoutIsNew || (currentWalkoutSerial && currentWalkoutSerial.isNewSerial))) {
+        const sTxt = currentWalkoutSerial ? ` (${currentWalkoutSerial.serialText})` : "";
+        badge.textContent = `🏛️ IMMORTAL ICON UNLOCKED!${sTxt}`;
+        badge.classList.add("is-immortal");
       } else if (card.tier === "phantomduo" && currentWalkoutIsNew) {
         badge.textContent = "⚡ PHANTOM DUO • ROYAL RELIC UNLOCKED!";
         badge.classList.add("is-phantomduo");
@@ -1350,7 +1459,11 @@
 
     const mount = document.getElementById("walkout-card-mount");
     if (mount) {
-      mount.innerHTML = buildHexCardHTML(card, { ownedCount: countNow });
+      mount.innerHTML = buildHexCardHTML(card, {
+        ownedCount: countNow,
+        forceSerial: currentWalkoutSerial ? currentWalkoutSerial.serialText : null,
+        forceOneOfOne: currentWalkoutSerial ? currentWalkoutSerial.isOneOfOne : false,
+      });
     }
 
     const dupNote = document.getElementById("walkout-dup-note");
@@ -1403,7 +1516,28 @@
     state.collection[card.id] = prevCount + 1;
 
     currentDupMsg = "";
-    if (prevCount > 0 && card.tier !== "special") {
+    currentWalkoutSerial = null;
+    if (card.tier === "immortal") {
+      currentWalkoutSerial = claimImmortalSerial(card.id);
+      if (currentWalkoutSerial.isOneOfOne && currentWalkoutSerial.isNewSerial) {
+        currentDupMsg = `✦ แจ็กพอตลับ ONE OF ONE (1/1)! ล็อกเลขทอง 1/1 ถาวรบนการ์ดแล้ว ✦`;
+      } else if (currentWalkoutSerial.isNewSerial && prevCount > 0) {
+        currentDupMsg = `🏛️ ปลดล็อกเลขรันใหม่ ${currentWalkoutSerial.serialText}! (สะสมเลขรันแล้ว ${currentWalkoutSerial.ownedTotal}/${IMMORTAL_MAX_SERIAL})`;
+      } else if (!currentWalkoutSerial.isNewSerial) {
+        const pts = DUP_POINTS[card.tier] || 10;
+        state.dupPoints = (state.dupPoints || 0) + pts;
+        let bonus = 0;
+        while (state.dupPoints >= 5) {
+          state.dupPoints -= 5;
+          state.packs.silver = (state.packs.silver || 0) + 1;
+          bonus += 1;
+        }
+        currentDupMsg =
+          bonus > 0
+            ? `♻️ ครบเลขรัน 7/7 แล้ว! +${pts} แต้ม → รับฟรี +${bonus} Silver Pack!`
+            : `♻️ ครบเลขรัน 7/7 แล้ว! +${pts} แต้ม (สะสม ${state.dupPoints}/5)`;
+      }
+    } else if (prevCount > 0 && card.tier !== "special") {
       const pts = DUP_POINTS[card.tier] || 1;
       state.dupPoints = (state.dupPoints || 0) + pts;
       let bonus = 0;
@@ -1438,6 +1572,7 @@
 
     if (ring) {
       if (
+        card.tier === "immortal" ||
         card.tier === "phantomduo" ||
         card.tier === "godmode" ||
         card.tier === "natprime" ||
@@ -1448,7 +1583,9 @@
         card.tier === "platinum"
       ) {
         ring.style.borderColor =
-          card.tier === "phantomduo"
+          card.tier === "immortal"
+            ? "#fef3c7"
+            : card.tier === "phantomduo"
             ? "#f5d07a"
             : card.tier === "godmode"
             ? "#fef08a"
@@ -1486,7 +1623,11 @@
     const clubEmblem = document.getElementById("walkout-club-emblem");
     const clubName = document.getElementById("walkout-club-name");
 
-    if (card.tier === "icon") {
+    if (card.tier === "immortal") {
+      clubKicker.textContent = "WHITE MARBLE • HALL OF FAME";
+      clubEmblem.innerHTML = `<div class="walkout-immortal-crest">🏛️</div>`;
+      clubName.textContent = "IMMORTAL ICON";
+    } else if (card.tier === "icon") {
       clubKicker.textContent = "LEGENDARY TIER";
       clubEmblem.innerHTML = `<div class="walkout-icon-crest">♛</div>`;
       clubName.textContent = "PHANTOM ICON";
@@ -1657,6 +1798,28 @@
         ? "SPECIAL EDITION • คอลเลกชันพิเศษ"
         : "SPECIAL EDITION • คอลเลกชันพิเศษ (โหมดแอดมิน • ยังไม่ได้สุ่ม)"
       : `${card.name} • ${card.club} • OVR ${card.ovr} (${countNote})`;
+    const serialTray = document.getElementById("inspect-serial-tray");
+    if (serialTray) {
+      if (card.tier === "immortal") {
+        const sState = getImmortalSerialState(card.id);
+        const chips = [];
+        if (sState.oneOfOne) {
+          chips.push(`<span class="imm-serial-chip is-oneofone">✦ 1/1 ✦</span>`);
+        }
+        for (let n = 1; n <= IMMORTAL_MAX_SERIAL; n++) {
+          const has = sState.nums.includes(n);
+          chips.push(`<span class="imm-serial-chip${has ? " is-owned" : ""}">${n}/${IMMORTAL_MAX_SERIAL}</span>`);
+        }
+        const statusLine = sState.oneOfOne
+          ? `✦ ปลดล็อกแจ็กพอต 1/1 แล้ว! • สะสมเลขรัน ${sState.nums.length}/${IMMORTAL_MAX_SERIAL}`
+          : `สะสมเลขรันแล้ว ${sState.nums.length} / ${IMMORTAL_MAX_SERIAL} (โชว์เลขต่ำสุดบนการ์ด • ลุ้นลับ 1/1)`;
+        serialTray.innerHTML = `<div class="imm-serial-tray-label">${statusLine}</div><div class="imm-serial-chips">${chips.join("")}</div>`;
+        serialTray.classList.remove("hidden");
+      } else {
+        serialTray.innerHTML = "";
+        serialTray.classList.add("hidden");
+      }
+    }
     const removeBtn = document.getElementById("btn-admin-remove-card");
     if (removeBtn) removeBtn.classList.toggle("hidden", !(adminMode && count > 0));
     document.getElementById("inspect-modal").classList.remove("hidden");
@@ -2242,6 +2405,10 @@
         if (!isAdminSession() || !currentInspectCardId) return;
         const card = CARD_POOL.find((c) => c.id === currentInspectCardId);
         delete state.collection[currentInspectCardId];
+        if (state.cityWinClaimed) {
+          delete state.cityWinClaimed[`imm_s_${currentInspectCardId}`];
+          delete state.cityWinClaimed[`imm_1of1_${currentInspectCardId}`];
+        }
         currentInspectCardId = null;
         saveState();
         renderCollection();

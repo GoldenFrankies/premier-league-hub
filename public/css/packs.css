@@ -361,6 +361,7 @@ img { display: block; max-width: 100%; }
 .seg-godmode { background: linear-gradient(90deg, #e2e8f0, #18181b, #fde047); }
 .seg-phantomduo { background: linear-gradient(90deg, #fffbeb, #eab308, #b45309, #fde047); }
 .seg-icon { background: #fef08a; }
+.seg-immortal { background: linear-gradient(90deg, #ffffff, #fef3c7, #d4a644); }
 
 .pack-open-btn {
   width: 100%; margin-top: auto; padding: 10px 14px; border-radius: 12px;
@@ -397,6 +398,8 @@ img { display: block; max-width: 100%; }
 .filter-pill-natprime.active { background: linear-gradient(135deg, #0284c7, #38bdf8, #facc15); color: #041022; border-color: transparent; box-shadow: 0 0 18px rgba(56, 189, 248, 0.55); }
 .filter-pill-godmode { color: #fef9c3; border: 1px solid rgba(254, 240, 138, 0.58); background: linear-gradient(135deg, rgba(24, 24, 27, 0.92), rgba(51, 65, 85, 0.42)); }
 .filter-pill-godmode.active { background: linear-gradient(135deg, #ffffff, #fef08a, #d4af37); color: #09090b; border-color: transparent; box-shadow: 0 0 20px rgba(254, 240, 138, 0.6); }
+.filter-pill-immortal { color: #fffdf5; border: 1px solid rgba(245, 208, 122, 0.85); background: linear-gradient(135deg, rgba(255, 253, 245, 0.16), rgba(212, 166, 68, 0.28)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.filter-pill-immortal.active { background: linear-gradient(135deg, #ffffff 0%, #fef3c7 52%, #e5b84b 100%); color: #261703; border-color: transparent; box-shadow: 0 0 24px rgba(254, 243, 199, 0.72); }
 .filter-pill-phantomduo { color: #fef3c7; border: 1px solid rgba(245, 208, 122, 0.65); background: linear-gradient(135deg, rgba(24, 16, 6, 0.92), rgba(180, 83, 9, 0.35)); }
 .filter-pill-phantomduo.active { background: linear-gradient(135deg, #fffbeb, #f5d07a, #d97706); color: #090603; border-color: transparent; box-shadow: 0 0 22px rgba(245, 208, 122, 0.68); }
 .predictor-filters { margin-bottom: 18px; }
@@ -539,6 +542,17 @@ img { display: block; max-width: 100%; }
   animation: primeHoloShift 5s ease-in-out infinite;
   filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 26px rgba(234, 179, 8, 0.48));
 }
+.hex-card-shell.tier-immortal {
+  padding: 3.5px;
+  background: linear-gradient(145deg, #fffef5 0%, #f5d37c 25%, #a87416 50%, #fef3c7 75%, #8c5d0b 100%);
+  background-size: 200% 200%;
+  animation: primeHoloShift 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 24px rgba(245, 208, 122, 0.45)) drop-shadow(0 16px 26px rgba(0, 0, 0, 0.8));
+}
+.hex-card-shell.tier-immortal.is-one-of-one {
+  background: linear-gradient(145deg, #ffffff 0%, #fef08a 22%, #eab308 48%, #ffffff 72%, #b45309 100%);
+  filter: drop-shadow(0 0 32px rgba(254, 240, 138, 0.75)) drop-shadow(0 18px 30px rgba(0, 0, 0, 0.85));
+}
 .hex-card-shell.tier-icon {
   padding: 3px;
   background: linear-gradient(145deg, #fef08a 0%, #785513 24%, #18181b 50%, #e5b84b 78%, #fef9c3 100%);
@@ -640,6 +654,9 @@ img { display: block; max-width: 100%; }
 .tier-natprime .hex-dup-badge,
 .tier-godmode .hex-dup-badge,
 .tier-phantomduo .hex-dup-badge { top: 21%; }
+.tier-immortal .hex-dup-badge {
+  display: none;
+}
 @keyframes eclipseRaysSpin { to { transform: rotate(360deg); } }
 .tier-godmode .hex-card {
   background:
@@ -700,6 +717,133 @@ img { display: block; max-width: 100%; }
   max-width: 94%;
   filter: contrast(1.08) saturate(0.95) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.98)) drop-shadow(0 0 14px rgba(254, 240, 138, 0.28));
 }
+/* IMMORTAL ICON • HALL OF FAME (8K Royal White Marble & 24K Gold + Museum Monochrome Medallion) */
+.tier-immortal .hex-card {
+  background:
+    linear-gradient(180deg, transparent 0%, transparent 69%, rgba(247, 241, 228, 0.96) 74%, rgba(243, 234, 214, 0.98) 100%),
+    url("../images/immortal-icon/imm-bg-marble.jpg") center top / 100% 100% no-repeat,
+    #faf6ee;
+  box-shadow: inset 0 0 0 1px rgba(255, 250, 232, 0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 14%;
+}
+.tier-immortal .hex-card-glare {
+  z-index: 1;
+  background: linear-gradient(120deg, transparent 22%, rgba(255, 255, 255, 0.28) 34%, transparent 48%);
+}
+.tier-immortal .hex-top-left {
+  top: 12.8%; left: 14%; gap: 2px; z-index: 6;
+}
+.tier-immortal .hex-ovr {
+  font-size: 1.66rem; letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #7d530b 0%, #c48e24 46%, #472b03 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.96)) drop-shadow(0 0 8px rgba(255, 252, 244, 0.9));
+}
+.tier-immortal .hex-pos {
+  color: #462d07; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.06em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.tier-immortal .hex-flag-img {
+  width: 20px; height: 14px;
+  border: 1px solid rgba(138, 96, 22, 0.6);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+.hex-club-badge.immortal-badge {
+  width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #fffdf5 0%, #f5d37c 50%, #9c6a12 100%);
+  border: 1.5px solid #6e4808; color: #362204; font-size: 0.72rem; font-weight: 800;
+  box-shadow: 0 2px 6px rgba(140, 96, 16, 0.35), inset 0 1px 0 #fff;
+}
+/* Pure Engraved Gold Serial Number (Top-Right — NO pill/tag box!) */
+.tier-immortal .prime-year-ribbon {
+  top: 13.2%; right: 14.2%; left: auto; z-index: 6;
+  background: none; border: none; box-shadow: none; padding: 0; border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem; font-weight: 800; letter-spacing: 0.04em;
+  background-image: linear-gradient(180deg, #7d530b 0%, #c48e24 46%, #472b03 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.96)) drop-shadow(0 0 8px rgba(255, 252, 244, 0.9));
+}
+.tier-immortal.is-one-of-one .prime-year-ribbon {
+  font-size: 1.16rem; letter-spacing: 0.06em;
+  background-image: linear-gradient(180deg, #a16207 0%, #eab308 42%, #713f12 100%);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.98)) drop-shadow(0 0 10px rgba(250, 204, 21, 0.72));
+}
+.tier-immortal .hex-photo-wrap {
+  flex: 1; height: auto; margin: 0; padding: 11% 0 2%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 3; position: relative;
+}
+.tier-immortal .imm-medallion {
+  width: 51%; aspect-ratio: 1 / 1; height: auto;
+  margin-left: 3.5%;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fffce8 0%, #ecc460 32%, #8e5f10 58%, #f8df94 82%, #754c08 100%);
+  box-shadow: 0 0 0 2px rgba(255, 250, 235, 0.88), 0 0 22px rgba(212, 166, 68, 0.54), 0 10px 22px rgba(26, 16, 2, 0.42);
+  overflow: hidden; flex-shrink: 0; position: relative;
+}
+.tier-immortal .imm-medallion img {
+  position: absolute; inset: 3px; z-index: 2;
+  width: calc(100% - 6px); height: calc(100% - 6px);
+  max-width: none; border-radius: 50%;
+  object-fit: cover; object-position: center center; display: block;
+  filter: grayscale(100%) sepia(14%) contrast(1.16) brightness(1.03);
+}
+.tier-immortal .imm-medallion::after {
+  content: ""; position: absolute; inset: 3px; z-index: 3; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 0 0 14px rgba(18, 12, 2, 0.4), inset 0 0 0 1px rgba(255, 245, 214, 0.35);
+}
+.tier-immortal .hex-name-bar {
+  z-index: 5; margin: 0 7.5% 4.5%; border-radius: 5px;
+  background: linear-gradient(90deg, rgba(18, 13, 6, 0.97) 0%, rgba(40, 29, 12, 0.99) 50%, rgba(18, 13, 6, 0.97) 100%);
+  border: 1.5px solid #e2b54d; padding: 4px 6px;
+  box-shadow: 0 5px 14px rgba(20, 14, 4, 0.34), inset 0 1px 0 rgba(255, 248, 220, 0.3);
+}
+.tier-immortal .hex-player-name {
+  color: #fffdf5; font-size: 1rem; letter-spacing: 0.08em;
+  text-shadow: 0 1px 8px rgba(234, 179, 8, 0.55);
+}
+.tier-immortal .hex-tier-tag {
+  color: #f6d57a; font-size: 0.47rem; letter-spacing: 0.14em; font-weight: 700; white-space: nowrap;
+}
+.tier-immortal .hex-stats-grid {
+  position: relative; z-index: 5;
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  width: 66%; margin: 0 auto; padding: 2px 0 0;
+  column-gap: 22px; row-gap: 3px;
+  background: none; border: none;
+}
+.tier-immortal .hex-stats-grid::before {
+  content: ""; position: absolute; left: 50%; top: 3px; bottom: 3px; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(184, 136, 40, 0.52), transparent);
+  transform: translateX(-50%);
+}
+.tier-immortal .hex-stats-grid > div { display: flex; align-items: baseline; justify-content: center; gap: 4px; }
+.tier-immortal .hex-stats-grid b {
+  color: #211403; font-weight: 800; font-size: 0.94rem; min-width: 26px; text-align: right;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.tier-immortal .hex-stats-grid span {
+  color: #7d591a; font-weight: 700; font-size: 0.62rem; min-width: 22px; text-align: left;
+}
+/* Compact scaling inside Collection Grid (195x282 and smaller) */
+.collection-grid .tier-immortal .hex-ovr { font-size: 1.24rem; }
+.collection-grid .tier-immortal .hex-pos { font-size: 0.58rem; }
+.collection-grid .tier-immortal .hex-flag-img { width: 16px; height: 11px; }
+.collection-grid .tier-immortal .immortal-badge { width: 16px; height: 16px; font-size: 0.58rem; }
+.collection-grid .tier-immortal .prime-year-ribbon { font-size: 0.82rem; }
+.collection-grid .tier-immortal.is-one-of-one .prime-year-ribbon { font-size: 0.92rem; }
+.collection-grid .tier-immortal .hex-name-bar { padding: 3px 5px; margin: 0 7.5% 4%; }
+.collection-grid .tier-immortal .hex-player-name { font-size: 0.8rem; letter-spacing: 0.06em; }
+.collection-grid .tier-immortal .hex-tier-tag { font-size: 0.36rem; letter-spacing: 0.08em; }
+.collection-grid .tier-immortal .hex-stats-grid { width: 70%; column-gap: 14px; row-gap: 1px; }
+.collection-grid .tier-immortal .hex-stats-grid b { font-size: 0.76rem; min-width: 22px; }
+.collection-grid .tier-immortal .hex-stats-grid span { font-size: 0.5rem; min-width: 18px; }
+.collection-grid .tier-immortal .imm-medallion img { inset: 2.5px; width: calc(100% - 5px); height: calc(100% - 5px); filter: grayscale(100%) sepia(14%) contrast(1.16) brightness(1.03); }
+
 /* PHANTOM DUO • ROYAL RELIC (8K Luxury Card Art + Real Single-Shot Photos) */
 .tier-phantomduo .hex-card {
   background:
@@ -1077,13 +1221,15 @@ img { display: block; max-width: 100%; }
 .collection-grid .hex-card-shell.tier-primetrio,
 .collection-grid .hex-card-shell.tier-natprime,
 .collection-grid .hex-card-shell.tier-godmode,
-.collection-grid .hex-card-shell.tier-phantomduo {
+.collection-grid .hex-card-shell.tier-phantomduo,
+.collection-grid .hex-card-shell.tier-immortal {
   animation-play-state: paused;
 }
 .collection-grid .hex-card-shell.tier-primetrio:hover,
 .collection-grid .hex-card-shell.tier-natprime:hover,
 .collection-grid .hex-card-shell.tier-godmode:hover,
-.collection-grid .hex-card-shell.tier-phantomduo:hover {
+.collection-grid .hex-card-shell.tier-phantomduo:hover,
+.collection-grid .hex-card-shell.tier-immortal:hover {
   animation-play-state: running;
 }
 .collection-grid .hex-card-shell.tier-wc26prime { filter: drop-shadow(0 10px 18px rgba(16, 185, 129, 0.48)); }
@@ -1092,6 +1238,8 @@ img { display: block; max-width: 100%; }
 .collection-grid .hex-card-shell.tier-natprime { filter: drop-shadow(0 12px 20px rgba(14, 165, 233, 0.52)); }
 .collection-grid .hex-card-shell.tier-godmode { filter: drop-shadow(0 12px 22px rgba(229, 184, 75, 0.42)); }
 .collection-grid .hex-card-shell.tier-phantomduo { filter: drop-shadow(0 12px 24px rgba(234, 179, 8, 0.52)); }
+.collection-grid .hex-card-shell.tier-immortal { filter: drop-shadow(0 12px 24px rgba(245, 208, 122, 0.52)); }
+.collection-grid .hex-card-shell.tier-immortal.is-one-of-one { filter: drop-shadow(0 0 26px rgba(254, 240, 138, 0.78)); }
 .collection-grid .hex-card-shell.tier-icon { filter: drop-shadow(0 12px 20px rgba(229, 184, 75, 0.45)); }
 .collection-grid .hex-card-shell.tier-special { filter: drop-shadow(0 12px 20px rgba(236, 72, 153, 0.48)); }
 .collection-grid .tier-godmode .hex-photo-wrap img { filter: contrast(1.06) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85)); }
@@ -1116,6 +1264,7 @@ img { display: block; max-width: 100%; }
 .walkout-backdrop.bg-primetrio-bbc { background: radial-gradient(circle at 50% 42%, #581c87 0%, #451a03 44%, #05040a 82%); }
 .walkout-backdrop.bg-natprime { background: radial-gradient(circle at 50% 42%, #075985 0%, #1e3a8a 42%, #030714 82%); }
 .walkout-backdrop.bg-godmode { background: radial-gradient(circle at 50% 44%, #27272a 0%, #0b0b0f 46%, #020203 84%); }
+.walkout-backdrop.bg-immortal { background: radial-gradient(circle at 50% 42%, #3d311a 0%, #17130c 44%, #050507 82%); }
 .walkout-backdrop.bg-phantomduo { background: radial-gradient(circle at 50% 42%, #452908 0%, #160c05 42%, #040508 82%); }
 .walkout-backdrop.bg-icon { background: radial-gradient(circle at 50% 45%, #1c1507 0%, #020203 74%); }
 .walkout-backdrop.bg-special,
@@ -1244,6 +1393,24 @@ img { display: block; max-width: 100%; }
 .walkout-stage.glow-godmode .obsidian-aura {
   display: block;
   background: radial-gradient(circle at 50% 50%, #030305 26%, rgba(254, 240, 138, 0.46) 36%, rgba(255, 255, 255, 0.22) 44%, transparent 66%);
+}
+
+/* IMMORTAL ICON • HALL OF FAME — แสงหินอ่อนขาวมุก-ทองคำ 24K นุ่มนวลหรูหรา */
+.walkout-stage.glow-immortal {
+  background: #0d0b08;
+  border-color: #fef3c7;
+  box-shadow: 0 0 150px rgba(254, 243, 199, 0.45), 0 0 75px rgba(212, 166, 68, 0.32), inset 0 0 90px rgba(0, 0, 0, 0.9);
+}
+.walkout-stage.glow-immortal .walkout-beams {
+  background: conic-gradient(from 0deg, rgba(255, 252, 240, 0.36) 0deg, transparent 26deg, rgba(245, 208, 122, 0.38) 90deg, transparent 122deg, rgba(255, 252, 240, 0.34) 185deg, transparent 218deg, rgba(212, 166, 68, 0.36) 280deg, transparent 316deg);
+}
+.walkout-stage.glow-immortal .walkout-beams-2 {
+  display: block;
+  background: conic-gradient(from 45deg, transparent 0deg, rgba(254, 243, 199, 0.28) 18deg, transparent 38deg, rgba(245, 208, 122, 0.32) 155deg, transparent 190deg, rgba(255, 255, 255, 0.24) 275deg, transparent 310deg);
+}
+.walkout-stage.glow-immortal .obsidian-aura {
+  display: block;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 252, 240, 0.26) 0%, rgba(212, 166, 68, 0.16) 40%, transparent 72%);
 }
 
 /* PHANTOM DUO • ROYAL RELIC — ออร่าทองคำ-คริสตัลออบซิเดียน */
@@ -1459,6 +1626,7 @@ img { display: block; max-width: 100%; }
 .glow-primetrio-bbc .walkout-kicker { color: #fef9c3; }
 .glow-natprime .walkout-kicker { color: #fef08a; }
 .glow-godmode .walkout-kicker { color: #fef9c3; }
+.glow-immortal .walkout-kicker { color: #fef3c7; letter-spacing: 0.22em; }
 .glow-phantomduo .walkout-kicker { color: #f5d07a; }
 .glow-special .walkout-kicker, .glow-special-pink .walkout-kicker { color: #f9a8d4; }
 .glow-special-crimson .walkout-kicker { color: #fda4af; }
@@ -1476,6 +1644,7 @@ img { display: block; max-width: 100%; }
 .walkout-bbc-crest { width: 126px; height: 126px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fef9c3, #581c87); border: 3px solid #ffffff; display: flex; align-items: center; justify-content: center; font-size: 3.7rem; box-shadow: 0 0 65px rgba(254, 240, 138, 0.9), 0 0 32px rgba(168, 85, 247, 0.65); }
 .walkout-natprime-crest { width: 126px; height: 126px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #38bdf8, #071b42); border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center; font-size: 3.7rem; box-shadow: 0 0 65px rgba(56, 189, 248, 0.9), 0 0 34px rgba(250, 204, 21, 0.68); }
 .walkout-godmode-crest { width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #27272a, #040406); border: 3px solid #fef08a; display: flex; align-items: center; justify-content: center; font-size: 3.8rem; box-shadow: 0 0 70px rgba(254, 240, 138, 0.82), 0 0 36px rgba(255, 255, 255, 0.45); }
+.walkout-immortal-crest { width: 132px; height: 132px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fffdf5, #e5c267 58%, #8c5d0b 100%); border: 3px solid #fffbeb; display: flex; align-items: center; justify-content: center; font-size: 3.8rem; color: #261703; box-shadow: 0 0 72px rgba(254, 243, 199, 0.72), 0 0 36px rgba(212, 166, 68, 0.55); }
 .walkout-phantomduo-crest { width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #2c1e0c, #05060a); border: 3px solid #f5d07a; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #fef3c7; box-shadow: 0 0 78px rgba(245, 208, 122, 0.88), 0 0 38px rgba(56, 189, 248, 0.35); }
 .walkout-special-crest { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #be185d, #3b0724); border: 3px solid #fbcfe8; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fdf2f8; box-shadow: 0 0 58px rgba(236, 72, 153, 0.82); }
 .glow-special-gold .walkout-special-crest { background: radial-gradient(circle at 35% 30%, #b45309, #2b1603); border-color: #fef08a; color: #fef9c3; box-shadow: 0 0 58px rgba(245, 158, 11, 0.82); }
@@ -1496,6 +1665,7 @@ img { display: block; max-width: 100%; }
 .walkout-status-badge.is-primetrio-bbc { background: linear-gradient(135deg, rgba(254, 240, 138, 0.28), rgba(147, 51, 234, 0.35)); border: 1.5px solid #ffffff; color: #ffffff; box-shadow: 0 0 26px rgba(254, 240, 138, 0.65); }
 .walkout-status-badge.is-natprime { background: linear-gradient(135deg, rgba(2, 132, 199, 0.42), rgba(245, 158, 11, 0.34)); border: 1.5px solid #fef08a; color: #fef9c3; box-shadow: 0 0 28px rgba(56, 189, 248, 0.72); }
 .walkout-status-badge.is-godmode { background: linear-gradient(135deg, rgba(24, 24, 27, 0.92), rgba(212, 175, 55, 0.35)); border: 1.5px solid #fef08a; color: #ffffff; box-shadow: 0 0 30px rgba(254, 240, 138, 0.72); }
+.walkout-status-badge.is-immortal { background: linear-gradient(135deg, #fffdf5 0%, #f5d37c 55%, #c89228 100%); border: 1.5px solid #fffbeb; color: #261703; box-shadow: 0 0 32px rgba(254, 243, 199, 0.72); }
 .walkout-status-badge.is-phantomduo { background: linear-gradient(135deg, rgba(45, 28, 8, 0.92), rgba(234, 179, 8, 0.42)); border: 1.5px solid #f5d07a; color: #fffbeb; box-shadow: 0 0 34px rgba(245, 208, 122, 0.78); }
 .walkout-status-badge.is-special,
 .walkout-status-badge.is-special-pink { background: rgba(236, 72, 153, 0.24); border: 1.5px solid #fbcfe8; color: #fdf2f8; box-shadow: 0 0 22px rgba(236, 72, 153, 0.45); }
@@ -1530,6 +1700,25 @@ img { display: block; max-width: 100%; }
 
 .inspect-box { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .inspect-meta { font-size: 0.88rem; color: var(--text-secondary); }
+.inspect-serial-tray {
+  width: 100%; max-width: 340px; padding: 10px 14px; border-radius: 12px;
+  background: rgba(15, 19, 30, 0.86); border: 1px solid rgba(245, 208, 122, 0.34);
+  text-align: center;
+}
+.imm-serial-tray-label { font-size: 0.76rem; color: #cbd5e1; margin-bottom: 8px; }
+.imm-serial-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.imm-serial-chip {
+  font-family: var(--font-display); font-size: 0.78rem; font-weight: 700;
+  padding: 2px 9px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14); color: #64748b; background: rgba(255, 255, 255, 0.03);
+}
+.imm-serial-chip.is-owned {
+  color: #fef3c7; background: rgba(212, 166, 68, 0.24); border-color: rgba(245, 208, 122, 0.78);
+}
+.imm-serial-chip.is-oneofone {
+  color: #291502; background: linear-gradient(135deg, #fef08a, #f59e0b); border-color: #fef9c3;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.62);
+}
 
 .toast-container { position: fixed; right: 18px; bottom: 20px; z-index: 250; display: flex; flex-direction: column; gap: 10px; max-width: 340px; }
 .toast-item { padding: 12px 16px; border-radius: 14px; background: rgba(10, 19, 36, 0.96); border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6); font-size: 0.85rem; }
