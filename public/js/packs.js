@@ -1053,13 +1053,27 @@
     if (!state.cityWinClaimed || typeof state.cityWinClaimed !== "object") {
       state.cityWinClaimed = {};
     }
-    const bonusKey = "vip_duo_gift_5_v1";
-    if (state.cityWinClaimed[bonusKey]) return;
-    state.cityWinClaimed[bonusKey] = true;
-    state.packs.gold = (state.packs.gold || 0) + 5;
+    let changed = false;
+    const bonusKeyV1 = "vip_duo_gift_5_v1";
+    if (!state.cityWinClaimed[bonusKeyV1]) {
+      state.cityWinClaimed[bonusKeyV1] = true;
+      state.packs.gold = (state.packs.gold || 0) + 5;
+      changed = true;
+    }
+    const bonusKeyV2 = "vip_allpacks_gift_5_v2";
+    if (!state.cityWinClaimed[bonusKeyV2]) {
+      state.cityWinClaimed[bonusKeyV2] = true;
+      state.packs.daily = (state.packs.daily || 0) + 5;
+      state.packs.silver = (state.packs.silver || 0) + 5;
+      state.packs.platinum = (state.packs.platinum || 0) + 5;
+      state.packs.gold = (state.packs.gold || 0) + 5;
+      state.packs.mystery = (state.packs.mystery || 0) + 5;
+      changed = true;
+    }
+    if (!changed) return;
     localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
     await pushStateToCloud(false);
-    showToast(`🎁 โบนัสพิเศษ ${cloudSession.displayName || "VIP"}! รับฟรี +5 Gold Pack ฉลองการ์ดคู่หู PHANTOM DUO!`);
+    showToast(`🎁 โบนัสพิเศษ ${cloudSession.displayName || "VIP"}! รับฟรี +5 ซองทุกแบบ (Daily/Silver/Platinum/Gold/กล่องปริศนา)!`);
   }
 
   /* =========================================================
