@@ -1381,8 +1381,12 @@ img { display: block; max-width: 100%; }
 @keyframes riseSpark { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 0.95; } 100% { transform: translateY(-560px); opacity: 0; } }
 
 .walkout-flash { position: absolute; inset: 0; z-index: 15; pointer-events: none; opacity: 0; }
-.walkout-flash.trigger { animation: screenFlash 0.65s ease-out; }
-@keyframes screenFlash { 0% { opacity: 0.92; } 100% { opacity: 0; } }
+.walkout-flash.trigger { animation: screenFlash 0.72s ease-out; }
+@keyframes screenFlash {
+  0% { opacity: 0; }
+  18% { opacity: 0.24; }
+  100% { opacity: 0; }
+}
 
 .walkout-skip-btn {
   position: absolute; top: 18px; right: 18px; z-index: 20;

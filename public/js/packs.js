@@ -1269,36 +1269,23 @@
 
   function triggerFlash(tier, theme) {
     const flash = document.getElementById("walkout-flash");
-    if (!flash || tier === "bronze" || tier === "silver") return;
+    const topTiers = ["icon", "phantomduo", "godmode", "special"];
+    if (!flash || !topTiers.includes(tier)) return;
     const specialFlashes = {
-      gold: "radial-gradient(circle, #ffffff, #fef08a 48%, #f59e0b 88%)",
-      crimson: "radial-gradient(circle, #ffffff, #fecdd3 48%, #e11d48 88%)",
-      sapphire: "radial-gradient(circle, #ffffff, #bae6fd 48%, #2563eb 88%)",
-      amethyst: "radial-gradient(circle, #ffffff, #e9d5ff 48%, #9333ea 88%)",
-      pink: "radial-gradient(circle, #ffffff, #fbcfe8 48%, #ec4899 88%)",
+      gold: "radial-gradient(circle, rgba(254, 240, 138, 0.68) 0%, rgba(245, 158, 11, 0.30) 44%, transparent 74%)",
+      crimson: "radial-gradient(circle, rgba(254, 205, 211, 0.68) 0%, rgba(225, 29, 72, 0.30) 44%, transparent 74%)",
+      sapphire: "radial-gradient(circle, rgba(186, 230, 253, 0.68) 0%, rgba(37, 99, 235, 0.30) 44%, transparent 74%)",
+      amethyst: "radial-gradient(circle, rgba(233, 213, 255, 0.68) 0%, rgba(147, 51, 234, 0.30) 44%, transparent 74%)",
+      pink: "radial-gradient(circle, rgba(251, 207, 232, 0.68) 0%, rgba(236, 72, 153, 0.30) 44%, transparent 74%)",
     };
     flash.style.background =
       tier === "special"
         ? specialFlashes[theme] || specialFlashes.pink
         : tier === "phantomduo"
-          ? "radial-gradient(circle, #ffffff, #f5d07a 42%, #1a1004 90%)"
+          ? "radial-gradient(circle, rgba(245, 208, 122, 0.72) 0%, rgba(180, 130, 40, 0.32) 44%, transparent 74%)"
           : tier === "godmode"
-          ? "radial-gradient(circle, #ffffff, #fef08a 42%, #09090b 92%)"
-          : tier === "natprime"
-            ? "radial-gradient(circle, #ffffff, #fef08a 42%, #0284c7 86%)"
-            : tier === "primetrio"
-              ? theme === "bbc"
-                ? "radial-gradient(circle, #ffffff, #fef08a 46%, #9333ea 88%)"
-                : "radial-gradient(circle, #ffffff, #fde047 44%, #e11d48 86%)"
-              : tier === "icon"
-                ? "radial-gradient(circle, #ffffff, #fef08a 45%, #000000 95%)"
-                : tier === "wc26prime"
-                  ? "radial-gradient(circle, #ffffff, #34d399 52%, #facc15 88%)"
-                  : tier === "worldstar"
-                    ? "radial-gradient(circle, #ffffff, #c084fc 60%, #38bdf8)"
-                    : tier === "gold"
-                      ? "radial-gradient(circle, #ffffff, #facc15 70%)"
-                      : "radial-gradient(circle, #ffffff, #38bdf8 70%)";
+            ? "radial-gradient(circle, rgba(254, 240, 138, 0.68) 0%, rgba(212, 175, 55, 0.28) 44%, transparent 74%)"
+            : "radial-gradient(circle, rgba(254, 240, 138, 0.74) 0%, rgba(212, 175, 55, 0.34) 44%, transparent 74%)";
     flash.classList.remove("trigger");
     void flash.offsetWidth;
     flash.classList.add("trigger");
