@@ -12,7 +12,7 @@
   - เพิ่มเกรดสูงสุด `immortal` (OVR **110** ทั้ง 4 ใบ, พื้นหลังหินอ่อนขาว Carrara 8K + ทองคำ 24K + เหรียญวงกลมโทนขาว-ดำ Museum Monochrome): **Zinedine Zidane (`110 CAM 🇫🇷`)**, **Ronaldo Nazário R9 (`110 ST 🇧🇷`)**, **Ronaldinho (`110 LW 🇧🇷`)**, **Franz Beckenbauer (`110 CB 🇩🇪`)** รวมสมุดสะสมทั้งหมดเป็น **415 ใบ**
   - **ระบบเลขรัน Smart Pool `/ 7` + แจ็กพอตลับ `1/1`:** โอกาสลับ 10% ออก `1/1`, ปกติสุ่มเลขที่ยังไม่มีในช่วง `1/7–7/7` ไม่ซ้ำจนครบ 7 เลข (ครบแล้วซ้ำเปลี่ยนเป็น `+10` แต้มการ์ดซ้ำ) แสดงเลขทองสลักมุมขวาบนแบบไร้กรอบแท็ก + แถบติดตามเลขรัน `#inspect-serial-tray` ในหน้าขยายดูการ์ด บันทึกผ่าน `state.cityWinClaimed` (`imm_s_<id>`, `imm_1of1_<id>`) ซิงค์ Cloud KV อัตโนมัติไม่ต้องแก้ Worker
   - **อนิเมชัน Walkout เฉพาะ `immortal`:** แทนที่กล่องสั่นด้วยประตูวิหารหินอ่อนขาว-ทอง 8K (`imm-doors.jpg`) สั่นพร้อมลำแสงทองตรงรอยแยกแล้วเลื่อนเปิดแบบ 3D นุ่มนวล (`translateX(±86%) rotateY(±32deg)`) และเมื่อเฉลยเสร็จการ์ดจะ **อยู่นิ่งสนิท 100%** (ไม่ลอยขึ้นลงให้ลายตา)
-  - **Admin Force-Pull Card Lock (เวอร์ชันแรก):** ล็อคการ์ดได้จาก Dropdown ในแผง Admin และปุ่ม `🎯 ล็อคเปิดใบนี้` ในหน้าขยายดูการ์ด (เตรียมย้ายและอัปเกรดไปวางใต้ตู้สุ่มในรอบถัดไป)
+  - **Admin Force-Pull Card Lock (แผงใต้ตู้สุ่ม `#packs-vault`):** ย้ายจาก Modal บัญชีคลาวด์มาวางต่อจาก 4 แพ็คหลัก (`#admin-vault-lock-bar`, แสดงเฉพาะบัญชี `ADMIN`) เลือกการ์ดได้ 3 ช่องทาง (ปุ่มกรองเกรด + ช่องค้นหาชื่อ/สโมสร/OVR แบบเรียลไทม์ + ปุ่มจิ้มเลือกไว 1 คลิก + Dropdown ครบ 410 ใบ + ปุ่ม `🎯 ล็อคเปิดใบนี้` ในหน้าขยาย) พร้อมตั้งค่า **เปิดถึงครั้งที่เท่าไหร่ถึงจะออก (`triggerAt` 1–99)** และ **จำนวนครั้งที่ล็อคให้ออก (`repeatCount` 1–99 หรือ `∞ ตลอด`)** มีแถบสถานะ + Progress bar เรียลไทม์และแสดงตัวนับในหน้า Walkout อัตโนมัติ (ออกครบแล้วปลดล็อคเอง)
   - อัปเดต `PACK_RATES` ครบทุกซองรวม 100.00% (`immortal`: Daily 0.03%, Silver 0.08%, Platinum 0.35%, Gold 0.8%)
 - **ปรับจูนตำแหน่งรูปนักเตะ 9 ใบ + เปลี่ยนรูป `duo-kdb-haaland` + ลดความจ้าแฟลช Walkout (`public/css/packs.css`, `public/js/packs.js`, `public/images/phantom-duo/duo-kdb-haaland.jpg`):**
   - ปรับ framing รายใบไม่ให้มือ/แขน/ถ้วยทับเลข OVR/ธง/ตราซ้ายบนทั้งในกริดและหน้าขยาย: `gm-zlatan`, `gm-bellingham`, `gm-vinicius`, `gm-ronaldo`, `gm-dembele`, `nat-messi`, `wc26-vandijk`, `wc26-mbappe`, `wc26-lautaro`
@@ -92,8 +92,7 @@
 - **Deploy & Sync ล่าสุด:** Deploy Cloudflare Pages และ Push ขึ้น `origin/main` เรียบร้อยแล้ว
 
 ## 3. งานที่ค้าง / บั๊กปัจจุบัน
-- **งานถัดไปที่เตรียมทำ:** อัปเกรดระบบล็อคตัวเปิดการ์ดของบัญชี `ADMIN` (`Force-Pull`) โดยย้ายจาก Modal บัญชีคลาวด์มาวางต่อจากโซน **เลือกแพ็คที่ต้องการสุ่ม (`#packs-vault`)** ให้ใช้งานง่ายขึ้น (กรองเกรด / ค้นหาชื่อ / ปุ่มจิ้มเลือกไว) และตั้งค่าได้ทั้ง **เลือกตัวไหน** + **เปิดกี่ครั้งถึงจะล็อคออกให้** (รวมถึงจำนวนครั้งที่ล็อค/ปลดล็อคอัตโนมัติ)
-- ไม่มีบั๊กเร่งด่วนค้างอยู่ (commit ล่าสุด `400fbab` ขึ้น Production ที่ `https://premier-league-hub.pages.dev/packs.html` เรียบร้อยแล้ว)
+- ไม่มีบั๊กเร่งด่วนค้างอยู่ (อัปเดตล่าสุดขึ้น Production ที่ `https://premier-league-hub.pages.dev/packs.html` เรียบร้อยแล้ว)
 - (ตัวเลือกในอนาคต) เพิ่มหน้าสโมสร Dynamic (`team.html?id={espnTeamId}`) สำหรับ 14 ทีมนอก Big Six หากต้องการให้คลิกชื่อทีมจากตารางคะแนนหรือการ์ดแมตช์ได้ครบทั้ง 20 ทีม
 
 ## 4. ไฟล์หลักที่เกี่ยวข้อง
@@ -107,7 +106,7 @@
 - `discord-notifier/worker.js`, `discord-notifier/wrangler.toml` — Worker แจ้งเตือน Discord
 
 ## 5. สิ่งที่ต้องทำต่อเป็นลำดับ
-1. ทำระบบ **Admin Force-Pull Card Lock** ใต้โซนเลือกแพ็ค (`#packs-vault`) ตามที่ระบุในข้อ 3
+1. ระบุฟีเจอร์หรือจุดที่ต้องการปรับปรุงรอบถัดไป (เช่น หน้า `packs.html`, `match.html`, หรือเพิ่มหน้า `team.html`)
 2. หลังแก้โค้ดฝั่ง JS ให้ตรวจ syntax ด้วย `node --check public/js/<file>.js` และตรวจภาพจริงบนเบราว์เซอร์ก่อนส่งมอบเสมอ
 3. Deploy ขึ้น Cloudflare Pages ด้วย `npx.cmd --yes wrangler pages deploy public --project-name=premier-league-hub --branch=main` แล้ว Commit + Push
 

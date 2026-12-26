@@ -326,6 +326,113 @@
             </div>
           </article>
         </div>
+
+        <!-- Admin Force-Pull Card Lock Panel (แสดงเฉพาะบัญชี ADMIN เท่านั้น) -->
+        <div class="admin-vault-lock-bar hidden" id="admin-vault-lock-bar">
+          <div class="avl-header">
+            <div class="avl-title-group">
+              <span class="avl-badge">🛡️ ADMIN FORCE-PULL</span>
+              <h3 class="avl-title">ระบบล็อคตัวเปิดการ์ด</h3>
+              <span class="avl-status-pill" id="avl-status-pill">🎲 สุ่มตามเรทปกติ</span>
+            </div>
+            <div class="avl-head-actions">
+              <button type="button" class="avl-mini-btn is-unlock hidden" id="btn-avl-quick-unlock">🔓 ปลดล็อค</button>
+              <button type="button" class="avl-mini-btn" id="btn-avl-toggle" aria-expanded="true">พับเก็บ ▲</button>
+            </div>
+          </div>
+
+          <div class="avl-body" id="avl-body">
+            <!-- Row 1: Tier Quick Filter + Instant Search -->
+            <div class="avl-search-row">
+              <div class="avl-tier-pills" id="avl-tier-pills">
+                <button type="button" class="avl-tier-pill active" data-avl-tier="immortal">🏛️ IMMORTAL</button>
+                <button type="button" class="avl-tier-pill" data-avl-tier="icon">♛ ICON</button>
+                <button type="button" class="avl-tier-pill" data-avl-tier="phantomduo">⚡ DUO</button>
+                <button type="button" class="avl-tier-pill" data-avl-tier="godmode">👑 GOD MODE</button>
+                <button type="button" class="avl-tier-pill" data-avl-tier="natprime">🌟 NAT PRIME</button>
+                <button type="button" class="avl-tier-pill" data-avl-tier="primetrio">🔥 MSN/BBC</button>
+                <button type="button" class="avl-tier-pill" data-avl-tier="wc26prime">🏆 26 WC</button>
+                <button type="button" class="avl-tier-pill" data-avl-tier="worldstar">★ WORLD STAR</button>
+                <button type="button" class="avl-tier-pill" data-avl-tier="all">ทั้งหมด</button>
+              </div>
+              <div class="avl-search-wrap">
+                <input
+                  type="text"
+                  id="avl-search-input"
+                  class="avl-search-input"
+                  placeholder="🔍 ค้นหาชื่อนักเตะ, สโมสร, ตำแหน่ง หรือ OVR (เช่น Zidane, Messi, 110)..."
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="button" class="avl-search-clear hidden" id="btn-avl-search-clear" title="ล้างคำค้นหา">✕</button>
+              </div>
+            </div>
+
+            <!-- Row 2: 1-Click Quick-Pick Chips + Full Select Dropdown -->
+            <div class="avl-picker-row">
+              <div class="avl-chips-grid" id="avl-chips-grid"></div>
+              <div class="avl-select-wrap">
+                <label class="avl-field-label" for="avl-card-select">หรือเลือกจากรายการทั้งหมด (410 ใบ)</label>
+                <select id="avl-card-select" class="avl-select">
+                  <option value="">🎲 สุ่มตามเรทปกติ (ไม่ล็อค)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Row 3: Trigger At & Repeat Count Controls -->
+            <div class="avl-rules-row">
+              <div class="avl-rule-card">
+                <span class="avl-rule-label">⏱️ เปิดถึงครั้งที่เท่าไหร่ถึงจะออก</span>
+                <div class="avl-rule-controls">
+                  <div class="avl-stepper">
+                    <button type="button" class="avl-step-btn" id="btn-avl-trigger-minus" aria-label="ลดจำนวนครั้ง">−</button>
+                    <input type="number" id="avl-trigger-input" class="avl-num-input" min="1" max="99" value="1" />
+                    <button type="button" class="avl-step-btn" id="btn-avl-trigger-plus" aria-label="เพิ่มจำนวนครั้ง">+</button>
+                  </div>
+                  <div class="avl-preset-group" id="avl-trigger-presets">
+                    <button type="button" class="avl-preset-btn active" data-trigger-val="1">ทันที (1)</button>
+                    <button type="button" class="avl-preset-btn" data-trigger-val="2">ครั้งที่ 2</button>
+                    <button type="button" class="avl-preset-btn" data-trigger-val="3">ครั้งที่ 3</button>
+                    <button type="button" class="avl-preset-btn" data-trigger-val="5">ครั้งที่ 5</button>
+                    <button type="button" class="avl-preset-btn" data-trigger-val="10">ครั้งที่ 10</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="avl-rule-card">
+                <span class="avl-rule-label">🔁 จำนวนครั้งที่ล็อคให้ออก</span>
+                <div class="avl-rule-controls">
+                  <div class="avl-stepper">
+                    <button type="button" class="avl-step-btn" id="btn-avl-repeat-minus" aria-label="ลดจำนวนครั้งที่ออก">−</button>
+                    <input type="number" id="avl-repeat-input" class="avl-num-input" min="1" max="99" value="1" />
+                    <button type="button" class="avl-step-btn" id="btn-avl-repeat-plus" aria-label="เพิ่มจำนวนครั้งที่ออก">+</button>
+                  </div>
+                  <div class="avl-preset-group" id="avl-repeat-presets">
+                    <button type="button" class="avl-preset-btn active" data-repeat-val="1">1 ครั้ง</button>
+                    <button type="button" class="avl-preset-btn" data-repeat-val="3">3 ครั้ง</button>
+                    <button type="button" class="avl-preset-btn" data-repeat-val="7">7 ครั้ง</button>
+                    <button type="button" class="avl-preset-btn" data-repeat-val="0">∞ ตลอด</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 4: Live Lock Progress & Quick Actions -->
+            <div class="avl-footer-row">
+              <div class="avl-live-summary" id="avl-live-summary">
+                <div class="avl-summary-text" id="avl-summary-text">เลือกนักเตะด้านบน แล้วกดสุ่มจากแพ็คไหนก็ได้ (Daily / Silver / Platinum / Gold)</div>
+                <div class="avl-progress-track hidden" id="avl-progress-track">
+                  <div class="avl-progress-fill" id="avl-progress-fill" style="width:0%;"></div>
+                </div>
+              </div>
+              <div class="avl-action-btns">
+                <button type="button" class="avl-act-btn is-primary" id="btn-avl-open-now">🎬 สุ่มเทสต์ทันที</button>
+                <button type="button" class="avl-act-btn" id="btn-avl-reset-count" title="รีเซ็ตตัวนับครั้งที่เปิดกลับเป็น 0">🔄 รีเซ็ตนับ</button>
+                <button type="button" class="avl-act-btn is-danger" id="btn-avl-clear-lock">🔓 ปลดล็อค</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -641,6 +748,7 @@
         <div class="walkout-status-badge" id="walkout-new-badge">✨ NEW CARD!</div>
         <div id="walkout-card-mount"></div>
         <div class="walkout-dup-note hidden" id="walkout-dup-note"></div>
+        <div class="walkout-admin-lock-note hidden" id="walkout-admin-lock-note"></div>
         <div class="walkout-actions">
           <button type="button" class="cta-squad-btn" id="btn-walkout-again">สุ่มต่อ</button>
           <button type="button" class="walkout-close-btn" id="btn-walkout-close">เก็บเข้าสมุดสะสม</button>
@@ -737,15 +845,9 @@
         <!-- Admin Test Panel (แสดงเฉพาะบัญชี ADMIN เท่านั้น) -->
         <div class="admin-tools-box hidden" id="admin-tools-box">
           <div class="admin-tools-title">🛡️ เครื่องมือทดสอบระบบ (ADMIN • ซอง ∞ ไม่จำกัด)</div>
-          <div class="admin-lock-box">
-            <label class="admin-lock-label" for="admin-lock-card-select">🎯 ล็อคการ์ดที่จะเปิด (ไว้เทสต์ Walkout &amp; เลขรัน)</label>
-            <select id="admin-lock-card-select" class="admin-lock-select">
-              <option value="">🎲 สุ่มตามเรทปกติ (ไม่ล็อค)</option>
-            </select>
-            <div class="admin-lock-actions">
-              <button type="button" class="admin-tool-btn is-gold" id="btn-admin-test-locked">🎬 เปิดเทสต์ใบที่ล็อคทันที</button>
-              <button type="button" class="admin-tool-btn" id="btn-admin-clear-lock">🔓 ปลดล็อคสุ่มปกติ</button>
-            </div>
+          <div class="admin-lock-shortcut">
+            <span id="admin-modal-lock-status">🎯 ระบบล็อคตัวเปิดอยู่ที่ใต้ตู้สุ่มการ์ดด้านหน้าแล้ว</span>
+            <button type="button" class="admin-tool-btn is-gold" id="btn-admin-jump-lock">🎯 ไปแผงล็อคตัวเปิด</button>
           </div>
           <div class="admin-tools-grid">
             <button type="button" class="admin-tool-btn" id="btn-admin-unlock-all">🔓 ปลดล็อกครบ 415 ใบ</button>

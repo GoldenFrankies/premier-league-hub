@@ -598,7 +598,16 @@
   let currentWalkoutIsNew = false;
   let currentWalkoutSerial = null;
   let currentDupMsg = "";
-  let adminLockedCardId = "";
+  let currentAdminLockNote = "";
+  let adminLockConfig = {
+    cardId: "",
+    triggerAt: 1,
+    repeatCount: 1, // 0 = ∞ ล็อคตลอด
+    pullsSinceLock: 0,
+    triggeredCount: 0,
+    activeTier: "immortal",
+    searchQuery: "",
+  };
 
   function formatSyncTime(iso) {
     try {
@@ -709,6 +718,10 @@
 
     const adminBox = document.getElementById("admin-tools-box");
     if (adminBox) adminBox.classList.toggle("hidden", !isAdmin);
+
+    const vaultLockBar = document.getElementById("admin-vault-lock-bar");
+    if (vaultLockBar) vaultLockBar.classList.toggle("hidden", !isAdmin);
+    if (isAdmin) renderAdminLockBar();
 
     if (isCloud) {
       const slotText = isAdmin ? "ADMIN" : `VIP #${String(cloudSession.slot || 1).padStart(2, "0")}`;
@@ -901,6 +914,10 @@
     }
     saveCloudSession(null);
     localStorage.removeItem(CLOUD_CACHE_KEY);
+    adminLockConfig.cardId = "";
+    adminLockConfig.pullsSinceLock = 0;
+    adminLockConfig.triggeredCount = 0;
+    currentAdminLockNote = "";
     state = loadGuestState();
     renderAccountUI();
     renderPackInventory();
@@ -1038,10 +1055,205 @@
     if (mysteryText) mysteryText.textContent = isAdmin || mystery > 0 ? "กล่องปริศนา ???" : "เปิดครบแล้ว";
   }
 
+  function normalizeSearchText(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function renderAdminLockBar() {
+    const bar = document.getElementById("admin-vault-lock-bar");
+    if (!bar) return;
+
+    const lockedCard = adminLockConfig.cardId
+      ? CARD_POOL.find((c) => c.id === adminLockConfig.cardId)
+      : null;
+    const isLocked = Boolean(lockedCard);
+
+    bar.classList.toggle("is-locked-active", isLocked);
+
+    const statusPill = document.getElementById("avl-status-pill");
+    const quickUnlock = document.getElementById("btn-avl-quick-unlock");
+    const modalStatus = document.getElementById("admin-modal-lock-status");
+    const summaryText = document.getElementById("avl-summary-text");
+    const progressTrack = document.getElementById("avl-progress-track");
+    const progressFill = document.getElementById("avl-progress-fill");
+    const selectEl = document.getElementById("avl-card-select");
+
+    if (selectEl && selectEl.value !== (adminLockConfig.cardId || "")) {
+      selectEl.value = adminLockConfig.cardId || "";
+    }
+    if (quickUnlock) quickUnlock.classList.toggle("hidden", !isLocked);
+
+    const triggerAt = Math.max(1, Math.min(99, Number(adminLockConfig.triggerAt) || 1));
+    const repeatCount = Math.max(0, Math.min(99, Number(adminLockConfig.repeatCount) || 0));
+    const pulls = adminLockConfig.pullsSinceLock || 0;
+    const triggered = adminLockConfig.triggeredCount || 0;
+
+    const triggerInput = document.getElementById("avl-trigger-input");
+    if (triggerInput && document.activeElement !== triggerInput) {
+      triggerInput.value = String(triggerAt);
+    }
+    const repeatInput = document.getElementById("avl-repeat-input");
+    if (repeatInput && document.activeElement !== repeatInput) {
+      repeatInput.type = repeatCount === 0 ? "text" : "number";
+      repeatInput.value = repeatCount === 0 ? "∞" : String(repeatCount);
+      repeatInput.classList.toggle("is-infinite", repeatCount === 0);
+    }
+
+    document.querySelectorAll("#avl-trigger-presets [data-trigger-val]").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.getAttribute("data-trigger-val")) === triggerAt);
+    });
+    document.querySelectorAll("#avl-repeat-presets [data-repeat-val]").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.getAttribute("data-repeat-val")) === repeatCount);
+    });
+    document.querySelectorAll("#avl-tier-pills [data-avl-tier]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-avl-tier") === adminLockConfig.activeTier);
+    });
+
+    if (isLocked) {
+      const waitRemaining = Math.max(0, triggerAt - 1 - pulls);
+      const repeatLabel = repeatCount === 0 ? "∞ ตลอด" : `${repeatCount} ครั้ง`;
+      let pillMsg = "";
+      let descHtml = "";
+      let pct = 0;
+
+      if (waitRemaining > 0) {
+        pillMsg = `🎯 ${lockedCard.short} (${lockedCard.ovr}) • ครั้งที่ ${triggerAt} (${pulls}/${triggerAt})`;
+        descHtml = `กำลังล็อค <strong>${lockedCard.name} (${lockedCard.ovr} ${lockedCard.pos})</strong> • เปิดไปแล้ว <strong>${pulls}/${triggerAt}</strong> ครั้ง (สุ่มปกติอีก ${waitRemaining} ครั้ง → <strong>ครั้งที่ ${triggerAt} ออกชัวร์!</strong> • ล็อคออก ${repeatLabel})`;
+        pct = Math.min(100, Math.round((pulls / triggerAt) * 100));
+      } else {
+        const remLocks = repeatCount === 0 ? "∞" : Math.max(1, repeatCount - triggered);
+        pillMsg =
+          repeatCount === 0
+            ? `🎯 ${lockedCard.short} (${lockedCard.ovr}) • ออกทันที (∞)`
+            : `🎯 ${lockedCard.short} (${lockedCard.ovr}) • ออกทันที (เหลือ ${remLocks}/${repeatCount})`;
+        descHtml =
+          repeatCount === 0
+            ? `พร้อมออกทันที! <strong>${lockedCard.name} (${lockedCard.ovr} ${lockedCard.pos})</strong> จะออกทุกครั้งที่กดสุ่มซอง (ออกแล้ว ${triggered} ครั้ง • ล็อค ∞ ตลอดจนกว่าจะกดปลดล็อค)`
+            : `พร้อมออกทันที! <strong>${lockedCard.name} (${lockedCard.ovr} ${lockedCard.pos})</strong> จะออกในครั้งถัดไปแน่นอน (ออกแล้ว ${triggered}/${repeatCount} ครั้ง • เหลือล็อคอีก ${remLocks} ครั้งแล้วปลดล็อคอัตโนมัติ)`;
+        pct =
+          repeatCount === 0
+            ? 100
+            : Math.min(100, Math.round(((pulls + 1) / (triggerAt - 1 + repeatCount)) * 100));
+      }
+
+      if (statusPill) {
+        statusPill.textContent = pillMsg;
+        statusPill.classList.add("is-active");
+      }
+      if (modalStatus) modalStatus.textContent = pillMsg;
+      if (summaryText) summaryText.innerHTML = descHtml;
+      if (progressTrack) progressTrack.classList.remove("hidden");
+      if (progressFill) progressFill.style.width = `${pct}%`;
+    } else {
+      if (statusPill) {
+        statusPill.textContent = "🎲 สุ่มตามเรทปกติ";
+        statusPill.classList.remove("is-active");
+      }
+      if (modalStatus) modalStatus.textContent = "🎯 ระบบล็อคตัวเปิดอยู่ที่ใต้ตู้สุ่มการ์ดด้านหน้าแล้ว";
+      if (summaryText) {
+        summaryText.textContent =
+          "เลือกนักเตะด้านบน ตั้งจำนวนครั้งที่เปิดถึงจะออก แล้วกดสุ่มจากแพ็คไหนก็ได้ (Daily / Silver / Platinum / Gold)";
+      }
+      if (progressTrack) progressTrack.classList.add("hidden");
+      if (progressFill) progressFill.style.width = "0%";
+    }
+
+    renderAdminLockChips();
+  }
+
+  function renderAdminLockChips() {
+    const grid = document.getElementById("avl-chips-grid");
+    if (!grid) return;
+
+    const q = normalizeSearchText(adminLockConfig.searchQuery);
+    const eligible = CARD_POOL.filter((c) => c.tier !== "special");
+    let matches = [];
+
+    if (q) {
+      matches = eligible.filter((c) => {
+        const hay = normalizeSearchText(`${c.name} ${c.short} ${c.club} ${c.pos} ${c.ovr} ${c.country} ${c.tier}`);
+        return hay.includes(q);
+      });
+    } else if (adminLockConfig.activeTier === "all") {
+      matches = eligible.slice(0, 24);
+    } else {
+      matches = eligible.filter((c) => c.tier === adminLockConfig.activeTier);
+    }
+
+    const displayList = matches.slice(0, 24);
+    if (displayList.length === 0) {
+      grid.innerHTML = `<div class="avl-chips-empty">ไม่พบนักเตะที่ตรงกับ "${adminLockConfig.searchQuery}" ลองพิมพ์ชื่ออื่นหรือเลือกจากรายการด้านขวา</div>`;
+      return;
+    }
+
+    grid.innerHTML = displayList
+      .map((c) => {
+        const selected = adminLockConfig.cardId === c.id ? " is-selected" : "";
+        return `<button type="button" class="avl-card-chip tier-${c.tier}${selected}" data-avl-pick="${c.id}" title="${c.name} • ${c.club} (${c.ovr} ${c.pos})">
+          <span class="avl-chip-ovr">${c.ovr}</span>
+          <span class="avl-chip-pos">${c.pos}</span>
+          <span>${c.short}</span>
+        </button>`;
+      })
+      .join("");
+  }
+
+  function setAdminLockCard(cardId, showNotice = true) {
+    if (!isAdminSession()) return;
+    adminLockConfig.cardId = cardId || "";
+    adminLockConfig.pullsSinceLock = 0;
+    adminLockConfig.triggeredCount = 0;
+    renderAdminLockBar();
+    if (!showNotice) return;
+    if (adminLockConfig.cardId) {
+      const c = CARD_POOL.find((x) => x.id === adminLockConfig.cardId);
+      const tAt = adminLockConfig.triggerAt;
+      const rep = adminLockConfig.repeatCount === 0 ? "∞ ตลอด" : `${adminLockConfig.repeatCount} ครั้ง`;
+      const timing = tAt <= 1 ? "ออกทันทีครั้งถัดไป" : `ออกในครั้งที่ ${tAt}`;
+      showToast(`🎯 [ADMIN] ล็อค ${c ? c.name : cardId} • ${timing} (${rep})`);
+    } else {
+      showToast("🔓 [ADMIN] ปลดล็อคแล้ว กลับไปสุ่มตามเรทปกติ");
+    }
+  }
+
   function rollCardFromPack(packType) {
-    if (isAdminSession() && adminLockedCardId) {
-      const forced = CARD_POOL.find((c) => c.id === adminLockedCardId);
-      if (forced) return forced;
+    currentAdminLockNote = "";
+    if (isAdminSession() && adminLockConfig.cardId) {
+      const forced = CARD_POOL.find((c) => c.id === adminLockConfig.cardId);
+      if (forced) {
+        const triggerAt = Math.max(1, Number(adminLockConfig.triggerAt) || 1);
+        const repeatCount = Math.max(0, Number(adminLockConfig.repeatCount) || 0);
+        adminLockConfig.pullsSinceLock += 1;
+
+        if (adminLockConfig.pullsSinceLock >= triggerAt) {
+          adminLockConfig.triggeredCount += 1;
+          const hitNum = adminLockConfig.triggeredCount;
+          if (repeatCount > 0 && hitNum >= repeatCount) {
+            currentAdminLockNote = `🎯 [ADMIN] ล็อค ${forced.short} ออกครบ ${repeatCount} ครั้งแล้ว → ปลดล็อคกลับสู่สุ่มปกติ`;
+            adminLockConfig.cardId = "";
+            adminLockConfig.pullsSinceLock = 0;
+            adminLockConfig.triggeredCount = 0;
+          } else if (repeatCount === 0) {
+            currentAdminLockNote = `🎯 [ADMIN] ล็อค ${forced.short} ออกแล้วครั้งที่ ${hitNum} (ล็อค ∞ ตลอด)`;
+          } else {
+            const left = repeatCount - hitNum;
+            currentAdminLockNote = `🎯 [ADMIN] ล็อค ${forced.short} ออกแล้ว (${hitNum}/${repeatCount}) • เหลือล็อคอีก ${left} ครั้ง`;
+          }
+          renderAdminLockBar();
+          return forced;
+        } else {
+          const leftToTrigger = triggerAt - adminLockConfig.pullsSinceLock;
+          currentAdminLockNote =
+            leftToTrigger === 1
+              ? `🎯 [ADMIN] นับล็อค ${forced.short}: ${adminLockConfig.pullsSinceLock}/${triggerAt} • ครั้งถัดไปออกแน่นอน!`
+              : `🎯 [ADMIN] นับล็อค ${forced.short}: ${adminLockConfig.pullsSinceLock}/${triggerAt} • อีก ${leftToTrigger} ครั้งออกชัวร์`;
+          renderAdminLockBar();
+        }
+      }
     }
 
     if (packType === "mystery") {
@@ -1493,6 +1705,17 @@
       }
     }
 
+    const lockNote = document.getElementById("walkout-admin-lock-note");
+    if (lockNote) {
+      if (isAdminSession() && currentAdminLockNote) {
+        lockNote.textContent = currentAdminLockNote;
+        lockNote.classList.remove("hidden");
+      } else {
+        lockNote.textContent = "";
+        lockNote.classList.add("hidden");
+      }
+    }
+
     const againBtn = document.getElementById("btn-walkout-again");
     if (againBtn) {
       if (currentWalkoutPackType === "special") {
@@ -1751,6 +1974,7 @@
     }
 
     currentDupMsg = "";
+    currentAdminLockNote = "";
     currentWalkoutCard = card;
     currentWalkoutPackType = "special";
     currentWalkoutIsNew = prevCount === 0;
@@ -1879,7 +2103,7 @@
       const showLock = adminMode && card.tier !== "special";
       lockThisBtn.classList.toggle("hidden", !showLock);
       if (showLock) {
-        const isLockedHere = adminLockedCardId === card.id;
+        const isLockedHere = adminLockConfig.cardId === card.id;
         lockThisBtn.textContent = isLockedHere ? "🔓 ปลดล็อคใบนี้" : "🎯 ล็อคเปิดใบนี้";
       }
     }
@@ -2503,24 +2727,21 @@
         if (!isAdminSession() || !currentInspectCardId) return;
         const card = CARD_POOL.find((c) => c.id === currentInspectCardId);
         if (!card) return;
-        const lockSelect = document.getElementById("admin-lock-card-select");
-        if (adminLockedCardId === card.id) {
-          adminLockedCardId = "";
-          if (lockSelect) lockSelect.value = "";
+        if (adminLockConfig.cardId === card.id) {
+          setAdminLockCard("", true);
           adminLockThisBtn.textContent = "🎯 ล็อคเปิดใบนี้";
-          showToast("🔓 [ADMIN] ปลดล็อคแล้ว กลับไปสุ่มตามเรทปกติ");
         } else {
-          adminLockedCardId = card.id;
-          if (lockSelect) lockSelect.value = card.id;
+          adminLockConfig.activeTier = card.tier;
+          setAdminLockCard(card.id, true);
           adminLockThisBtn.textContent = "🔓 ปลดล็อคใบนี้";
           document.getElementById("inspect-modal").classList.add("hidden");
-          showToast(`🎯 [ADMIN] ล็อคการ์ด ${card.name} แล้ว! กดสุ่มซองไหนก็จะออกใบนี้ทันที`);
         }
       });
     }
 
-    const adminLockSelect = document.getElementById("admin-lock-card-select");
-    if (adminLockSelect) {
+    // Populate Vault Admin Force-Pull Card Select
+    const avlSelect = document.getElementById("avl-card-select");
+    if (avlSelect) {
       const tierGroups = [
         { tier: "immortal", label: "🏛️ IMMORTAL ICON (110)" },
         { tier: "icon", label: "♛ PHANTOM ICON (107-109)" },
@@ -2546,46 +2767,164 @@
           opt.textContent = `${c.ovr} ${c.pos} • ${c.name}`;
           og.appendChild(opt);
         });
-        adminLockSelect.appendChild(og);
+        avlSelect.appendChild(og);
       });
-      adminLockSelect.addEventListener("change", () => {
+      avlSelect.addEventListener("change", () => {
         if (!isAdminSession()) {
-          adminLockedCardId = "";
-          adminLockSelect.value = "";
+          avlSelect.value = "";
           return;
         }
-        adminLockedCardId = adminLockSelect.value || "";
-        if (adminLockedCardId) {
-          const c = CARD_POOL.find((x) => x.id === adminLockedCardId);
-          showToast(`🎯 [ADMIN] ล็อคเปิดการ์ด: ${c ? c.name : adminLockedCardId}`);
+        setAdminLockCard(avlSelect.value || "", true);
+      });
+    }
+
+    const avlTierPills = document.getElementById("avl-tier-pills");
+    if (avlTierPills) {
+      avlTierPills.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-avl-tier]");
+        if (!btn) return;
+        adminLockConfig.activeTier = btn.getAttribute("data-avl-tier") || "immortal";
+        adminLockConfig.searchQuery = "";
+        const searchInput = document.getElementById("avl-search-input");
+        const clearSearchBtn = document.getElementById("btn-avl-search-clear");
+        if (searchInput) searchInput.value = "";
+        if (clearSearchBtn) clearSearchBtn.classList.add("hidden");
+        renderAdminLockBar();
+      });
+    }
+
+    const avlSearchInput = document.getElementById("avl-search-input");
+    const avlSearchClear = document.getElementById("btn-avl-search-clear");
+    if (avlSearchInput) {
+      avlSearchInput.addEventListener("input", () => {
+        adminLockConfig.searchQuery = avlSearchInput.value || "";
+        if (avlSearchClear) avlSearchClear.classList.toggle("hidden", !adminLockConfig.searchQuery.trim());
+        renderAdminLockChips();
+      });
+    }
+    if (avlSearchClear) {
+      avlSearchClear.addEventListener("click", () => {
+        adminLockConfig.searchQuery = "";
+        if (avlSearchInput) {
+          avlSearchInput.value = "";
+          avlSearchInput.focus();
+        }
+        avlSearchClear.classList.add("hidden");
+        renderAdminLockChips();
+      });
+    }
+
+    const avlChipsGrid = document.getElementById("avl-chips-grid");
+    if (avlChipsGrid) {
+      avlChipsGrid.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-avl-pick]");
+        if (!chip || !isAdminSession()) return;
+        const pickedId = chip.getAttribute("data-avl-pick");
+        if (adminLockConfig.cardId === pickedId) {
+          setAdminLockCard("", true);
         } else {
-          showToast("🔓 [ADMIN] ปลดล็อคแล้ว กลับไปสุ่มตามเรทปกติ");
+          setAdminLockCard(pickedId, true);
         }
       });
     }
 
-    const adminTestLockedBtn = document.getElementById("btn-admin-test-locked");
-    if (adminTestLockedBtn) {
-      adminTestLockedBtn.addEventListener("click", () => {
-        if (!isAdminSession()) return;
-        if (!adminLockedCardId) {
-          showToast("เลือกการ์ดที่ต้องการล็อคจากรายการด้านบนก่อนนะ!");
-          return;
+    function updateTriggerAt(val) {
+      const n = Math.max(1, Math.min(99, parseInt(val, 10) || 1));
+      adminLockConfig.triggerAt = n;
+      adminLockConfig.pullsSinceLock = 0;
+      adminLockConfig.triggeredCount = 0;
+      renderAdminLockBar();
+    }
+
+    function updateRepeatCount(val) {
+      const parsed = parseInt(val, 10);
+      const n = Number.isNaN(parsed) ? 1 : Math.max(0, Math.min(99, parsed));
+      adminLockConfig.repeatCount = n;
+      adminLockConfig.triggeredCount = 0;
+      renderAdminLockBar();
+    }
+
+    const avlTriggerInput = document.getElementById("avl-trigger-input");
+    if (avlTriggerInput) {
+      avlTriggerInput.addEventListener("change", () => updateTriggerAt(avlTriggerInput.value));
+    }
+    document.getElementById("btn-avl-trigger-minus")?.addEventListener("click", () => {
+      updateTriggerAt((adminLockConfig.triggerAt || 1) - 1);
+    });
+    document.getElementById("btn-avl-trigger-plus")?.addEventListener("click", () => {
+      updateTriggerAt((adminLockConfig.triggerAt || 1) + 1);
+    });
+    document.getElementById("avl-trigger-presets")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-trigger-val]");
+      if (!btn) return;
+      updateTriggerAt(btn.getAttribute("data-trigger-val"));
+    });
+
+    const avlRepeatInput = document.getElementById("avl-repeat-input");
+    if (avlRepeatInput) {
+      avlRepeatInput.addEventListener("focus", () => {
+        if (adminLockConfig.repeatCount === 0) {
+          avlRepeatInput.type = "number";
+          avlRepeatInput.value = "1";
+          avlRepeatInput.classList.remove("is-infinite");
         }
-        document.getElementById("account-modal")?.classList.add("hidden");
-        openPack("gold");
+      });
+      avlRepeatInput.addEventListener("change", () => updateRepeatCount(avlRepeatInput.value));
+      avlRepeatInput.addEventListener("blur", () => renderAdminLockBar());
+    }
+    document.getElementById("btn-avl-repeat-minus")?.addEventListener("click", () => {
+      const cur = adminLockConfig.repeatCount === 0 ? 7 : adminLockConfig.repeatCount;
+      updateRepeatCount(Math.max(1, cur - 1));
+    });
+    document.getElementById("btn-avl-repeat-plus")?.addEventListener("click", () => {
+      const cur = adminLockConfig.repeatCount === 0 ? 0 : adminLockConfig.repeatCount;
+      updateRepeatCount(cur + 1);
+    });
+    document.getElementById("avl-repeat-presets")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-repeat-val]");
+      if (!btn) return;
+      updateRepeatCount(btn.getAttribute("data-repeat-val"));
+    });
+
+    const avlToggleBtn = document.getElementById("btn-avl-toggle");
+    if (avlToggleBtn) {
+      avlToggleBtn.addEventListener("click", () => {
+        const bar = document.getElementById("admin-vault-lock-bar");
+        if (!bar) return;
+        const collapsed = bar.classList.toggle("is-collapsed");
+        avlToggleBtn.setAttribute("aria-expanded", String(!collapsed));
+        avlToggleBtn.textContent = collapsed ? "กางออก ▼" : "พับเก็บ ▲";
       });
     }
 
-    const adminClearLockBtn = document.getElementById("btn-admin-clear-lock");
-    if (adminClearLockBtn) {
-      adminClearLockBtn.addEventListener("click", () => {
-        if (!isAdminSession()) return;
-        adminLockedCardId = "";
-        if (adminLockSelect) adminLockSelect.value = "";
-        showToast("🔓 [ADMIN] ปลดล็อคแล้ว กลับไปสุ่มตามเรทปกติ");
-      });
-    }
+    document.getElementById("btn-avl-open-now")?.addEventListener("click", () => {
+      if (!isAdminSession()) return;
+      openPack("gold");
+    });
+
+    document.getElementById("btn-avl-reset-count")?.addEventListener("click", () => {
+      if (!isAdminSession()) return;
+      adminLockConfig.pullsSinceLock = 0;
+      adminLockConfig.triggeredCount = 0;
+      renderAdminLockBar();
+      showToast("🔄 [ADMIN] รีเซ็ตตัวนับจำนวนครั้งกลับเป็น 0 แล้ว");
+    });
+
+    document.getElementById("btn-avl-clear-lock")?.addEventListener("click", () => setAdminLockCard("", true));
+    document.getElementById("btn-avl-quick-unlock")?.addEventListener("click", () => setAdminLockCard("", true));
+
+    document.getElementById("btn-admin-jump-lock")?.addEventListener("click", () => {
+      closeAccountModal();
+      const bar = document.getElementById("admin-vault-lock-bar");
+      if (bar) {
+        bar.classList.remove("is-collapsed");
+        if (avlToggleBtn) {
+          avlToggleBtn.setAttribute("aria-expanded", "true");
+          avlToggleBtn.textContent = "พับเก็บ ▲";
+        }
+        bar.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
 
     const adminUnlockAllBtn = document.getElementById("btn-admin-unlock-all");
     if (adminUnlockAllBtn) {
