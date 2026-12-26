@@ -8,10 +8,20 @@
 - **Backend Worker (`discord-notifier/`):** Cloudflare Worker 1 ตัว (`worker.js`, `wrangler.toml`) ใช้ 1 Cron Trigger + KV Namespace (`STATE_KV`) แจ้งเตือน Discord 6 ห้อง
 
 ## 2. สิ่งที่ทำเสร็จแล้ว (ล่าสุด)
+- **เพิ่มการ์ดระดับสูงสุด `#1 🏛️ IMMORTAL ICON • HALL OF FAME` (OVR `110` 4 ใบ) + ระบบเลขรัน Smart Pool `/7` & `1/1` + อนิเมชันประตูวิหาร 8K Walkout + ระบบแอดมินล็อคการ์ด (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/images/immortal-icon/*`):**
+  - เพิ่มเกรดสูงสุด `immortal` (OVR **110** ทั้ง 4 ใบ, พื้นหลังหินอ่อนขาว Carrara 8K + ทองคำ 24K + เหรียญวงกลมโทนขาว-ดำ Museum Monochrome): **Zinedine Zidane (`110 CAM 🇫🇷`)**, **Ronaldo Nazário R9 (`110 ST 🇧🇷`)**, **Ronaldinho (`110 LW 🇧🇷`)**, **Franz Beckenbauer (`110 CB 🇩🇪`)** รวมสมุดสะสมทั้งหมดเป็น **415 ใบ**
+  - **ระบบเลขรัน Smart Pool `/ 7` + แจ็กพอตลับ `1/1`:** โอกาสลับ 10% ออก `1/1`, ปกติสุ่มเลขที่ยังไม่มีในช่วง `1/7–7/7` ไม่ซ้ำจนครบ 7 เลข (ครบแล้วซ้ำเปลี่ยนเป็น `+10` แต้มการ์ดซ้ำ) แสดงเลขทองสลักมุมขวาบนแบบไร้กรอบแท็ก + แถบติดตามเลขรัน `#inspect-serial-tray` ในหน้าขยายดูการ์ด บันทึกผ่าน `state.cityWinClaimed` (`imm_s_<id>`, `imm_1of1_<id>`) ซิงค์ Cloud KV อัตโนมัติไม่ต้องแก้ Worker
+  - **อนิเมชัน Walkout เฉพาะ `immortal`:** แทนที่กล่องสั่นด้วยประตูวิหารหินอ่อนขาว-ทอง 8K (`imm-doors.jpg`) สั่นพร้อมลำแสงทองตรงรอยแยกแล้วเลื่อนเปิดแบบ 3D นุ่มนวล (`translateX(±86%) rotateY(±32deg)`) และเมื่อเฉลยเสร็จการ์ดจะ **อยู่นิ่งสนิท 100%** (ไม่ลอยขึ้นลงให้ลายตา)
+  - **Admin Force-Pull Card Lock (เวอร์ชันแรก):** ล็อคการ์ดได้จาก Dropdown ในแผง Admin และปุ่ม `🎯 ล็อคเปิดใบนี้` ในหน้าขยายดูการ์ด (เตรียมย้ายและอัปเกรดไปวางใต้ตู้สุ่มในรอบถัดไป)
+  - อัปเดต `PACK_RATES` ครบทุกซองรวม 100.00% (`immortal`: Daily 0.03%, Silver 0.08%, Platinum 0.35%, Gold 0.8%)
+- **ปรับจูนตำแหน่งรูปนักเตะ 9 ใบ + เปลี่ยนรูป `duo-kdb-haaland` + ลดความจ้าแฟลช Walkout (`public/css/packs.css`, `public/js/packs.js`, `public/images/phantom-duo/duo-kdb-haaland.jpg`):**
+  - ปรับ framing รายใบไม่ให้มือ/แขน/ถ้วยทับเลข OVR/ธง/ตราซ้ายบนทั้งในกริดและหน้าขยาย: `gm-zlatan`, `gm-bellingham`, `gm-vinicius`, `gm-ronaldo`, `gm-dembele`, `nat-messi`, `wc26-vandijk`, `wc26-mbappe`, `wc26-lautaro`
+  - เปลี่ยนรูป `duo-kdb-haaland.jpg` เป็นภาพถ่ายจริงด้านหลังเสื้อแมนซิตี้ `#9 HAALAND × #17 DE BRUYNE`
+  - ลดความจ้าแฟลช Walkout (`screenFlash`) เหลือแสงฟุ้งนุ่มนวล `0.24` เฉพาะเกรดท็อป (`immortal`, `icon`, `phantomduo`, `godmode`, `special`) เพื่อไม่ให้แสบตาเวลาเปิดหลายซอง
 - **เพิ่มการ์ดคู่หูพิเศษ `⚡ PHANTOM DUO • ROYAL RELIC` 6 ใบ พร้อมดัน `♛ PHANTOM ICON` เป็น OVR `107–109` และแจกโบนัส VIP #01/#02 (`public/js/packs.js`, `public/css/packs.css`, `public/packs.html`, `public/js/guess-player.js`, `public/images/phantom-duo/*`):**
-  - เพิ่มเกรดใหม่ `phantomduo` (OVR **104–105**, อันดับ 2 รองจาก `♛ PHANTOM ICON 107–109`) ดีไซน์ **ROYAL RELIC** (พื้นหลังออบซิเดียนคริสตัล 8K + กรอบทองปัดลาย + ธงชาติคู่ + ตรา `∞` + ฉาก Walkout ทองคำ-คริสตัล + คงสูตร 60fps) รวมสมุดสะสมทั้งหมดเป็น **411 ใบ**
+  - เพิ่มเกรดใหม่ `phantomduo` (OVR **104–105**, อันดับ 3 รองจาก `IMMORTAL ICON 110` และ `PHANTOM ICON 107–109`) ดีไซน์ **ROYAL RELIC** (พื้นหลังออบซิเดียนคริสตัล 8K + กรอบทองปัดลาย + ธงชาติคู่ + ตรา `∞` + ฉาก Walkout ทองคำ-คริสตัล + คงสูตร 60fps)
   - ภาพถ่ายจริงครบทั้ง 6 คู่: **Messi × Neymar (`105`)**, **Ronaldo × Marcelo (`105`)**, **De Bruyne × Haaland (`105`)**, **Kroos × Modrić (`105`)**, **Son × Kane (`104`)**, **Salah × Mané (`104`)**
-  - อัปเกรด `♛ PHANTOM ICON` 6 ใบเป็น OVR `107–109`, ปรับเรทสุ่มทุกซองรวม 100% (`PHANTOM DUO`: Daily 0.08%, Silver 0.2%, Platinum 0.9%, Gold 2.5%), เพิ่มปุ่มกรอง `⚡ PHANTOM DUO`, ตัดออกจากเกมทายนักเตะเดี่ยว `guess-player.js`, และเพิ่มโบนัสอัตโนมัติ **+5 Gold Pack** ครั้งเดียว (ซิงค์ผ่าน `STATE_KV`) สำหรับ **VIP #01 และ VIP #02**
+  - อัปเกรด `♛ PHANTOM ICON` 6 ใบเป็น OVR `107–109`, ปรับเรทสุ่มทุกซองรวม 100% (`PHANTOM DUO`: Daily 0.08%, Silver 0.2%, Platinum 0.9%, Gold 2.5%), เพิ่มปุ่มกรอง `⚡ PHANTOM DUO`, ตัดออกจากเกมทายนักเตะเดี่ยว `guess-player.js`, และเพิ่มโบนัสอัตโนมัติผ่าน `STATE_KV` สำหรับ **VIP #01 และ VIP #02** (สะสม `+5 Gold`, `+5 ทุกซอง`, `+6 ทุกซอง`)
 - **ปรับจูนความลื่นไหล 60fps หน้าเปิดซอง & สมุดสะสม 405 ใบ โดยคงแสงและสีสวยเหมือนเดิม 100% (`public/css/packs.css`, `public/js/packs.js`):**
   - เพิ่ม `content-visibility: auto` + `contain: layout style` ใน `.collection-grid .hex-card-shell` ข้ามการวาดการ์ดนอกจอ, หยุด CPU repaint ของแอนิเมชันโฮโลแกรม/สุริยุปราคาในกริดตอนยังไม่ชี้เมาส์ (เล่นเต็มที่ตอน hover / Walkout / ดูใบใหญ่), ลดการซ้อน `drop-shadow` ซ้ำซ้อนเฉพาะในกริด, เพิ่ม `will-change: transform` ให้แสง Walkout และ `decoding="async"` ให้รูปการ์ดทุกใบ
 - **อัปเกรด `♛ PHANTOM ICON` เป็น OVR `105–107` พร้อมเพิ่มตำนานอมตะอีก 3 คน รวม 6 ใบ (`public/js/packs.js`, `public/packs.html`, `public/images/phantom-icon/*.png`):**
@@ -82,7 +92,8 @@
 - **Deploy & Sync ล่าสุด:** Deploy Cloudflare Pages และ Push ขึ้น `origin/main` เรียบร้อยแล้ว
 
 ## 3. งานที่ค้าง / บั๊กปัจจุบัน
-- ไม่มีบั๊กเร่งด่วนค้างอยู่
+- **งานถัดไปที่เตรียมทำ:** อัปเกรดระบบล็อคตัวเปิดการ์ดของบัญชี `ADMIN` (`Force-Pull`) โดยย้ายจาก Modal บัญชีคลาวด์มาวางต่อจากโซน **เลือกแพ็คที่ต้องการสุ่ม (`#packs-vault`)** ให้ใช้งานง่ายขึ้น (กรองเกรด / ค้นหาชื่อ / ปุ่มจิ้มเลือกไว) และตั้งค่าได้ทั้ง **เลือกตัวไหน** + **เปิดกี่ครั้งถึงจะล็อคออกให้** (รวมถึงจำนวนครั้งที่ล็อค/ปลดล็อคอัตโนมัติ)
+- ไม่มีบั๊กเร่งด่วนค้างอยู่ (commit ล่าสุด `400fbab` ขึ้น Production ที่ `https://premier-league-hub.pages.dev/packs.html` เรียบร้อยแล้ว)
 - (ตัวเลือกในอนาคต) เพิ่มหน้าสโมสร Dynamic (`team.html?id={espnTeamId}`) สำหรับ 14 ทีมนอก Big Six หากต้องการให้คลิกชื่อทีมจากตารางคะแนนหรือการ์ดแมตช์ได้ครบทั้ง 20 ทีม
 
 ## 4. ไฟล์หลักที่เกี่ยวข้อง
@@ -91,18 +102,20 @@
 - `public/css/club-switcher.css` — แถบสลับสโมสรด้านบนสุด (ใช้ร่วมกันทุกหน้า)
 - `public/js/hub.js` — ดึงข้อมูล ESPN Standings / Scoreboard / Big Six Form + จัดการคลิกการ์ดแมตช์
 - `public/match.html`, `public/css/match.css`, `public/js/match.js` — หน้า Matchday Center รายคู่ (ครบ 20 ทีม)
-- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/js/extra-cards.js`, `public/js/guess-player.js`, `public/images/prime-trio/*.png`, `public/images/wc26/*.png`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (382 ใบ รวม `MSN & BBC PRIME` 6 ใบ + `26 WC PRIME` เสื้อทีมชาติ 36 ใบ), เกมทายนักเตะจากเงา (WHO'S THAT CARD? พร้อม Autocomplete & รางวัลซองฟรีประจำวัน), สมุดสะสม localStorage + Cloud Sync (VIP 10 รหัส + ADMIN) & ทายผลพรีเมียร์ลีกจาก ESPN API
+- `public/packs.html`, `public/css/packs.css`, `public/js/packs.js`, `public/js/extra-cards.js`, `public/js/guess-player.js`, `public/images/immortal-icon/*`, `public/images/phantom-icon/*`, `public/images/phantom-duo/*`, `public/images/god-mode/*`, `public/images/national-prime/*`, `public/images/prime-trio/*.png`, `public/images/wc26/*.png`, `public/images/special/kid-{1..5}.jpg` — หน้าเปิดซองสุ่มการ์ด Walkout (**415 ใบ**: `IMMORTAL ICON 110` 4 ใบ, `PHANTOM ICON 107–109` 6 ใบ, `PHANTOM DUO 104–105` 6 ใบ, `GOD MODE 100–102` 12 ใบ, `NATIONAL PRIME 96–99` 8 ใบ, `MSN & BBC PRIME 96–98` 6 ใบ, `26 WC PRIME 94–96` 36 ใบ, `WORLD STAR 93–94` 8 ใบ, `SPECIAL EDITION` 5 ใบ + นักเตะสโมสร 324 ใบ), เกมทายนักเตะจากเงา, สมุดสะสม localStorage + Cloud Sync (VIP 10 รหัส + ADMIN) & ทายผลพรีเมียร์ลีกจาก ESPN API
 - `public/{mancity,chelsea,liverpool,arsenal,manutd,spurs}/` — หน้าฮับเฉพาะของแต่ละสโมสร Big Six
 - `discord-notifier/worker.js`, `discord-notifier/wrangler.toml` — Worker แจ้งเตือน Discord
 
 ## 5. สิ่งที่ต้องทำต่อเป็นลำดับ
-1. ระบุงานรอบถัดไปที่ต้องการแก้ (เช่น ปรับ UI หน้า `match.html`, เพิ่มหน้า `team.html`, หรือปรับปรุงหน้าสโมสร Big Six)
-2. หลังแก้โค้ดฝั่ง JS ให้ตรวจ syntax ด้วย `node --check public/js/<file>.js`
-3. Deploy ขึ้น Cloudflare Pages ด้วย `npx wrangler pages deploy public --project-name=premier-league-hub` แล้ว Commit + Push
+1. ทำระบบ **Admin Force-Pull Card Lock** ใต้โซนเลือกแพ็ค (`#packs-vault`) ตามที่ระบุในข้อ 3
+2. หลังแก้โค้ดฝั่ง JS ให้ตรวจ syntax ด้วย `node --check public/js/<file>.js` และตรวจภาพจริงบนเบราว์เซอร์ก่อนส่งมอบเสมอ
+3. Deploy ขึ้น Cloudflare Pages ด้วย `npx.cmd --yes wrangler pages deploy public --project-name=premier-league-hub --branch=main` แล้ว Commit + Push
 
 ## 6. กฎและข้อห้ามสำคัญ (สำหรับ AI ทั้งสองฝั่ง)
 - **ห้ามย่อโค้ดด้วย `...`** หรือตัดฟังก์ชันเดิมออกโดยไม่จำเป็น ให้ส่งโค้ดที่สมบูรณ์เท่านั้น
 - **คง 0 THB Free Stack:** ไม่เพิ่มไลบรารีหรือระบบ Build ที่ไม่จำเป็นใน `public/`
+- **ภาพนักเตะต้องเป็นรูปถ่ายจริง 100%:** ห้ามใช้ AI เจนใบหน้านักเตะ (ใช้ AI เจนได้เฉพาะพื้นหลังการ์ด/ฉากว่างๆ เท่านั้น)
+- **ถนอมสายตา & งานละเอียด:** ห้ามทำแสงแฟลชจ้าเกินไป (`<= 0.24`), หลังเปิด Walkout การ์ดต้องอยู่นิ่งไม่ลอยขึ้นลง, และเช็คภาพเรนเดอร์จริงทุกครั้งไม่ให้ข้อความ/กรอบทับกัน
 - **ห้ามแก้ไฟล์นอกขอบเขตงาน** โดยเฉพาะโฟลเดอร์ Big Six ที่ไม่ได้สั่งแก้
 - **Case-sensitive:** ระวังตัวพิมพ์เล็ก-ใหญ่ของชื่อไฟล์และพาธ (Cloudflare Pages รันบน Linux)
 - **Zero Secrets in Git/Chat:** ห้ามใส่ค่าจริงของ API Key / Webhook / Token ลงในโค้ดหรือแชตเด็ดขาด
