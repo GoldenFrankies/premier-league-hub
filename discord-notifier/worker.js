@@ -1113,58 +1113,152 @@ async function runAllClubsCheck(env) {
 const PACKS_SESSION_TTL = 60 * 60 * 24 * 30; // 30 days
 const PACKS_MAX_STATE_BYTES = 65536; // 64 KB cap
 const GLOBAL_ONE_OF_ONE_KEY = "packs_global_1of1";
+const GLOBAL_SERIALS_KEY = "packs_global_serials";
+const IMMORTAL_MAX_SERIAL = 7;
 const IMMORTAL_CARD_IDS = new Set(["imm-zidane", "imm-r9", "imm-ronaldinho", "imm-beckenbauer"]);
 
-async function loadGlobalOneOfOne(env) {
-  if (!env.STATE_KV) return {};
+function createEmptyCardSerialEntry() {
+  return { oneOfOne: null, nums: {} };
+}
+
+async function loadGlobalSerialRegistry(env) {
+  const registry = {};
+  for (const id of IMMORTAL_CARD_IDS) {
+    registry[id] = createEmptyCardSerialEntry();
+  }
+  if (!env.STATE_KV) return registry;
+
   try {
-    const raw = await env.STATE_KV.get(GLOBAL_ONE_OF_ONE_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-async function saveGlobalOneOfOne(env, owners) {
-  if (!env.STATE_KV) return;
-  await env.STATE_KV.put(GLOBAL_ONE_OF_ONE_KEY, JSON.stringify(owners || {}));
-}
-
-async function enforceOneOfOneOwnership(env, stateObj, slot, displayName) {
-  const owners = await loadGlobalOneOfOne(env);
-  if (!stateObj || !stateObj.cityWinClaimed || typeof stateObj.cityWinClaimed !== "object") {
-    return { owners, ownersChanged: false };
-  }
-  const isEligibleVip = slot === 1 || slot === 2;
-  let ownersChanged = false;
-  for (const key of Object.keys(stateObj.cityWinClaimed)) {
-    if (!key.startsWith("imm_1of1_")) continue;
-    const cardId = key.slice("imm_1of1_".length);
-    if (!isEligibleVip || !IMMORTAL_CARD_IDS.has(cardId)) {
-      delete stateObj.cityWinClaimed[key];
-      continue;
+    const raw = await env.STATE_KV.get(GLOBAL_SERIALS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        for (const id of IMMORTAL_CARD_IDS) {
+          const entry = parsed[id];
+          if (entry && typeof entry === "object") {
+            registry[id] = {
+              oneOfOne: entry.oneOfOne && typeof entry.oneOfOne === "object" ? entry.oneOfOne : null,
+              nums: entry.nums && typeof entry.nums === "object" && !Array.isArray(entry.nums) ? { ...entry.nums } : {}
+            };
+          }
+        }
+      }
     }
-    if (stateObj.cityWinClaimed[key]) {
-      const existing = owners[cardId];
-      if (!existing) {
-        owners[cardId] = {
-          slot,
-          displayName: displayName || `VIP #${String(slot).padStart(2, "0")}`,
-          claimedAt: new Date().toISOString()
-        };
-        ownersChanged = true;
-      } else if (existing.slot !== slot) {
-        // การ์ด 1/1 ใบนี้มีเจ้าของอีกคนแล้ว — ห้ามบัญชีอื่นถือซ้ำ
+  } catch {
+    // ignore corrupt registry
+  }
+
+  // ย้ายข้อมูลจาก packs_global_1of1 เดิม (ถ้ามี) มาผสานอัตโนมัติ
+  try {
+    const legacyRaw = await env.STATE_KV.get(GLOBAL_ONE_OF_ONE_KEY);
+    if (legacyRaw) {
+      const legacy = JSON.parse(legacyRaw);
+      if (legacy && typeof legacy === "object") {
+        let migrated = false;
+        for (const id of IMMORTAL_CARD_IDS) {
+          if (legacy[id] && !registry[id].oneOfOne) {
+            registry[id].oneOfOne = legacy[id];
+            migrated = true;
+          }
+        }
+        if (migrated) {
+          await env.STATE_KV.put(GLOBAL_SERIALS_KEY, JSON.stringify(registry));
+        }
+      }
+    }
+  } catch {
+    // ignore
+  }
+
+  return registry;
+}
+
+async function saveGlobalSerialRegistry(env, registry) {
+  if (!env.STATE_KV) return;
+  await env.STATE_KV.put(GLOBAL_SERIALS_KEY, JSON.stringify(registry || {}));
+  // ซิงค์ mirror ไปยัง packs_global_1of1 ด้วยเพื่อความเข้ากันได้ย้อนหลัง
+  const oneOfOneMap = {};
+  for (const id of IMMORTAL_CARD_IDS) {
+    if (registry?.[id]?.oneOfOne) oneOfOneMap[id] = registry[id].oneOfOne;
+  }
+  await env.STATE_KV.put(GLOBAL_ONE_OF_ONE_KEY, JSON.stringify(oneOfOneMap));
+}
+
+function extractOneOfOneMap(registry) {
+  const map = {};
+  for (const id of IMMORTAL_CARD_IDS) {
+    if (registry?.[id]?.oneOfOne) map[id] = registry[id].oneOfOne;
+  }
+  return map;
+}
+
+async function enforceGlobalSerialOwnership(env, stateObj, slot, displayName) {
+  const registry = await loadGlobalSerialRegistry(env);
+  // บัญชี ADMIN (slot 0) เป็นโหมดทดสอบอิสระ — ห้ามไปยุ่งหรือจองเลขในโควตาจริงของเซิร์ฟเวอร์เด็ดขาด
+  if (slot === 0) {
+    return { registry, owners: extractOneOfOneMap(registry), changed: false };
+  }
+  if (!stateObj || !stateObj.cityWinClaimed || typeof stateObj.cityWinClaimed !== "object") {
+    return { registry, owners: extractOneOfOneMap(registry), changed: false };
+  }
+
+  const isVipOneTwo = slot === 1 || slot === 2;
+  const label = displayName || `VIP #${String(slot || 1).padStart(2, "0")}`;
+  let registryChanged = false;
+
+  for (const key of Object.keys(stateObj.cityWinClaimed)) {
+    if (key.startsWith("imm_1of1_")) {
+      const cardId = key.slice("imm_1of1_".length);
+      if (!isVipOneTwo || !IMMORTAL_CARD_IDS.has(cardId)) {
+        delete stateObj.cityWinClaimed[key];
+        continue;
+      }
+      if (stateObj.cityWinClaimed[key]) {
+        const entry = registry[cardId];
+        if (!entry.oneOfOne) {
+          entry.oneOfOne = { slot, displayName: label, claimedAt: new Date().toISOString() };
+          registryChanged = true;
+        } else if (entry.oneOfOne.slot !== slot) {
+          delete stateObj.cityWinClaimed[key];
+        }
+      }
+    } else if (key.startsWith("imm_s_")) {
+      const cardId = key.slice("imm_s_".length);
+      if (!IMMORTAL_CARD_IDS.has(cardId)) {
+        delete stateObj.cityWinClaimed[key];
+        continue;
+      }
+      const raw = stateObj.cityWinClaimed[key];
+      const nums =
+        typeof raw === "string" && raw
+          ? [...new Set(raw.split(",").map((x) => parseInt(x, 10)).filter((n) => n >= 1 && n <= IMMORTAL_MAX_SERIAL))].sort((a, b) => a - b)
+          : [];
+      const entry = registry[cardId];
+      const validNums = [];
+      for (const n of nums) {
+        const nKey = String(n);
+        const owner = entry.nums[nKey];
+        if (!owner) {
+          entry.nums[nKey] = { slot, displayName: label, claimedAt: new Date().toISOString() };
+          registryChanged = true;
+          validNums.push(n);
+        } else if (owner.slot === slot) {
+          validNums.push(n);
+        }
+        // ถ้าเลขนี้มี VIP คนอื่นถืออยู่แล้ว จะไม่ให้บัญชีนี้ถือซ้ำ
+      }
+      if (validNums.length > 0) {
+        stateObj.cityWinClaimed[key] = validNums.join(",");
+      } else {
         delete stateObj.cityWinClaimed[key];
       }
     }
   }
-  if (ownersChanged) {
-    await saveGlobalOneOfOne(env, owners);
+
+  if (registryChanged) {
+    await saveGlobalSerialRegistry(env, registry);
   }
-  return { owners, ownersChanged };
+  return { registry, owners: extractOneOfOneMap(registry), changed: registryChanged };
 }
 
 function isAllowedOrigin(origin) {
@@ -1271,10 +1365,10 @@ async function handlePacksApi(request, env, url) {
 
   const path = url.pathname;
 
-  // GET /api/packs/one-of-one (Public read-only status of Global 1/1 owners)
-  if (path === "/api/packs/one-of-one" && request.method === "GET") {
-    const owners = await loadGlobalOneOfOne(env);
-    return jsonWithCors(request, { ok: true, owners });
+  // GET /api/packs/one-of-one & GET /api/packs/global-serials (Public read-only Global /7 & 1/1 registry)
+  if ((path === "/api/packs/one-of-one" || path === "/api/packs/global-serials") && request.method === "GET") {
+    const registry = await loadGlobalSerialRegistry(env);
+    return jsonWithCors(request, { ok: true, owners: extractOneOfOneMap(registry), registry });
   }
 
   // POST /api/packs/login (Pre-issued VIP Access Code)
@@ -1334,7 +1428,7 @@ async function handlePacksApi(request, env, url) {
     const defaultLabel = isAdmin ? "ADMIN" : `VIP #${String(account.slot).padStart(2, "0")}`;
     const resolvedDisplayName = account.displayName || defaultLabel;
 
-    const { owners: globalOneOfOne } = await enforceOneOfOneOwnership(
+    const { registry: globalSerials, owners: globalOneOfOne } = await enforceGlobalSerialOwnership(
       env,
       savedState,
       account.slot,
@@ -1356,6 +1450,7 @@ async function handlePacksApi(request, env, url) {
       displayName: resolvedDisplayName,
       state: savedState,
       globalOneOfOne,
+      globalSerials,
       updatedAt,
       migrated
     });
@@ -1407,13 +1502,99 @@ async function handlePacksApi(request, env, url) {
         // ignore
       }
     }
-    const { owners: globalOneOfOne } = await enforceOneOfOneOwnership(
+    const { registry: globalSerials, owners: globalOneOfOne } = await enforceGlobalSerialOwnership(
       env,
       savedState,
       slot,
       displayName
     );
-    return jsonWithCors(request, { ok: true, slot, isAdmin, displayName, state: savedState, globalOneOfOne, updatedAt });
+    return jsonWithCors(request, { ok: true, slot, isAdmin, displayName, state: savedState, globalOneOfOne, globalSerials, updatedAt });
+  }
+
+  if (path === "/api/packs/claim-immortal-serial" && request.method === "POST") {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonWithCors(request, { ok: false, error: "รูปแบบข้อมูลไม่ถูกต้อง" }, 400);
+    }
+    const cardId = String(body.cardId || "").trim();
+    const tryOneOfOne = Boolean(body.tryOneOfOne);
+    const registry = await loadGlobalSerialRegistry(env);
+
+    // บัญชี ADMIN (slot 0) เป็นโหมดทดสอบ — ไม่นับและไม่ตัดโควตาจริงของเซิร์ฟเวอร์
+    if (isAdmin || slot === 0) {
+      return jsonWithCors(request, {
+        ok: true,
+        sandbox: true,
+        claimed: false,
+        registry,
+        owners: extractOneOfOneMap(registry)
+      });
+    }
+    if (!IMMORTAL_CARD_IDS.has(cardId)) {
+      return jsonWithCors(request, { ok: false, error: "การ์ดนี้ไม่รองรับระบบเลขรัน" }, 400);
+    }
+
+    let displayName = `VIP #${String(slot).padStart(2, "0")}`;
+    const codeRaw = await env.STATE_KV.get(`packs_code:${codeHash}`);
+    if (codeRaw) {
+      try {
+        const acc = JSON.parse(codeRaw);
+        if (acc.displayName) displayName = acc.displayName;
+      } catch {
+        // ignore
+      }
+    }
+
+    const entry = registry[cardId] || createEmptyCardSerialEntry();
+    registry[cardId] = entry;
+
+    // 1) ถ้าสุ่มติด 1/1 และเป็น VIP #01 หรือ VIP #02 และ 1/1 ยังว่างอยู่ทั้งระบบ
+    if (tryOneOfOne && (slot === 1 || slot === 2) && !entry.oneOfOne) {
+      entry.oneOfOne = { slot, displayName, claimedAt: new Date().toISOString() };
+      await saveGlobalSerialRegistry(env, registry);
+      return jsonWithCors(request, {
+        ok: true,
+        claimed: true,
+        isOneOfOne: true,
+        serialText: "1/1",
+        owner: entry.oneOfOne,
+        registry,
+        owners: extractOneOfOneMap(registry)
+      });
+    }
+
+    // 2) สุ่มจากเลข 1..7 ที่ยังไม่มีเจ้าของเลยทั้งเซิร์ฟเวอร์
+    const available = [];
+    for (let n = 1; n <= IMMORTAL_MAX_SERIAL; n++) {
+      if (!entry.nums[String(n)]) available.push(n);
+    }
+
+    if (available.length > 0) {
+      const picked = available[Math.floor(Math.random() * available.length)];
+      entry.nums[String(picked)] = { slot, displayName, claimedAt: new Date().toISOString() };
+      await saveGlobalSerialRegistry(env, registry);
+      return jsonWithCors(request, {
+        ok: true,
+        claimed: true,
+        isOneOfOne: false,
+        serialNum: picked,
+        serialText: `${picked}/${IMMORTAL_MAX_SERIAL}`,
+        owner: entry.nums[String(picked)],
+        registry,
+        owners: extractOneOfOneMap(registry)
+      });
+    }
+
+    // 3) ครบ 7/7 ทั้งระบบแล้ว (SOLD OUT!)
+    return jsonWithCors(request, {
+      ok: true,
+      claimed: false,
+      soldOut: true,
+      registry,
+      owners: extractOneOfOneMap(registry)
+    });
   }
 
   if (path === "/api/packs/claim-one-of-one" && request.method === "POST") {
@@ -1424,22 +1605,25 @@ async function handlePacksApi(request, env, url) {
       return jsonWithCors(request, { ok: false, error: "รูปแบบข้อมูลไม่ถูกต้อง" }, 400);
     }
     const cardId = String(body.cardId || "").trim();
-    const owners = await loadGlobalOneOfOne(env);
+    const registry = await loadGlobalSerialRegistry(env);
 
     // บังคับให้ออกได้เฉพาะ VIP #01 (slot 1) และ VIP #02 (slot 2) เท่านั้น
     if (slot !== 1 && slot !== 2) {
-      return jsonWithCors(request, { ok: true, claimed: false, reason: "vip_only", owners });
+      return jsonWithCors(request, { ok: true, claimed: false, reason: "vip_only", owners: extractOneOfOneMap(registry), registry });
     }
     if (!IMMORTAL_CARD_IDS.has(cardId)) {
       return jsonWithCors(request, { ok: false, error: "การ์ดนี้ไม่รองรับเลข 1/1" }, 400);
     }
-    if (owners[cardId]) {
+    const entry = registry[cardId] || createEmptyCardSerialEntry();
+    registry[cardId] = entry;
+    if (entry.oneOfOne) {
       return jsonWithCors(request, {
         ok: true,
         claimed: false,
         alreadyClaimed: true,
-        owner: owners[cardId],
-        owners
+        owner: entry.oneOfOne,
+        owners: extractOneOfOneMap(registry),
+        registry
       });
     }
 
@@ -1454,13 +1638,13 @@ async function handlePacksApi(request, env, url) {
       }
     }
 
-    owners[cardId] = {
+    entry.oneOfOne = {
       slot,
       displayName,
       claimedAt: new Date().toISOString()
     };
-    await saveGlobalOneOfOne(env, owners);
-    return jsonWithCors(request, { ok: true, claimed: true, owner: owners[cardId], owners });
+    await saveGlobalSerialRegistry(env, registry);
+    return jsonWithCors(request, { ok: true, claimed: true, owner: entry.oneOfOne, owners: extractOneOfOneMap(registry), registry });
   }
 
   if (path === "/api/packs/sync" && request.method === "POST") {
@@ -1484,10 +1668,10 @@ async function handlePacksApi(request, env, url) {
         // ignore
       }
     }
-    const { owners: globalOneOfOne } = await enforceOneOfOneOwnership(env, cleanState, slot, displayName);
+    const { registry: globalSerials, owners: globalOneOfOne } = await enforceGlobalSerialOwnership(env, cleanState, slot, displayName);
     const updatedAt = new Date().toISOString();
     await env.STATE_KV.put(`packs_data:${codeHash}`, JSON.stringify({ state: cleanState, updatedAt }));
-    return jsonWithCors(request, { ok: true, updatedAt, globalOneOfOne });
+    return jsonWithCors(request, { ok: true, updatedAt, globalOneOfOne, globalSerials });
   }
 
   if (path === "/api/packs/profile" && request.method === "POST") {

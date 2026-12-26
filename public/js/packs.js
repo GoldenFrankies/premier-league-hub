@@ -601,6 +601,7 @@
   let currentDupMsg = "";
   let currentAdminLockNote = "";
   let globalOneOfOneOwners = {};
+  let globalSerialRegistry = {};
   let isOpeningPack = false;
   let adminLockConfig = {
     cardId: "",
@@ -651,6 +652,7 @@
       }
       const data = await res.json();
       if (data?.ok) {
+        applyGlobalSerialPayload(data);
         lastCloudSyncLabel = formatSyncTime(data.updatedAt);
         const syncEl = document.getElementById("account-sync-status");
         if (syncEl) syncEl.textContent = lastCloudSyncLabel;
@@ -698,13 +700,57 @@
     return Boolean(cloudSession?.token && (cloudSession.slot === 1 || cloudSession.slot === 2));
   }
 
+  function isRealVipSession() {
+    return Boolean(cloudSession?.token && !isAdminSession() && Number(cloudSession.slot) >= 1);
+  }
+
+  function applyGlobalSerialPayload(data) {
+    if (!data || typeof data !== "object") return;
+    if (data.globalSerials && typeof data.globalSerials === "object") {
+      globalSerialRegistry = data.globalSerials;
+    } else if (data.registry && typeof data.registry === "object") {
+      globalSerialRegistry = data.registry;
+    }
+    if (data.globalOneOfOne && typeof data.globalOneOfOne === "object") {
+      globalOneOfOneOwners = data.globalOneOfOne;
+    } else if (data.owners && typeof data.owners === "object") {
+      globalOneOfOneOwners = data.owners;
+    }
+  }
+
+  function getGlobalImmortalEntry(cardId) {
+    const entry = globalSerialRegistry && globalSerialRegistry[cardId];
+    return {
+      oneOfOne: (entry && entry.oneOfOne) || (globalOneOfOneOwners && globalOneOfOneOwners[cardId]) || null,
+      nums: (entry && entry.nums && typeof entry.nums === "object") ? entry.nums : {},
+    };
+  }
+
+  function getGlobalRemainingSerialNums(cardId) {
+    const { nums } = getGlobalImmortalEntry(cardId);
+    const free = [];
+    for (let n = 1; n <= IMMORTAL_MAX_SERIAL; n++) {
+      if (!nums[String(n)]) free.push(n);
+    }
+    return free;
+  }
+
+  function isImmortalSoldOutForCurrentUser(cardId) {
+    // ADMIN โหมดทดสอบเปิดได้ตลอดไม่โดน Sold Out และไม่ตัดโควตาจริงของเซิร์ฟเวอร์
+    if (isAdminSession()) return false;
+    const freeNums = getGlobalRemainingSerialNums(cardId);
+    if (freeNums.length > 0) return false;
+    // ถ้าครบ 7/7 ทั้งระบบแล้ว ถือว่า SOLD OUT สำหรับทุกคน (ยกเว้นถ้ามี 1/1 ว่างสำหรับ VIP #01/#02? แบบ 2 Sold Out แท้เมื่อ 7/7 หมด)
+    return true;
+  }
+
   async function fetchGlobalOneOfOne() {
     try {
-      const res = await fetch(`${CLOUD_API_BASE}/api/packs/one-of-one`);
+      const res = await fetch(`${CLOUD_API_BASE}/api/packs/global-serials`);
       if (!res.ok) return;
       const data = await res.json();
-      if (data?.ok && data.owners && typeof data.owners === "object") {
-        globalOneOfOneOwners = data.owners;
+      if (data?.ok) {
+        applyGlobalSerialPayload(data);
       }
     } catch {
       // ignore offline
@@ -797,9 +843,7 @@
         } else {
           await pushStateToCloud(false);
         }
-        if (data.globalOneOfOne && typeof data.globalOneOfOne === "object") {
-          globalOneOfOneOwners = data.globalOneOfOne;
-        }
+        applyGlobalSerialPayload(data);
         await grantVipDuoBonusIfEligible();
         if (data.updatedAt) lastCloudSyncLabel = formatSyncTime(data.updatedAt);
         renderAccountUI();
@@ -863,9 +907,7 @@
         state = createDefaultState();
         await pushStateToCloud(false);
       }
-      if (data.globalOneOfOne && typeof data.globalOneOfOne === "object") {
-        globalOneOfOneOwners = data.globalOneOfOne;
-      }
+      applyGlobalSerialPayload(data);
       localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
       await grantVipDuoBonusIfEligible();
 
@@ -1296,8 +1338,10 @@
     }
 
     if (packType === "mystery") {
-      // เรทเท่ากันหมดทุกคน 100% (รวม Phantom Icon + World Star + Big Six + Extra 5 ลีก ทุกเกรด)
-      const equalPool = CARD_POOL.filter((c) => c.tier !== "special");
+      // เรทเท่ากันหมดทุกคน 100% (ตัด Immortal ที่ Sold Out ครบ 7/7 ทั้งระบบออกสำหรับผู้เล่นทั่วไป/VIP)
+      const equalPool = CARD_POOL.filter(
+        (c) => c.tier !== "special" && (c.tier !== "immortal" || !isImmortalSoldOutForCurrentUser(c.id))
+      );
       return equalPool[Math.floor(Math.random() * equalPool.length)];
     }
 
@@ -1313,7 +1357,16 @@
       }
     }
 
-    const candidates = CARD_POOL.filter((c) => c.tier === chosenTier);
+    let candidates = CARD_POOL.filter((c) => c.tier === chosenTier);
+    if (chosenTier === "immortal" && !isAdminSession()) {
+      const availableImm = candidates.filter((c) => !isImmortalSoldOutForCurrentUser(c.id));
+      if (availableImm.length > 0) {
+        candidates = availableImm;
+      } else {
+        // Immortal ครบ 7/7 ทั้ง 4 ใบแล้ว (Sold Out แท้ 100%) → ปัดไปออก PHANTOM ICON แทน
+        candidates = CARD_POOL.filter((c) => c.tier === "icon");
+      }
+    }
     return candidates[Math.floor(Math.random() * candidates.length)];
   }
 
@@ -1450,37 +1503,62 @@
       state.cityWinClaimed = {};
     }
     const cur = getImmortalSerialState(cardId);
-    const alreadyGloballyOwned = Boolean(globalOneOfOneOwners && globalOneOfOneOwners[cardId]);
 
-    // เลข 1/1 บังคับออกได้เฉพาะ VIP #01 & VIP #02 เท่านั้น และออกได้ใบเดียวทั้งระบบ (ยืนยันผ่าน Cloudflare KV)
-    if (canRollOneOfOne() && !cur.oneOfOne && !alreadyGloballyOwned && Math.random() < IMMORTAL_ONE_OF_ONE_CHANCE) {
+    // 1) บัญชี VIP จริง (slot >= 1): จองเลข 1/7-7/7 และ 1/1 แบบ Global บน Cloudflare KV (ไม่ซ้ำใครทั้งเซิร์ฟเวอร์)
+    if (isRealVipSession()) {
+      const entry = getGlobalImmortalEntry(cardId);
+      const tryOneOfOne = canRollOneOfOne() && !cur.oneOfOne && !entry.oneOfOne && Math.random() < IMMORTAL_ONE_OF_ONE_CHANCE;
       try {
-        const res = await fetch(`${CLOUD_API_BASE}/api/packs/claim-one-of-one`, {
+        const res = await fetch(`${CLOUD_API_BASE}/api/packs/claim-immortal-serial`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${cloudSession.token}`,
           },
-          body: JSON.stringify({ cardId }),
+          body: JSON.stringify({ cardId, tryOneOfOne }),
         });
         const data = await res.json();
-        if (data?.owners && typeof data.owners === "object") {
-          globalOneOfOneOwners = data.owners;
-        }
+        applyGlobalSerialPayload(data);
+
         if (res.ok && data?.ok && data.claimed) {
-          state.cityWinClaimed[`imm_1of1_${cardId}`] = true;
+          if (data.isOneOfOne) {
+            state.cityWinClaimed[`imm_1of1_${cardId}`] = true;
+            return {
+              serialText: "1/1",
+              isOneOfOne: true,
+              isNewSerial: true,
+              ownedTotal: cur.nums.length,
+              completedAll: cur.nums.length >= IMMORTAL_MAX_SERIAL,
+            };
+          }
+          const picked = Number(data.serialNum);
+          const nextNums = [...new Set([...cur.nums, picked])].sort((a, b) => a - b);
+          state.cityWinClaimed[`imm_s_${cardId}`] = nextNums.join(",");
           return {
-            serialText: "1/1",
-            isOneOfOne: true,
+            serialText: `${picked}/${IMMORTAL_MAX_SERIAL}`,
+            isOneOfOne: false,
             isNewSerial: true,
+            ownedTotal: nextNums.length,
+            completedAll: nextNums.length >= IMMORTAL_MAX_SERIAL,
+          };
+        }
+
+        if (res.ok && data?.ok && data.soldOut) {
+          return {
+            soldOut: true,
+            serialText: cur.oneOfOne ? "1/1" : cur.nums.length ? `${cur.nums[0]}/${IMMORTAL_MAX_SERIAL}` : `?/${IMMORTAL_MAX_SERIAL}`,
+            isOneOfOne: cur.oneOfOne,
+            isNewSerial: false,
             ownedTotal: cur.nums.length,
-            completedAll: cur.nums.length >= IMMORTAL_MAX_SERIAL,
+            completedAll: true,
           };
         }
       } catch {
-        // หากเชื่อมต่อคลาวด์ไม่ได้ ให้สุ่มเลขปกติ 1/7-7/7 แทน (ไม่แจก 1/1 ซ้ำ)
+        // กรณีออฟไลน์ไม่จองเลข Global ซ้ำ
       }
     }
+
+    // 2) โหมดทดสอบ ADMIN (slot 0) หรือผู้เยี่ยมชม: สุ่มเลขเก็บเฉพาะในรหัสตัวเอง (ไม่นับและไม่ตัดโควตาจริงของเซิร์ฟเวอร์)
     const remaining = [];
     for (let n = 1; n <= IMMORTAL_MAX_SERIAL; n++) {
       if (!cur.nums.includes(n)) remaining.push(n);
@@ -1493,6 +1571,7 @@
         serialText: `${picked}/${IMMORTAL_MAX_SERIAL}`,
         isOneOfOne: false,
         isNewSerial: true,
+        isSandbox: isAdminSession(),
         ownedTotal: nextNums.length,
         completedAll: nextNums.length >= IMMORTAL_MAX_SERIAL,
       };
@@ -1501,6 +1580,7 @@
       serialText: cur.oneOfOne ? "1/1" : `1/${IMMORTAL_MAX_SERIAL}`,
       isOneOfOne: cur.oneOfOne,
       isNewSerial: false,
+      isSandbox: isAdminSession(),
       ownedTotal: cur.nums.length,
       completedAll: true,
     };
@@ -1983,16 +2063,37 @@
       let lastSingleMsg = "";
 
       for (let i = 0; i < qty; i++) {
-        const pulled = rollCardFromPack(packType);
+        let pulled = rollCardFromPack(packType);
+        let serialInfo = null;
+
+        // ถ้าระหว่างสุ่มเกิดชนจังหวะใบนั้น Sold Out พอดีบนเซิร์ฟเวอร์ ให้สลับสุ่มใบอื่นที่ยังว่างทันที (Sold Out แท้ 100%)
+        if (pulled.tier === "immortal") {
+          let attempts = 0;
+          while (pulled.tier === "immortal" && attempts < 4) {
+            serialInfo = await claimImmortalSerial(pulled.id);
+            if (!serialInfo?.soldOut) break;
+            attempts += 1;
+            const otherImm = CARD_POOL.filter(
+              (c) => c.tier === "immortal" && c.id !== pulled.id && !isImmortalSoldOutForCurrentUser(c.id)
+            );
+            if (otherImm.length > 0) {
+              pulled = otherImm[Math.floor(Math.random() * otherImm.length)];
+            } else {
+              const iconPool = CARD_POOL.filter((c) => c.tier === "icon");
+              pulled = iconPool[Math.floor(Math.random() * iconPool.length)];
+              serialInfo = null;
+              break;
+            }
+          }
+        }
+
         const prevCount = state.collection[pulled.id] || 0;
         state.collection[pulled.id] = prevCount + 1;
         const isNew = prevCount === 0;
         if (isNew) newCardsTotal += 1;
         else dupCardsTotal += 1;
 
-        let serialInfo = null;
-        if (pulled.tier === "immortal") {
-          serialInfo = await claimImmortalSerial(pulled.id);
+        if (pulled.tier === "immortal" && serialInfo) {
           if (serialInfo.isOneOfOne && serialInfo.isNewSerial) {
             oneOfOneHitCard = pulled;
             lastSingleMsg = `✦ แจ็กพอตลับ ONE OF ONE (1/1)! ใบเดียวในระบบ — ล็อกเป็นของคุณถาวรแล้ว ✦`;
@@ -2352,26 +2453,42 @@
     if (serialTray) {
       if (card.tier === "immortal") {
         const sState = getImmortalSerialState(card.id);
-        const globalOwner = globalOneOfOneOwners && globalOneOfOneOwners[card.id];
+        const gEntry = getGlobalImmortalEntry(card.id);
+        const globalOwner = gEntry.oneOfOne;
+        const freeGlobalNums = getGlobalRemainingSerialNums(card.id);
+        const mySlot = isRealVipSession() ? Number(cloudSession.slot) : -1;
         const chips = [];
         if (sState.oneOfOne) {
-          chips.push(`<span class="imm-serial-chip is-oneofone">✦ 1/1 ✦</span>`);
+          chips.push(`<span class="imm-serial-chip is-oneofone" title="คุณเป็นเจ้าของ 1/1 ใบเดียวในระบบ">✦ 1/1 ✦</span>`);
         } else if (globalOwner) {
           chips.push(`<span class="imm-serial-chip is-claimed-other" title="มีเจ้าของแล้วทั้งระบบ">🔒 1/1 (${globalOwner.displayName || "VIP"})</span>`);
         }
         for (let n = 1; n <= IMMORTAL_MAX_SERIAL; n++) {
-          const has = sState.nums.includes(n);
-          chips.push(`<span class="imm-serial-chip${has ? " is-owned" : ""}">${n}/${IMMORTAL_MAX_SERIAL}</span>`);
+          const numOwner = gEntry.nums[String(n)];
+          const ownedByMe = sState.nums.includes(n);
+          const takenByOther = Boolean(numOwner && (isAdminSession() || numOwner.slot !== mySlot));
+          if (ownedByMe) {
+            chips.push(`<span class="imm-serial-chip is-owned" title="ของคุณ">${n}/${IMMORTAL_MAX_SERIAL}</span>`);
+          } else if (takenByOther) {
+            chips.push(`<span class="imm-serial-chip is-claimed-other" title="ออกแล้วโดย ${numOwner.displayName || "VIP"}">🔒 ${n}/${IMMORTAL_MAX_SERIAL}</span>`);
+          } else {
+            chips.push(`<span class="imm-serial-chip" title="ยังว่างอยู่">${n}/${IMMORTAL_MAX_SERIAL}</span>`);
+          }
         }
+        const availNote =
+          freeGlobalNums.length === 0
+            ? `🔒 SOLD OUT (ออกครบ 7/7 ทั้งระบบแล้ว)`
+            : `เหลือว่างทั้งระบบ ${freeGlobalNums.length}/${IMMORTAL_MAX_SERIAL}`;
+        const adminNote = isAdminSession() ? ` • 🛡️ โหมดทดสอบ ADMIN (ไม่ตัดโควตาจริง)` : "";
         let statusLine = "";
         if (sState.oneOfOne) {
-          statusLine = `✦ คุณเป็นเจ้าของ 1/1 ใบเดียวในระบบ! • สะสมเลขรัน ${sState.nums.length}/${IMMORTAL_MAX_SERIAL}`;
+          statusLine = `✦ คุณเป็นเจ้าของ 1/1 ใบเดียวในระบบ! • ${availNote}${adminNote}`;
         } else if (globalOwner) {
-          statusLine = `🔒 1/1 ออกแล้วโดย ${globalOwner.displayName || "VIP"} (ออกได้ใบเดียวทั้งระบบ) • สะสมเลขรัน ${sState.nums.length}/${IMMORTAL_MAX_SERIAL}`;
+          statusLine = `🔒 1/1 ออกแล้วโดย ${globalOwner.displayName || "VIP"} • ${availNote}${adminNote}`;
         } else if (canRollOneOfOne()) {
-          statusLine = `สะสมเลขรันแล้ว ${sState.nums.length} / ${IMMORTAL_MAX_SERIAL} • ✦ 1/1 ยังว่าง (เฉพาะ VIP #01 & #02)`;
+          statusLine = `${availNote} • ✦ 1/1 ยังว่าง (เฉพาะ VIP #01 & #02)`;
         } else {
-          statusLine = `สะสมเลขรันแล้ว ${sState.nums.length} / ${IMMORTAL_MAX_SERIAL} (โชว์เลขต่ำสุดบนการ์ด)`;
+          statusLine = `${availNote}${adminNote}`;
         }
         serialTray.innerHTML = `<div class="imm-serial-tray-label">${statusLine}</div><div class="imm-serial-chips">${chips.join("")}</div>`;
         serialTray.classList.remove("hidden");
