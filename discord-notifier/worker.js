@@ -1112,6 +1112,60 @@ async function runAllClubsCheck(env) {
    ========================================================= */
 const PACKS_SESSION_TTL = 60 * 60 * 24 * 30; // 30 days
 const PACKS_MAX_STATE_BYTES = 65536; // 64 KB cap
+const GLOBAL_ONE_OF_ONE_KEY = "packs_global_1of1";
+const IMMORTAL_CARD_IDS = new Set(["imm-zidane", "imm-r9", "imm-ronaldinho", "imm-beckenbauer"]);
+
+async function loadGlobalOneOfOne(env) {
+  if (!env.STATE_KV) return {};
+  try {
+    const raw = await env.STATE_KV.get(GLOBAL_ONE_OF_ONE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+async function saveGlobalOneOfOne(env, owners) {
+  if (!env.STATE_KV) return;
+  await env.STATE_KV.put(GLOBAL_ONE_OF_ONE_KEY, JSON.stringify(owners || {}));
+}
+
+async function enforceOneOfOneOwnership(env, stateObj, slot, displayName) {
+  const owners = await loadGlobalOneOfOne(env);
+  if (!stateObj || !stateObj.cityWinClaimed || typeof stateObj.cityWinClaimed !== "object") {
+    return { owners, ownersChanged: false };
+  }
+  const isEligibleVip = slot === 1 || slot === 2;
+  let ownersChanged = false;
+  for (const key of Object.keys(stateObj.cityWinClaimed)) {
+    if (!key.startsWith("imm_1of1_")) continue;
+    const cardId = key.slice("imm_1of1_".length);
+    if (!isEligibleVip || !IMMORTAL_CARD_IDS.has(cardId)) {
+      delete stateObj.cityWinClaimed[key];
+      continue;
+    }
+    if (stateObj.cityWinClaimed[key]) {
+      const existing = owners[cardId];
+      if (!existing) {
+        owners[cardId] = {
+          slot,
+          displayName: displayName || `VIP #${String(slot).padStart(2, "0")}`,
+          claimedAt: new Date().toISOString()
+        };
+        ownersChanged = true;
+      } else if (existing.slot !== slot) {
+        // การ์ด 1/1 ใบนี้มีเจ้าของอีกคนแล้ว — ห้ามบัญชีอื่นถือซ้ำ
+        delete stateObj.cityWinClaimed[key];
+      }
+    }
+  }
+  if (ownersChanged) {
+    await saveGlobalOneOfOne(env, owners);
+  }
+  return { owners, ownersChanged };
+}
 
 function isAllowedOrigin(origin) {
   if (!origin) return false;
@@ -1217,6 +1271,12 @@ async function handlePacksApi(request, env, url) {
 
   const path = url.pathname;
 
+  // GET /api/packs/one-of-one (Public read-only status of Global 1/1 owners)
+  if (path === "/api/packs/one-of-one" && request.method === "GET") {
+    const owners = await loadGlobalOneOfOne(env);
+    return jsonWithCors(request, { ok: true, owners });
+  }
+
   // POST /api/packs/login (Pre-issued VIP Access Code)
   if (path === "/api/packs/login" && request.method === "POST") {
     let body;
@@ -1272,6 +1332,14 @@ async function handlePacksApi(request, env, url) {
 
     const isAdmin = Boolean(account.isAdmin || account.slot === 0);
     const defaultLabel = isAdmin ? "ADMIN" : `VIP #${String(account.slot).padStart(2, "0")}`;
+    const resolvedDisplayName = account.displayName || defaultLabel;
+
+    const { owners: globalOneOfOne } = await enforceOneOfOneOwnership(
+      env,
+      savedState,
+      account.slot,
+      resolvedDisplayName
+    );
 
     const token = `${crypto.randomUUID().replace(/-/g, "")}${randomHex(12)}`;
     await env.STATE_KV.put(
@@ -1285,8 +1353,9 @@ async function handlePacksApi(request, env, url) {
       token,
       slot: account.slot,
       isAdmin,
-      displayName: account.displayName || defaultLabel,
+      displayName: resolvedDisplayName,
       state: savedState,
+      globalOneOfOne,
       updatedAt,
       migrated
     });
@@ -1338,7 +1407,60 @@ async function handlePacksApi(request, env, url) {
         // ignore
       }
     }
-    return jsonWithCors(request, { ok: true, slot, isAdmin, displayName, state: savedState, updatedAt });
+    const { owners: globalOneOfOne } = await enforceOneOfOneOwnership(
+      env,
+      savedState,
+      slot,
+      displayName
+    );
+    return jsonWithCors(request, { ok: true, slot, isAdmin, displayName, state: savedState, globalOneOfOne, updatedAt });
+  }
+
+  if (path === "/api/packs/claim-one-of-one" && request.method === "POST") {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonWithCors(request, { ok: false, error: "รูปแบบข้อมูลไม่ถูกต้อง" }, 400);
+    }
+    const cardId = String(body.cardId || "").trim();
+    const owners = await loadGlobalOneOfOne(env);
+
+    // บังคับให้ออกได้เฉพาะ VIP #01 (slot 1) และ VIP #02 (slot 2) เท่านั้น
+    if (slot !== 1 && slot !== 2) {
+      return jsonWithCors(request, { ok: true, claimed: false, reason: "vip_only", owners });
+    }
+    if (!IMMORTAL_CARD_IDS.has(cardId)) {
+      return jsonWithCors(request, { ok: false, error: "การ์ดนี้ไม่รองรับเลข 1/1" }, 400);
+    }
+    if (owners[cardId]) {
+      return jsonWithCors(request, {
+        ok: true,
+        claimed: false,
+        alreadyClaimed: true,
+        owner: owners[cardId],
+        owners
+      });
+    }
+
+    let displayName = `VIP #${String(slot).padStart(2, "0")}`;
+    const codeRaw = await env.STATE_KV.get(`packs_code:${codeHash}`);
+    if (codeRaw) {
+      try {
+        const acc = JSON.parse(codeRaw);
+        if (acc.displayName) displayName = acc.displayName;
+      } catch {
+        // ignore
+      }
+    }
+
+    owners[cardId] = {
+      slot,
+      displayName,
+      claimedAt: new Date().toISOString()
+    };
+    await saveGlobalOneOfOne(env, owners);
+    return jsonWithCors(request, { ok: true, claimed: true, owner: owners[cardId], owners });
   }
 
   if (path === "/api/packs/sync" && request.method === "POST") {
@@ -1352,9 +1474,20 @@ async function handlePacksApi(request, env, url) {
     if (!cleanState) {
       return jsonWithCors(request, { ok: false, error: "ข้อมูลไม่ถูกต้องหรือขนาดใหญ่เกินกำหนด" }, 400);
     }
+    let displayName = isAdmin ? "ADMIN" : `VIP #${String(slot || 1).padStart(2, "0")}`;
+    const codeRaw = await env.STATE_KV.get(`packs_code:${codeHash}`);
+    if (codeRaw) {
+      try {
+        const acc = JSON.parse(codeRaw);
+        if (acc.displayName) displayName = acc.displayName;
+      } catch {
+        // ignore
+      }
+    }
+    const { owners: globalOneOfOne } = await enforceOneOfOneOwnership(env, cleanState, slot, displayName);
     const updatedAt = new Date().toISOString();
     await env.STATE_KV.put(`packs_data:${codeHash}`, JSON.stringify({ state: cleanState, updatedAt }));
-    return jsonWithCors(request, { ok: true, updatedAt });
+    return jsonWithCors(request, { ok: true, updatedAt, globalOneOfOne });
   }
 
   if (path === "/api/packs/profile" && request.method === "POST") {

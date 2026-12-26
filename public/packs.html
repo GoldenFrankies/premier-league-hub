@@ -143,6 +143,7 @@
                   <span id="mystery-btn-text">กล่องปริศนา ???</span>
                   <span class="mystery-qty-chip" id="qty-mystery">0</span>
                 </button>
+                <button type="button" class="btn-mystery-all hidden" id="btn-open-all-mystery" title="เปิดกล่องปริศนาที่มีทั้งหมดทีเดียว">⚡ เปิดทั้งหมด</button>
                 <span class="special-pack-hint">คอลเลกชันพิเศษ 5 ใบ • กดเปิดได้ทันที</span>
               </div>
             </div>
@@ -205,7 +206,10 @@
                 <div class="seg-icon" style="width:0.06%"></div>
                 <div class="seg-immortal" style="width:0.03%"></div>
               </div>
-              <button type="button" class="pack-open-btn" data-open-pack="daily">สุ่มการ์ด</button>
+              <div class="pack-btn-row">
+                <button type="button" class="pack-open-btn" data-open-pack="daily">สุ่มการ์ด</button>
+                <button type="button" class="pack-open-all-btn hidden" data-open-all="daily">⚡ ทั้งหมด</button>
+              </div>
             </div>
           </article>
 
@@ -245,7 +249,10 @@
                 <div class="seg-icon" style="width:0.15%"></div>
                 <div class="seg-immortal" style="width:0.08%"></div>
               </div>
-              <button type="button" class="pack-open-btn btn-silver" data-open-pack="silver">สุ่มการ์ด</button>
+              <div class="pack-btn-row">
+                <button type="button" class="pack-open-btn btn-silver" data-open-pack="silver">สุ่มการ์ด</button>
+                <button type="button" class="pack-open-all-btn hidden" data-open-all="silver">⚡ ทั้งหมด</button>
+              </div>
             </div>
           </article>
 
@@ -284,7 +291,10 @@
                 <div class="seg-icon" style="width:0.7%"></div>
                 <div class="seg-immortal" style="width:0.35%"></div>
               </div>
-              <button type="button" class="pack-open-btn" data-open-pack="platinum">สุ่มการ์ด</button>
+              <div class="pack-btn-row">
+                <button type="button" class="pack-open-btn" data-open-pack="platinum">สุ่มการ์ด</button>
+                <button type="button" class="pack-open-all-btn hidden" data-open-all="platinum">⚡ ทั้งหมด</button>
+              </div>
             </div>
           </article>
 
@@ -322,7 +332,10 @@
                 <div class="seg-icon" style="width:1.5%"></div>
                 <div class="seg-immortal" style="width:0.8%"></div>
               </div>
-              <button type="button" class="pack-open-btn btn-gold" data-open-pack="gold">สุ่มการ์ด</button>
+              <div class="pack-btn-row">
+                <button type="button" class="pack-open-btn btn-gold" data-open-pack="gold">สุ่มการ์ด</button>
+                <button type="button" class="pack-open-all-btn btn-all-gold hidden" data-open-all="gold">⚡ ทั้งหมด</button>
+              </div>
             </div>
           </article>
         </div>
@@ -745,13 +758,30 @@
 
       <!-- Step 4: Final Hexagonal Card Reveal -->
       <div class="walkout-scene hidden" id="scene-reveal">
+        <div class="walkout-batch-pill hidden" id="walkout-batch-pill">🏆 ใบที่ดีที่สุดจากทั้งหมด</div>
         <div class="walkout-status-badge" id="walkout-new-badge">✨ NEW CARD!</div>
         <div id="walkout-card-mount"></div>
         <div class="walkout-dup-note hidden" id="walkout-dup-note"></div>
         <div class="walkout-admin-lock-note hidden" id="walkout-admin-lock-note"></div>
         <div class="walkout-actions">
+          <button type="button" class="walkout-others-btn hidden" id="btn-walkout-others">🃏 แสดงใบอื่นๆ</button>
           <button type="button" class="cta-squad-btn" id="btn-walkout-again">สุ่มต่อ</button>
+          <button type="button" class="walkout-open-all-btn hidden" id="btn-walkout-open-all">⚡ เปิดทั้งหมด</button>
           <button type="button" class="walkout-close-btn" id="btn-walkout-close">เก็บเข้าสมุดสะสม</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Multi-Pull Summary Grid (แสดงใบอื่นๆ ทั้งหมดที่เปิดได้) -->
+      <div class="walkout-scene walkout-batch-scene hidden" id="scene-batch">
+        <div class="walkout-batch-head">
+          <span class="walkout-kicker" id="walkout-batch-kicker">OPEN ALL SUMMARY</span>
+          <h3 class="walkout-batch-title" id="walkout-batch-title">การ์ดทั้งหมดที่เปิดได้</h3>
+          <div class="walkout-batch-meta" id="walkout-batch-meta"></div>
+        </div>
+        <div class="walkout-batch-grid" id="walkout-batch-grid"></div>
+        <div class="walkout-actions">
+          <button type="button" class="walkout-others-btn" id="btn-batch-back-best">🏆 กลับดูใบที่ดีที่สุด</button>
+          <button type="button" class="walkout-close-btn" id="btn-batch-close">เก็บเข้าสมุดสะสม</button>
         </div>
       </div>
     </div>

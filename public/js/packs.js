@@ -597,8 +597,11 @@
   let currentWalkoutPackType = null;
   let currentWalkoutIsNew = false;
   let currentWalkoutSerial = null;
+  let currentWalkoutBatch = [];
   let currentDupMsg = "";
   let currentAdminLockNote = "";
+  let globalOneOfOneOwners = {};
+  let isOpeningPack = false;
   let adminLockConfig = {
     cardId: "",
     triggerAt: 1,
@@ -691,6 +694,23 @@
     );
   }
 
+  function canRollOneOfOne() {
+    return Boolean(cloudSession?.token && (cloudSession.slot === 1 || cloudSession.slot === 2));
+  }
+
+  async function fetchGlobalOneOfOne() {
+    try {
+      const res = await fetch(`${CLOUD_API_BASE}/api/packs/one-of-one`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data?.ok && data.owners && typeof data.owners === "object") {
+        globalOneOfOneOwners = data.owners;
+      }
+    } catch {
+      // ignore offline
+    }
+  }
+
   function renderAccountUI() {
     const pillBtn = document.getElementById("btn-cloud-account");
     const pillIcon = document.getElementById("account-pill-icon");
@@ -777,6 +797,9 @@
         } else {
           await pushStateToCloud(false);
         }
+        if (data.globalOneOfOne && typeof data.globalOneOfOne === "object") {
+          globalOneOfOneOwners = data.globalOneOfOne;
+        }
         await grantVipDuoBonusIfEligible();
         if (data.updatedAt) lastCloudSyncLabel = formatSyncTime(data.updatedAt);
         renderAccountUI();
@@ -839,6 +862,9 @@
       } else {
         state = createDefaultState();
         await pushStateToCloud(false);
+      }
+      if (data.globalOneOfOne && typeof data.globalOneOfOne === "object") {
+        globalOneOfOneOwners = data.globalOneOfOne;
       }
       localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
       await grantVipDuoBonusIfEligible();
@@ -1040,16 +1066,29 @@
       }
       const btn = document.querySelector(`[data-open-pack="${type}"]`);
       if (btn) btn.disabled = !isAdmin && map[type] <= 0;
+      const allBtn = document.querySelector(`[data-open-all="${type}"]`);
+      if (allBtn) {
+        const showAll = isAdmin || map[type] >= 2;
+        allBtn.classList.toggle("hidden", !showAll);
+        allBtn.disabled = !showAll;
+        allBtn.textContent = isAdmin ? "⚡ เปิด x10" : `⚡ ทั้งหมด (${map[type]})`;
+      }
     });
 
     const canMystery = hasMysteryAccess();
     const mystery = state.packs.mystery || 0;
     const mysteryQty = document.getElementById("qty-mystery");
     const mysteryBtn = document.getElementById("btn-open-mystery-pack");
+    const mysteryAllBtn = document.getElementById("btn-open-all-mystery");
     const mysteryText = document.getElementById("mystery-btn-text");
     if (mysteryBtn) {
       mysteryBtn.classList.toggle("hidden", !canMystery);
       mysteryBtn.disabled = !canMystery || (!isAdmin && mystery <= 0);
+    }
+    if (mysteryAllBtn) {
+      const showMysteryAll = canMystery && (isAdmin || mystery >= 2);
+      mysteryAllBtn.classList.toggle("hidden", !showMysteryAll);
+      mysteryAllBtn.textContent = isAdmin ? "⚡ เปิด x10" : `⚡ เปิดทั้งหมด (${mystery})`;
     }
     if (mysteryQty) mysteryQty.textContent = isAdmin ? "∞" : `${mystery}`;
     if (mysteryText) mysteryText.textContent = isAdmin || mystery > 0 ? "กล่องปริศนา ???" : "เปิดครบแล้ว";
@@ -1406,20 +1445,41 @@
     return { text: `?/${IMMORTAL_MAX_SERIAL}`, isOneOfOne: false };
   }
 
-  function claimImmortalSerial(cardId) {
+  async function claimImmortalSerial(cardId) {
     if (!state.cityWinClaimed || typeof state.cityWinClaimed !== "object") {
       state.cityWinClaimed = {};
     }
     const cur = getImmortalSerialState(cardId);
-    if (!cur.oneOfOne && Math.random() < IMMORTAL_ONE_OF_ONE_CHANCE) {
-      state.cityWinClaimed[`imm_1of1_${cardId}`] = true;
-      return {
-        serialText: "1/1",
-        isOneOfOne: true,
-        isNewSerial: true,
-        ownedTotal: cur.nums.length,
-        completedAll: cur.nums.length >= IMMORTAL_MAX_SERIAL,
-      };
+    const alreadyGloballyOwned = Boolean(globalOneOfOneOwners && globalOneOfOneOwners[cardId]);
+
+    // เลข 1/1 บังคับออกได้เฉพาะ VIP #01 & VIP #02 เท่านั้น และออกได้ใบเดียวทั้งระบบ (ยืนยันผ่าน Cloudflare KV)
+    if (canRollOneOfOne() && !cur.oneOfOne && !alreadyGloballyOwned && Math.random() < IMMORTAL_ONE_OF_ONE_CHANCE) {
+      try {
+        const res = await fetch(`${CLOUD_API_BASE}/api/packs/claim-one-of-one`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${cloudSession.token}`,
+          },
+          body: JSON.stringify({ cardId }),
+        });
+        const data = await res.json();
+        if (data?.owners && typeof data.owners === "object") {
+          globalOneOfOneOwners = data.owners;
+        }
+        if (res.ok && data?.ok && data.claimed) {
+          state.cityWinClaimed[`imm_1of1_${cardId}`] = true;
+          return {
+            serialText: "1/1",
+            isOneOfOne: true,
+            isNewSerial: true,
+            ownedTotal: cur.nums.length,
+            completedAll: cur.nums.length >= IMMORTAL_MAX_SERIAL,
+          };
+        }
+      } catch {
+        // หากเชื่อมต่อคลาวด์ไม่ได้ ให้สุ่มเลขปกติ 1/7-7/7 แทน (ไม่แจก 1/1 ซ้ำ)
+      }
     }
     const remaining = [];
     for (let n = 1; n <= IMMORTAL_MAX_SERIAL; n++) {
@@ -1578,11 +1638,75 @@
     walkoutTimers = [];
   }
 
+  const TIER_PRIORITY = {
+    immortal: 12,
+    icon: 11,
+    phantomduo: 10,
+    godmode: 9,
+    natprime: 8,
+    primetrio: 7,
+    wc26prime: 6,
+    worldstar: 5,
+    gold: 4,
+    platinum: 3,
+    silver: 2,
+    bronze: 1,
+    special: 0,
+  };
+
+  function comparePullEntries(a, b) {
+    const tDiff = (TIER_PRIORITY[b.card.tier] || 0) - (TIER_PRIORITY[a.card.tier] || 0);
+    if (tDiff !== 0) return tDiff;
+    const oneDiff = (b.serial?.isOneOfOne ? 1 : 0) - (a.serial?.isOneOfOne ? 1 : 0);
+    if (oneDiff !== 0) return oneDiff;
+    const ovrDiff = (b.card.ovr || 0) - (a.card.ovr || 0);
+    if (ovrDiff !== 0) return ovrDiff;
+    return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
+  }
+
   function showWalkoutScene(sceneId) {
-    ["scene-pack", "scene-nation", "scene-position", "scene-club", "scene-reveal"].forEach((id) => {
+    ["scene-pack", "scene-nation", "scene-position", "scene-club", "scene-reveal", "scene-batch"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.classList.toggle("hidden", id !== sceneId);
     });
+  }
+
+  function renderBatchGridScene() {
+    const grid = document.getElementById("walkout-batch-grid");
+    const title = document.getElementById("walkout-batch-title");
+    const kicker = document.getElementById("walkout-batch-kicker");
+    const meta = document.getElementById("walkout-batch-meta");
+    if (!grid || !currentWalkoutBatch.length) return;
+
+    const packInfo = PACK_RATES[currentWalkoutPackType];
+    if (kicker) kicker.textContent = packInfo ? `${packInfo.name.toUpperCase()} • OPEN ALL` : "OPEN ALL SUMMARY";
+    if (title) title.textContent = `การ์ดทั้งหมดที่เปิดได้ (${currentWalkoutBatch.length} ใบ)`;
+    if (meta) meta.textContent = currentDupMsg || "";
+
+    grid.innerHTML = currentWalkoutBatch
+      .map((entry, idx) => {
+        let tagText = entry.isNew ? "✨ NEW" : "ซ้ำ";
+        let tagClass = entry.isNew ? "is-new" : "";
+        if (idx === 0) {
+          tagText = entry.serial?.isOneOfOne ? "🏆 BEST • 1/1" : "🏆 ใบที่ดีที่สุด";
+          tagClass = "is-best";
+        } else if (entry.serial?.isOneOfOne) {
+          tagText = "✦ 1/1 JACKPOT";
+          tagClass = "is-best";
+        } else if (entry.serial?.serialText && entry.serial.isNewSerial) {
+          tagText = `🏛️ ${entry.serial.serialText}`;
+          tagClass = "is-best";
+        }
+        const cardHtml = buildHexCardHTML(entry.card, {
+          ownedCount: entry.countAfter,
+          forceSerial: entry.serial ? entry.serial.serialText : null,
+          forceOneOfOne: entry.serial ? entry.serial.isOneOfOne : false,
+        });
+        return `<div class="batch-card-item"><span class="batch-card-tag ${tagClass}">${tagText}</span>${cardHtml}</div>`;
+      })
+      .join("");
+
+    showWalkoutScene("scene-batch");
   }
 
   function spawnParticles(tier, theme) {
@@ -1777,6 +1901,24 @@
     }
 
     const againBtn = document.getElementById("btn-walkout-again");
+    const openAllBtn = document.getElementById("btn-walkout-open-all");
+    const othersBtn = document.getElementById("btn-walkout-others");
+    const batchPill = document.getElementById("walkout-batch-pill");
+
+    const isBatch = currentWalkoutBatch.length > 1;
+    if (batchPill) {
+      batchPill.classList.toggle("hidden", !isBatch);
+      if (isBatch) {
+        batchPill.textContent = `🏆 ใบที่ดีที่สุดจากทั้งหมด ${currentWalkoutBatch.length} ใบ`;
+      }
+    }
+    if (othersBtn) {
+      othersBtn.classList.toggle("hidden", !isBatch);
+      if (isBatch) {
+        othersBtn.textContent = `🃏 แสดงใบอื่นๆ (${currentWalkoutBatch.length - 1} ใบ)`;
+      }
+    }
+
     if (againBtn) {
       if (currentWalkoutPackType === "special") {
         const specialCards = CARD_POOL.filter((c) => c.tier === "special");
@@ -1793,72 +1935,138 @@
       }
     }
 
+    if (openAllBtn) {
+      if (currentWalkoutPackType === "special") {
+        openAllBtn.classList.add("hidden");
+      } else if (isAdminSession()) {
+        openAllBtn.classList.remove("hidden");
+        openAllBtn.textContent = "⚡ เปิด x10 (∞)";
+      } else {
+        const left = getPackCount(currentWalkoutPackType);
+        openAllBtn.classList.toggle("hidden", left < 2);
+        openAllBtn.textContent = `⚡ เปิดทั้งหมด (${left})`;
+      }
+    }
+
     triggerFlash(card.tier, card.theme);
     showWalkoutScene("scene-reveal");
   }
 
-  function openPack(packType) {
+  async function openPack(packType, openCount = 1) {
+    if (isOpeningPack) return;
     if (packType === "mystery" && !hasMysteryAccess()) {
       return;
     }
     const isAdmin = isAdminSession();
-    if (!isAdmin && getPackCount(packType) <= 0) {
+    const available = getPackCount(packType);
+    if (!isAdmin && available <= 0) {
       showToast("คุณไม่มีแพ็คประเภทนี้เหลืออยู่ กดรับแพ็คฟรีประจำวันหรือทายผลบอลเพิ่มได้เลย!");
       return;
     }
 
-    if (!isAdmin) {
-      state.packs[packType] = Math.max(0, (state.packs[packType] || 0) - 1);
-    }
+    const qty = isAdmin
+      ? Math.max(1, Math.min(30, Number(openCount) || 1))
+      : Math.max(1, Math.min(available, Number(openCount) || 1));
 
-    const card = rollCardFromPack(packType);
-    const prevCount = state.collection[card.id] || 0;
-    state.collection[card.id] = prevCount + 1;
+    isOpeningPack = true;
+    try {
+      if (!isAdmin) {
+        state.packs[packType] = Math.max(0, (state.packs[packType] || 0) - qty);
+      }
 
-    currentDupMsg = "";
-    currentWalkoutSerial = null;
-    if (card.tier === "immortal") {
-      currentWalkoutSerial = claimImmortalSerial(card.id);
-      if (currentWalkoutSerial.isOneOfOne && currentWalkoutSerial.isNewSerial) {
-        currentDupMsg = `✦ แจ็กพอตลับ ONE OF ONE (1/1)! ล็อกเลขทอง 1/1 ถาวรบนการ์ดแล้ว ✦`;
-      } else if (currentWalkoutSerial.isNewSerial && prevCount > 0) {
-        currentDupMsg = `🏛️ ปลดล็อกเลขรันใหม่ ${currentWalkoutSerial.serialText}! (สะสมเลขรันแล้ว ${currentWalkoutSerial.ownedTotal}/${IMMORTAL_MAX_SERIAL})`;
-      } else if (!currentWalkoutSerial.isNewSerial) {
-        const pts = DUP_POINTS[card.tier] || 10;
-        state.dupPoints = (state.dupPoints || 0) + pts;
-        let bonus = 0;
-        while (state.dupPoints >= 5) {
-          state.dupPoints -= 5;
-          state.packs.silver = (state.packs.silver || 0) + 1;
-          bonus += 1;
+      const batchEntries = [];
+      let newCardsTotal = 0;
+      let dupCardsTotal = 0;
+      let dupPointsGained = 0;
+      let bonusSilverGained = 0;
+      let oneOfOneHitCard = null;
+      let lastSingleMsg = "";
+
+      for (let i = 0; i < qty; i++) {
+        const pulled = rollCardFromPack(packType);
+        const prevCount = state.collection[pulled.id] || 0;
+        state.collection[pulled.id] = prevCount + 1;
+        const isNew = prevCount === 0;
+        if (isNew) newCardsTotal += 1;
+        else dupCardsTotal += 1;
+
+        let serialInfo = null;
+        if (pulled.tier === "immortal") {
+          serialInfo = await claimImmortalSerial(pulled.id);
+          if (serialInfo.isOneOfOne && serialInfo.isNewSerial) {
+            oneOfOneHitCard = pulled;
+            lastSingleMsg = `✦ แจ็กพอตลับ ONE OF ONE (1/1)! ใบเดียวในระบบ — ล็อกเป็นของคุณถาวรแล้ว ✦`;
+          } else if (serialInfo.isNewSerial && prevCount > 0) {
+            lastSingleMsg = `🏛️ ปลดล็อกเลขรันใหม่ ${serialInfo.serialText}! (สะสมเลขรันแล้ว ${serialInfo.ownedTotal}/${IMMORTAL_MAX_SERIAL})`;
+          } else if (!serialInfo.isNewSerial) {
+            const pts = DUP_POINTS[pulled.tier] || 10;
+            dupPointsGained += pts;
+            state.dupPoints = (state.dupPoints || 0) + pts;
+            let bonus = 0;
+            while (state.dupPoints >= 5) {
+              state.dupPoints -= 5;
+              state.packs.silver = (state.packs.silver || 0) + 1;
+              bonus += 1;
+              bonusSilverGained += 1;
+            }
+            lastSingleMsg =
+              bonus > 0
+                ? `♻️ ครบเลขรัน 7/7 แล้ว! +${pts} แต้ม → รับฟรี +${bonus} Silver Pack!`
+                : `♻️ ครบเลขรัน 7/7 แล้ว! +${pts} แต้ม (สะสม ${state.dupPoints}/5)`;
+          }
+        } else if (prevCount > 0 && pulled.tier !== "special") {
+          const pts = DUP_POINTS[pulled.tier] || 1;
+          dupPointsGained += pts;
+          state.dupPoints = (state.dupPoints || 0) + pts;
+          let bonus = 0;
+          while (state.dupPoints >= 5) {
+            state.dupPoints -= 5;
+            state.packs.silver = (state.packs.silver || 0) + 1;
+            bonus += 1;
+            bonusSilverGained += 1;
+          }
+          lastSingleMsg =
+            bonus > 0
+              ? `♻️ การ์ดซ้ำ! +${pts} แต้ม → ครบ 5 แต้ม รับฟรี +${bonus} Silver Pack!`
+              : `♻️ การ์ดซ้ำ! +${pts} แต้ม (สะสม ${state.dupPoints}/5 ครบ 5 รับ Silver Pack ฟรี)`;
         }
-        currentDupMsg =
-          bonus > 0
-            ? `♻️ ครบเลขรัน 7/7 แล้ว! +${pts} แต้ม → รับฟรี +${bonus} Silver Pack!`
-            : `♻️ ครบเลขรัน 7/7 แล้ว! +${pts} แต้ม (สะสม ${state.dupPoints}/5)`;
-      }
-    } else if (prevCount > 0 && card.tier !== "special") {
-      const pts = DUP_POINTS[card.tier] || 1;
-      state.dupPoints = (state.dupPoints || 0) + pts;
-      let bonus = 0;
-      while (state.dupPoints >= 5) {
-        state.dupPoints -= 5;
-        state.packs.silver = (state.packs.silver || 0) + 1;
-        bonus += 1;
-      }
-      currentDupMsg =
-        bonus > 0
-          ? `♻️ การ์ดซ้ำ! +${pts} แต้ม → ครบ 5 แต้ม รับฟรี +${bonus} Silver Pack!`
-          : `♻️ การ์ดซ้ำ! +${pts} แต้ม (สะสม ${state.dupPoints}/5 ครบ 5 รับ Silver Pack ฟรี)`;
-    }
 
-    saveState();
-    renderPackInventory();
-    renderCollection();
+        batchEntries.push({
+          card: pulled,
+          isNew,
+          countAfter: state.collection[pulled.id],
+          serial: serialInfo,
+        });
+      }
 
-    currentWalkoutCard = card;
-    currentWalkoutPackType = packType;
-    currentWalkoutIsNew = prevCount === 0;
+      batchEntries.sort(comparePullEntries);
+      const bestEntry = batchEntries[0];
+      const card = bestEntry.card;
+
+      currentWalkoutBatch = qty > 1 ? batchEntries : [];
+      currentWalkoutCard = card;
+      currentWalkoutPackType = packType;
+      currentWalkoutIsNew = bestEntry.isNew;
+      currentWalkoutSerial = bestEntry.serial;
+
+      if (qty > 1) {
+        const parts = [`เปิด ${qty} ใบ • ใหม่ ${newCardsTotal} ใบ • ซ้ำ ${dupCardsTotal} ใบ`];
+        if (bonusSilverGained > 0) {
+          parts.push(`รับฟรี +${bonusSilverGained} Silver Pack!`);
+        } else if (dupPointsGained > 0) {
+          parts.push(`+${dupPointsGained} แต้มซ้ำ (${state.dupPoints}/5)`);
+        }
+        if (oneOfOneHitCard) {
+          parts.unshift(`✦ แจ็กพอต 1/1 (${oneOfOneHitCard.short})! ✦`);
+        }
+        currentDupMsg = parts.join(" • ");
+      } else {
+        currentDupMsg = lastSingleMsg;
+      }
+
+      saveState();
+      renderPackInventory();
+      renderCollection();
 
     const modal = document.getElementById("walkout-modal");
     const stage = document.getElementById("walkout-stage");
@@ -1976,7 +2184,7 @@
 
     const doorsEl = document.getElementById("walkout-doors");
     if (card.tier === "immortal" && doorsEl) {
-      ["scene-pack", "scene-nation", "scene-position", "scene-club", "scene-reveal"].forEach((id) => {
+      ["scene-pack", "scene-nation", "scene-position", "scene-club", "scene-reveal", "scene-batch"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.add("hidden");
       });
@@ -2011,6 +2219,9 @@
       walkoutTimers.push(setTimeout(() => showWalkoutScene("scene-club"), 2850));
       walkoutTimers.push(setTimeout(() => revealFinalWalkoutCard(), 3950));
     }
+    } finally {
+      isOpeningPack = false;
+    }
   }
 
   let lastSpecialId = null;
@@ -2035,6 +2246,7 @@
 
     currentDupMsg = "";
     currentAdminLockNote = "";
+    currentWalkoutBatch = [];
     currentWalkoutCard = card;
     currentWalkoutPackType = "special";
     currentWalkoutIsNew = prevCount === 0;
@@ -2140,17 +2352,27 @@
     if (serialTray) {
       if (card.tier === "immortal") {
         const sState = getImmortalSerialState(card.id);
+        const globalOwner = globalOneOfOneOwners && globalOneOfOneOwners[card.id];
         const chips = [];
         if (sState.oneOfOne) {
           chips.push(`<span class="imm-serial-chip is-oneofone">✦ 1/1 ✦</span>`);
+        } else if (globalOwner) {
+          chips.push(`<span class="imm-serial-chip is-claimed-other" title="มีเจ้าของแล้วทั้งระบบ">🔒 1/1 (${globalOwner.displayName || "VIP"})</span>`);
         }
         for (let n = 1; n <= IMMORTAL_MAX_SERIAL; n++) {
           const has = sState.nums.includes(n);
           chips.push(`<span class="imm-serial-chip${has ? " is-owned" : ""}">${n}/${IMMORTAL_MAX_SERIAL}</span>`);
         }
-        const statusLine = sState.oneOfOne
-          ? `✦ ปลดล็อกแจ็กพอต 1/1 แล้ว! • สะสมเลขรัน ${sState.nums.length}/${IMMORTAL_MAX_SERIAL}`
-          : `สะสมเลขรันแล้ว ${sState.nums.length} / ${IMMORTAL_MAX_SERIAL} (โชว์เลขต่ำสุดบนการ์ด • ลุ้นลับ 1/1)`;
+        let statusLine = "";
+        if (sState.oneOfOne) {
+          statusLine = `✦ คุณเป็นเจ้าของ 1/1 ใบเดียวในระบบ! • สะสมเลขรัน ${sState.nums.length}/${IMMORTAL_MAX_SERIAL}`;
+        } else if (globalOwner) {
+          statusLine = `🔒 1/1 ออกแล้วโดย ${globalOwner.displayName || "VIP"} (ออกได้ใบเดียวทั้งระบบ) • สะสมเลขรัน ${sState.nums.length}/${IMMORTAL_MAX_SERIAL}`;
+        } else if (canRollOneOfOne()) {
+          statusLine = `สะสมเลขรันแล้ว ${sState.nums.length} / ${IMMORTAL_MAX_SERIAL} • ✦ 1/1 ยังว่าง (เฉพาะ VIP #01 & #02)`;
+        } else {
+          statusLine = `สะสมเลขรันแล้ว ${sState.nums.length} / ${IMMORTAL_MAX_SERIAL} (โชว์เลขต่ำสุดบนการ์ด)`;
+        }
         serialTray.innerHTML = `<div class="imm-serial-tray-label">${statusLine}</div><div class="imm-serial-chips">${chips.join("")}</div>`;
         serialTray.classList.remove("hidden");
       } else {
@@ -2585,8 +2807,26 @@
     if (specialPackBtn) specialPackBtn.addEventListener("click", openSpecialPack);
 
     document.querySelectorAll("[data-open-pack]").forEach((btn) => {
-      btn.addEventListener("click", () => openPack(btn.getAttribute("data-open-pack")));
+      btn.addEventListener("click", () => openPack(btn.getAttribute("data-open-pack"), 1));
     });
+
+    document.querySelectorAll("[data-open-all]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.getAttribute("data-open-all");
+        const qty = isAdminSession() ? 10 : getPackCount(type);
+        if (qty >= 2) openPack(type, qty);
+        else if (qty === 1) openPack(type, 1);
+      });
+    });
+
+    const mysteryAllBtn = document.getElementById("btn-open-all-mystery");
+    if (mysteryAllBtn) {
+      mysteryAllBtn.addEventListener("click", () => {
+        const qty = isAdminSession() ? 10 : getPackCount("mystery");
+        if (qty >= 2) openPack("mystery", qty);
+        else if (qty === 1) openPack("mystery", 1);
+      });
+    }
 
     document.querySelectorAll("[data-rate-modal]").forEach((btn) => {
       btn.addEventListener("click", () => openRateModal(btn.getAttribute("data-rate-modal")));
@@ -2621,12 +2861,37 @@
       againBtn.addEventListener("click", () => {
         if (currentWalkoutPackType === "special") {
           openSpecialPack();
-        } else if (currentWalkoutPackType && getPackCount(currentWalkoutPackType) > 0) {
-          openPack(currentWalkoutPackType);
+        } else if (currentWalkoutPackType && (isAdminSession() || getPackCount(currentWalkoutPackType) > 0)) {
+          openPack(currentWalkoutPackType, 1);
         } else {
           closeWalkoutModal();
         }
       });
+    }
+
+    const walkoutOpenAllBtn = document.getElementById("btn-walkout-open-all");
+    if (walkoutOpenAllBtn) {
+      walkoutOpenAllBtn.addEventListener("click", () => {
+        if (!currentWalkoutPackType || currentWalkoutPackType === "special") return;
+        const qty = isAdminSession() ? 10 : getPackCount(currentWalkoutPackType);
+        if (qty >= 2) openPack(currentWalkoutPackType, qty);
+        else if (qty === 1) openPack(currentWalkoutPackType, 1);
+      });
+    }
+
+    const walkoutOthersBtn = document.getElementById("btn-walkout-others");
+    if (walkoutOthersBtn) {
+      walkoutOthersBtn.addEventListener("click", renderBatchGridScene);
+    }
+
+    const batchBackBtn = document.getElementById("btn-batch-back-best");
+    if (batchBackBtn) {
+      batchBackBtn.addEventListener("click", () => showWalkoutScene("scene-reveal"));
+    }
+
+    const batchCloseBtn = document.getElementById("btn-batch-close");
+    if (batchCloseBtn) {
+      batchCloseBtn.addEventListener("click", closeWalkoutModal);
     }
 
     document.addEventListener("keydown", (e) => {
@@ -3045,6 +3310,7 @@
     updateDailyCountdown();
     setInterval(updateDailyCountdown, 1000);
     fetchPremierLeagueMatches();
+    fetchGlobalOneOfOne();
     syncFromCloudOnLoad();
 
     if (isBrandNewUser && !cloudSession) {
