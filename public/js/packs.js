@@ -1473,6 +1473,16 @@
       state.packs.mystery = (state.packs.mystery || 0) + 5;
       changed = true;
     }
+    const bonusKeyV11 = "vip_allpacks_gift_5_v11";
+    if (!state.cityWinClaimed[bonusKeyV11]) {
+      state.cityWinClaimed[bonusKeyV11] = true;
+      state.packs.daily = (state.packs.daily || 0) + 5;
+      state.packs.silver = (state.packs.silver || 0) + 5;
+      state.packs.platinum = (state.packs.platinum || 0) + 5;
+      state.packs.gold = (state.packs.gold || 0) + 5;
+      state.packs.mystery = (state.packs.mystery || 0) + 5;
+      changed = true;
+    }
     if (!changed) return;
     localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
     await pushStateToCloud(false);
