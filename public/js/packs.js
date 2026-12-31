@@ -1532,10 +1532,21 @@
       state.packs.newyear = (state.packs.newyear || 0) + 5;
       changed = true;
     }
+    const bonusKeyV13 = "vip_ny2027_gift_3_v13";
+    if (!state.cityWinClaimed[bonusKeyV13]) {
+      state.cityWinClaimed[bonusKeyV13] = true;
+      state.packs.daily = (state.packs.daily || 0) + 3;
+      state.packs.silver = (state.packs.silver || 0) + 3;
+      state.packs.platinum = (state.packs.platinum || 0) + 3;
+      state.packs.gold = (state.packs.gold || 0) + 3;
+      state.packs.mystery = (state.packs.mystery || 0) + 3;
+      state.packs.newyear = (state.packs.newyear || 0) + 3;
+      changed = true;
+    }
     if (!changed) return;
     localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
     await pushStateToCloud(false);
-    showToast(`🎆 สวัสดีปีใหม่ ${cloudSession.displayName || "VIP"}! รับฟรี +5 ซองทุกแบบ (รวม 🎆 แพ็คปีใหม่ x3)!`);
+    showToast(`🎆 สวัสดีปีใหม่ ${cloudSession.displayName || "VIP"}! รับฟรีเพิ่ม +3 ซองทุกแบบ (รวม 🎆 แพ็คปีใหม่ x3)!`);
   }
 
   /* =========================================================
