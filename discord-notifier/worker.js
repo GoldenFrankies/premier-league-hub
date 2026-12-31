@@ -1334,6 +1334,9 @@ function sanitizePacksState(raw) {
       gold: Math.max(0, Math.min(999, Math.floor(Number(raw.packs?.gold) || 0))),
       mystery: raw.packs && raw.packs.mystery !== undefined
         ? Math.max(0, Math.min(99, Math.floor(Number(raw.packs.mystery) || 0)))
+        : 0,
+      newyear: raw.packs && raw.packs.newyear !== undefined
+        ? Math.max(0, Math.min(99, Math.floor(Number(raw.packs.newyear) || 0)))
         : 0
     },
     collection: raw.collection && typeof raw.collection === "object" && !Array.isArray(raw.collection) ? raw.collection : {},

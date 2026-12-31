@@ -130,76 +130,92 @@
     special: 0,
   };
 
-  /* อัตราออกจริง 100% เรียงตามระดับความแรร์: World Star > 26 WC PRIME > MSN & BBC > NATIONAL PRIME > GOD MODE > PHANTOM DUO > PHANTOM ICON > IMMORTAL ICON */
+  /* อัตราออกจริง 100% (ปรับบูสต์ตัวดี/แรร์ขึ้น x2 ทุกซองปกติ + แพ็คปีใหม่ x3) */
   const PACK_RATES = {
     daily: {
       name: "Daily Free Pack",
       tag: "DAILY FREE",
-      title: "Daily Free Pack (แจกฟรีวันละ 3 ใบ)",
+      title: "Daily Free Pack (แจกฟรีวันละ 3 ใบ • เรทแรร์ x2!)",
       odds: [
-        { tier: "bronze", label: "Bronze (68-77)", pct: 50, color: "#d98a4e" },
+        { tier: "bronze", label: "Bronze (68-77)", pct: 42, color: "#d98a4e" },
         { tier: "silver", label: "Silver (78-83)", pct: 38, color: "#cbd5e1" },
-        { tier: "platinum", label: "Platinum (84-89)", pct: 8.71, color: "#38bdf8" },
-        { tier: "gold", label: "Gold (90-92)", pct: 2, color: "#facc15" },
-        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 0.5, color: "#c084fc" },
-        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 0.25, color: "#10b981" },
-        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.15, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 0.12, color: "#38bdf8" },
-        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 0.1, color: "#e2e8f0" },
-        { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 0.08, color: "#f5d07a" },
-        { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 0.06, color: "#fef08a" },
-        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.03, color: "#fffbeb" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 13.42, color: "#38bdf8" },
+        { tier: "gold", label: "Gold (90-92)", pct: 4, color: "#facc15" },
+        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 1, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 0.5, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.3, color: "#fb7185" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 0.24, color: "#38bdf8" },
+        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 0.2, color: "#e2e8f0" },
+        { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 0.16, color: "#f5d07a" },
+        { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 0.12, color: "#fef08a" },
+        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.06, color: "#fffbeb" },
       ],
     },
     silver: {
       name: "Silver Pack",
       tag: "SILVER REWARD",
-      title: "Silver Pack (แจกฟรีวันละ 2 ใบ + ทายถูกคู่ทั่วไป)",
+      title: "Silver Pack (แจกฟรีวันละ 2 ใบ + ทายถูกคู่ทั่วไป • เรทแรร์ x2!)",
       odds: [
-        { tier: "silver", label: "Silver (78-83)", pct: 69.92, color: "#cbd5e1" },
-        { tier: "platinum", label: "Platinum (84-89)", pct: 20, color: "#38bdf8" },
-        { tier: "gold", label: "Gold (90-92)", pct: 7, color: "#facc15" },
-        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 1, color: "#c084fc" },
-        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 0.6, color: "#10b981" },
-        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.45, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 0.35, color: "#38bdf8" },
-        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 0.25, color: "#e2e8f0" },
-        { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 0.2, color: "#f5d07a" },
-        { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 0.15, color: "#fef08a" },
-        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.08, color: "#fffbeb" },
+        { tier: "silver", label: "Silver (78-83)", pct: 57.84, color: "#cbd5e1" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 24, color: "#38bdf8" },
+        { tier: "gold", label: "Gold (90-92)", pct: 12, color: "#facc15" },
+        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 2, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 1.2, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 0.9, color: "#fb7185" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 0.7, color: "#38bdf8" },
+        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 0.5, color: "#e2e8f0" },
+        { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 0.4, color: "#f5d07a" },
+        { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 0.3, color: "#fef08a" },
+        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.16, color: "#fffbeb" },
       ],
     },
     platinum: {
       name: "Platinum Pack",
       tag: "PLATINUM BIG SIX",
-      title: "Platinum Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่มี Big Six)",
+      title: "Platinum Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่มี Big Six • เรทแรร์ x2!)",
       odds: [
-        { tier: "platinum", label: "Platinum (84-89)", pct: 63.95, color: "#38bdf8" },
-        { tier: "gold", label: "Gold (90-92)", pct: 24, color: "#facc15" },
-        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 4, color: "#c084fc" },
-        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 2.2, color: "#10b981" },
-        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 1.6, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 1.3, color: "#38bdf8" },
-        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 1, color: "#e2e8f0" },
-        { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 0.9, color: "#f5d07a" },
-        { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 0.7, color: "#fef08a" },
-        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.35, color: "#fffbeb" },
+        { tier: "platinum", label: "Platinum (84-89)", pct: 47.9, color: "#38bdf8" },
+        { tier: "gold", label: "Gold (90-92)", pct: 28, color: "#facc15" },
+        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 8, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 4.4, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 3.2, color: "#fb7185" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 2.6, color: "#38bdf8" },
+        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 2, color: "#e2e8f0" },
+        { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 1.8, color: "#f5d07a" },
+        { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 1.4, color: "#fef08a" },
+        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.7, color: "#fffbeb" },
       ],
     },
     gold: {
       name: "Gold Pack",
       tag: "GOLD BIG MATCH",
-      title: "Gold Pack (แจกฟรีวันละ 1 ใบ + ทายถูกคู่ Big Six ชนกัน + แมนซิชนะทุกนัด)",
+      title: "Gold Pack (แจกฟรีวันละ 1 ใบ + แมนซิชนะทุกนัด • เรทแรร์ x2!)",
       odds: [
-        { tier: "gold", label: "Gold (90-92)", pct: 61.2, color: "#facc15" },
-        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 13, color: "#c084fc" },
-        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 7.5, color: "#10b981" },
-        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 5.5, color: "#fb7185" },
-        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 4.5, color: "#38bdf8" },
-        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 3.5, color: "#e2e8f0" },
-        { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 2.5, color: "#f5d07a" },
-        { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 1.5, color: "#fef08a" },
-        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 0.8, color: "#fffbeb" },
+        { tier: "gold", label: "Gold (90-92)", pct: 30, color: "#facc15" },
+        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 18.4, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 15, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 11, color: "#fb7185" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 9, color: "#38bdf8" },
+        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 7, color: "#e2e8f0" },
+        { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 5, color: "#f5d07a" },
+        { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 3, color: "#fef08a" },
+        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7)", pct: 1.6, color: "#fffbeb" },
+      ],
+    },
+    newyear: {
+      name: "แพ็คปีใหม่ x3",
+      tag: "NEW YEAR 2027 • x3",
+      title: "🎆 แพ็คพิเศษปีใหม่ 2027 (เรทตำนาน & โอกาส 1/1 ง่ายขึ้น 3 เท่า!)",
+      odds: [
+        { tier: "gold", label: "Gold (90-92)", pct: 18, color: "#facc15" },
+        { tier: "worldstar", label: "★ WORLD STAR (93-94)", pct: 17.6, color: "#c084fc" },
+        { tier: "wc26prime", label: "🏆 26 WC PRIME (94-96)", pct: 16, color: "#10b981" },
+        { tier: "primetrio", label: "🔥 MSN & BBC PRIME (96-98)", pct: 12.5, color: "#fb7185" },
+        { tier: "natprime", label: "🌟 NATIONAL PRIME (96-99)", pct: 11, color: "#38bdf8" },
+        { tier: "godmode", label: "👑 GOD MODE • ECLIPSE (100-102)", pct: 10.5, color: "#e2e8f0" },
+        { tier: "phantomduo", label: "⚡ PHANTOM DUO • ROYAL RELIC (104-105)", pct: 7.5, color: "#f5d07a" },
+        { tier: "icon", label: "♛ PHANTOM ICON (107-109)", pct: 4.5, color: "#fef08a" },
+        { tier: "immortal", label: "🏛️ IMMORTAL ICON (110 • /7 • โอกาส 1/1 30%!)", pct: 2.4, color: "#fffbeb" },
       ],
     },
     mystery: {
@@ -487,6 +503,7 @@
         platinum: 0,
         gold: 1, // โบนัสเข้าสุ่มครั้งแรก รับ Gold Pack ฟรี 1 ใบ!
         mystery: 0, // เฉพาะ VIP #01 & #02 (เติมจากคลาวด์)
+        newyear: 0, // แพ็คพิเศษปีใหม่ 2027 (เรท x3)
       },
       collection: {},
       predictions: {},
@@ -546,6 +563,7 @@
         platinum: parsed.packs?.platinum ?? 0,
         gold: parsed.packs?.gold ?? 0,
         mystery: parsed.packs?.mystery !== undefined ? parsed.packs.mystery : 0,
+        newyear: parsed.packs?.newyear !== undefined ? parsed.packs.newyear : 0,
       },
       collection: cleanedCollection,
       predictions: { ...(parsed.predictions || {}) },
@@ -1134,6 +1152,26 @@
     }
     if (mysteryQty) mysteryQty.textContent = isAdmin ? "∞" : `${mystery}`;
     if (mysteryText) mysteryText.textContent = isAdmin || mystery > 0 ? "กล่องปริศนา ???" : "เปิดครบแล้ว";
+
+    const newyear = state.packs.newyear || 0;
+    const canNewYear = hasMysteryAccess() || newyear > 0;
+    const nyBtn = document.getElementById("btn-open-newyear-pack");
+    const nyAllBtn = document.getElementById("btn-open-all-newyear");
+    const nyRateBtn = document.getElementById("btn-rate-newyear");
+    const nyQty = document.getElementById("qty-newyear");
+    const nyText = document.getElementById("newyear-btn-text");
+    if (nyBtn) {
+      nyBtn.classList.toggle("hidden", !canNewYear);
+      nyBtn.disabled = !canNewYear || (!isAdmin && newyear <= 0);
+    }
+    if (nyAllBtn) {
+      const showNyAll = canNewYear && (isAdmin || newyear >= 2);
+      nyAllBtn.classList.toggle("hidden", !showNyAll);
+      nyAllBtn.textContent = isAdmin ? "⚡ เปิด x10" : `⚡ เปิดทั้งหมด (${newyear})`;
+    }
+    if (nyRateBtn) nyRateBtn.classList.toggle("hidden", !canNewYear);
+    if (nyQty) nyQty.textContent = isAdmin ? "∞" : `${newyear}`;
+    if (nyText) nyText.textContent = isAdmin || newyear > 0 ? "แพ็คปีใหม่ x3" : "เปิดครบแล้ว";
   }
 
   function normalizeSearchText(str) {
@@ -1483,10 +1521,21 @@
       state.packs.mystery = (state.packs.mystery || 0) + 5;
       changed = true;
     }
+    const bonusKeyV12 = "vip_ny2027_gift_5_v12";
+    if (!state.cityWinClaimed[bonusKeyV12]) {
+      state.cityWinClaimed[bonusKeyV12] = true;
+      state.packs.daily = (state.packs.daily || 0) + 5;
+      state.packs.silver = (state.packs.silver || 0) + 5;
+      state.packs.platinum = (state.packs.platinum || 0) + 5;
+      state.packs.gold = (state.packs.gold || 0) + 5;
+      state.packs.mystery = (state.packs.mystery || 0) + 5;
+      state.packs.newyear = (state.packs.newyear || 0) + 5;
+      changed = true;
+    }
     if (!changed) return;
     localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(state));
     await pushStateToCloud(false);
-    showToast(`🎁 โบนัสพิเศษ ${cloudSession.displayName || "VIP"}! รับฟรี +5 ซองทุกแบบ (Daily/Silver/Platinum/Gold/กล่องปริศนา)!`);
+    showToast(`🎆 สวัสดีปีใหม่ ${cloudSession.displayName || "VIP"}! รับฟรี +5 ซองทุกแบบ (รวม 🎆 แพ็คปีใหม่ x3)!`);
   }
 
   /* =========================================================
@@ -1518,7 +1567,7 @@
     return { text: `?/${IMMORTAL_MAX_SERIAL}`, isOneOfOne: false };
   }
 
-  async function claimImmortalSerial(cardId) {
+  async function claimImmortalSerial(cardId, packType = "gold") {
     if (!state.cityWinClaimed || typeof state.cityWinClaimed !== "object") {
       state.cityWinClaimed = {};
     }
@@ -1527,7 +1576,11 @@
     // 1) บัญชี VIP จริง (slot >= 1): จองเลข 1/7-7/7 และ 1/1 แบบ Global บน Cloudflare KV (ไม่ซ้ำใครทั้งเซิร์ฟเวอร์)
     if (isRealVipSession()) {
       const entry = getGlobalImmortalEntry(cardId);
-      const tryOneOfOne = canRollOneOfOne() && !cur.oneOfOne && !entry.oneOfOne && Math.random() < IMMORTAL_ONE_OF_ONE_CHANCE;
+      const oneOfOneChance =
+        packType === "newyear"
+          ? Math.min(0.95, IMMORTAL_ONE_OF_ONE_CHANCE * 3) // แพ็คปีใหม่ x3: โอกาสติด 1/1 เพิ่มจาก 10% -> 30%!
+          : IMMORTAL_ONE_OF_ONE_CHANCE;
+      const tryOneOfOne = canRollOneOfOne() && !cur.oneOfOne && !entry.oneOfOne && Math.random() < oneOfOneChance;
       try {
         const res = await fetch(`${CLOUD_API_BASE}/api/packs/claim-immortal-serial`, {
           method: "POST",
@@ -2054,7 +2107,7 @@
 
   async function openPack(packType, openCount = 1) {
     if (isOpeningPack) return;
-    if (packType === "mystery" && !hasMysteryAccess()) {
+    if ((packType === "mystery" || packType === "newyear") && !hasMysteryAccess() && getPackCount(packType) <= 0) {
       return;
     }
     const isAdmin = isAdminSession();
@@ -2090,7 +2143,7 @@
         if (pulled.tier === "immortal") {
           let attempts = 0;
           while (pulled.tier === "immortal" && attempts < 4) {
-            serialInfo = await claimImmortalSerial(pulled.id);
+            serialInfo = await claimImmortalSerial(pulled.id, packType);
             if (!serialInfo?.soldOut) break;
             attempts += 1;
             const otherImm = CARD_POOL.filter(
@@ -2240,9 +2293,13 @@
     spawnParticles(card.tier, card.theme);
 
     const packBox = document.getElementById("walkout-pack-box");
-    if (packBox) packBox.classList.toggle("is-mystery-glitch", packType === "mystery");
+    if (packBox) {
+      packBox.classList.toggle("is-mystery-glitch", packType === "mystery");
+      packBox.classList.toggle("is-newyear-pack", packType === "newyear");
+    }
     document.getElementById("wp-tag").textContent = PACK_RATES[packType].tag;
-    document.getElementById("wp-title").textContent = packType === "mystery" ? "???" : "WALKOUT";
+    document.getElementById("wp-title").textContent =
+      packType === "mystery" ? "???" : packType === "newyear" ? "2027" : "WALKOUT";
     document.getElementById("walkout-flag-img").src = flagUrl(card.iso, 320);
     document.getElementById("walkout-country").textContent = card.country;
     document.getElementById("walkout-pos").textContent = card.pos;
@@ -2404,6 +2461,8 @@
 
     spawnParticles("special", theme);
 
+    const packBox = document.getElementById("walkout-pack-box");
+    if (packBox) packBox.classList.remove("is-mystery-glitch", "is-newyear-pack");
     document.getElementById("wp-tag").textContent = "SPECIAL PACK";
     document.getElementById("wp-title").textContent = "SPECIAL";
 
@@ -2965,6 +3024,20 @@
       });
     }
 
+    const newyearPackBtn = document.getElementById("btn-open-newyear-pack");
+    if (newyearPackBtn) {
+      newyearPackBtn.addEventListener("click", () => openPack("newyear", 1));
+    }
+
+    const newyearAllBtn = document.getElementById("btn-open-all-newyear");
+    if (newyearAllBtn) {
+      newyearAllBtn.addEventListener("click", () => {
+        const qty = isAdminSession() ? 10 : getPackCount("newyear");
+        if (qty >= 2) openPack("newyear", qty);
+        else if (qty === 1) openPack("newyear", 1);
+      });
+    }
+
     document.querySelectorAll("[data-rate-modal]").forEach((btn) => {
       btn.addEventListener("click", () => openRateModal(btn.getAttribute("data-rate-modal")));
     });
@@ -3409,7 +3482,7 @@
           welcomeGranted: true,
           dailyClaimedDate: "",
           dupPoints: 0,
-          packs: { daily: 20, silver: 20, platinum: 20, gold: 20, mystery: 20 },
+          packs: { daily: 20, silver: 20, platinum: 20, gold: 20, mystery: 20, newyear: 20 },
           collection: {},
           predictions: {},
           cityWinClaimed: {},
