@@ -118,6 +118,20 @@
   box-shadow: 0 0 12px rgba(255, 77, 109, 0.32);
 }
 
+.pl-global-chip[data-club="music"] {
+  background: rgba(236, 72, 153, 0.14);
+  border-color: rgba(244, 114, 182, 0.36);
+  color: #fbcfe8;
+}
+
+.pl-global-chip[data-club="music"]:hover,
+.pl-global-chip.is-active[data-club="music"] {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(244, 63, 133, 0.36), rgba(236, 72, 153, 0.28));
+  border-color: #f472b6;
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.38);
+}
+
 .pl-global-chip.is-active[data-club="arsenal"] {
   background: rgba(239, 1, 7, 0.34);
   border-color: #ff4b55;

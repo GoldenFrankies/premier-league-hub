@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ทายเพลงรับซองการ์ด (jew × PL Packs) | Premier League Hub</title>
+  <link rel="icon" type="image/png" href="images/crests/premier_league.png" />
+  <link rel="apple-touch-icon" href="images/crests/premier_league.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/club-switcher.css" />
+  <link rel="stylesheet" href="css/music.css" />
+</head>
+<body>
+  <!-- แถบสลับทีมกลาง (Global Club Switcher) -->
+  <nav class="pl-global-bar" aria-label="สลับสโมสรพรีเมียร์ลีก">
+    <div class="pl-global-inner">
+      <a href="index.html" class="pl-global-chip pl-hub-home" data-club="home">
+        <img src="images/crests/premier_league.png" alt="Premier League" />
+        <span>Premier League</span>
+      </a>
+      <span class="pl-global-divider" aria-hidden="true"></span>
+      <a href="mancity/index.html" class="pl-global-chip" data-club="mancity">
+        <img src="images/crests/mancity.png" alt="Man City" />
+        <span>Man City</span>
+      </a>
+      <a href="chelsea/index.html" class="pl-global-chip" data-club="chelsea">
+        <img src="images/crests/chelsea.png" alt="Chelsea" />
+        <span>Chelsea</span>
+      </a>
+      <a href="liverpool/index.html" class="pl-global-chip" data-club="liverpool">
+        <img src="images/crests/liverpool.png" alt="Liverpool" />
+        <span>Liverpool</span>
+      </a>
+      <a href="arsenal/index.html" class="pl-global-chip" data-club="arsenal">
+        <img src="images/crests/arsenal.png" alt="Arsenal" />
+        <span>Arsenal</span>
+      </a>
+      <a href="manutd/index.html" class="pl-global-chip" data-club="manutd">
+        <img src="images/crests/manutd.png" alt="Man Utd" />
+        <span>Man Utd</span>
+      </a>
+      <a href="spurs/index.html" class="pl-global-chip" data-club="spurs">
+        <img src="images/crests/spurs.png" alt="Spurs" />
+        <span>Spurs</span>
+      </a>
+      <span class="pl-global-divider" aria-hidden="true"></span>
+      <a href="packs.html" class="pl-global-chip" data-club="packs">
+        <span>✨ Packs &amp; ทายผล</span>
+      </a>
+      <a href="music.html" class="pl-global-chip is-active" data-club="music">
+        <span>🎵 ทายเพลง (jew)</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- แถบสถานะรางวัล & ซิงค์ซองการ์ด -->
+  <header class="music-reward-bar">
+    <div class="music-bar-inner">
+      <div class="music-bar-left">
+        <span class="music-brand-pill">🎵 JEW × PL PACKS</span>
+        <span class="music-account-pill" id="music-account-pill">👤 โหมดผู้เยี่ยมชม</span>
+        <span class="music-session-pill" id="music-session-earned">🎁 รอบนี้รับแล้ว: 0 ซอง</span>
+      </div>
+
+      <div class="music-wallet-pills" id="music-wallet-pills" aria-label="ซองการ์ดที่มีอยู่">
+        <span class="wallet-chip is-daily">Daily <strong id="mw-daily">0</strong></span>
+        <span class="wallet-chip is-silver">Silver <strong id="mw-silver">0</strong></span>
+        <span class="wallet-chip is-platinum">Platinum <strong id="mw-platinum">0</strong></span>
+        <span class="wallet-chip is-gold">Gold <strong id="mw-gold">0</strong></span>
+      </div>
+
+      <div class="music-bar-actions">
+        <button type="button" class="music-action-btn is-rules" id="btn-music-rules">🏆 ตารางรางวัล 5 โหมด</button>
+        <a href="packs.html#packs-vault" class="music-action-btn is-packs">🎁 ไปเปิดซอง</a>
+        <a
+          href="https://jew-song-quiz.onrender.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="music-action-btn is-ext"
+          title="เปิดเกมเต็มแท็บใหม่ (หมายเหตุ: เล่นในหน้านี้เท่านั้นถึงจะรับซองอัตโนมัติ)"
+        >↗ เต็มแท็บ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- พื้นที่เกม jew (เต็มหน้าจอ + รับผลคะแนนอัตโนมัติ) -->
+  <main class="music-stage">
+    <div class="music-loader" id="music-loader">
+      <div class="music-loader-spinner"></div>
+      <div class="music-loader-title">กำลังเปิดเกมทายเพลง jew...</div>
+      <div class="music-loader-sub">หากเซิร์ฟเวอร์ Render กำลังตื่น อาจใช้เวลาสัก 5–20 วินาที • เล่นจบทุกรอบรับซองการ์ดเข้า PL Packs ทันทีไม่จำกัด!</div>
+    </div>
+
+    <iframe
+      id="jew-quiz-frame"
+      class="jew-quiz-frame"
+      src="https://jew-song-quiz.onrender.com/?embed=plhub"
+      title="jew — เกมทายเพลงไทย & สากล"
+      allow="autoplay; clipboard-write"
+    ></iframe>
+  </main>
+
+  <!-- แจ้งเตือนรางวัลเด้งเมื่อเล่นจบรอบ -->
+  <div class="music-toast-stack" id="music-toast-stack" aria-live="polite"></div>
+
+  <!-- Modal ตารางรางวัลครบทั้ง 5 โหมด -->
+  <div class="music-modal-overlay hidden" id="music-rules-modal" role="dialog" aria-modal="true" aria-label="ตารางรางวัลเกมทายเพลง">
+    <div class="music-modal-card">
+      <div class="music-modal-head">
+        <div>
+          <span class="music-modal-kicker">UNLIMITED GRIND • ALL 5 MODES</span>
+          <h2 class="music-modal-title">🏆 ตารางรางวัลเล่นทายเพลงรับซองการ์ด</h2>
+        </div>
+        <button type="button" class="music-modal-x" id="btn-close-rules-x" aria-label="ปิด">✕</button>
+      </div>
+      <p class="music-modal-desc">
+        เล่นจบโหมดไหนก็ได้ <strong>ไม่จำกัดรอบต่อวัน</strong> ยิ่งได้คะแนนสูงหรือเล่นรอบยาว ยิ่งได้รับซองการ์ดเข้าบัญชี PL Packs อัตโนมัติทันที!
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-box">
+          <h3>🎧 1. ทายจากอินโทร (Classic)</h3>
+          <ul>
+            <li>30–49% → <strong>+1 Daily Pack</strong></li>
+            <li>50–69% → <strong>+1 Silver Pack</strong></li>
+            <li>70–84% → <strong>+1 Platinum Pack</strong></li>
+            <li>85–94% → <strong>+1 Gold Pack</strong></li>
+            <li>95–100% → <strong>+2 Gold Pack</strong></li>
+            <li class="rule-bonus">🔥 เล่น 15–20 เพลง: 60%+ แถม <strong>+1 Platinum</strong> / 85%+ แถม <strong>+1 Gold</strong>!</li>
+          </ul>
+        </div>
+
+        <div class="rule-box is-hot">
+          <h3>⚡ 2. โหมดเทพ 0.1 วิ (รางวัลหนักขึ้น!)</h3>
+          <ul>
+            <li>30–49% → <strong>+1 Silver Pack</strong></li>
+            <li>50–69% → <strong>+1 Platinum Pack</strong></li>
+            <li>70–84% → <strong>+1 Gold Pack</strong></li>
+            <li>85–94% → <strong>+2 Gold Pack</strong></li>
+            <li>95–100% → <strong>+2 Gold + 1 Platinum</strong></li>
+            <li class="rule-bonus">🔥 เล่น 15–20 เพลง (60%+): แถมเพิ่ม <strong>+1 Gold Pack</strong>!</li>
+          </ul>
+        </div>
+
+        <div class="rule-box">
+          <h3>⏱️ 3. รัวท่อนฮุก 60 วิ (Rush 60s)</h3>
+          <ul>
+            <li>ถูก 3–5 เพลง → <strong>+1 Daily Pack</strong></li>
+            <li>ถูก 6–8 เพลง → <strong>+1 Silver Pack</strong></li>
+            <li>ถูก 9–11 เพลง → <strong>+1 Platinum Pack</strong></li>
+            <li>ถูก 12–15 เพลง → <strong>+1 Gold Pack</strong></li>
+            <li>ถูก 16–19 เพลง → <strong>+2 Gold Pack</strong></li>
+            <li class="rule-bonus">🔥 ถูก 20 เพลงขึ้นไป → <strong>+3 Gold Pack!</strong></li>
+          </ul>
+        </div>
+
+        <div class="rule-box">
+          <h3>📅 4. เพลงประจำวัน (5 เพลง • เต็ม 50)</h3>
+          <ul>
+            <li>10–19 คะแนน → <strong>+1 Daily Pack</strong></li>
+            <li>20–29 คะแนน → <strong>+1 Silver Pack</strong></li>
+            <li>30–39 คะแนน → <strong>+1 Platinum Pack</strong></li>
+            <li>40–45 คะแนน → <strong>+1 Gold Pack</strong></li>
+            <li class="rule-bonus">🔥 46–50 คะแนน → <strong>+2 Gold Pack!</strong></li>
+          </ul>
+        </div>
+
+        <div class="rule-box is-wide">
+          <h3>👥 5. แข่งสดกับเพื่อน (2–8 คน)</h3>
+          <ul>
+            <li>รางวัลพื้นฐานตาม % คะแนน (30% Daily / 50% Silver / 70% Platinum / 85%+ Gold)</li>
+            <li class="rule-bonus">🥇 อันดับ 1 (ห้อง 2+ คน) แถม <strong>+1 Gold Pack</strong> • 🥈 อันดับ 2 แถม <strong>+1 Platinum</strong> • 🥉 อันดับ 3 แถม <strong>+1 Silver</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <button type="button" class="music-modal-close-btn" id="btn-close-rules">เข้าใจแล้ว ไปลุยเลย!</button>
+    </div>
+  </div>
+
+  <script src="js/music.js"></script>
+</body>
+</html>
